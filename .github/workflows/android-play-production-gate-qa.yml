@@ -32,8 +32,8 @@ jobs:
             test -c /dev/kvm
             sudo setfacl -m "u:$(id -un):rw" /dev/kvm
           fi
+          sdkmanager --install emulator platform-tools "$image"
           emulator -accel-check | tee "$scratch/evidence/acceleration.txt"
-          sdkmanager --install "$image"
           cp "$ANDROID_HOME/system-images/android-35/google_apis_playstore/x86_64/source.properties" "$scratch/evidence/image.properties"
           npm install --ignore-scripts --no-audit --no-fund --prefix "$scratch" --save-exact agent-deeplinks@0.1.27
           cp .github/qa/android-play-gate-links.mjs "$scratch/links.mjs"
