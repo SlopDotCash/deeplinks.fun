@@ -1,0 +1,52 @@
+name: Official Android Google Play production gate QA
+
+on:
+  push:
+    branches: [codex/android-play-production-gate-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  play-distribution:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Fetch the official Google Play system image for a disposable AVD
+        shell: bash
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/play-production-gate"
+          mkdir -p "$scratch/evidence"
+          image='system-images;android-35;google_apis_playstore;x86_64'
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
+          if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
+            test -c /dev/kvm
+            sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          fi
+          emulator -accel-check | tee "$scratch/evidence/acceleration.txt"
+          sdkmanager --install "$image"
+          cp "$ANDROID_HOME/system-images/android-35/google_apis_playstore/x86_64/source.properties" "$scratch/evidence/image.properties"
+          npm install --ignore-scripts --no-audit --no-fund --prefix "$scratch" --save-exact agent-deeplinks@0.1.27
+          cp .github/qa/android-play-gate-links.mjs "$scratch/links.mjs"
+          node "$scratch/links.mjs" "$scratch/evidence"
+      - name: Verify the native Play Store gate from the exact inert links
+        shell: bash
+        timeout-minutes: 3
+        run: bash .github/qa/android-play-production-gate.sh
+      - name: Save Android Store boundary evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: android-play-production-gate-evidence
+          path: ${{ runner.temp }}/play-production-gate/evidence
+          if-no-files-found: warn
+          retention-days: 14
