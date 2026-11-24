@@ -3,9 +3,15 @@ set -euo pipefail
 scratch="$RUNNER_TEMP/play-production-gate"
 evidence="$scratch/evidence"
 export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
+export HOME="$scratch/sdk-home"
 export ANDROID_AVD_HOME="$scratch/avd"
-export ANDROID_USER_HOME="$scratch/android-user"
+export ANDROID_USER_HOME="$HOME/.android"
 mkdir -p "$ANDROID_AVD_HOME" "$ANDROID_USER_HOME"
+adb keygen "$ANDROID_USER_HOME/adbkey"
+export ADB_VENDOR_KEYS="$ANDROID_USER_HOME/adbkey"
+# The new hosted VM has no other Android devices. Start its adb server before the emulator loads the public key.
+adb kill-server >/dev/null 2>&1 || true
+adb start-server
 serial=emulator-5554
 adb_qa() { timeout 18s adb -s "$serial" "$@"; }
 image='system-images;android-35;google_apis_playstore;x86_64'
@@ -14,7 +20,13 @@ printf 'no\n' | avdmanager create avd --name "$name" --package "$image" --device
 emulator -avd "$name" -port 5554 -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect \
   -memory 2700 -cores 2 >"$evidence/emulator.log" 2>&1 &
 epid=$!
-cleanup() { adb_qa emu kill >/dev/null 2>&1 || true; kill "$epid" 2>/dev/null || true; }
+cleanup() {
+  adb_qa emu kill >/dev/null 2>&1 || true
+  kill "$epid" 2>/dev/null || true
+  adb kill-server >/dev/null 2>&1 || true
+  sed -E -i 's/Sending adb public key .*/Sending the generated QA adb public key/' "$evidence/emulator.log"
+}
+
 trap cleanup EXIT
 booted=''
 for attempt in {1..33}; do
