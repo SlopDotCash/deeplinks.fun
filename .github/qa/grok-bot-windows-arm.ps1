@@ -8,7 +8,7 @@ $record = [ordered]@{
   os = $windowsVersion.ProductName
   osDisplayVersion = $windowsVersion.DisplayVersion
   osBuild = $windowsVersion.CurrentBuildNumber
-  osArchitecture = [Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
+  processorArchitecture = (Get-CimInstance Win32_Processor | Select-Object -First 1).Architecture
   signedIn = $false
   sent = $false
 }
@@ -55,14 +55,21 @@ function Get-VendorSignature {
   param([string]$Path)
   $signature = Get-AuthenticodeSignature -LiteralPath $Path
   $certificate = $signature.SignerCertificate
-  $publisher = if ($certificate) { $certificate.GetNameInfo([Security.Cryptography.X509Certificates.X509NameType]::SimpleName, $false) }
+  $publisher = $null
+  $subject = $null
+  $thumbprint = $null
+  if ($certificate) {
+    $publisher = $certificate.GetNameInfo([Security.Cryptography.X509Certificates.X509NameType]::SimpleName, $false)
+    $subject = $certificate.Subject
+    $thumbprint = $certificate.Thumbprint
+  }
   return [ordered]@{
     status = $signature.Status.ToString()
     publisher = $publisher
-    subject = if ($certificate) { $certificate.Subject }
-    thumbprint = if ($certificate) { $certificate.Thumbprint }
+    subject = $subject
+    thumbprint = $thumbprint
     sha256 = (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
-    machine = Get-PeMachine -Path $Path
+    machine = (Get-PeMachine -Path $Path)
   }
 }
 
@@ -113,7 +120,7 @@ public static class AgentDeeplinksWindow {
 }
 
 try {
-  if ($record.osArchitecture -ne 'Arm64') { throw 'Expected the native ARM64 Windows runner.' }
+  if ($record.processorArchitecture -ne 12) { throw 'Expected the native ARM64 Windows runner.' }
   $record.registryBefore = Get-Registration
   if ($record.registryBefore) { throw 'A Grok Bot scheme association already exists in this runner.' }
   $record.cleanUserData = !(Test-Path (Join-Path $env:APPDATA 'Grok Bot'))
