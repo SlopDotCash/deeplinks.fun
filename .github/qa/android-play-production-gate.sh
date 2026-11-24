@@ -61,7 +61,7 @@ observe claude "$claude"
 chatgpt=$(cat "$evidence/chatgpt.url")
 curl -sS --proto '=https' --max-time 14 \
   -A 'Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Mobile Safari/537.36' \
-  -D "$evidence/chatgpt-vendor-redirect.txt" -o /dev/null "$chatgpt"
+  -D - -o /dev/null "$chatgpt" | awk '/^(HTTP\/|[Ll]ocation:)/' >"$evidence/chatgpt-vendor-redirect.txt"
 destination=$(sed -nE 's/^[Ll]ocation:[[:space:]]*([^[:space:]]+).*/\1/p' "$evidence/chatgpt-vendor-redirect.txt" | head -1)
 if [[ "$destination" == 'https://play.google.com/store/apps/details?id=com.openai.chatgpt' ]]; then
   observe chatgpt-vendor-fallback "$destination"
