@@ -184,17 +184,37 @@ sudo iptables -C DOCKER-USER -i "$bridge" -j REJECT
 printf '%s\n' 'Verified destination allowances removed before all app launches.' >> "$qa/evidence/transport-boundary.txt"
 
 probe() {
-  local label=$1 pkg=$2 href=$3
+  local label=$1 pkg=$2 href=$3 app_label=$4 coordinates
   printf '%s\n' "$href" > "$qa/evidence/$label-request.txt"
   a shell am force-stop "$pkg"
   a shell cmd package resolve-activity --brief -a android.intent.action.VIEW \
     -c android.intent.category.BROWSABLE -d "'$href'" > "$qa/evidence/$label-resolve.txt" 2>&1 || true
-  if ! grep -Fq "$pkg/" "$qa/evidence/$label-resolve.txt"; then
-    printf 'Stock package resolution did not select %s.\n' "$pkg" > "$qa/evidence/$label-result.txt"
+  a shell cmd package query-activities --brief -a android.intent.action.VIEW \
+    -c android.intent.category.BROWSABLE -d "'$href'" > "$qa/evidence/$label-candidates.txt" 2>&1 || true
+  if ! grep -Fq "$pkg/" "$qa/evidence/$label-resolve.txt" && \
+     ! grep -Fq 'com.android.internal.app.ResolverActivity' "$qa/evidence/$label-resolve.txt"; then
+    printf 'Stock package resolution did not select %s or show a chooser.\n' "$pkg" > "$qa/evidence/$label-result.txt"
     return
   fi
   a shell am start -W -a android.intent.action.VIEW \
     -c android.intent.category.BROWSABLE -d "'$href'" > "$qa/evidence/$label-start.txt" 2>&1 || true
+  if grep -Fq 'com.android.internal.app.ResolverActivity' "$qa/evidence/$label-start.txt"; then
+    chooser_capture() {
+      local suffix=$1
+      a shell uiautomator dump "/data/local/tmp/$label-$suffix.xml" >/dev/null 2>&1 || true
+      a pull "/data/local/tmp/$label-$suffix.xml" "$qa/evidence/$label-$suffix.xml" >/dev/null 2>&1 || true
+    }
+    sleep 2
+    chooser_capture chooser
+    if coordinates=$(python3 .github/qa/select-android-resolver.py "$qa/evidence/$label-chooser.xml" app "$app_label"); then
+      a shell input tap $coordinates
+      sleep 2
+      chooser_capture after-chooser-selection
+      if coordinates=$(python3 .github/qa/select-android-resolver.py "$qa/evidence/$label-after-chooser-selection.xml" once "$app_label"); then
+        a shell input tap $coordinates
+      fi
+    fi
+  fi
   sleep 6
   a shell dumpsys activity activities | grep -m4 -E 'topResumedActivity|mResumedActivity' \
     > "$qa/evidence/$label-resumed.txt" || true
@@ -208,8 +228,8 @@ probe() {
   fi
   a shell am force-stop "$pkg"
 }
-probe grok ai.x.grok 'https://grok.com/'
-probe grokbot ai.x.grok.bot 'grokbot://app/v1/prompt?text=Deeplink%20verification'
-probe muse com.facebook.aura 'https://applink.muse.ai/'
-probe muse-chat com.facebook.aura 'https://agent.meta.ai/chat'
+probe grok ai.x.grok 'https://grok.com/' 'Grok'
+probe grokbot ai.x.grok.bot 'grokbot://app/v1/prompt?text=Deeplink%20verification' 'Grok Bot'
+probe muse com.facebook.aura 'https://applink.muse.ai/' 'Muse'
+probe muse-chat com.facebook.aura 'https://agent.meta.ai/chat' 'Muse'
 cat "$qa"/evidence/*-result.txt
