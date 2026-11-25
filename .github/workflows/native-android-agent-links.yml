@@ -1,0 +1,76 @@
+name: Publisher-signed Android agent links
+on:
+  push:
+    branches: [codex/android-agent-release-link-qa]
+permissions:
+  contents: read
+jobs:
+  stock-native:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify release APKs and prepare isolated ARM Android
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          qa="$RUNNER_TEMP/android-agent-links"
+          mkdir -p "$qa"/{evidence,grok,grok-bot}
+          test "$(uname -m)" = aarch64
+          printf '%s\n' "$(uname -m)" "$(uname -r)" > "$qa/evidence/host.txt"
+          download() {
+            curl -fsSL --proto '=https' --connect-timeout 20 --retry 1 --max-time 140 --max-filesize 145000000 \
+              "https://d.apkpure.net/b/APK/$1?version=latest" -o "$qa/$2.apk"
+          }
+          download ai.x.grok grok & grok_pid=$!
+          download ai.x.grok.bot grok-bot & bot_pid=$!
+          download com.facebook.aura muse & muse_pid=$!
+          image='docker.io/redroid/redroid@sha256:dc2024a999dd0acb1112a23cddc9537ec8cb60a0dbe5a87ce9fbd75a2f5e94d2'
+          timeout 240 docker pull --platform linux/arm64 "$image" > "$qa/evidence/image-pull.txt" 2>&1 &
+          image_pid=$!
+          sudo apt-get update -qq > "$qa/apt-update.log" 2>&1
+          sudo apt-get install -y --no-install-recommends adb apksigner dnsmasq-base > "$qa/apt-tools.log" 2>&1
+          sudo modprobe binder_linux devices=binder,hwbinder,vndbinder
+          for mod in iptable_filter ip6table_filter iptable_raw ip6table_raw iptable_mangle ip6table_mangle iptable_nat ip6table_nat; do sudo modprobe "$mod"; done
+          wait "$grok_pid"
+          wait "$bot_pid"
+          wait "$muse_pid"
+          wait "$image_pid"
+          test "$(docker image inspect --format '{{.Architecture}}' "$image")" = arm64
+          cd "$qa"
+          sha256sum --check <<'HASH' | tee evidence/artifact-digests.txt
+          8314bf54209fe632fabc04373882d578e385930ac726cbc45481d20183da4629  grok.apk
+          d8ad6fe5ad21b1a3aebcae311e6d1fc822e95a206a06a7fa277cb3850c4e421b  grok-bot.apk
+          fda4a6372aae7993e2d0ed63206d8560c5f29ae7ff0802f4faaa2c1d1cf2dc03  muse.apk
+          HASH
+          unzip -q grok.apk ai.x.grok.apk config.arm64_v8a.apk config.en.apk config.mdpi.apk -d grok
+          unzip -q grok-bot.apk ai.x.grok.bot.apk config.arm64_v8a.apk config.en.apk config.mdpi.apk -d grok-bot
+          curl -fsSL --proto '=https' --max-time 20 https://grok.com/.well-known/assetlinks.json -o evidence/grok-dal.json
+          curl -fsSL --proto '=https' --max-time 20 https://cursor.com/.well-known/assetlinks.json -o evidence/grok-bot-dal.json
+          curl -fsSL --proto '=https' --max-time 20 https://applink.muse.ai/.well-known/assetlinks.json -o evidence/muse-dal.json
+          verify_set() {
+            local key=$1 pkg=$2 apk fingerprint
+            shift 2
+            for apk; do
+              fingerprint="$(apksigner verify --min-sdk-version 35 --max-sdk-version 35 --print-certs "$apk" | awk '/Signer #1 certificate SHA-256 digest:/{print $NF;exit}')"
+              test -n "$fingerprint"
+              jq -r --arg app "$pkg" '.[]|select(.target.package_name==$app)|.target.sha256_cert_fingerprints[]|gsub(":";"")|ascii_downcase' "evidence/$key-dal.json" | grep -Fx "$fingerprint"
+              printf '%s %s %s\n' "$pkg" "$apk" "$fingerprint" | tee -a evidence/verified-signers.txt
+            done
+          }
+          verify_set grok ai.x.grok grok/*.apk
+          verify_set grok-bot ai.x.grok.bot grok-bot/*.apk
+          verify_set muse com.facebook.aura muse.apk
+      - name: Run stock resolver and inspect signed-out windows
+        run: bash .github/qa/native-android-agent-links.sh "$RUNNER_TEMP/android-agent-links"
+      - name: Upload bounded evidence only
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-agent-native-release-proof
+          path: ${{ runner.temp }}/android-agent-links/evidence/
+          if-no-files-found: warn
+          retention-days: 14
