@@ -130,21 +130,19 @@ a shell settings put global transition_animation_scale 0
 a shell settings put global animator_duration_scale 0
 a shell input keyevent KEYCODE_WAKEUP
 a shell wm dismiss-keyguard || true
+pkg=com.openai.chatgpt
 a shell cmd package resolve-activity --brief -a android.intent.action.VIEW \
-  -c android.intent.category.BROWSABLE -d 'xai-grok://chat' > "$qa/evidence/pre-grok-chat.txt" 2>&1 || true
+  -c android.intent.category.BROWSABLE -d 'com.openai.chat://codex/open' > "$qa/evidence/pre-codex-native.txt" 2>&1 || true
 
-timeout 110 "$adb" -s "$serial" install-multiple --no-incremental "$qa"/grok/*.apk
-timeout 110 "$adb" -s "$serial" install-multiple --no-incremental "$qa"/grok-bot/*.apk
-for pkg in ai.x.grok ai.x.grok.bot; do
- a shell dumpsys package "$pkg" | awk '/versionName=|versionCode=/ && !seen[$0]++' | head -5 > "$qa/evidence/$pkg-version.txt"
- a shell pm get-app-links --user 0 "$pkg" > "$qa/evidence/$pkg-before.txt"
- a shell pidof "$pkg" && exit 26
-done
+timeout 110 "$adb" -s "$serial" install-multiple --no-incremental "$qa"/chatgpt/*.apk
+a shell dumpsys package "$pkg" | awk '/versionName=|versionCode=/ && !seen[$0]++' | head -5 > "$qa/evidence/$pkg-version.txt"
+a shell pm get-app-links --user 0 "$pkg" > "$qa/evidence/$pkg-before.txt"
+if a shell pidof "$pkg"; then exit 26; fi
 a shell pm path com.android.statementservice | tee "$qa/evidence/stock-verifier.txt"
 grep -Eq '^package:/system(_ext)?/' "$qa/evidence/stock-verifier.txt"
 
 {
-  for target in 'grok.com 443' 'x.ai 443' 'connectivitycheck.gstatic.com 80' 'www.google.com 443'; do
+  for target in 'chatgpt.com 443' 'connectivitycheck.gstatic.com 80' 'www.google.com 443'; do
     read -r domain tcp_port <<<"$target"
     getent ahostsv4 "$domain" | awk -v domain="$domain" -v port="$tcp_port" '{print domain,port,$1}' | sort -u
   done
@@ -152,7 +150,7 @@ grep -Eq '^package:/system(_ext)?/' "$qa/evidence/stock-verifier.txt"
 python3 - "$qa/evidence/domain-network-allowlist.txt" <<'PYALLOW'
 import ipaddress, pathlib, sys
 rows = [line.split() for line in pathlib.Path(sys.argv[1]).read_text().splitlines()]
-assert {"grok.com", "x.ai"} <= {row[0] for row in rows}
+assert {"chatgpt.com"} <= {row[0] for row in rows}
 for _, _, value in rows:
     address = ipaddress.ip_address(value)
     assert address.version == 4 and address.is_global
@@ -167,16 +165,14 @@ done < "$qa/evidence/domain-network-allowlist.txt"
 sudo dnsmasq --conf-file=/dev/null --listen-address="$dns_gateway" --bind-interfaces \
   --no-resolv --no-hosts --pid-file="$qa/domain-dns.pid" "${dns_args[@]}"
 dns_started=1
-for pkg in ai.x.grok ai.x.grok.bot; do a shell pm verify-app-links --re-verify "$pkg"; done
+a shell pm verify-app-links --re-verify "$pkg"
 end=$((SECONDS + 120))
 while (( SECONDS < end )); do
- a shell pm get-app-links --user 0 ai.x.grok > "$qa/evidence/ai.x.grok-after.txt"
- a shell pm get-app-links --user 0 ai.x.grok.bot > "$qa/evidence/ai.x.grok.bot-after.txt"
- if grep -Eq '^ +x[.]ai: verified' "$qa/evidence/ai.x.grok-after.txt" \
-    && grep -Eq '^ +x[.]ai: verified' "$qa/evidence/ai.x.grok.bot-after.txt"; then break; fi
- sleep 4
+  a shell pm get-app-links --user 0 "$pkg" > "$qa/evidence/$pkg-after.txt"
+  if grep -Eq '^ +chatgpt[.]com: verified' "$qa/evidence/$pkg-after.txt"; then break; fi
+  sleep 4
 done
-a shell pm get-app-link-owners --user 0 x.ai > "$qa/evidence/x.ai-owners.txt" 2>&1 || true
+a shell pm get-app-link-owners --user 0 chatgpt.com > "$qa/evidence/chatgpt.com-owners.txt" 2>&1 || true
 close_domain_network
 sudo iptables -C DOCKER-USER -i "$bridge" -j REJECT
 printf '%s\n' 'Verified destination allowances removed before all app launches.' >> "$qa/evidence/transport-boundary.txt"
@@ -184,8 +180,7 @@ printf '%s\n' 'Verified destination allowances removed before all app launches.'
 probe() {
   local label=$1 pkg=$2 href=$3 app_label=$4 coordinates
   printf '%s\n' "$href" > "$qa/evidence/$label-request.txt"
-  a shell am force-stop ai.x.grok
-  a shell am force-stop ai.x.grok.bot
+  a shell am force-stop "$pkg"
   a shell cmd package resolve-activity --brief -a android.intent.action.VIEW \
     -c android.intent.category.BROWSABLE -d "'$href'" > "$qa/evidence/$label-resolve.txt" 2>&1 || true
   a shell cmd package query-activities --brief -a android.intent.action.VIEW \
@@ -220,10 +215,13 @@ probe() {
   else
     printf 'Stock ACTION_VIEW did not display a window from %s. See selected and resumed activities.\n' "$pkg" > "$qa/evidence/$label-result.txt"
   fi
-  a shell am force-stop ai.x.grok
-  a shell am force-stop ai.x.grok.bot
+  a shell am force-stop "$pkg"
 }
-probe grok-chat ai.x.grok 'xai-grok://chat' 'Grok'
-probe grokbot-team ai.x.grok.bot 'https://x.ai/bot/agent/3f937d36-4777-4c7c-9139-a8a48a38c7fe' 'Grok Bot'
-probe grokbot-template ai.x.grok.bot 'https://x.ai/bot/W4Z5pvEm6UgCml48Ig4dT/thoth' 'Grok Bot'
+probe codex-native "$pkg" 'com.openai.chat://codex/open' 'ChatGPT'
+probe codex-wrapper "$pkg" 'https://chatgpt.com/app/codex' 'ChatGPT'
+probe codex-root "$pkg" 'https://chatgpt.com/codex' 'ChatGPT'
+probe codex-task "$pkg" 'https://chatgpt.com/codex/tasks/task_00000000000000000000000000000000' 'ChatGPT'
+probe codex-cloud-task "$pkg" 'https://chatgpt.com/codex/cloud/tasks/task_00000000000000000000000000000000' 'ChatGPT'
+probe chatgpt-shared-chat "$pkg" 'https://chatgpt.com/share/68ec50da-cf00-8005-b5f6-b683506e5853' 'ChatGPT'
+probe chatgpt-install-handoff "$pkg" 'https://chatgpt.com/open-app' 'ChatGPT'
 cat "$qa"/evidence/*-result.txt
