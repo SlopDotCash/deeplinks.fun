@@ -1,7 +1,7 @@
-name: Publisher-signed ChatGPT and Codex Android links
+name: Publisher-signed public Grok share Android links
 on:
   push:
-    branches: [codex/android-codex-native-link-qa]
+    branches: [codex/android-grok-public-share-qa]
 permissions:
   contents: read
 jobs:
@@ -18,14 +18,14 @@ jobs:
           set -euo pipefail
           umask 077
           qa="$RUNNER_TEMP/android-agent-links"
-          mkdir -p "$qa"/{evidence,chatgpt}
+          mkdir -p "$qa"/{evidence,grok}
           test "$(uname -m)" = aarch64
           printf '%s\n' "$(uname -m)" "$(uname -r)" > "$qa/evidence/host.txt"
           download() {
             curl -fsSL --proto '=https' --connect-timeout 20 --retry 1 --max-time 140 --max-filesize 150000000 \
               "https://d.apkpure.net/b/APK/$1?version=latest" -o "$qa/$2.apk"
           }
-          download com.openai.chatgpt chatgpt & download_pid=$!
+          download ai.x.grok grok & download_pid=$!
           image='docker.io/redroid/redroid@sha256:dc2024a999dd0acb1112a23cddc9537ec8cb60a0dbe5a87ce9fbd75a2f5e94d2'
           timeout 240 docker pull --platform linux/arm64 "$image" > "$qa/evidence/image-pull.txt" 2>&1 &
           image_pid=$!
@@ -38,10 +38,10 @@ jobs:
           test "$(docker image inspect --format '{{.Architecture}}' "$image")" = arm64
           cd "$qa"
           sha256sum --check <<'HASH' | tee evidence/artifact-digests.txt
-          22923301cf5fdd01adb0334fcb98c1af9b6395cb1177926ee7b4c28295fb973d  chatgpt.apk
+          8314bf54209fe632fabc04373882d578e385930ac726cbc45481d20183da4629  grok.apk
           HASH
-          unzip -q chatgpt.apk com.openai.chatgpt.apk config.arm64_v8a.apk config.en.apk config.mdpi.apk -d chatgpt
-          curl -fsSL --proto '=https' --max-time 20 https://chatgpt.com/.well-known/assetlinks.json -o evidence/chatgpt-dal.json
+          unzip -q grok.apk ai.x.grok.apk config.arm64_v8a.apk config.en.apk config.mdpi.apk -d grok
+          curl -fsSL --proto '=https' --max-time 20 https://grok.com/.well-known/assetlinks.json -o evidence/grok-dal.json
           verify_set() {
             local key=$1 pkg=$2 apk fingerprint
             shift 2
@@ -52,14 +52,14 @@ jobs:
               printf '%s %s %s\n' "$pkg" "$apk" "$fingerprint" | tee -a evidence/verified-signers.txt
             done
           }
-          verify_set chatgpt com.openai.chatgpt chatgpt/*.apk
+          verify_set grok ai.x.grok grok/*.apk
       - name: Run stock resolver and inspect signed-out windows
         run: bash .github/qa/native-android-agent-links.sh "$RUNNER_TEMP/android-agent-links"
       - name: Upload bounded evidence only
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: android-chatgpt-codex-native-proof
+          name: android-grok-public-share-proof
           path: ${{ runner.temp }}/android-agent-links/evidence/
           if-no-files-found: warn
           retention-days: 14

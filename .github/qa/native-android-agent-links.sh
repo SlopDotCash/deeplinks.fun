@@ -130,11 +130,22 @@ a shell settings put global transition_animation_scale 0
 a shell settings put global animator_duration_scale 0
 a shell input keyevent KEYCODE_WAKEUP
 a shell wm dismiss-keyguard || true
-pkg=com.openai.chatgpt
+pkg=ai.x.grok
+share='https://grok.com/share/bGVnYWN5_b5ff0ac4-5283-424e-b722-b42379c923f5'
 a shell cmd package resolve-activity --brief -a android.intent.action.VIEW \
-  -c android.intent.category.BROWSABLE -d 'com.openai.chat://codex/open' > "$qa/evidence/pre-codex-native.txt" 2>&1 || true
+  -c android.intent.category.BROWSABLE -d "$share" > "$qa/evidence/preinstall-share.txt" 2>&1 || true
+{
+  for google_package in com.google.android.gms com.android.vending; do
+    installed_path=$(a shell pm path "$google_package" || true)
+    if [[ -n "$installed_path" ]]; then
+      printf '%s: %s\n' "$google_package" "$installed_path"
+    else
+      printf '%s: absent\n' "$google_package"
+    fi
+  done
+} > "$qa/evidence/google-services.txt"
 
-timeout 110 "$adb" -s "$serial" install-multiple --no-incremental "$qa"/chatgpt/*.apk
+timeout 110 "$adb" -s "$serial" install-multiple --no-incremental "$qa"/grok/*.apk
 a shell dumpsys package "$pkg" | awk '/versionName=|versionCode=/ && !seen[$0]++' | head -5 > "$qa/evidence/$pkg-version.txt"
 a shell pm get-app-links --user 0 "$pkg" > "$qa/evidence/$pkg-before.txt"
 if a shell pidof "$pkg"; then exit 26; fi
@@ -142,7 +153,7 @@ a shell pm path com.android.statementservice | tee "$qa/evidence/stock-verifier.
 grep -Eq '^package:/system(_ext)?/' "$qa/evidence/stock-verifier.txt"
 
 {
-  for target in 'chatgpt.com 443' 'connectivitycheck.gstatic.com 80' 'www.google.com 443'; do
+  for target in 'grok.com 443' 'connectivitycheck.gstatic.com 80' 'www.google.com 443'; do
     read -r domain tcp_port <<<"$target"
     getent ahostsv4 "$domain" | awk -v domain="$domain" -v port="$tcp_port" '{print domain,port,$1}' | sort -u
   done
@@ -150,7 +161,7 @@ grep -Eq '^package:/system(_ext)?/' "$qa/evidence/stock-verifier.txt"
 python3 - "$qa/evidence/domain-network-allowlist.txt" <<'PYALLOW'
 import ipaddress, pathlib, sys
 rows = [line.split() for line in pathlib.Path(sys.argv[1]).read_text().splitlines()]
-assert {"chatgpt.com"} <= {row[0] for row in rows}
+assert {"grok.com"} <= {row[0] for row in rows}
 for _, _, value in rows:
     address = ipaddress.ip_address(value)
     assert address.version == 4 and address.is_global
@@ -169,13 +180,15 @@ a shell pm verify-app-links --re-verify "$pkg"
 end=$((SECONDS + 120))
 while (( SECONDS < end )); do
   a shell pm get-app-links --user 0 "$pkg" > "$qa/evidence/$pkg-after.txt"
-  if grep -Eq '^ +chatgpt[.]com: verified' "$qa/evidence/$pkg-after.txt"; then break; fi
+  if grep -Eq '^ +grok[.]com: verified' "$qa/evidence/$pkg-after.txt"; then break; fi
   sleep 4
 done
-a shell pm get-app-link-owners --user 0 chatgpt.com > "$qa/evidence/chatgpt.com-owners.txt" 2>&1 || true
+a shell pm get-app-link-owners --user 0 grok.com > "$qa/evidence/grok.com-owners.txt" 2>&1 || true
 close_domain_network
 sudo iptables -C DOCKER-USER -i "$bridge" -j REJECT
 printf '%s\n' 'Verified destination allowances removed before all app launches.' >> "$qa/evidence/transport-boundary.txt"
+
+grep -Eq '^ +grok[.]com: verified' "$qa/evidence/$pkg-after.txt"
 
 probe() {
   local label=$1 pkg=$2 href=$3 app_label=$4 coordinates
@@ -217,11 +230,6 @@ probe() {
   fi
   a shell am force-stop "$pkg"
 }
-probe codex-native "$pkg" 'com.openai.chat://codex/open' 'ChatGPT'
-probe codex-wrapper "$pkg" 'https://chatgpt.com/app/codex' 'ChatGPT'
-probe codex-root "$pkg" 'https://chatgpt.com/codex' 'ChatGPT'
-probe codex-task "$pkg" 'https://chatgpt.com/codex/tasks/task_00000000000000000000000000000000' 'ChatGPT'
-probe codex-cloud-task "$pkg" 'https://chatgpt.com/codex/cloud/tasks/task_00000000000000000000000000000000' 'ChatGPT'
-probe chatgpt-shared-chat "$pkg" 'https://chatgpt.com/share/68ec50da-cf00-8005-b5f6-b683506e5853' 'ChatGPT'
-probe chatgpt-install-handoff "$pkg" 'https://chatgpt.com/open-app' 'ChatGPT'
+probe grok-share-plain "$pkg" "$share" 'Grok'
+probe grok-share-flagged "$pkg" "$share?stay_in_browser=true" 'Grok'
 cat "$qa"/evidence/*-result.txt
