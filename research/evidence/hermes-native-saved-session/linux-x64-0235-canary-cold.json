@@ -1,0 +1,95 @@
+{
+  "stage": "warm argv saved session 1",
+  "appVersion": "0.23.5+canary.20261129T161541Z",
+  "plainExtractedPublisherBinary": true,
+  "distribution": "Linux diagnostic AppImage",
+  "libraryVersion": "0.1.76",
+  "fixtures": [
+    {
+      "id": "20261129_153400_a1b2c3",
+      "title": "Mercury stable session",
+      "text": "Mercury notebook 5351"
+    },
+    {
+      "id": "20261129_153401_d4e5f6",
+      "title": "Venus stable session",
+      "text": "Venus notebook 6714"
+    }
+  ],
+  "noExternalAccount": true,
+  "noPromptSubmitted": true,
+  "cases": [
+    {
+      "phase": "cold",
+      "href": "hermes://open/20261129_153400_a1b2c3",
+      "exactHash": true,
+      "visibleTranscript": true,
+      "exactTranscriptOcr": true,
+      "editableEmptyComposer": true,
+      "screenshot": "linux-x64-0235-canary-cold.png",
+      "screenshotSha256": "4ff56984a66aff36e5052dbacb7913f20c1c763956a4cf88455b43df3e94544a",
+      "screenshotInspected": true
+    }
+  ],
+  "databaseBefore": {
+    "sessions": [
+      {
+        "id": "20261129_153400_a1b2c3",
+        "title": "Mercury stable session"
+      },
+      {
+        "id": "20261129_153401_d4e5f6",
+        "title": "Venus stable session"
+      }
+    ],
+    "messages": [
+      {
+        "session_id": "20261129_153400_a1b2c3",
+        "role": "assistant",
+        "content": "Mercury notebook 5351"
+      },
+      {
+        "session_id": "20261129_153401_d4e5f6",
+        "role": "assistant",
+        "content": "Venus notebook 6714"
+      }
+    ]
+  },
+  "gatewayLastCredentialedStatus": 200,
+  "gatewayLastAnonymousStatus": 401,
+  "gatewayAuth": {
+    "anonymous": 401,
+    "credentialed": 200
+  },
+  "associationBefore": {
+    "xdg": "",
+    "gio": "No default applications for “x-scheme-handler/hermes”"
+  },
+  "appPid": 3545,
+  "error": "Exact visible transcript and empty composer did not reach the stock saved-session URL",
+  "host": "Description: Ubuntu 24.04.5 LTS x86_64",
+  "publisherReceipt": {
+    "commit": "4b8866474cc77db7ae114af514ef0f7bf4fac236",
+    "files": [
+      {
+        "path": "HermesBundled-0.23.5+canary.20261129T161541Z-linux-x86_64.AppImage",
+        "sha256": "eadc974861003d2f1b7d2df42b60d7b80e3e4c05ac037c3285700cde493eea37",
+        "size": 2024066972
+      },
+      {
+        "path": "canary-linux.yml",
+        "sha256": "ca37772ebb32d1d8a8ce1709e094179da89c15695f6ac922d57803fafaa7270b",
+        "size": 311
+      }
+    ],
+    "name": "linux-x64",
+    "schema": 1,
+    "tag": "canary.20261129T161541Z-v0.23.5"
+  },
+  "workflowCommit": "b401c7295fafc1d621dfba35081f565adea227f5",
+  "run": "https://github.com/lalalune/agent-deeplinks/actions/runs/46320618416/job/141527638878",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46320618416/artifacts/15332809889",
+  "artifactSha256": "09993dc02f2adc062952433a539b81eacb9a1d7ca448bb8d85f32ed3f4fe8397",
+  "schedulerConclusion": "failure after the verified cold case",
+  "scope": "Exact cold direct argv to the extracted Linux diagnostic application using a locally configured stock serve backend. First warm second-instance dispatch did not show its target within the observation window. Browser resolver and post-run database audit were outside this passing case."
+}
