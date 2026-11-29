@@ -107,14 +107,6 @@ public static class HermesQAWnd {
   [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr window, IntPtr target, uint flags);
   [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr window);
 }
-
-function Get-ScreenshotText([string]$Filename, [string]$Target = '', [string]$Alternate = '') {
-  $ocrScript = Join-Path $PSScriptRoot 'hermes-windows-saved-session-pixels.py'
-  $path = Join-Path $evidence $Filename
-  $data = if ($Target) { & python $ocrScript $path $Target $Alternate } else { & python $ocrScript $path }
-  if ($LASTEXITCODE -ne 0) { throw 'The independent screenshot text reader failed.' }
-  return ($data | ConvertFrom-Json)
-}
 '@
   }
   $bounds = New-Object HermesQAWnd+Rect
@@ -134,6 +126,14 @@ function Get-ScreenshotText([string]$Filename, [string]$Target = '', [string]$Al
     $graphics.Dispose()
     $bitmap.Dispose()
   }
+}
+
+function Get-ScreenshotText([string]$Filename, [string]$Target = '', [string]$Alternate = '') {
+  $ocrScript = Join-Path $PSScriptRoot 'hermes-windows-saved-session-pixels.py'
+  $path = Join-Path $evidence $Filename
+  $data = if ($Target) { & python $ocrScript $path $Target $Alternate } else { & python $ocrScript $path }
+  if ($LASTEXITCODE -ne 0) { throw 'The independent screenshot text reader failed.' }
+  return ($data | ConvertFrom-Json)
 }
 
 function Get-DesktopLog([string[]]$Roots) {

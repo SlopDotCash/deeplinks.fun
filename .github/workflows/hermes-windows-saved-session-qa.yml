@@ -25,6 +25,20 @@ jobs:
       - name: Install the independent screenshot text reader
         run: |
           python -m pip --disable-pip-version-check install --only-binary=:all: "https://files.pythonhosted.org/packages/ba/12/1e5497183bdbe782dbb91bad1d0d2297dba4d2831b2652657f7517bfc6df/rapidocr_onnxruntime-1.4.4-py3-none-any.whl#sha256=971d7d5f223a7a808662229df1ef69893809d8457d834e6373d3854bc1782cbf"
+          python -c "from rapidocr_onnxruntime import RapidOCR; RapidOCR(intra_op_num_threads=2, inter_op_num_threads=1)"
+      - name: Compile the native window observer before downloading the MSIX
+        shell: powershell
+        run: |
+          $errors = $null
+          $ast = [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path .github/qa/hermes-windows-saved-session.ps1), [ref]$null, [ref]$errors)
+          if ($errors.Count) { throw 'PowerShell parse failed.' }
+          $source = @($ast.FindAll({
+            param($node)
+            $node -is [System.Management.Automation.Language.StringConstantExpressionAst] -and
+              $node.Value -match 'public static class HermesQAWnd'
+          }, $true))
+          if ($source.Count -ne 1) { throw 'Exactly one native window observer is required.' }
+          Add-Type -TypeDefinition $source[0].Value -ErrorAction Stop
       - name: Install the signed canary and open two idle saved sessions
         shell: powershell
         run: ./.github/qa/hermes-windows-saved-session.ps1
