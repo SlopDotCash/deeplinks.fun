@@ -1,0 +1,72 @@
+{
+  "platform": "ProductName:\t\tmacOS\nProductVersion:\t\t26.2\nBuildVersion:\t\t25C56",
+  "stage": "cold",
+  "version": "0.23.5+canary.20261129T161541Z",
+  "signerTeam": "763K57MW7Z",
+  "dmgSha256": "f1763cbbe00a6667cd1fce39522d5bff30401224adfddd88669182641df86bac",
+  "matchedOfficialMacUpdaterReceipt": true,
+  "fixtures": [
+    {
+      "id": "20261129_145401_a1b2c3",
+      "title": "Cobalt native session",
+      "marker": "Cobalt notebook alpha 8842"
+    },
+    {
+      "id": "20261129_145402_b2c3d4",
+      "title": "Amber native session",
+      "marker": "Amber notebook beta 2173"
+    }
+  ],
+  "ownership": "Exact scratch application path and PID, dedicated app data, Hermes profile and XDG state. LaunchServices registration skipped.",
+  "externalAccountUsed": false,
+  "providerConfigured": false,
+  "promptSubmitted": false,
+  "onboardingDismissals": [],
+  "cases": [
+    {
+      "mode": "cold",
+      "uri": "hermes://open/20261129_145401_a1b2c3",
+      "delivered": true,
+      "visible": false,
+      "launchServicesExit": 0,
+      "windowsObserved": 1,
+      "deliveredAfterSeconds": 3,
+      "lastOcr": {
+        "controlTranscript": false,
+        "emptyComposerVisible": false,
+        "newSessionVisible": false,
+        "onboardingVisible": false,
+        "overlayVisible": true,
+        "targetTitle": false,
+        "targetTranscript": false
+      },
+      "ownedAccessibility": {
+        "counts": {},
+        "elements": 319,
+        "owned": true,
+        "trusted": true
+      }
+    }
+  ],
+  "databaseBefore": {
+    "sessions": 2,
+    "messages": 2,
+    "controlIsMostRecent": true,
+    "idsTitlesAndMessagesExact": true
+  },
+  "scopedProcess": true,
+  "gatewayReadySeconds": 203,
+  "error": "Existing native window did not visibly display requested transcript and empty composer for cold",
+  "databaseAfter": {
+    "sessions": 2,
+    "messages": 2,
+    "controlIsMostRecent": true,
+    "idsTitlesAndMessagesExact": true
+  },
+  "ownedProcessExited": true,
+  "startupDeadlines": 2,
+  "observationLimitSeconds": 270,
+  "deadlineCountScope": "Exact Desktop boot-failed lines. Separate failed API calls reuse the same error and are excluded.",
+  "release": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261129T161541Z-v0.23.5",
+  "receipt": "https://hermes-assets.nousresearch.com/releases/darwin/canary/canary-mac.yml"
+}
