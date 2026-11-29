@@ -58,7 +58,7 @@ const modelOrigin='http://127.0.0.1:'+modelPort;
 const gatewayOrigin='http://127.0.0.1:'+gatewayPort;
 const modelID='smollm2-135m-qa';
 const proof={stage:'prepare', appVersion:'0.23.5+canary.20261129T161541Z', plainExtractedPublisherBinary:true,
-  distribution:'Linux diagnostic AppImage', libraryVersion:'0.1.76',
+  distribution:'Linux diagnostic AppImage', libraryVersion:'0.1.76', chromiumSandbox:false,
   fixtures:sessionFixtures, noExternalAccount:true, noPromptSubmitted:true, cases:[]};
 const persist=()=>writeFileSync(join(output,'proof.json'),JSON.stringify(proof,null,2)+'\n');
 function spawnLoopback(executable,args,env,label) {
@@ -90,7 +90,7 @@ function storeSnapshot() {
     };
   } finally { db.close(); }
 }
-let model,gateway,application;
+let model,gateway,application,page;
 const warmProcesses=[];
 try {
   const seed=[
@@ -146,7 +146,7 @@ try {
   proof.stage='cold app argv launch';
   proof.associationBefore=readAssociation();
   persist();
-  const launchArgs=['--disable-gpu','--lang=en-US','--user-data-dir='+isolated.HERMES_DESKTOP_USER_DATA_DIR];
+  const launchArgs=['--no-sandbox','--disable-gpu','--lang=en-US','--user-data-dir='+isolated.HERMES_DESKTOP_USER_DATA_DIR];
   const desktopEnv={...isolated,HERMES_DESKTOP_REMOTE_URL:gatewayOrigin,HERMES_DESKTOP_REMOTE_TOKEN:token};
   const coldHref=getAgentLink('hermes','desktop',{session:sessionFixtures[0].id});
   assert.equal(coldHref,'hermes://open/'+sessionFixtures[0].id);
@@ -156,7 +156,14 @@ try {
   });
   proof.appPid=application.process().pid;
   assert.equal(realpathSync('/proc/'+proof.appPid+'/exe'),binary);
-  const page=await application.firstWindow({timeout:35000});
+  assert.ok(readFileSync('/proc/'+proof.appPid+'/cmdline','utf8').split('\0').includes('--no-sandbox'));
+  page=await application.firstWindow({timeout:35000});
+  await application.evaluate(({app})=>{
+    globalThis.savedSessionArgv=[];
+    app.on('second-instance',(_event,argv)=>globalThis.savedSessionArgv.push(
+      argv.find(value=>/^hermes:\/\/open\/[a-z0-9_]+$/u.test(value)) ?? null,
+    ));
+  });
   await page.emulateMedia({reducedMotion:'reduce'});
   const editor='[data-slot="composer-root"] [contenteditable="true"]';
   for (const [phase,index] of [['cold',0],['warm',1],['warm',0]]) {
@@ -167,7 +174,7 @@ try {
     let sender;
     if (phase==='warm') {
       sender=spawnLoopback(binary,[...launchArgs,href],desktopEnv,'warm-'+index);
-      warmProcesses.push(sender);
+      warmProcesses.push({sender,href,label:'warm-'+index});
     }
     const ready=await poll(async()=>{
       const skip=page.getByRole('button',{name:"I'll choose a provider later",exact:true}).first();
@@ -187,7 +194,11 @@ try {
       },{fixture,other:sessionFixtures[1-index],editor});
     },80000,'Exact visible transcript and empty composer did not reach the stock saved-session URL');
     assert.ok(ready);
-    if (sender) await poll(()=>sender.exitCode===0,12000,'The stock second Electron instance did not exit');
+    if (sender) {
+      await poll(()=>sender.exitCode===0,12000,'The stock second Electron instance did not exit');
+      const observed=await application.evaluate(()=>globalThis.savedSessionArgv.at(-1));
+      assert.equal(observed,href);
+    }
     assert.equal(application.process().pid,proof.appPid);
     assert.equal(application.windows().length,1);
     const screenshot=phase+'-session-'+index+'.png';
@@ -195,7 +206,8 @@ try {
     const ocr=execFileSync('tesseract',[join(output,screenshot),'stdout','--psm','11'],{encoding:'utf8',timeout:10000,stdio:['ignore','pipe','ignore']});
     assert.match(ocr,new RegExp(fixture.text,'u'));
     assert.doesNotMatch(ocr,new RegExp(sessionFixtures[1-index].text,'u'));
-    proof.cases.push({phase,href,exactHash:true,visibleTranscript:true,exactTranscriptOcr:true,editableEmptyComposer:true,screenshot});
+    proof.cases.push({phase,href,exactHash:true,visibleTranscript:true,exactTranscriptOcr:true,editableEmptyComposer:true,
+      ...(phase==='warm' && {exactSecondInstanceArgument:true, senderExited:true}),screenshot});
     persist();
   }
   proof.associationAfter=readAssociation();
@@ -209,6 +221,25 @@ try {
   proof.error=String(error.message).replaceAll(token,'[redacted]').split('\n')[0];
   process.exitCode=1;
 } finally {
+  if (application) {
+    proof.associationAfter=readAssociation();
+    proof.observedSecondInstanceArguments=await application.evaluate(()=>globalThis.savedSessionArgv??[]).catch(()=>[]);
+    proof.finalRendererHash=await page?.evaluate(()=>location.hash).catch(()=>null);
+  }
+  if (proof.databaseBefore) {
+    proof.databaseAfter=storeSnapshot();
+    proof.databaseUnchanged=JSON.stringify(proof.databaseBefore)===JSON.stringify(proof.databaseAfter);
+  }
+  if (model) {
+    const reply=await fetch(modelOrigin+'/metrics',{signal:AbortSignal.timeout(3000)}).catch(()=>null);
+    if (reply?.ok) proof.inference=(await reply.text()).split('\n')
+      .filter(line=>/^llamacpp:(prompt_tokens_total|tokens_predicted_total)\s/u.test(line));
+  }
+  proof.warmSenders=warmProcesses.map(({sender,href,label})=>({
+    href,exitCode:sender.exitCode,signalCode:sender.signalCode,
+    relevantStderr:readFileSync(join(scratch,label+'.log'),'utf8').replaceAll(token,'[redacted]').split('\n')
+      .filter(line=>/sandbox|single.instance|lock; exiting|FATAL|segmentation/iu.test(line)).slice(-8),
+  }));
   if (proof.stage==='loopback Gateway' && gateway) {
     const log=readFileSync(join(scratch,'gateway.log'),'utf8').replaceAll(token,'[redacted]');
     proof.gatewayStartupClues=log.split('\n').filter(line=>/RuntimeError:|ImportError:|ModuleNotFoundError:|Error:|Listening|Uvicorn running/u.test(line)).slice(-12);
@@ -217,7 +248,7 @@ try {
     const done=await Promise.race([application.close().then(()=>true,()=>false),delay(10000,false)]);
     if (!done) application.process().kill();
   }
-  await Promise.all([stop(gateway),stop(model),...warmProcesses.map(stop)]);
+  await Promise.all([stop(gateway),stop(model),...warmProcesses.map(({sender})=>stop(sender))]);
   persist();
   console.log(JSON.stringify({stage:proof.stage,error:proof.error,cases:proof.cases.length}));
 }
