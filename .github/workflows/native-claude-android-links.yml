@@ -1,0 +1,80 @@
+name: Claude existing destination route QA
+on:
+  push:
+    branches: [codex/claude-existing-destinations-qa]
+permissions:
+  contents: read
+jobs:
+  signed-native:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify immutable release splits and exact provider links
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          qa="$RUNNER_TEMP/claude-android-links"
+          mkdir -p "$qa"/{evidence,claude}
+          test "$(uname -m)" = aarch64
+          printf '%s\n' "$(uname -m)" "$(uname -r)" > "$qa/evidence/host.txt"
+          image='docker.io/redroid/redroid@sha256:dc2024a999dd0acb1112a23cddc9537ec8cb60a0dbe5a87ce9fbd75a2f5e94d2'
+          timeout 240 docker pull --platform linux/arm64 "$image" > "$qa/evidence/image-pull.txt" 2>&1 &
+          image_pid=$!
+          base=https://dl.androidpot.net/apk/com.anthropic.claude/26112419/73a4a52d/files
+          pids=()
+          for part in '' '-config.arm64_v8a' '-config.xxhdpi'; do
+            artifact="com.anthropic.claude-26112419${part}.apk"
+            curl -fsSL --proto '=https' --connect-timeout 16 --retry 1 --max-time 140 --max-filesize 90000000 \
+              "$base/$artifact" -o "$qa/claude/$artifact" &
+            pids+=("$!")
+          done
+          # shellcheck disable=SC2024
+          sudo apt-get update -qq > "$qa/apt-update.log" 2>&1
+          # shellcheck disable=SC2024
+          sudo apt-get install -y --no-install-recommends adb apksigner dnsmasq-base > "$qa/apt-tools.log" 2>&1
+          sudo modprobe binder_linux devices=binder,hwbinder,vndbinder
+          for mod in iptable_filter ip6table_filter iptable_raw ip6table_raw iptable_mangle ip6table_mangle iptable_nat ip6table_nat; do
+            sudo modprobe "$mod"
+          done
+          for pid in "${pids[@]}"; do wait "$pid"; done
+          wait "$image_pid"
+          test "$(docker image inspect --format '{{.Architecture}}' "$image")" = arm64
+          cd "$qa"
+          sha256sum --check <<'HASH' | tee evidence/artifact-digests.txt
+          a4b543e6c137dd599dfc512fde9642fdac0c47906c764420c59fe803a06b2a75  claude/com.anthropic.claude-26112419.apk
+          6a2dd574e3d78184163007e6987ca4203854c1ecaed52ca89b09ff055d038353  claude/com.anthropic.claude-26112419-config.arm64_v8a.apk
+          31dfc4014b35900976781c472d1921838c2fe7e20091a341a589c69e21553c8f  claude/com.anthropic.claude-26112419-config.xxhdpi.apk
+          HASH
+          curl -fsSL --proto '=https' --max-time 20 https://claude.ai/.well-known/assetlinks.json -o evidence/claude-dal.json
+          for apk in claude/*.apk; do
+            signature=$(apksigner verify --min-sdk-version 35 --max-sdk-version 35 --verbose --print-certs "$apk")
+            printf '%s\n' "$signature" > "evidence/$(basename "$apk")-signature.txt"
+            signer=$(awk '/^Signer #1 certificate SHA-256 digest:/{print $NF;exit}' <<<"$signature")
+            test "$signer" = 305a1e8a432e5ec0c612b2465359c3b88e3c95d6253599ac6088562b818b64a0
+            jq -r '.[]|select(.target.package_name=="com.anthropic.claude" and (.relation | index("delegate_permission/common.handle_all_urls")))|.target.sha256_cert_fingerprints[]|gsub(":";"")|ascii_downcase' \
+              evidence/claude-dal.json | grep -Fx "$signer"
+          done
+          printf '%s\t%s\n' \
+            claude-project 'https://claude.ai/project/00000000-0000-4000-8000-000000000080' \
+            claude-chat 'https://claude.ai/chat/00000000-0000-4000-8000-000000000081' \
+            claude-cowork-session 'https://claude.ai/cowork/session_agent_deeplinks_fixture_00000082' \
+            claude-cowork-cse 'https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083' \
+            claude-control 'https://claude.ai/new' > evidence/links.tsv
+      - name: Open each exact URL with stock Android resolution
+        run: bash .github/qa/native-claude-android-links.sh "$RUNNER_TEMP/claude-android-links"
+      - name: Upload bounded Android evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: claude-existing-destinations-android
+          path: ${{ runner.temp }}/claude-android-links/evidence/
+          if-no-files-found: warn
+          retention-days: 30
