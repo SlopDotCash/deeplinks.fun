@@ -1,0 +1,109 @@
+{
+  "stage": "verified",
+  "appVersion": "0.22.0",
+  "signedStockBundle": true,
+  "libraryVersion": "0.1.76",
+  "fixtures": [
+    {
+      "id": "20261129_153400_a1b2c3",
+      "title": "Mercury stable session",
+      "text": "Mercury notebook 5351"
+    },
+    {
+      "id": "20261129_153401_d4e5f6",
+      "title": "Venus stable session",
+      "text": "Venus notebook 6714"
+    }
+  ],
+  "noExternalAccount": true,
+  "noPromptSubmitted": true,
+  "cases": [
+    {
+      "href": "hermes://open/20261129_153400_a1b2c3",
+      "exactHash": true,
+      "visibleTranscript": true,
+      "editableEmptyComposer": true,
+      "screenshot": "macos-arm64-stable-0220-mercury.png",
+      "screenshotSha256": "3e372789efed4cd9e31bedb2ae0cb992fbeec552d195ce2089e824cbc2a67dfb",
+      "screenshotInspected": true
+    },
+    {
+      "href": "hermes://open/20261129_153401_d4e5f6",
+      "exactHash": true,
+      "visibleTranscript": true,
+      "editableEmptyComposer": true,
+      "screenshot": "macos-arm64-stable-0220-venus.png",
+      "screenshotSha256": "d8d3825aa66299000edc54b5e242a493e3d6299e4d66fa06ef7fc3404f2966fb",
+      "screenshotInspected": true
+    }
+  ],
+  "databaseBefore": {
+    "sessions": [
+      {
+        "id": "20261129_153400_a1b2c3",
+        "title": "Mercury stable session"
+      },
+      {
+        "id": "20261129_153401_d4e5f6",
+        "title": "Venus stable session"
+      }
+    ],
+    "messages": [
+      {
+        "session_id": "20261129_153400_a1b2c3",
+        "role": "assistant",
+        "content": "Mercury notebook 5351"
+      },
+      {
+        "session_id": "20261129_153401_d4e5f6",
+        "role": "assistant",
+        "content": "Venus notebook 6714"
+      }
+    ]
+  },
+  "gatewayLastCredentialedStatus": 200,
+  "gatewayLastAnonymousStatus": 401,
+  "gatewayAuth": {
+    "anonymous": 401,
+    "credentialed": 200
+  },
+  "databaseAfter": {
+    "sessions": [
+      {
+        "id": "20261129_153400_a1b2c3",
+        "title": "Mercury stable session"
+      },
+      {
+        "id": "20261129_153401_d4e5f6",
+        "title": "Venus stable session"
+      }
+    ],
+    "messages": [
+      {
+        "session_id": "20261129_153400_a1b2c3",
+        "role": "assistant",
+        "content": "Mercury notebook 5351"
+      },
+      {
+        "session_id": "20261129_153401_d4e5f6",
+        "role": "assistant",
+        "content": "Venus notebook 6714"
+      }
+    ]
+  },
+  "inference": [
+    "llamacpp:prompt_tokens_total 0",
+    "llamacpp:tokens_predicted_total 0"
+  ],
+  "host": "ProductName: macOS ProductVersion: 26.7.2 BuildVersion: 25G332 arm64",
+  "edition": "Stable-channel macOS ARM64 stock DMG",
+  "vendorRelease": "https://github.com/NousResearch/hermes-agent/releases/tag/rc.3-v0.22.0",
+  "updaterFeed": "https://hermes-assets.nousresearch.com/releases/darwin/stable/stable-mac.yml",
+  "dmgSha512Base64": "AoSIZ9q9f1K3eW65/NculpeOa3VmaZUIyDFXvHVb8qG5msI4iFDDL4ZH8X+nyZFU+u8CtBfL31kD4ZqBN56ewQ==",
+  "teamId": "763K57MW7Z",
+  "runtimeScope": "Two warm stock LaunchServices handoffs to the signed app connected to its own bundled stock serve backend on loopback. A separate local model was available for the idle composer.",
+  "workflowCommit": "9eba112",
+  "run": "https://github.com/lalalune/agent-deeplinks/actions/runs/46312284978/job/141501181851",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46312284978/artifacts/15329903749",
+  "artifactSha256": "5059ca3021a9fb518923f1ca70acf1008d648ffd325ba106fedaeaccac091e39"
+}
