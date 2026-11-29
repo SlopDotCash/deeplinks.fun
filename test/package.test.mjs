@@ -1671,7 +1671,7 @@ test("opens a Cursor Origin pull request on web, iOS, and Android", () => {
     "acme/rocket/pull/1", "https://github.com/acme/rocket/pull/1",
     target.replace("https:", "http:"), target.replace("cursor.com", "cursor.com.invalid"),
     target.replace("cursor.com", "user@cursor.com"), target.replace("/pull/", "/Pull/"),
-    target.replace("/pull/", "/pulls/"), target.replace("/pull/", "/github/pull/"),
+    target.replace("/pull/", "/pulls/"),
     target.replace("/rocket/", "/../rocket/"), target.replace("/rocket/", "/%2e%2e/"),
     target.replace("acme/rocket", "acme%2Frocket"), target.replace("/1", "/0"),
     target.replace("/1", "/-1"), target.replace("/1", "/01"),
@@ -1683,6 +1683,27 @@ test("opens a Cursor Origin pull request on web, iOS, and Android", () => {
   assert.equal(getAgentLink("cursor", "web"), "https://cursor.com/agents");
   assert.equal(getAgentLink("cursor", "ios"), "https://cursor.com/agents");
   assert.equal(getAgentLink("cursor", "android"), "https://cursor.com/agents");
+});
+
+test("opens copied Cursor GitHub mirror pull requests on their supported surfaces", () => {
+  const action = "pull-request";
+  const onMap = "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901";
+  const offMap = "https://cursor.com/codebase/acme/rocket/github/pull/345678901";
+  for (const platform of ["web", "ios", "android"]) {
+    assert.equal(getAgentLink("cursor", platform, { action, target: onMap }), onMap);
+    assert.equal(getAgentLink("cursor", platform, { action, target: onMap + "/" }), onMap);
+    assert.equal(getAgentLink("cursor", platform, { action, target: offMap }), platform === "ios" ? null : offMap);
+    assert.equal(getAgentLink("cursor", platform, { action, target: onMap, prompt: special }), null);
+    for (const invalid of [
+      onMap.replace("cursor.com", "cursor.com.invalid"), onMap.replace("cursor.com", "user@cursor.com"),
+      onMap.replace("/github/", "/%67ithub/"), onMap.replace("/github/", "/github/../git/"),
+      onMap.replace("/345678901", "/-1"), onMap + "?tab=changes", onMap + "#review",
+    ]) {
+      assert.equal(getAgentLink("cursor", platform, { action, target: invalid }), null, invalid);
+    }
+  }
+  assert.equal(getAgentLink("cursor", "ios", { action, target: onMap.replace("everysphere", "Everysphere") }), null);
+  assert.equal(getAgentLink("cursor", "desktop", { action, target: onMap }), null);
 });
 
 test("opens a Claude Cowork draft with ordered local folder and file attachments", () => {

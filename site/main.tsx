@@ -150,7 +150,8 @@ interface DestinationExample {
 const DESTINATION_EXAMPLES: readonly DestinationExample[] = [
   { agent: "cursor", label: "Cloud Agent", inputLabel: "Cloud Agent ID or URL", placeholder: "https://cursor.com/agents/bc-…" },
   { agent: "cursor", label: "Origin PR", inputLabel: "Origin pull request URL",
-    placeholder: "https://cursor.com/codebase/acme/rocket/pull/1", action: "pull-request" },
+    placeholder: "https://cursor.com/codebase/acme/rocket/pull/1", action: "pull-request",
+    note: "Paste a pull request link copied from Origin. For GitHub mirrors outside Cursor’s iOS association, use Web." },
   { agent: "cursor", label: "Shared transcript", inputLabel: "Transcript ID or URL",
     placeholder: "https://cursor.com/s/abc123", action: "shared-chat" },
   { agent: "cursor", label: "Shared Canvas", inputLabel: "Canvas share link or ID",
