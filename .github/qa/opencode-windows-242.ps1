@@ -2,13 +2,13 @@ $ErrorActionPreference = 'Stop'
 $scratch = Join-Path $env:RUNNER_TEMP 'opencode-cold-renderer-qa'
 $install = Join-Path $scratch 'app'
 $evidenceDir = Join-Path $scratch 'evidence'
-$installer = Join-Path $scratch 'OpenCode-2.4.2-x64.exe'
+$installer = Join-Path $scratch 'OpenCode-2.4.2-arm64.exe'
 $project = Join-Path $scratch 'Project + & café'
 $stockLocal = $env:LOCALAPPDATA
 $stockProfile = $env:USERPROFILE
 New-Item -ItemType Directory -Path $scratch, $evidenceDir, $project | Out-Null
-$probe = 'OpenCode 2.4.2 Windows cold QA + & café ☃ literal %2F'
-$record = [ordered]@{ os = [System.Environment]::OSVersion.VersionString; expectedVersion = '2.4.2'; installerSignature = $null; exactDispatch = $false; exactVisibleDraft = $false; signedIn = $false; sent = $false; launches = @() }
+$probe = 'OpenCode 2.4.2 Windows ARM64 cold QA + & café ☃ literal %2F'
+$record = [ordered]@{ os = [System.Environment]::OSVersion.VersionString; architecture = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString(); expectedVersion = '2.4.2'; installerSignature = $null; exactDispatch = $false; exactVisibleDraft = $false; signedIn = $false; sent = $false; launches = @() }
 $binary = $null
 
 function Get-OwnedProcesses {
@@ -82,13 +82,14 @@ function Save-OwnedWindow([string]$filename) {
 }
 
 try {
-  $url = 'https://github.com/anomalyco/opencode/releases/download/v2.4.2/opencode-desktop-win-x64.exe'
-  $expectedHash = '034c7886557c5eb015cc6f49e0ec18350e1f5e5c40cdd6aabcbe6c4e742f1990'
+  if ($record.architecture -cne 'Arm64') { throw 'This check requires a native Windows ARM64 runner.' }
+  $url = 'https://github.com/anomalyco/opencode/releases/download/v2.4.2/opencode-desktop-win-arm64.exe'
+  $expectedHash = 'b335bbcc374cb902ea0689721329182c7b2c2879f2239d8b116a142a332556cd'
   & curl.exe --fail --location --connect-timeout 20 --max-time 180 --output $installer $url
   if ($LASTEXITCODE -ne 0) { throw 'Official Windows installer download failed.' }
   $record.installerBytes = (Get-Item -LiteralPath $installer).Length
   $actualHash = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant()
-  if ($record.installerBytes -ne 275562904 -or $actualHash -cne $expectedHash) { throw 'The download did not match the immutable publisher release asset.' }
+  if ($record.installerBytes -ne 262276208 -or $actualHash -cne $expectedHash) { throw 'The download did not match the immutable publisher release asset.' }
   $record.installerUrl = $url
   $record.installerSha256 = $actualHash
   $signature = Get-AuthenticodeSignature -FilePath $installer
@@ -107,6 +108,18 @@ try {
   $record.installedExeSignature = $installedSignature.Status.ToString()
   $record.installedExePublisher = $installedSignature.SignerCertificate.Subject
   if ($record.installedExeSignature -ne 'Valid' -or $record.installedExePublisher -notmatch 'Anomaly Innovations') { throw 'The installed OpenCode executable signature was not valid.' }
+  $installedFile = [IO.File]::OpenRead($binary.FullName)
+  $peReader = [IO.BinaryReader]::new($installedFile)
+  try {
+    $installedFile.Position = 0x3c
+    $headerOffset = $peReader.ReadInt32()
+    $installedFile.Position = $headerOffset
+    if ($peReader.ReadUInt32() -ne 0x00004550) { throw 'The signed executable did not contain a PE header.' }
+    $record.installedMachineId = ('0x{0:X4}' -f $peReader.ReadUInt16())
+    if ($record.installedMachineId -cne '0xAA64') { throw 'The installed executable did not target native ARM64.' }
+  } finally {
+    $peReader.Dispose()
+  }
   Write-Host "Installed $($binary.Name) version $($record.appVersion)."
 
   $record.registrationAfterInstall = Get-RegistryCommand
