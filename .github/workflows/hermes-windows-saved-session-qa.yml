@@ -10,7 +10,7 @@ permissions:
 jobs:
   windows-native:
     runs-on: windows-2025
-    timeout-minutes: 22
+    timeout-minutes: 28
     steps:
       - uses: actions/checkout@v6
         with:
@@ -19,6 +19,9 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
       - name: Install the signed canary and open two idle saved sessions
         shell: powershell
         run: ./.github/qa/hermes-windows-saved-session.ps1

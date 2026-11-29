@@ -299,7 +299,17 @@ try {
   if (@(Get-OwnedProcesses).Count -gt 0) { throw 'The Hermes executable was already running after installation.' }
 
 
-  $stage = 'seed disposable sessions through the installed SessionDB'
+  $stage = 'extract signed fixture runtime to scratch'
+  $seedRuntime = Join-Path $env:RUNNER_TEMP 'hseed'
+  $extract = Join-Path $PSScriptRoot 'hermes-windows-saved-session-extract.py'
+  $record.seedRuntimeExtraction = & python $extract $msix $seedRuntime | ConvertFrom-Json
+  if ($LASTEXITCODE -ne 0 -or $record.seedRuntimeExtraction.files -lt 1000 -or
+      $record.seedRuntimeExtraction.bytes -lt 100MB -or
+      $record.seedRuntimeExtraction.pythonExecutableSha256 -cne '8e27038bb76bb11a493001238b8001decbc9c7879487151810c9317135fb276d' -or
+      $record.seedRuntimeExtraction.sessionDbModuleSha256 -cne '55373fae961fd8b1d928d0e6dfe0fd5d9ad5588ae3e154b432f9ab9440c003e9') {
+    throw 'The signed MSIX fixture components were not extracted.'
+  }
+  $stage = 'seed disposable sessions through the signed archive SessionDB'
   $env:HERMES_HOME = $homePath
   $env:HERMES_DESKTOP_USER_DATA_DIR = Join-Path $scratch 'electron-data'
   $env:HERMES_DESKTOP_IGNORE_EXISTING = '1'
@@ -319,20 +329,19 @@ try {
   $fixtureFile = Join-Path $scratch 'fixtures.json'
   ConvertTo-Json -InputObject $fixtures -Depth 4 | Set-Content -LiteralPath $fixtureFile -Encoding UTF8
   $record.fixtures = $fixtures
-  $payload = Join-Path $package.InstallLocation 'app\resources\agent-payload'
-  $python = Join-Path $payload 'tools\python-3.14.9%2B20261021-win32-x64\python.exe'
-  $python = if (Test-Path -LiteralPath $python -PathType Leaf) { $python } else { Join-Path $payload 'venv\Scripts\python.exe' }
-  $source = Join-Path $payload 'hermes-agent'
-  $env:PYTHONPATH = $source + ';' + (Join-Path $payload 'venv\Lib\site-packages')
+  $python = Join-Path $seedRuntime 'python\python.exe'
+  $source = Join-Path $seedRuntime 'source'
+  $env:PYTHONPATH = $source
   $env:PYTHONNOUSERSITE = '1'
   $env:PYTHONDONTWRITEBYTECODE = '1'
   if (!(Test-Path -LiteralPath $python) -or !(Test-Path -LiteralPath (Join-Path $source 'hermes_state.py'))) {
-    throw 'The installed package interpreter or SessionDB source is inaccessible under stock permissions.'
+    throw 'The extracted vendor interpreter or SessionDB source is inaccessible under stock permissions.'
   }
-  $record.seedInterpreter = $python.Substring($package.InstallLocation.Length + 1)
+  $record.seedInterpreter = 'Publisher MSIX tools/python-3.14.9%2B20261021-win32-x64/python.exe extracted to runner scratch'
   $seedFile = Join-Path $scratch 'seed.py'
   @'
-import sys, json, time
+import sys, json, site, time
+site.addsitedir(sys.argv[2])
 from hermes_state import SessionDB
 with open(sys.argv[1], encoding="utf-8-sig") as source:
     fixtures = json.load(source)
@@ -343,8 +352,8 @@ with SessionDB() as db:
         db.append_message(fixture["id"], "assistant", fixture["marker"])
         time.sleep(.2)
 '@ | Set-Content -LiteralPath $seedFile -Encoding UTF8
-  & $python $seedFile $fixtureFile
-  if ($LASTEXITCODE -ne 0) { throw 'The installed publisher interpreter could not seed the fixture.' }
+  & $python $seedFile $fixtureFile (Join-Path $seedRuntime 'site-packages')
+  if ($LASTEXITCODE -ne 0) { throw 'The extracted publisher interpreter could not seed the fixture.' }
   Remove-Item Env:PYTHONPATH
   $dbPath = Join-Path $homePath 'state.db'
   $safetyAudit = Join-Path $PSScriptRoot 'hermes-windows-saved-session-audit.mjs'
