@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync, openSync, closeSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
+import { existsSync, openSync, closeSync, readFileSync, readdirSync, realpathSync, unlinkSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -120,6 +120,31 @@ function foreground(pid) {
   return /T3 Code/u.test(title) ? { id, title, pid } : null;
 }
 
+function ownedX11Windows(processes) {
+  const active = run("xdotool", ["getactivewindow"]).stdout.trim();
+  const clients = run("xprop", ["-root", "_NET_CLIENT_LIST"]).stdout;
+  const pids = new Set(processes.map(process => process.pid));
+  return [...clients.matchAll(/0x[\da-f]+/giu)].flatMap(([id]) => {
+    const properties = run("xprop", ["-id", id, "_NET_WM_PID", "WM_CLASS", "_NET_WM_NAME"]).stdout;
+    const pid = Number(/^_NET_WM_PID\(CARDINAL\) = (\d+)$/mu.exec(properties)?.[1]);
+    if (!pids.has(pid)) return [];
+    const mapState = /Map State: (\w+)/u.exec(run("xwininfo", ["-id", id]).stdout)?.[1] ?? "unknown";
+    return [{ id, pid, active: Number(id) === Number(active), mapState,
+      title: /^_NET_WM_NAME\(.*?\) = "(.*)"$/mu.exec(properties)?.[1] ?? null,
+      windowClass: /^WM_CLASS\(.*?\) = (.+)$/mu.exec(properties)?.[1] ?? null }];
+  });
+}
+
+function captureX11Window(id, png) {
+  const xwd = join(scratch, "owned-window.xwd");
+  try {
+    return run("xwd", ["-silent", "-id", id, "-out", xwd]).code === 0 &&
+      run("convert", [xwd, png]).code === 0;
+  } finally {
+    if (existsSync(xwd)) unlinkSync(xwd);
+  }
+}
+
 function findMarker(png) {
   const words = run("tesseract", [png, "stdout", "--psm", "11", "tsv"], { timeout: 15000 }).stdout;
   for (const row of words.split("\n")) {
@@ -137,7 +162,6 @@ async function attachPackagedRenderer(pid) {
     return rows.length === 1 && rows[0].includes("127.0.0.1:14637") && rows[0].includes("pid=" + pid + ",");
   });
   assert.equal(listener, true);
-  proof.warmObserverMatchedAppPid = true;
   const browser = await chromium.connectOverCDP(observerOrigin, { timeout: 12000 });
   try {
     const page = await eventually("The packaged app had no renderer target", 20000, () =>
@@ -153,6 +177,8 @@ const manager = spawn("openbox", [], { stdio: "ignore" });
 let browser;
 let cliProcess;
 let gioEvents;
+let startupSampler;
+let xdgOpener;
 let launchedMessages = "";
 try {
   const activeLinks = JSON.parse(readFileSync(join(evidence, "links.json"), "utf8")).map(link => link.ifname);
@@ -212,6 +238,7 @@ try {
     check("scrot", ["--overwrite", join(evidence, "ordinary-startup.png")]);
     const connected = await attachPackagedRenderer(desktop.pid);
     browser = connected.browser;
+    proof.warmObserverMatchedAppPid = true;
     const page = connected.page;
     await page.waitForFunction(() => document.body?.innerText?.trim(), undefined, { timeout: 25000 })
       .catch(async () => {
@@ -245,53 +272,116 @@ try {
     "type='signal',interface='org.gtk.gio.DesktopAppInfo',member='Launched'"], { stdio: ["ignore", "pipe", "ignore"] });
   gioEvents.stdout.on("data", data => { launchedMessages = (launchedMessages + data.toString()).slice(-8000); });
   await wait(300);
-  check("xdg-open", [draft]);
+  const seenProcesses = new Map();
+  const startTime = Date.now();
+  const sampleArguments = () => {
+    for (const info of owned()) {
+      if (info.executable !== binary) continue;
+      const before = seenProcesses.get(info.pid);
+      const uriValues = new Set([...(before?.uriValues ?? []),
+        ...info.argv.filter(arg => arg.startsWith("t3code://"))]);
+      seenProcesses.set(info.pid, { pid: info.pid, firstReadMs: before?.firstReadMs ?? Date.now() - startTime,
+        uriValues: [...uriValues], containedExactUri: uriValues.has(draft) });
+    }
+  };
+  startupSampler = setInterval(sampleArguments, 25);
+  const xdgLogPath = join(scratch, "private-xdg.log");
+  const xdgLog = openSync(xdgLogPath, "wx", 0o600);
+  xdgOpener = spawn("xdg-open", [draft], { stdio: ["ignore", xdgLog, xdgLog] });
+  closeSync(xdgLog);
+  xdgOpener.on("error", error => { proof.xdgError = error.code; });
+  xdgOpener.on("exit", (code, signal) => { proof.xdgExit = { code, signal }; });
   proof.gioLaunch = await eventually("The selected GIO handler did not report the exact URI", 9000, () =>
     gioLaunch(launchedMessages, draft, proof.registration.selected));
   assert.notEqual(proof.gioLaunch.pid, proof.warmPid);
+  await wait(5000);
+  clearInterval(startupSampler);
 
-  checkpoint("verify foreground draft with X11 and the native editor's Copy command");
-  const png = join(evidence, "cold-composer.png");
-  const seenProcesses = new Map();
-  const candidate = await eventually("The cold app did not show the draft in its foreground window", 90000, () => {
-    const processes = owned().filter(info => info.executable === binary &&
-      info.pid !== proof.warmPid && !info.argv.some(arg => arg.startsWith("--type=")));
-    for (const info of processes) {
-      const uriValues = new Set([...(seenProcesses.get(info.pid)?.uriValues ?? []),
-        ...info.argv.filter(arg => arg.startsWith("t3code://"))]);
-      seenProcesses.set(info.pid, { pid: info.pid, samePidAsGio: info.pid === proof.gioLaunch.pid,
-        uriValues: [...uriValues], containedExactUri: uriValues.has(draft) });
-    }
+  checkpoint("enumerate all cold T3 windows and inspect the mapped windows");
+  const windows = new Map();
+  let lastCapture = 0;
+  const screen = join(evidence, "stock-xdg-root.png");
+  const candidate = await eventually("No stock XDG window showed the unique draft marker", 52000, () => {
+    sampleArguments();
     proof.coldArgv = [...seenProcesses.values()];
-    const frame = processes.map(info => foreground(info.pid)).find(Boolean);
-    if (!frame) return null;
-    proof.coldWindow = { ...frame, samePidAsGio: frame.pid === proof.gioLaunch.pid };
-    check("scrot", ["--overwrite", png]);
-    const point = findMarker(png);
-    return point ? { frame, point } : null;
+    const ownedWindows = ownedX11Windows(owned());
+    for (const window of ownedWindows) windows.set(window.id, window);
+    proof.stockXdgWindows = [...windows.values()];
+    if (Date.now() - lastCapture < 4500) return null;
+    lastCapture = Date.now();
+    check("scrot", ["--overwrite", screen]);
+    for (const window of ownedWindows.filter(frame => frame.mapState === "IsViewable")) {
+      const png = join(evidence, "stock-xdg-window-" + window.id + ".png");
+      if (!captureX11Window(window.id, png)) continue;
+      const position = findMarker(png);
+      if (position) return { window, position, png };
+    }
+    return null;
+  }).catch(error => {
+    proof.stockXdgVisualCheckpoint = error.message;
+    return null;
   });
-  proof.savedForegroundWindow = candidate.frame;
-  const position = candidate.point;
-  check("xdotool", ["mousemove", String(position.x), String(position.y), "click", "1"]);
-  check("xdotool", ["key", "--clearmodifiers", "ctrl+a", "ctrl+c"]);
-  const copied = await eventually("The foreground native editor did not copy the exact multiline draft", 9000, () => {
-    const clip = run("xclip", ["-selection", "clipboard", "-o"]);
-    return clip.code === 0 && clip.stdout === marker ? clip.stdout : null;
-  });
-  assert.equal(copied, marker);
-  const ocr = run("tesseract", [png, "stdout", "--psm", "11"], { timeout: 15000 }).stdout;
-  proof.exactVisibleEditorText = copied;
-  proof.visibleLinkNotice = /prompt added from a link/iu.test(ocr);
-  proof.finalProjection = projection().counts;
-  assert.deepEqual(proof.finalProjection, expectedCounts);
+  if (candidate) {
+    const { window, position, png } = candidate;
+    check("xdotool", ["windowactivate", "--sync", window.id]);
+    check("xdotool", ["mousemove", "--window", window.id, String(position.x), String(position.y), "click", "1"]);
+    check("xdotool", ["key", "--clearmodifiers", "ctrl+a", "ctrl+c"]);
+    const copied = await eventually("The native editor did not copy the exact multiline draft", 9000, () => {
+      const clip = run("xclip", ["-selection", "clipboard", "-o"]);
+      return clip.code === 0 && clip.stdout === marker ? clip.stdout : null;
+    });
+    proof.stockXdgVisible = { window, exactEditorText: copied,
+      linkNotice: /prompt added from a link/iu.test(run("tesseract", [png, "stdout", "--psm", "11"]).stdout) };
+  } else {
+    stopOwned();
+    await eventually("T3 process survived before direct packaged control", 19000, () => owned().length === 0);
+    checkpoint("try direct cold startup through the same installed binary with a renderer observer");
+    const controlLog = openSync(join(scratch, "private-direct.log"), "wx", 0o600);
+    const direct = spawn(binary, [
+      "--no-sandbox", "--remote-debugging-address=127.0.0.1", "--remote-debugging-port=14637", draft,
+    ], { env: process.env, cwd: fixture, stdio: ["ignore", controlLog, controlLog] });
+    closeSync(controlLog);
+    direct.on("error", error => { proof.directSpawnError = error.code; });
+    direct.on("exit", (code, signal) => { proof.directExit = { code, signal }; });
+    proof.directControl = { pid: direct.pid, invokedWithExactUri: draft };
+    try {
+      const connected = await attachPackagedRenderer(direct.pid);
+      browser = connected.browser;
+      proof.directControl.observerMatchedAppPid = true;
+      const page = connected.page;
+      const routeMatches = ({ environmentId, threadId }) => {
+        const parts = new URL(location.href).hash.slice(1).split("?")[0].split("/").filter(Boolean).map(decodeURIComponent);
+        return parts[0] === environmentId && parts[1] === threadId;
+      };
+      proof.directControl.exactSavedThreadRoute = await page.waitForFunction(routeMatches,
+        { environmentId, threadId }, { timeout: 28000 }).then(() => true, () => false);
+      proof.directControl.finalUrl = page.url();
+      const edit = page.locator("[contenteditable=true][data-lexical-editor=true]").filter({ visible: true }).first();
+      proof.directControl.text = await edit.evaluate(node => node.innerText, { timeout: 6000 }).catch(() => null);
+      proof.directControl.exactVisibleDraft = proof.directControl.exactSavedThreadRoute &&
+        proof.directControl.text === marker;
+      await page.screenshot({ path: join(evidence, "direct-control-renderer.png"), timeout: 8000 });
+      proof.directControl.windows = ownedX11Windows(owned());
+    } catch (error) {
+      proof.directControl.observerFailure = error.message.split("\n")[0];
+      proof.directControl.windows = ownedX11Windows(owned());
+    }
+  }
+  proof.stockXdgStartupErrorKinds = [...new Set(readFileSync(xdgLogPath, "utf8").match(
+    /failed to move to new namespace|no usable sandbox|running as root without --no-sandbox|failed to connect to .*?bus|gpu process isn't usable/giu) ?? [])];
+  assert.ok(proof.stockXdgVisible, "Stock XDG did not verify a visible saved-thread draft; inspect the packaged control");
   checkpoint("complete");
 } finally {
+  if (startupSampler) clearInterval(startupSampler);
+  if (xdgOpener?.exitCode === null && xdgOpener.signalCode === null) xdgOpener.kill("SIGTERM");
   if (gioEvents) gioEvents.kill("SIGTERM");
   if (launchedMessages) writeFileSync(join(evidence, "gio-launch.txt"), launchedMessages);
   if (browser) await browser.close().catch(() => {});
   if (cliProcess?.exitCode === null) cliProcess.kill("SIGTERM");
   stopOwned();
   manager.kill("SIGTERM");
+  if (existsSync(database)) proof.finalProjection = projection().counts;
   writeFileSync(join(evidence, "proof.json"), JSON.stringify(proof, null, 2) + "\n");
+  if (proof.finalProjection) assert.deepEqual(proof.finalProjection, expectedCounts);
 }
 

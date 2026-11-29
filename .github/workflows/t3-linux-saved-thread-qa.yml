@@ -57,7 +57,7 @@ jobs:
           sudo apt-get update -o Acquire::Retries=2
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
             at-spi2-core dbus-x11 desktop-file-utils gsettings-desktop-schemas libglib2.0-bin openbox \
-            scrot tesseract-ocr xauth xclip xdg-utils xdotool xvfb
+            imagemagick scrot tesseract-ocr x11-apps x11-utils xauth xclip xdg-utils xdotool xvfb
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "$asset"
           dpkg-query -W t3code | tee "$evidence/installed.txt"
           test "$(dpkg-query -W -f='${Version}' t3code)" = 0.1.13
