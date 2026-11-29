@@ -1,0 +1,46 @@
+{
+  "version": "0.1.74",
+  "tagCommit": "dcaaad4d94a4697b687cd3f8ca7baf487b1b82d1",
+  "ci": "https://github.com/lalalune/agent-deeplinks/actions/runs/46295611825",
+  "releaseWorkflow": "https://github.com/lalalune/agent-deeplinks/actions/runs/46295612035",
+  "registryPublication": "https://github.com/lalalune/agent-deeplinks/actions/runs/46295612037",
+  "release": "https://github.com/lalalune/agent-deeplinks/releases/tag/v0.1.74",
+  "zip": "https://github.com/lalalune/agent-deeplinks/releases/download/v0.1.74/agent-deeplinks.zip",
+  "npm": "https://www.npmjs.com/package/agent-deeplinks/v/0.1.74",
+  "production": "https://deeplinks.fun/",
+  "productionDeployment": "https://9ff2450b.agent-deeplinks.pages.dev/",
+  "playgroundAliasDeployment": "https://11c0e7ee.agent-deeplinks.pages.dev/",
+  "previewDeployment": "https://b58adb70.agent-deeplinks.pages.dev/",
+  "registryGitHubAndZipTarballSha256": "52a47dfd591d7c6a005c287bf580528388aca645864c969343d992b7bc2eaea8",
+  "githubReleaseZipSha256": "694fb9e4765b893e13f5a043c124b1d67016cf99161ae80f06417937007cb3e1",
+  "productionAndZipHtmlSha256": "a9a804eba7a93b88dc25c6cb52e6cc33dea291ca85ae8f48dadf2104819e4bac",
+  "productionAndZipJavaScriptSha256": "c2441637da1998dd63e124c1c8907f7e7c9ba8108ab449b797182fd6ac4fda52",
+  "productionAndZipCssSha256": "a7f9c3d3799edfcd276a86530e6d5cfe8dc7dc8f0ea4e94419a5b356f210bbcf",
+  "bundle": "/assets/index-TXWhBBZM.js",
+  "localPackageTestsPassed": 67,
+  "freshRegistryCoreInstall": {
+    "version": "0.1.74",
+    "reactInstalled": false,
+    "newRoutesVerified": 2
+  },
+  "freshZipReactInstall": {
+    "version": "0.1.74",
+    "react": "18.3.1",
+    "svgExports": 21,
+    "newRoutesVerified": 2,
+    "platforms": 3,
+    "bothReactVariants": true
+  },
+  "freshRegistryReactInstall": {
+    "version": "0.1.74",
+    "react": "19.3.1",
+    "svgExports": 21,
+    "newRoutesVerified": 2,
+    "platforms": 3,
+    "bothReactVariants": true,
+    "invalidSignatures": 0,
+    "missingSignatures": 0
+  },
+  "productionGrokPublishedAppTrustedClicks": 4,
+  "hermesLocalSignedGatewayTrustedClicks": 6
+}

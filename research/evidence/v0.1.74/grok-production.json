@@ -1,0 +1,130 @@
+{
+  "verifiedAtUtc": "2026-11-29T18:33:06.333Z",
+  "immutable": "https://9ff2450b.agent-deeplinks.pages.dev/",
+  "revision": "dcaaad4d94a4697b687cd3f8ca7baf487b1b82d1",
+  "referenceEvidence": "research/evidence/grok-published-app/proof.json",
+  "scope": "Cloudflare production and real vendor destination. Fresh contexts and read-only requests. Game controls left untouched.",
+  "browsers": [
+    {
+      "profile": "Desktop Chromium",
+      "engineVersion": "158.0.8127.18",
+      "platform": "Web",
+      "freshCookies": true,
+      "asset": "https://deeplinks.fun/assets/index-TXWhBBZM.js",
+      "assetSha256": "c2441637da1998dd63e124c1c8907f7e7c9ba8108ab449b797182fd6ac4fda52",
+      "installCommand": "npm install agent-deeplinks",
+      "github": "https://github.com/lalalune/agent-deeplinks",
+      "zip": "https://github.com/lalalune/agent-deeplinks/releases/latest/download/agent-deeplinks.zip",
+      "clicks": [
+        {
+          "style": "Icons + names",
+          "href": "https://tiny-city.grok.me/",
+          "visibleLabel": "Grok\nTiny City example",
+          "svgSha256": "ad3238b284ac6a6f84fa0f458b59b04e7c6666d43012e59c823da63fde0d4a32",
+          "final": "https://tiny-city.grok.me/",
+          "title": "Tiny City",
+          "islandNaturalSize": [
+            1408,
+            1408
+          ],
+          "visibleControls": [
+            "Upgrade · 15",
+            "New island · 300"
+          ]
+        },
+        {
+          "style": "Icons only",
+          "href": "https://tiny-city.grok.me/",
+          "visibleLabel": "",
+          "svgSha256": "ad3238b284ac6a6f84fa0f458b59b04e7c6666d43012e59c823da63fde0d4a32",
+          "final": "https://tiny-city.grok.me/",
+          "title": "Tiny City",
+          "islandNaturalSize": [
+            1408,
+            1408
+          ],
+          "visibleControls": [
+            "Upgrade · 15",
+            "New island · 300"
+          ]
+        }
+      ],
+      "publicReads": [
+        "/ 200",
+        "/island.webp 200"
+      ],
+      "productionStatus": 200
+    },
+    {
+      "profile": "iPhone 15 WebKit",
+      "engineVersion": "27.2",
+      "platform": "iOS",
+      "freshCookies": true,
+      "asset": "https://deeplinks.fun/assets/index-TXWhBBZM.js",
+      "assetSha256": "c2441637da1998dd63e124c1c8907f7e7c9ba8108ab449b797182fd6ac4fda52",
+      "installCommand": "npm install agent-deeplinks",
+      "github": "https://github.com/lalalune/agent-deeplinks",
+      "zip": "https://github.com/lalalune/agent-deeplinks/releases/latest/download/agent-deeplinks.zip",
+      "clicks": [
+        {
+          "style": "Icons + names",
+          "href": "https://tiny-city.grok.me/",
+          "visibleLabel": "Grok\nTiny City example",
+          "svgSha256": "ad3238b284ac6a6f84fa0f458b59b04e7c6666d43012e59c823da63fde0d4a32",
+          "final": "https://tiny-city.grok.me/",
+          "title": "Tiny City",
+          "islandNaturalSize": [
+            1408,
+            1408
+          ],
+          "visibleControls": [
+            "Upgrade · 15",
+            "New island · 300"
+          ]
+        },
+        {
+          "style": "Icons only",
+          "href": "https://tiny-city.grok.me/",
+          "visibleLabel": "",
+          "svgSha256": "ad3238b284ac6a6f84fa0f458b59b04e7c6666d43012e59c823da63fde0d4a32",
+          "final": "https://tiny-city.grok.me/",
+          "title": "Tiny City",
+          "islandNaturalSize": [
+            1408,
+            1408
+          ],
+          "visibleControls": [
+            "Upgrade · 15",
+            "New island · 300"
+          ]
+        }
+      ],
+      "publicReads": [
+        "/ 200",
+        "/island.webp 200"
+      ],
+      "productionStatus": 200
+    }
+  ],
+  "production": "https://deeplinks.fun/",
+  "buildSha256": "c2441637da1998dd63e124c1c8907f7e7c9ba8108ab449b797182fd6ac4fda52",
+  "release": "v0.1.74",
+  "downloadZip": {
+    "href": "https://github.com/lalalune/agent-deeplinks/releases/latest/download/agent-deeplinks.zip",
+    "resolvedReleaseUrl": "https://github.com/lalalune/agent-deeplinks/releases/download/v0.1.74/agent-deeplinks.zip",
+    "zipSha256": "694fb9e4765b893e13f5a043c124b1d67016cf99161ae80f06417937007cb3e1",
+    "demoSha256": "c2441637da1998dd63e124c1c8907f7e7c9ba8108ab449b797182fd6ac4fda52",
+    "demoMatchesProductionAndImmutable": true,
+    "embeddedTarball": {
+      "filename": "agent-deeplinks-0.1.74.tgz",
+      "sha256": "52a47dfd591d7c6a005c287bf580528388aca645864c969343d992b7bc2eaea8",
+      "name": "agent-deeplinks",
+      "version": "0.1.74",
+      "publishedAppResults": {
+        "web": "https://tiny-city.grok.me/",
+        "ios": "https://tiny-city.grok.me/",
+        "android": "https://tiny-city.grok.me/"
+      }
+    }
+  }
+}
