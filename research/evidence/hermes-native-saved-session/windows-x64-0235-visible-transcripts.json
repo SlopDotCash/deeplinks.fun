@@ -1,0 +1,126 @@
+{
+  "os": "Windows Server 2025 Datacenter",
+  "asset": "https://hermes-assets.nousresearch.com/releases/tag/canary.20261129T161541Z-v0.23.5/HermesBundled-0.23.5%2Bcanary.20261129T161541Z-win-x64.msix",
+  "sourceCommit": "265f309599353c7493eb94796b8bba0a6beef7e2",
+  "appAccount": false,
+  "version": "0.23.5+canary.20261129T161541Z",
+  "vendorSourceCommit": "4b8866474cc77db7ae114af514ef0f7bf4fac236",
+  "promptSubmitted": false,
+  "providerConfigured": false,
+  "cases": [
+    {
+      "exactUri": "hermes://open/20261129_193301_a7f6d2",
+      "delivered": true,
+      "targetTranscriptVisible": true,
+      "controlTranscriptVisible": false,
+      "shellAccepted": true,
+      "windowOwnerPid": 10024,
+      "screenshot": "windows-x64-0235-sable.png",
+      "pixelCheck": {
+        "setupVisible": false,
+        "optionalDismissalTextVisible": false,
+        "anyText": true,
+        "targetMarkerVisible": true,
+        "alternateMarkerVisible": false
+      },
+      "windowCaptured": true,
+      "pixelSha256": "f85021707b62bee9fb0b0cf31bda36a824f1c04853800dad2ea7fc79a67c4eba",
+      "screenshotInspected": true,
+      "resumeState": "Visible Resume failed / invalid_params in the unconfigured provider profile"
+    },
+    {
+      "exactUri": "hermes://open/20261129_193302_f1c4a8",
+      "delivered": true,
+      "targetTranscriptVisible": true,
+      "controlTranscriptVisible": false,
+      "shellAccepted": true,
+      "windowOwnerPid": 10024,
+      "screenshot": "windows-x64-0235-pearl.png",
+      "pixelCheck": {
+        "setupVisible": false,
+        "optionalDismissalTextVisible": false,
+        "anyText": true,
+        "targetMarkerVisible": true,
+        "alternateMarkerVisible": false
+      },
+      "windowCaptured": true,
+      "pixelSha256": "c1633d2df73e8f83fb13a5c46bbd7623602a817c81caeb591c9b3cc5d9b3edc5",
+      "screenshotInspected": true,
+      "resumeState": "Visible Resume failed / invalid_params in the unconfigured provider profile"
+    }
+  ],
+  "optionalDismissals": [
+    "I'll choose a provider later"
+  ],
+  "scratchFreeInitial": 236021059584,
+  "bytes": 2761988786,
+  "sha256": "3c1e65bf01aa417c8fec6d48af050817a7f975beef79c220ec7b496376face86",
+  "authenticode": "Valid",
+  "certificateSubject": "CN=Nous Research Inc., O=Nous Research Inc., L=Austin, S=Texas, C=US",
+  "certificateThumbprint": "B85526490E54B56414A7ABB9C97228F65527AB04",
+  "signatureVerifiedBy": "Get-AuthenticodeSignature",
+  "uncompressedBytes": 6710060916,
+  "manifestExecutable": "app\\hermes-canary.exe",
+  "minOS": "10.0.22621.0",
+  "installFreeBytes": 27945775104,
+  "installSeconds": 565,
+  "packageFullName": "NousResearch.HermesBundledCanary_26.1129.16.1541_x64__e60prshbsznhj",
+  "packageFamilyName": "NousResearch.HermesBundledCanary_e60prshbsznhj",
+  "registeredScheme": "hermes",
+  "seedRuntimeExtraction": {
+    "files": 75845,
+    "bytes": 1423999863,
+    "pythonExecutableSha256": "8e27038bb76bb11a493001238b8001decbc9c7879487151810c9317135fb276d",
+    "sessionDbModuleSha256": "55373fae961fd8b1d928d0e6dfe0fd5d9ad5588ae3e154b432f9ab9440c003e9"
+  },
+  "fixtures": [
+    {
+      "id": "20261129_193301_a7f6d2",
+      "title": "Sable scratch session",
+      "marker": "Sable transcript marker 7285"
+    },
+    {
+      "id": "20261129_193302_f1c4a8",
+      "title": "Pearl scratch session",
+      "marker": "Pearl transcript marker 1620"
+    }
+  ],
+  "seedInterpreter": "Publisher MSIX tools/python-3.14.9%2B20261021-win32-x64/python.exe extracted to runner scratch",
+  "databaseBefore": {
+    "sessions": 2,
+    "messages": 2,
+    "controlMostRecent": true,
+    "fixtureRowsExact": true
+  },
+  "windowOwnerPid": 10024,
+  "logInSeededHome": true,
+  "appLoggedBackendReady": true,
+  "ownedBackendHealthReady": false,
+  "connecting": false,
+  "latestSetupPixels": {
+    "setupVisible": false,
+    "optionalDismissalTextVisible": false,
+    "anyText": true,
+    "targetMarkerVisible": false,
+    "alternateMarkerVisible": false
+  },
+  "exactEnabledChooserHitTest": true,
+  "workspaceReached": true,
+  "workspaceWaitSeconds": 23.5,
+  "stage": "complete",
+  "databaseAfter": {
+    "sessions": 2,
+    "messages": 2,
+    "controlMostRecent": true,
+    "fixtureRowsExact": true
+  },
+  "run": "https://github.com/lalalune/agent-deeplinks/actions/runs/46313539124/job/141505126307",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46313539124/artifacts/15331850277",
+  "artifactSha256": "31e74b3800613f49ba9f73343ddce256bed780d0c9ae8439dfd3c0db060cdd0d",
+  "libraryComparison": {
+    "version": "0.1.76",
+    "registryArchiveSha256": "176ea98c0710cb04dd6c0c391d76234c5721e0416bdf5bff15e03f8178cd9cb2",
+    "exactCaseUriEquality": true
+  },
+  "scope": "Warm stock Shell opening of stored transcripts. Model-backed resume is unverified on Windows."
+}
