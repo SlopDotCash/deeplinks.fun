@@ -1,0 +1,85 @@
+{
+  "verifiedAtUtc": "2026-11-29T19:57:54Z",
+  "platform": {
+    "distribution": "Ubuntu 24.04.5 LTS",
+    "architecture": "x64"
+  },
+  "vendorPackage": {
+    "release": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.13",
+    "deb": "T3-Code-0.1.13-amd64.deb",
+    "installedVersion": "0.1.13",
+    "binary": "/opt/T3 Code (Beta)/t3code",
+    "publisherChecksumMatched": true,
+    "debSha256": "630dfe9d041b42622d9e5d5b1138b3f1068136eb12af85ec34d491e33aeaa061",
+    "fixtureCli": "t3-0.1.13-linux-x64.tar.gz",
+    "fixtureCliSha256": "64e0f8446d3f618b157d4e5a0a6808ab3c8bf1a1b3e44eab3100e554be05e5d7"
+  },
+  "hostedRun": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/46303700569/job/141474153241",
+    "conclusion": "success",
+    "harnessCommit": "61749ef66d94f9a8a306636bd51a29be3855c386",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46303700569/artifacts/15326812174",
+    "artifactZipSha256": "b9168d593b8ac4ec5c28c1e38aa8ec2a2405602eebc7054a89d9a8eba98f4bf2"
+  },
+  "sdk": {
+    "runtimeVersion": "0.1.72",
+    "runtimeRegistryIntegrity": "sha512-nzw5UHbWGzh5NehruQ0q1ShMtrTN1jxWzK4gn+4KdQxP6qYM0znH8jVGYPCPxQnw+QdOWwI7a3+RnmI9g7oW9A==",
+    "comparisonVersion": "0.1.74",
+    "comparisonRegistryIntegrity": "sha512-Wz6uI36TyQhawZT56H4HLUm8/tCy0kBnBwYh9twlP9BZXuc9AVXPzYcamrNcuOqqY+KGBmm0ERp0jeyYsNpKjg==",
+    "comparisonProducedByteIdenticalPlainAndDraftUris": true
+  },
+  "fixture": {
+    "environmentId": "6eb67206-c261-490d-89e8-3838afcdff7d",
+    "threadId": "thread:project:1c871370-e290-4196-84b1-770025248cc6:969b4ba5-f481-4830-8a3b-a0f08cd86995",
+    "plainUriForComparison": "t3code://threads/6eb67206-c261-490d-89e8-3838afcdff7d/thread%3Aproject%3A1c871370-e290-4196-84b1-770025248cc6%3A969b4ba5-f481-4830-8a3b-a0f08cd86995",
+    "exactDispatchedDraftUri": "t3code://threads/6eb67206-c261-490d-89e8-3838afcdff7d/thread%3Aproject%3A1c871370-e290-4196-84b1-770025248cc6%3A969b4ba5-f481-4830-8a3b-a0f08cd86995?prompt=LinuxProof8296%20T3%20saved%20thread%20%2B%20%26%20%252F%20caf%C3%A9%20%E2%98%83%0ASecond%20line%20stays%20unsent",
+    "expectedUnsentText": "LinuxProof8296 T3 saved thread + & %2F café ☃\nSecond line stays unsent"
+  },
+  "launch": {
+    "mechanism": "Stock xdg-open and GIO with the app-registered XDG scheme handler",
+    "cold": true,
+    "xdgOpenExit": 0,
+    "registration": {
+      "selected": "com.t3tools.T3Code.desktop",
+      "selectedExec": "Exec=\"/opt/T3 Code (Beta)/t3code\" %U"
+    },
+    "initialOrdinaryStartupPid": 3715,
+    "gioLaunchedSignal": {
+      "desktopEntry": "com.t3tools.T3Code.desktop",
+      "exactUri": "t3code://threads/6eb67206-c261-490d-89e8-3838afcdff7d/thread%3Aproject%3A1c871370-e290-4196-84b1-770025248cc6%3A969b4ba5-f481-4830-8a3b-a0f08cd86995?prompt=LinuxProof8296%20T3%20saved%20thread%20%2B%20%26%20%252F%20caf%C3%A9%20%E2%98%83%0ASecond%20line%20stays%20unsent",
+      "pid": 4196
+    },
+    "sampledExactUriInProcCmdline": false,
+    "matchedPackageProcessFirstReadAfterXdgOpenMs": 30,
+    "foregroundWindowOwnedByGioPid": {
+      "id": "0x400003",
+      "pid": 4196,
+      "active": true,
+      "mapState": "IsViewable",
+      "title": "fixture / New thread",
+      "windowClass": "\"com.t3tools.t3code\", \"com.t3tools.T3Code\""
+    },
+    "exactEditorTextViaNativeCopy": "LinuxProof8296 T3 saved thread + & %2F café ☃\nSecond line stays unsent",
+    "promptAddedFromALinkVisible": true,
+    "composerScreenshot": "cold-saved-thread-composer.png",
+    "screenshotSha256": "9cec66edd34e0afaeab98a91d61ad7c625b57affdb2ccebf704f47ec527ab827"
+  },
+  "audit": {
+    "loopbackOnly": true,
+    "accountUsed": false,
+    "providerConnected": false,
+    "promptSubmitted": false,
+    "sqliteBefore": {
+      "threads": 1,
+      "runs": 0,
+      "provider_sessions": 0,
+      "provider_turns": 0
+    },
+    "sqliteAfter": {
+      "threads": 1,
+      "runs": 0,
+      "provider_sessions": 0,
+      "provider_turns": 0
+    }
+  }
+}
