@@ -1,7 +1,7 @@
-name: Publisher-signed public Grok share Android links
+name: Publisher-signed Grok Imagine post Android links
 on:
   push:
-    branches: [codex/android-grok-public-share-qa]
+    branches: [codex/grok-imagine-android-qa]
 permissions:
   contents: read
 jobs:
@@ -12,13 +12,17 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
       - name: Verify release APKs and prepare isolated ARM Android
         shell: bash
         run: |
           set -euo pipefail
           umask 077
           qa="$RUNNER_TEMP/android-agent-links"
-          mkdir -p "$qa"/{evidence,grok}
+          mkdir -p "$qa"/{evidence,grok,sdk}
           test "$(uname -m)" = aarch64
           printf '%s\n' "$(uname -m)" "$(uname -r)" > "$qa/evidence/host.txt"
           download() {
@@ -37,9 +41,22 @@ jobs:
           wait "$image_pid"
           test "$(docker image inspect --format '{{.Architecture}}' "$image")" = arm64
           cd "$qa"
+          curl -fsSL --proto '=https' --max-time 25 https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.77.tgz -o sdk.tgz
           sha256sum --check <<'HASH' | tee evidence/artifact-digests.txt
           8314bf54209fe632fabc04373882d578e385930ac726cbc45481d20183da4629  grok.apk
+          7d057daa1aec899ad2f7cdf00250eac39f3207dad9dbaa52014ec3eb72ff22ca  sdk.tgz
           HASH
+          tar -xzf sdk.tgz -C sdk
+          test "$(jq -r '.version' sdk/package/package.json)" = 0.1.77
+          node --input-type=module <<'NODE' | tee evidence/npm-0.1.77-imagine.txt
+          import assert from 'node:assert/strict';
+          import { getAgentLink } from './sdk/package/dist/index.js';
+          const target = 'https://grok.com/imagine/post/8d29841d-c4d9-4029-88e0-341a1c7dc019';
+          const web = getAgentLink('grok', 'web', { action: 'imagine-post', target });
+          assert.equal(web, `${target}?stay_in_browser=true`);
+          assert.equal(getAgentLink('grok', 'android', { action: 'imagine-post', target }), null);
+          console.log(web);
+          NODE
           unzip -q grok.apk ai.x.grok.apk config.arm64_v8a.apk config.en.apk config.mdpi.apk -d grok
           curl -fsSL --proto '=https' --max-time 20 https://grok.com/.well-known/assetlinks.json -o evidence/grok-dal.json
           verify_set() {
@@ -59,7 +76,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: android-grok-public-share-proof
+          name: android-grok-imagine-post-proof
           path: ${{ runner.temp }}/android-agent-links/evidence/
           if-no-files-found: warn
           retention-days: 14

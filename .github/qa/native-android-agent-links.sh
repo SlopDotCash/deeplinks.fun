@@ -131,9 +131,10 @@ a shell settings put global animator_duration_scale 0
 a shell input keyevent KEYCODE_WAKEUP
 a shell wm dismiss-keyguard || true
 pkg=ai.x.grok
-share='https://grok.com/share/bGVnYWN5_b5ff0ac4-5283-424e-b722-b42379c923f5'
+flagged=$(cat "$qa/evidence/npm-0.1.77-imagine.txt")
+post=${flagged%\?stay_in_browser=true}
 a shell cmd package resolve-activity --brief -a android.intent.action.VIEW \
-  -c android.intent.category.BROWSABLE -d "$share" > "$qa/evidence/preinstall-share.txt" 2>&1 || true
+  -c android.intent.category.BROWSABLE -d "$post" > "$qa/evidence/preinstall-post.txt" 2>&1 || true
 {
   for google_package in com.google.android.gms com.android.vending; do
     installed_path=$(a shell pm path "$google_package" || true)
@@ -200,7 +201,7 @@ probe() {
     -c android.intent.category.BROWSABLE -d "'$href'" > "$qa/evidence/$label-candidates.txt" 2>&1 || true
   a shell am start -W -a android.intent.action.VIEW \
     -c android.intent.category.BROWSABLE -d "'$href'" > "$qa/evidence/$label-start.txt" 2>&1 || true
-  if grep -Fq 'com.android.internal.app.ResolverActivity' "$qa/evidence/$label-start.txt"; then
+  if [[ -n "$app_label" ]] && grep -Fq 'com.android.internal.app.ResolverActivity' "$qa/evidence/$label-start.txt"; then
     chooser_capture() {
       local suffix=$1
       a shell uiautomator dump "/data/local/tmp/$label-$suffix.xml" >/dev/null 2>&1 || true
@@ -230,6 +231,6 @@ probe() {
   fi
   a shell am force-stop "$pkg"
 }
-probe grok-share-plain "$pkg" "$share" 'Grok'
-probe grok-share-flagged "$pkg" "$share?stay_in_browser=true" 'Grok'
+probe grok-imagine-plain "$pkg" "$post" 'Grok'
+probe grok-imagine-flagged "$pkg" "$flagged" ''
 cat "$qa"/evidence/*-result.txt
