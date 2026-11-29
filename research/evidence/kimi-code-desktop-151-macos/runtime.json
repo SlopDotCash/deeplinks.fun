@@ -1,0 +1,54 @@
+{
+  "package": "Kimi Code Desktop 1.5.1 arm64",
+  "libraryVersion": "0.1.75",
+  "appPath": "/Users/runner/work/_temp/kimi-code-mac-qa/apps/Kimi Code.app",
+  "bundleId": "com.kimi.code.desktop",
+  "binary": "/Users/runner/work/_temp/kimi-code-mac-qa/apps/Kimi Code.app/Contents/MacOS/Kimi Code",
+  "signedIn": false,
+  "sent": false,
+  "coldUri": "kimi-code://open?root=%2FUsers%2Frunner%2Fwork%2F_temp%2Fkimi-code-mac-qa%2FKimi%20Cold%20Workspace%20%2B%20%26%20caf%C3%A9&new=1",
+  "warmUri": "kimi-code://open?root=%2FUsers%2Frunner%2Fwork%2F_temp%2Fkimi-code-mac-qa%2FKimi%20Warm%20Workspace%20%2B%20%26%20caf%C3%A9&new=1",
+  "stockHandler": "/Users/runner/work/_temp/kimi-code-mac-qa/apps/Kimi Code.app",
+  "coldOpenAccepted": true,
+  "coldProcess": {
+    "pid": 3088,
+    "command": "/Users/runner/work/_temp/kimi-code-mac-qa/apps/Kimi Code.app/Contents/MacOS/Kimi Code"
+  },
+  "coldScreenshot": true,
+  "rendererPages": [
+    "app://renderer/index.html?kimi_desktop=1&platform=darwin&kimi_origin=http%3A%2F%2F127.0.0.1%3A49196&kimi_embedded=1&kimi_vibrancy=1",
+    "app://renderer/browser-overlay.html"
+  ],
+  "initialUi": "New Session\nCommand\nN\nSearch\nCommand\nK\nPROJECTS\nNo project\nNot signed in\nNew project\n\n\n\n\nType @ to reference files, or start with / for commands and skills\nAlways Ask\nSign in\nChanges\nControl\nShift\nG\nBrowser\nCommand\nT\nTerminal\nControl\n`\nFiles\nShift\nCommand\nE\nSide Chat\nOption\nCommand\nB\nConnecting…\nLoading sessions…",
+  "skippedOnboarding": [
+    "Skip"
+  ],
+  "preWarmUi": "New Session\nCommand\nN\nSearch\nCommand\nK\nPROJECTS\nNo project\nNot signed in\nNew project\n\n\n\n\nType @ to reference files, or start with / for commands and skills\nAlways Ask\nSign in\nChanges\nControl\nShift\nG\nBrowser\nCommand\nT\nTerminal\nControl\n`\nFiles\nShift\nCommand\nE\nSide Chat\nOption\nCommand\nB",
+  "warmOpenAccepted": true,
+  "warmTargetUi": {
+    "workspaceControls": [
+      {
+        "text": "Kimi Warm Workspace + & café",
+        "title": "",
+        "label": null
+      }
+    ],
+    "emptyEditors": [
+      {
+        "label": "Message input",
+        "placeholder": null
+      }
+    ]
+  },
+  "exactAppleEvent": true,
+  "finalUi": "New Session\nCommand\nN\nSearch\nCommand\nK\nPROJECTS\nKimi Warm Workspace + & café\nNo conversations yet\nNot signed in\nKimi Warm Workspace + & café\n\n\n\n\nType @ to reference files, or start with / for commands and skills\nAlways Ask\nSign in\nChanges\nControl\nShift\nG\nBrowser\nCommand\nT\nTerminal\nControl\n`\nFiles\nShift\nCommand\nE\nSide Chat\nOption\nCommand\nB\nTrust this project\nUntil trusted, you can't send messages in this project, and project-level configurations such as agent instructions and MCP config stay disabled. These files can direct Kimi to run commands, so make sure you trust their authors. After trusting, tool calls still ask for your approval one by one, and trust is remembered for future config changes.\nA.\nTrust project\nCommand\nEnter\nB.\nReject",
+  "warmHomeHasState": true,
+  "trustedEmptyScratchWorkspace": true,
+  "warmReady": {
+    "workspace": "Kimi Warm Workspace + & café",
+    "emptyComposer": true,
+    "hitTestableComposer": true,
+    "noConversations": true,
+    "signedOut": true
+  }
+}

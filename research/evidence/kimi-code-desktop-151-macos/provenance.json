@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-29",
+  "workflow": {
+    "runId": 46306577474,
+    "jobId": 141483181441,
+    "head": "00939fd7e003145cca3f1b7a19a75aad98de23a4",
+    "artifactId": 15327883381,
+    "artifactSha256": "cf0c91ad5dca31767fd0c0dc7cbd723b9717f1a372009fdad903d94b47f7edc4",
+    "os": "macOS 15.8.2 (24H232)",
+    "architecture": "arm64"
+  },
+  "desktopApp": {
+    "version": "1.5.1",
+    "bundleId": "com.kimi.code.desktop",
+    "releaseUrl": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.5.1",
+    "sourceCommit": "62402f173c5a838a1c1f8fa263b637a22486fa39",
+    "archiveSha256": "7810786e6fdfa5d39ca79178607e60e511310589c7d416ea62199e49d913eacc",
+    "signingAuthority": "Developer ID Application: Beijing Moonshot Technology Co., Ltd (2J9472RW75)",
+    "strictCodeSignatureVerified": true,
+    "gatekeeperSource": "Notarized Developer ID"
+  },
+  "library": {
+    "version": "0.1.75",
+    "archiveUrl": "https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.75.tgz",
+    "archiveSha256": "da31b582f27813b06d551d8a9346653cd8b843318e2d5f50d60ef4e337fe9ed4"
+  },
+  "runtime": {
+    "coldCheckpoint": "LaunchServices selected the signed app and started its process. The screenshot shows Connecting.",
+    "warmCheckpoint": "LaunchServices delivered the exact URI to the running app. Its primary renderer showed the requested workspace and an editable, empty composer.",
+    "warmRendererObserver": "Playwright connected to the signed app with separate scratch application data.",
+    "accountSignIn": false,
+    "promptSubmitted": false,
+    "trustedWorkspace": "The warm fixture directory was empty before and after the run."
+  }
+}
