@@ -189,9 +189,9 @@ const hermesMobileRoute = {
     "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/hermes-mobile-webaccess/mobile-composer.json",
     "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/hermes-mobile-webaccess/pixel-fresh-gateway.json",
   ],
-  fields: { server: "" },
+  fields: { server: "", session: "" },
   required: ["server"],
-  note: "Opens your configured Hermes Web Access address in a phone browser. Android Chromium and iPhone WebKit profiles signed in to an isolated HTTPS Gateway and reached its editable composer.",
+  note: "Opens Hermes Web Access in a phone browser. Supply your Web Access address or a copied saved-session URL. Use the tab already signed into Hermes.",
 } as const satisfies AgentRoute;
 
 const kimiCodeBrowserRoute = {
@@ -1013,9 +1013,12 @@ const catalog = {
         url: "http://127.0.0.1:9120/",
         behavior: "launch",
         evidence: "verified",
-        sources: ["https://hermes-agent.nousresearch.com/docs/user-guide/desktop#use-the-desktop-workspace-from-a-browser"],
-        fields: { server: "" },
-        note: "Run hermes webapp for its one-use sign-in link. The 0.23.3 canary kept the browser signed in when it reopened the tokenless URL and showed an empty session view with model setup. For another device, enter your configured Web Access address.",
+        sources: [
+          "https://hermes-agent.nousresearch.com/docs/user-guide/desktop#use-the-desktop-workspace-from-a-browser",
+          "https://github.com/NousResearch/hermes-agent/blob/v0.23.4/apps/desktop/src/app/routes.ts#L204-L235",
+        ],
+        fields: { server: "", session: "" },
+        note: "Run hermes webapp for its one-use sign-in link. Open the saved session ID or a copied session URL in the tab already signed in to your Gateway.",
       },
       desktop: {
         url: "hermes://launch",

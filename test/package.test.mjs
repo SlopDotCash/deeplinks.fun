@@ -298,6 +298,44 @@ test("opens configured self-hosted Web apps from another device", () => {
   assert.equal(getAgentLink("opencode", "ios", { server: "https://open.example/", directory: "/tmp/project" }), null);
 });
 
+test("opens saved Hermes sessions in a signed-in browser without including sign-in credentials", () => {
+  const session = "20261127_222101_a1b2c3";
+  const server = "https://gateway.example/hermes";
+  const copied = `${server}/#/${session}`;
+  assert.equal(getAgentLink("hermes", "web", { session }), `http://127.0.0.1:9120/#/${session}`);
+  assert.equal(getAgentLink("hermes", "desktop", { session }), null);
+  for (const platform of ["web", "ios", "android"]) {
+    assert.equal(getAgentLink("hermes", platform, { server, session }), copied);
+    assert.equal(getAgentLink("hermes", platform, { session: copied }), copied);
+    assert.equal(getAgentLink("hermes", platform, { server, session: copied }), copied);
+    assert.equal(getAgentLink("hermes", platform, { server, session: "20261127_222101_a1b2c3d4" }),
+      `${server}/#/20261127_222101_a1b2c3d4`);
+    assert.equal(getAgentLink("hermes", platform, { server, session: "20261127_222101_a1b2c3d4e5f6" }),
+      `${server}/#/20261127_222101_a1b2c3d4e5f6`);
+    assert.equal(getAgentLink("hermes", platform, { server: "https://other.example/hermes", session: copied }), null);
+    assert.equal(getAgentLink("hermes", platform, { server: "https://gateway.example/other", session: copied }), null);
+    assert.equal(getAgentLink("hermes", platform, { server: `${server}?key=private`, session }), null);
+    for (const invalid of [
+      "settings", "../session", "20261127_222101_a1b2c3\n",
+      `https://user:password@gateway.example/hermes/#/${session}`,
+      `${server}/?key=private#/${session}`, `${copied}?token=private`, `${copied}%2fextra`,
+      `${server}/webapp/launch#ticket=private`,
+    ]) {
+      assert.equal(getAgentLink("hermes", platform, { session: invalid }), null);
+    }
+    for (const iconOnly of [true, false]) {
+      const markup = renderToStaticMarkup(createElement(AgentLink, {
+        agent: "hermes", platform, options: { session: copied }, iconOnly,
+      }));
+      assert.ok(markup.includes(`href="${copied}"`));
+      assert.match(markup, /<img /u);
+      assert.equal(markup.includes(">Hermes Agent</a>"), !iconOnly);
+    }
+  }
+  assert.equal(getAgentLink("hermes", "ios", { session }), null);
+  assert.equal(getAgentLink("hermes", "android", { session }), null);
+});
+
 test("builds T3 Code hosted and previously paired self-hosted Web drafts", () => {
   const hosted = new URL(getAgentLink("t3-code", "web", { prompt: special }));
   assert.equal(hosted.origin, "https://app.t3.codes");

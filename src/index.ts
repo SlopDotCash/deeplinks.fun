@@ -31,6 +31,8 @@ const githubRepo = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/iu;
 const hiddenPathCharacters = /[\p{Cc}\p{Cf}]/u;
 const invalidSessionId = /[\\/\u0000]|\.\./u;
 const openCodeAndroidSessionUrl = /^opencode:\/\/session\/([A-Za-z0-9_-]+)\?server=[0-9a-f]{12}$/u;
+const hermesSessionId = /^\d{8}_\d{6}_(?:[a-f0-9]{6}|[a-f0-9]{8}|[a-f0-9]{12})$/u;
+const copiedHermesSessionUrl = /^(https?:\/\/[^?#\\\s]+)#\/([A-Za-z0-9_]+)$/iu;
 const copiedCodexThreadUrl = /^codex:\/\/threads\/([a-fA-F\d-]+)(?:\?hostId=([A-Za-z\d._*%\-]+))?$/u;
 const copiedT3ThreadUrl = /^(?:https:\/\/app\.t3\.codes\/threads|t3code:\/\/threads)\/([^\s/?#\\]+)\/([^\s/?#\\]+)\/?(?:\?prompt=([^\s&#]*))?$/u;
 const opaqueCodexHostId = /^(?:[a-zA-Z0-9._:~!*'()-]|%[a-fA-F0-9]{2})+$/u;
@@ -58,6 +60,26 @@ function parseServerUrl(value: string): URL | null {
   } catch {
     return null;
   }
+}
+
+function getHermesBrowserSessionLink(value: string, address: string | undefined, defaultAddress: string | undefined): string | null {
+  if (hiddenPathCharacters.test(value)) return null;
+  const copied = copiedHermesSessionUrl.exec(value.trim());
+  const id = copied?.[2] ?? value.trim();
+  const copiedAddress = copied?.[1];
+  if (!hermesSessionId.test(id)) return null;
+
+  const selectedAddress = address?.trim();
+  const base = selectedAddress || copiedAddress || defaultAddress;
+  if (!base || /[?#\\]/u.test(base) || hiddenPathCharacters.test(base)) return null;
+  const server = parseServerUrl(base);
+  if (!server) return null;
+  const root = (url: URL) => url.origin + url.pathname.replace(/\/+$/u, "");
+  if (copiedAddress && selectedAddress) {
+    const source = parseServerUrl(copiedAddress);
+    if (!source || root(server) !== root(source)) return null;
+  }
+  return `${root(server)}/#/${id}`;
 }
 
 function isOpenClawLocalHost(hostname: string): boolean {
@@ -271,6 +293,7 @@ export function getAgentLink(
     return actionRoute.urlLimit && url.length > actionRoute.urlLimit ? null : url;
   }
   const codexDesktopSession = platform === "desktop" && (agent === "codex" || agent === "chatgpt");
+  const hermesBrowser = agent === "hermes" && (platform === "web" || platform === "ios" || platform === "android");
   const openClawBrowser = agent === "openclaw" && (platform === "web" || platform === "android");
   const openCodeAndroid = agent === "opencode" && platform === "android";
   if (agent === "grok-bot" && fields.prompt) {
@@ -292,7 +315,7 @@ export function getAgentLink(
   if (fields.model && !fields.provider) return null;
   if (fields.mode && !route.modes?.includes(fields.mode)) return null;
   if (fields.branch && (!fields.repo || hiddenPathCharacters.test(fields.branch))) return null;
-  if (!codexDesktopSession && !openClawBrowser && agent !== "opencode" && agent !== "t3-code" &&
+  if (!codexDesktopSession && !hermesBrowser && !openClawBrowser && agent !== "opencode" && agent !== "t3-code" &&
     fields.session && invalidSessionId.test(fields.session)) return null;
   if (fields.workspace) {
     const workspace = parseWorkspaceUri(fields.workspace);
@@ -360,6 +383,9 @@ export function getAgentLink(
   }
   if (agent === "openclaw" && (platform === "desktop" || platform === "ios") && fields.server) {
     return fields.prompt ? null : getOpenClawGatewayLink(fields.server, platform);
+  }
+  if (hermesBrowser && fields.session) {
+    return getHermesBrowserSessionLink(fields.session, fields.server, platform === "web" ? route.url : undefined);
   }
   if (route.required?.some((field) => !fields[field as LinkField]?.trim())) return null;
   if (agent === "github-copilot" && platform !== "vscode" &&

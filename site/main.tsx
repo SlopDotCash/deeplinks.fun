@@ -195,6 +195,9 @@ const DESTINATION_EXAMPLES: readonly DestinationExample[] = [
     placeholder: "/absolute/path/to/project", field: "directory", platform: "desktop" },
   { agent: "opencode", label: "server pairing", inputLabel: "OpenCode CLI or Copy/Share pairing URL",
     placeholder: "opencode-ios://pair?…", action: "server-pair", platform: "android", linkLabel: "Review OpenCode pairing" },
+  { agent: "hermes", label: "saved session", inputLabel: "Session ID or copied Hermes URL",
+    placeholder: "20261127_222101_a1b2c3", field: "session", platform: "web",
+    note: "Use the tab already signed in to Hermes. A session ID uses the default local Gateway. For another Gateway, paste its saved-session URL." },
 ];
 
 const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, ActionExampleSpec>>>> = {
@@ -579,16 +582,20 @@ function LinkSetup({ tile, iconOnly }: { tile: ResolvedTile; iconOnly: boolean }
   const [session, setSession] = useState("");
   if (!tile.setupField) return null;
   const isDirectory = tile.setupField === "directory";
-  const acceptsSession = tile.id === "opencode" && tile.setupField === "server";
+  const isHermes = tile.id === "hermes";
+  const acceptsSession = (tile.id === "opencode" || isHermes) && tile.setupField === "server";
   const label = isDirectory ? "Local folder"
     : tile.id === "opencode" ? "OpenCode server origin"
-      : tile.id === "hermes" ? "Hermes Web Access address" : "Gateway address";
+      : isHermes ? "Hermes Web Access address" : "Gateway address";
   const example = isDirectory ? "/absolute/path/to/project"
     : tile.id === "opencode" ? "https://opencode.example.com" : "https://agent.example.com";
   const options = { [tile.setupField]: isDirectory ? value : value.trim() };
   const sessionLink = acceptsSession ? session.trim() : "";
   const href = getAgentLink(tile.id, tile.platform, { ...options, ...(sessionLink && { session: sessionLink }) });
-  const needsSessionCorrection = sessionLink && !href && getAgentLink(tile.id, tile.platform, options);
+  const needsSessionCorrection = sessionLink && !href && (isHermes || getAgentLink(tile.id, tile.platform, options));
+  const sameTab = isHermes && Boolean(sessionLink);
+  const sessionCorrection = isHermes ? "Enter a Web Access address with a session ID, or paste the full saved-session URL."
+    : "Enter a session ID or copied link from this server.";
 
   return (
     <div role="region" aria-label={`Configure ${tile.name} link`} className="link-setup">
@@ -607,21 +614,23 @@ function LinkSetup({ tile, iconOnly }: { tile: ResolvedTile; iconOnly: boolean }
         <label>
           Session ID or copied link (optional)
           <input value={session} onChange={(event) => setSession(event.target.value)}
-            placeholder="ses_… or a link from this server" autoComplete="off" autoCapitalize="off" spellCheck={false}
+            placeholder={isHermes ? "20261127_222101_a1b2c3 or a copied link" : "ses_… or a link from this server"}
+            autoComplete="off" autoCapitalize="off" spellCheck={false}
             aria-invalid={Boolean(needsSessionCorrection)} />
         </label>
       )}
       {href ? (
         <Button asChild variant="ghost" className={iconOnly ? "agent-btn agent-btn-icon" : "agent-btn"}>
-          <a href={href} {...linkAttrs(href)} aria-label={`Open ${tile.name}`} title={tile.name}>
+          <a href={href} {...(!sameTab && linkAttrs(href))} aria-label={`Open ${tile.name}`} title={tile.name}>
             <AgentLogo agent={tile.id} />
             {!iconOnly && <span className="agent-name">Open {tile.name}</span>}
           </a>
         </Button>
-      ) : value.trim() && <p role="status">
-        {needsSessionCorrection ? "Enter a session ID or copied link from this server."
+      ) : (value.trim() || sameTab) && <p role="status">
+        {needsSessionCorrection ? sessionCorrection
           : isDirectory ? "Enter an absolute folder path." : "Enter a valid server address."}
       </p>}
+      {isHermes && <p className="session-setup-note">Open saved sessions in the tab already signed in to Hermes.</p>}
     </div>
   );
 }
@@ -716,7 +725,7 @@ function DestinationLinkSetup({ example, platform, iconOnly }: {
       )}
       {href ? (
         <Button asChild variant="ghost" className={iconOnly ? "agent-btn agent-btn-icon" : "agent-btn"}>
-          <a href={href} {...linkAttrs(href)} referrerPolicy={isPairing ? "no-referrer" : undefined}
+          <a href={href} {...(example.agent !== "hermes" && linkAttrs(href))} referrerPolicy={isPairing ? "no-referrer" : undefined}
             aria-label={label} title={label}>
             <AgentLogo agent={example.agent} />
             {!iconOnly && <span className="agent-name">{label}</span>}

@@ -1,0 +1,175 @@
+{
+  "stage": "verified",
+  "site": "http://127.0.0.1:50957",
+  "gateway": "https://hermes.session.qa.localhost:50956",
+  "fixtures": [
+    {
+      "id": "20261127_222101_a1b2c3",
+      "title": "Hermes route regression fixture A",
+      "marker": "Hermes tab verification transcript only A 5ec815"
+    },
+    {
+      "id": "20261127_222102_b2c3d4",
+      "title": "Hermes route regression fixture B",
+      "marker": "Hermes tab verification transcript only B dd5d4c"
+    }
+  ],
+  "browserCertificateException": "Enabled only for the isolated Caddy HTTPS test. The browser was restricted to the two fixture origins.",
+  "scopedApp": "Nous Research signed Hermes Agent Canary",
+  "providerAccountUsed": false,
+  "promptSubmitted": false,
+  "browsers": [
+    {
+      "name": "Desktop Chromium",
+      "platform": "web",
+      "browser": "158.0.8127.18",
+      "loginStatuses": [
+        200
+      ],
+      "socketStatuses": [
+        200,
+        200,
+        200
+      ],
+      "deniedOutbound": 13,
+      "blockedRpc": [
+        "pet.info",
+        "mcp.servers.status",
+        "shared_metrics.status",
+        "wake.status",
+        "bot_relay.roster.sync"
+      ],
+      "cases": [
+        {
+          "href": "https://hermes.session.qa.localhost:50956/#/20261127_222101_a1b2c3",
+          "iconOnly": false,
+          "sameTab": true,
+          "dismissedOnboarding": false,
+          "exactHash": true,
+          "exactTitle": true,
+          "exactTranscript": true,
+          "otherTranscriptAbsent": true,
+          "emptyEditable": true,
+          "setupOverlay": false
+        },
+        {
+          "href": "https://hermes.session.qa.localhost:50956/#/20261127_222102_b2c3d4",
+          "iconOnly": true,
+          "sameTab": true,
+          "dismissedOnboarding": false,
+          "exactHash": true,
+          "exactTitle": true,
+          "exactTranscript": true,
+          "otherTranscriptAbsent": true,
+          "emptyEditable": true,
+          "setupOverlay": false
+        }
+      ],
+      "asset": "/assets/index-TXWhBBZM.js"
+    },
+    {
+      "name": "iPhone WebKit",
+      "platform": "ios",
+      "browser": "27.2",
+      "loginStatuses": [
+        200
+      ],
+      "socketStatuses": [
+        200,
+        200,
+        200
+      ],
+      "deniedOutbound": 15,
+      "blockedRpc": [
+        "pet.info",
+        "wake.status",
+        "mcp.servers.status",
+        "shared_metrics.status",
+        "bot_relay.roster.sync"
+      ],
+      "cases": [
+        {
+          "href": "https://hermes.session.qa.localhost:50956/#/20261127_222101_a1b2c3",
+          "iconOnly": false,
+          "sameTab": true,
+          "dismissedOnboarding": true,
+          "exactHash": true,
+          "exactTitle": true,
+          "exactTranscript": true,
+          "otherTranscriptAbsent": true,
+          "emptyEditable": true,
+          "setupOverlay": false
+        },
+        {
+          "href": "https://hermes.session.qa.localhost:50956/#/20261127_222102_b2c3d4",
+          "iconOnly": true,
+          "sameTab": true,
+          "dismissedOnboarding": false,
+          "exactHash": true,
+          "exactTitle": true,
+          "exactTranscript": true,
+          "otherTranscriptAbsent": true,
+          "emptyEditable": true,
+          "setupOverlay": false
+        }
+      ],
+      "asset": "/assets/index-TXWhBBZM.js"
+    },
+    {
+      "name": "Pixel Chromium",
+      "platform": "android",
+      "browser": "158.0.8127.18",
+      "loginStatuses": [
+        200
+      ],
+      "socketStatuses": [
+        200,
+        200,
+        200
+      ],
+      "deniedOutbound": 10,
+      "blockedRpc": [
+        "pet.info",
+        "mcp.servers.status",
+        "shared_metrics.status",
+        "wake.status",
+        "bot_relay.roster.sync"
+      ],
+      "cases": [
+        {
+          "href": "https://hermes.session.qa.localhost:50956/#/20261127_222101_a1b2c3",
+          "iconOnly": false,
+          "sameTab": true,
+          "dismissedOnboarding": false,
+          "exactHash": true,
+          "exactTitle": true,
+          "exactTranscript": true,
+          "otherTranscriptAbsent": true,
+          "emptyEditable": true,
+          "setupOverlay": false
+        },
+        {
+          "href": "https://hermes.session.qa.localhost:50956/#/20261127_222102_b2c3d4",
+          "iconOnly": true,
+          "sameTab": true,
+          "dismissedOnboarding": false,
+          "exactHash": true,
+          "exactTitle": true,
+          "exactTranscript": true,
+          "otherTranscriptAbsent": true,
+          "emptyEditable": true,
+          "setupOverlay": false
+        }
+      ],
+      "asset": "/assets/index-TXWhBBZM.js"
+    }
+  ],
+  "signingTeam": "763K57MW7Z",
+  "version": "Hermes Agent v0.23.3+canary.20261124T064706Z · canary",
+  "gatewayAndProxyOwnedAndBoundToLoopback": true,
+  "db": {
+    "sessions": 2,
+    "messages": 2
+  },
+  "desktopScreenshotOmitted": "The desktop screenshot caught a first-run provider picker that appeared after the exact transcript and editor hit tests. The mobile captures show the restored conversation."
+}
