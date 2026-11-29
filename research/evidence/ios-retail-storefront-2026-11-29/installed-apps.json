@@ -1,0 +1,34 @@
+{
+  "observedOn": "2026-11-29T15:03:31-05:00",
+  "authorizationScope": "Check five retail apps already present, then test public links for any installed app.",
+  "device": {
+    "model": "iPhone 15 Pro",
+    "os": "27.2.1"
+  },
+  "method": "Apple CoreDevice's installed app inventory returned successfully. The result was matched on the current US storefront production bundle identifiers.",
+  "applicationInventoryOutcome": "success",
+  "checked": [
+    {
+      "bundleIdentifier": "ai.x.GrokApp",
+      "installed": false
+    },
+    {
+      "bundleIdentifier": "co.anysphere.sand",
+      "installed": false
+    },
+    {
+      "bundleIdentifier": "co.anysphere.cursor",
+      "installed": false
+    },
+    {
+      "bundleIdentifier": "com.facebook.hatch",
+      "installed": false
+    },
+    {
+      "bundleIdentifier": "com.moonshot.kimichat",
+      "installed": false
+    }
+  ],
+  "appInstalledDuringCheck": false,
+  "linksDispatched": 0
+}
