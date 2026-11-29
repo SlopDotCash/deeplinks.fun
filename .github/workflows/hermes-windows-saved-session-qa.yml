@@ -1,0 +1,32 @@
+name: Hermes Windows signed saved-session QA
+
+on:
+  push:
+    branches: [codex/hermes-windows-saved-session-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  windows-native:
+    runs-on: windows-2025
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install the signed canary and open two idle saved sessions
+        shell: powershell
+        run: ./.github/qa/hermes-windows-saved-session.ps1
+      - name: Preserve owned-window and session results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: hermes-windows-saved-session
+          path: ${{ runner.temp }}/hermes-windows-saved-session/evidence
+          if-no-files-found: warn
+          retention-days: 14
