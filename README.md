@@ -181,7 +181,7 @@ getAgentLink("antigravity", "desktop", {
 
 Choose **Configure OpenClaw** in the Web or Android playground and enter your Gateway address. Sign in to the Gateway in the same tab, then go back and paste a session link copied from OpenClaw. You can add an unsent draft to a Chat or Dashboard session. Use Focus and Beam links with an empty draft. [OpenClaw URL guide](https://docs.openclaw.ai/web/urls) · [Live playground](https://deeplinks.fun/)
 
-### Hermes Web Access sessions
+### Hermes saved sessions
 
 Sign in to Hermes. In the same browser tab, open the playground and select **Hermes Agent → Saved session** on Web or **Configure Hermes Agent** on Mobile. Paste the saved session URL from your browser. If you have a session ID, enter the Gateway address on Mobile or use the default local Gateway on Web. The one-use sign-in URL is for Hermes itself. [Hermes Web Access guide](https://hermes-agent.nousresearch.com/docs/user-guide/desktop#open-it-from-your-phone-or-another-computer)
 
@@ -191,6 +191,13 @@ getAgentLink("hermes", "web", {
   session: "20261127_222101_a1b2c3",
 })
 // https://hermes.example.com/#/20261127_222101_a1b2c3
+```
+
+On **Desktop**, select **Hermes Agent → Saved session** and enter the session ID. Connect Hermes Desktop to the Gateway that owns that session. Continuing the conversation requires a configured model.
+
+```ts
+getAgentLink("hermes", "desktop", { session: "20261127_222101_a1b2c3" })
+// hermes://open/20261127_222101_a1b2c3
 ```
 
 ### OpenCode browser sessions and desktop drafts

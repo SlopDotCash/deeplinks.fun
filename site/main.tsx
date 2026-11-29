@@ -198,6 +198,9 @@ const DESTINATION_EXAMPLES: readonly DestinationExample[] = [
   { agent: "hermes", label: "saved session", inputLabel: "Session ID or copied Hermes URL",
     placeholder: "20261127_222101_a1b2c3", field: "session", platform: "web",
     note: "Use the tab already signed in to Hermes. A session ID uses the default local Gateway. For another Gateway, paste its saved-session URL." },
+  { agent: "hermes", label: "saved session", inputLabel: "Hermes session ID",
+    placeholder: "20261127_222101_a1b2c3", field: "session", platform: "desktop",
+    note: "Connect Hermes Desktop to the Gateway that owns the saved session." },
 ];
 
 const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, ActionExampleSpec>>>> = {

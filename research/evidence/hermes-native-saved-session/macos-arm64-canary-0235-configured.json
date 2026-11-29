@@ -1,0 +1,123 @@
+{
+  "platform": "ProductName:\t\tmacOS\nProductVersion:\t\t26.2\nBuildVersion:\t\t25C56",
+  "stage": "verified",
+  "version": "0.23.5+canary.20261129T161541Z",
+  "signerTeam": "763K57MW7Z",
+  "dmgSha256": "f1763cbbe00a6667cd1fce39522d5bff30401224adfddd88669182641df86bac",
+  "matchedOfficialMacUpdaterReceipt": true,
+  "fixtures": [
+    {
+      "id": "20261129_145401_a1b2c3",
+      "title": "Cobalt native session",
+      "marker": "Cobalt notebook alpha 8842"
+    },
+    {
+      "id": "20261129_145402_b2c3d4",
+      "title": "Amber native session",
+      "marker": "Amber notebook beta 2173"
+    }
+  ],
+  "ownership": "Exact scratch application path and PID, dedicated app data, Hermes profile and XDG state. LaunchServices registration skipped.",
+  "externalAccountUsed": false,
+  "providerConfigured": "Local llama.cpp with publisher-checksummed SmolLM2 135M Instruct, no credentials",
+  "promptSubmitted": false,
+  "onboardingDismissals": [],
+  "cases": [
+    {
+      "mode": "cold",
+      "uri": "hermes://open/20261129_145401_a1b2c3",
+      "delivered": true,
+      "visible": true,
+      "launchServicesExit": 0,
+      "windowsObserved": 1,
+      "deliveredAfterSeconds": 4,
+      "lastOcr": {
+        "controlTranscript": false,
+        "emptyComposerVisible": true,
+        "newSessionVisible": true,
+        "onboardingVisible": false,
+        "overlayVisible": false,
+        "resumeFailedVisible": false,
+        "targetTitle": true,
+        "targetTranscript": true
+      },
+      "verifiedScreenshot": "cold-23763.png"
+    },
+    {
+      "mode": "warm-control",
+      "uri": "hermes://open/20261129_145402_b2c3d4",
+      "delivered": true,
+      "visible": true,
+      "launchServicesExit": 0,
+      "windowsObserved": 1,
+      "lastOcr": {
+        "controlTranscript": false,
+        "emptyComposerVisible": true,
+        "newSessionVisible": true,
+        "onboardingVisible": false,
+        "overlayVisible": false,
+        "resumeFailedVisible": false,
+        "targetTitle": true,
+        "targetTranscript": true
+      },
+      "deliveredAfterSeconds": 6,
+      "verifiedScreenshot": "warm-control-23763.png"
+    },
+    {
+      "mode": "warm-target",
+      "uri": "hermes://open/20261129_145401_a1b2c3",
+      "delivered": true,
+      "visible": true,
+      "launchServicesExit": 0,
+      "windowsObserved": 1,
+      "lastOcr": {
+        "controlTranscript": false,
+        "emptyComposerVisible": true,
+        "newSessionVisible": true,
+        "onboardingVisible": false,
+        "overlayVisible": false,
+        "resumeFailedVisible": false,
+        "targetTitle": true,
+        "targetTranscript": true
+      },
+      "deliveredAfterSeconds": 6,
+      "verifiedScreenshot": "warm-target-23763.png"
+    }
+  ],
+  "localModel": {
+    "modelId": "smollm2-135m-qa",
+    "upstream": "https://huggingface.co/unsloth/SmolLM2-135M-Instruct-GGUF",
+    "sha256": "ed5fa30c487b282ec156c29062f1222e5c20875a944ac98289dbd242e947f747",
+    "advertisedByStockServer": true,
+    "completionRequests": 0,
+    "tokenCounters": [
+      "llamacpp:prompt_tokens_total 0",
+      "llamacpp:tokens_predicted_total 0"
+    ]
+  },
+  "connection": "Desktop connects to an independently started official Gateway bound to loopback. Stock deployment session-token authentication.",
+  "databaseBefore": {
+    "sessions": 2,
+    "messages": 2,
+    "controlIsMostRecent": true,
+    "idsTitlesAndMessagesExact": true
+  },
+  "preflight": {
+    "anonymousProfileStatus": 401,
+    "credentialedProfileStatus": 200
+  },
+  "gatewayOwnedAndReachable": true,
+  "scopedProcess": true,
+  "databaseAfter": {
+    "sessions": 2,
+    "messages": 2,
+    "controlIsMostRecent": true,
+    "idsTitlesAndMessagesExact": true
+  },
+  "ownedProcessExited": true,
+  "ownedModelExited": true,
+  "ownedGatewayExited": true,
+  "startupDeadlines": 0,
+  "release": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261129T161541Z-v0.23.5",
+  "receipt": "https://hermes-assets.nousresearch.com/releases/darwin/canary/canary-mac.yml"
+}

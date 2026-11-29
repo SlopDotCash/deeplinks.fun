@@ -384,8 +384,15 @@ export function getAgentLink(
   if (agent === "openclaw" && (platform === "desktop" || platform === "ios") && fields.server) {
     return fields.prompt ? null : getOpenClawGatewayLink(fields.server, platform);
   }
-  if (hermesBrowser && fields.session) {
-    return getHermesBrowserSessionLink(fields.session, fields.server, platform === "web" ? route.url : undefined);
+  if (agent === "hermes" && fields.session) {
+    if (hermesBrowser) {
+      return getHermesBrowserSessionLink(fields.session, fields.server, platform === "web" ? route.url : undefined);
+    }
+    if (platform === "desktop") {
+      if (hiddenPathCharacters.test(fields.session)) return null;
+      const id = fields.session.trim();
+      return hermesSessionId.test(id) ? `hermes://open/${id}` : null;
+    }
   }
   if (route.required?.some((field) => !fields[field as LinkField]?.trim())) return null;
   if (agent === "github-copilot" && platform !== "vscode" &&
