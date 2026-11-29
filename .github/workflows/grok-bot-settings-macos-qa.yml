@@ -1,0 +1,66 @@
+name: Grok Bot Settings native macOS diagnostic
+
+on:
+  push:
+    branches: [codex/grok-bot-settings-macos-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  signed-macos:
+    runs-on: macos-26
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Build the exact candidate package
+        run: npm ci --no-audit --no-fund && npm run build:package
+      - name: Verify and stage the signed vendor app
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$(uname -m)" = arm64
+          scratch="$RUNNER_TEMP/grok-bot-settings"
+          mkdir -p "$scratch/evidence" "$scratch/mounted"
+          sw_vers > "$scratch/evidence/system.txt"
+          uname -m >> "$scratch/evidence/system.txt"
+          feed='https://api2.cursor.sh/updates/api/download/stable/darwin-arm64/sand'
+          app_url='https://downloads.cursor.com/grokbot/stable/darwin-arm64/1.3.0/Grok_Bot_1.3.0.dmg'
+          curl --fail --silent --show-error --proto '=https' --max-time 15 "$feed" -o "$scratch/evidence/feed.json"
+          jq -e --arg url "$app_url" '.version=="1.3.0" and .downloadUrl==$url and .commitSha=="bfb372966cec77c6ec2750957965f2a2268da17d"' "$scratch/evidence/feed.json"
+          curl --fail --silent --show-error --proto '=https' --max-time 100 --max-filesize 165000000 "$app_url" -o "$scratch/vendor.dmg"
+          printf '%s  %s\n' 85914908760b4503962ac9794622a16877657be77d5a2925ba99c2fc37d80a8c "$scratch/vendor.dmg" | tee "$scratch/evidence/installer-sha256.txt" | shasum -a 256 -c
+          hdiutil verify "$scratch/vendor.dmg" > "$scratch/evidence/image-integrity.txt" 2>&1
+          hdiutil attach -readonly -noverify -nobrowse -noautoopen -mountpoint "$scratch/mounted" "$scratch/vendor.dmg"
+          trap 'hdiutil detach "$scratch/mounted" >/dev/null' EXIT
+          app='/Applications/Grok Bot.app'
+          test ! -e "$app" && test ! -L "$app"
+          sudo -n ditto "$scratch/mounted/Grok Bot.app" "$app"
+          plist="$app/Contents/Info.plist"
+          test "$(plutil -extract CFBundleIdentifier raw "$plist")" = com.anysphere.sand
+          test "$(plutil -extract CFBundleShortVersionString raw "$plist")" = 1.3.0
+          codesign --verify --deep --strict "$app"
+          codesign -dvv "$app" 2>&1 | tee "$scratch/evidence/signature.txt" | grep -Fx 'TeamIdentifier=DCNK4UB866'
+          spctl --assess --type execute --verbose=4 "$app" > "$scratch/evidence/gatekeeper.txt" 2>&1
+          /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$app"
+      - name: Cold dispatch the exact local package URI
+        shell: bash
+        run: |
+          set -euo pipefail
+          swiftc -swift-version 5 .github/qa/grok-bot-settings-macos.swift -o "$RUNNER_TEMP/grok-bot-settings/observe"
+          node .github/qa/grok-bot-settings-macos.mjs "$RUNNER_TEMP/grok-bot-settings"
+      - name: Preserve bounded native evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: grok-bot-1.3.0-settings-macos
+          path: ${{ runner.temp }}/grok-bot-settings/evidence
+          if-no-files-found: warn
+          retention-days: 14
