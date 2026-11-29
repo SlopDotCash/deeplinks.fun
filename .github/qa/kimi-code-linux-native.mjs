@@ -129,10 +129,22 @@ try {
   app = await _electron.launch({ executablePath: binary, args: ["--no-sandbox"], env: process.env, timeout: 30_000 });
   page = await app.firstWindow({ timeout: 30_000 });
   await page.waitForFunction(() => document.body?.innerText?.trim(), undefined, { timeout: 14_000 });
-  const reject = page.getByRole("button", { name: /\bReject\b/i });
-  if (await reject.isVisible().catch(() => false)) {
-    await reject.click({ timeout: 4000 });
-    proof.rejectedBootDefault = true;
+  // The cold XDG launch can leave its selected scratch folder pending trust.
+  // Handle that modal before the onboarding layer, which otherwise intercepts clicks.
+  const bootTrust = page.getByRole("dialog", { name: "Trust this project", exact: true });
+  if (await bootTrust.waitFor({ state: "visible", timeout: 8000 }).then(() => true, () => false)) {
+    const remembered = page.locator(".ws-chip-name").filter({ hasText: basename(coldDirectory) });
+    if (await remembered.isVisible().catch(() => false)) {
+      assert.equal((await remembered.innerText()).trim(), basename(coldDirectory));
+      assert.deepEqual(readdirSync(coldDirectory), []);
+      await page.screenshot({ path: join(results, "cold-workspace-remembered.png"), timeout: 7000 });
+      await bootTrust.getByRole("button", { name: /\bTrust project\b/i }).click({ timeout: 5000 });
+      proof.trustedRememberedEmptyColdWorkspace = true;
+    } else {
+      await bootTrust.getByRole("button", { name: /\bReject\b/i }).click({ timeout: 5000 });
+      proof.rejectedBootDefault = true;
+    }
+    await bootTrust.waitFor({ state: "hidden", timeout: 14000 });
   }
   await skipOnboarding(page);
 
