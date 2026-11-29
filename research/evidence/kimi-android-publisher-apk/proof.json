@@ -1,5 +1,5 @@
 {
-  "verifiedAtUtc": "2026-11-29T20:01:16.368403+00:00",
+  "verifiedAtUtc": "2026-11-29T20:05:07.173230+00:00",
   "baseCommit": "04d28216e74c230408097a824aa7d51690581524",
   "publisherPages": [
     "https://www.kimi.com/en/products/download",
@@ -65,9 +65,109 @@
     "../kimi-android-stock-share/proof.json"
   ],
   "runtime": {
-    "attemptedStockImage": "Google APIs Android 16 ARM64 SDK revision 7",
-    "checkpoint": "Guest boot began, ADB remained offline before install or dispatch in this follow-up.",
-    "provenPriorRuntimeForSameBytes": "Official APK SHA-256 equals the 3.1.5 build already observed at first-run consent."
+    "platform": [
+      "fingerprint\tgoogle/sdk_gphone64_arm64/emu64a:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys",
+      "sdk\t36",
+      "abis\tarm64-v8a",
+      "package:com.android.vending",
+      "package:com.google.android.gms.supervision",
+      "package:com.google.android.gms",
+      "package:com.android.chrome"
+    ],
+    "appLinks": [
+      "  com.moonshot.kimichat:",
+      "    ID: 728241c9-e273-469e-b04f-280abfcda3f6",
+      "    Signatures: [FF:E2:37:C0:E0:32:CA:5D:2E:E2:17:D6:85:ED:F2:53:38:2A:C7:C5:43:16:B5:B7:B7:B0:99:E4:0D:BB:EC:3B]",
+      "    Domain verification state:",
+      "      kimi.onelink.me: verified",
+      "      kimi.volctrack.com: verified"
+    ],
+    "before": {
+      "onelink": [
+        "No activity found"
+      ],
+      "remote": [
+        "No activity found"
+      ]
+    },
+    "after": {
+      "onelink": [
+        "priority=0 preferredOrder=0 match=0x0 specificIndex=-1 isDefault=false",
+        "android/com.android.internal.app.ResolverActivity"
+      ],
+      "remote": [
+        "priority=0 preferredOrder=0 match=0x208000 specificIndex=-1 isDefault=true",
+        "com.moonshot.kimichat/.route.ExternalLinkActivity"
+      ]
+    },
+    "install": [
+      "Performing Streamed Install",
+      "Success"
+    ],
+    "installedPackage": [
+      "    versionCode=382 minSdk=26 targetSdk=36",
+      "    versionName=3.1.5",
+      "    installerPackageName=null"
+    ],
+    "stockMarketResolver": [
+      "Google Play package path",
+      "package:/product/app/LicenseChecker/LicenseChecker.apk",
+      "",
+      "market://details?id=ai.x.grok",
+      "No activity found",
+      "",
+      "market://details?id=ai.x.grok.bot",
+      "No activity found",
+      "",
+      "market://details?id=com.moonshot.kimichat",
+      "No activity found"
+    ],
+    "cases": [
+      {
+        "label": "onelink",
+        "url": "https://kimi.onelink.me/BZg1/",
+        "dispatch": [
+          "Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://kimi.onelink.me/... }",
+          "Status: ok",
+          "LaunchState: COLD",
+          "Activity: com.moonshot.kimichat/.MainActivity",
+          "TotalTime: 7896",
+          "WaitTime: 7907",
+          "Complete"
+        ],
+        "nativeTop": "topResumedActivity=ActivityRecord{51700166 u0 com.moonshot.kimichat/.MainActivity t8}",
+        "visibleText": [
+          "Welcome to Kimi",
+          "Terms of ServiceandPrivacy PolicyUnderstand our services and how we protect your information. By tapping Agree, you consent to the above agreements",
+          "Disagree",
+          "Agree"
+        ],
+        "screenshot": "onelink.png",
+        "screenshotSha256": "11e8af55a827126a00f5d77eb2d01e34c844246e6fcff1a031a982c7d6e0af24"
+      },
+      {
+        "label": "remote",
+        "url": "kimi://action/open_remote_control",
+        "dispatch": [
+          "Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=kimi://action/... }",
+          "Status: ok",
+          "LaunchState: COLD",
+          "Activity: com.moonshot.kimichat/.MainActivity",
+          "TotalTime: 5285",
+          "WaitTime: 5344",
+          "Complete"
+        ],
+        "nativeTop": "topResumedActivity=ActivityRecord{21490019 u0 com.moonshot.kimichat/.MainActivity t9}",
+        "visibleText": [
+          "Welcome to Kimi",
+          "Terms of ServiceandPrivacy PolicyUnderstand our services and how we protect your information. By tapping Agree, you consent to the above agreements",
+          "Disagree",
+          "Agree"
+        ],
+        "screenshot": "remote.png",
+        "screenshotSha256": "57917d2b49057a9a43ed0783bde2fbbad2fa85b001525a1926da276db0324b27"
+      }
+    ]
   },
-  "boundary": "Current publisher download and signing provenance. No Google account, Kimi login, terms choice, or prompt submission."
+  "boundary": "The currently published standalone APK cold-opened both links to first-run consent. Play retail installation and the in-app Remote Control destination remain unverified. No Google account, Kimi login, terms choice, or prompt submission."
 }
