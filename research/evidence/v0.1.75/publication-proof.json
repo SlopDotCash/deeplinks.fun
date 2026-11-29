@@ -1,0 +1,39 @@
+{
+  "version": "0.1.75",
+  "tagCommit": "7727d49e0f7ea94f9101d6961ccc4d08ef8c93b2",
+  "ci": "https://github.com/lalalune/agent-deeplinks/actions/runs/46305533120",
+  "releaseWorkflow": "https://github.com/lalalune/agent-deeplinks/actions/runs/46305532409",
+  "registryPublication": "https://github.com/lalalune/agent-deeplinks/actions/runs/46305532382",
+  "release": "https://github.com/lalalune/agent-deeplinks/releases/tag/v0.1.75",
+  "zip": "https://github.com/lalalune/agent-deeplinks/releases/download/v0.1.75/agent-deeplinks.zip",
+  "npm": "https://www.npmjs.com/package/agent-deeplinks/v/0.1.75",
+  "production": "https://deeplinks.fun/",
+  "productionDeployment": "https://2e7b4f47.agent-deeplinks.pages.dev/",
+  "playgroundAliasDeployment": "https://397b2d20.agent-deeplinks.pages.dev/",
+  "previewDeployment": "https://f87e0e54.agent-deeplinks.pages.dev/",
+  "registryGitHubAndZipTarballSha256": "da31b582f27813b06d551d8a9346653cd8b843318e2d5f50d60ef4e337fe9ed4",
+  "githubReleaseZipSha256": "6774937d13a9db4bfc39c547c1037c0382ddfb5b33fb59b2a66eb8db3c8d0c4d",
+  "productionAndZipHtmlSha256": "502028651b789e0db7be766cb7843c5b6a1cb296c368f60fa0f3939f269230ab",
+  "productionAndZipJavaScriptSha256": "359f0b49f27f4c1fef45094387f351188bb3e704f34ea128dca395534f991952",
+  "productionAndZipCssSha256": "a7f9c3d3799edfcd276a86530e6d5cfe8dc7dc8f0ea4e94419a5b356f210bbcf",
+  "bundle": "/assets/index-BJYStwrU.js",
+  "localPackageTestsPassed": 68,
+  "freshZipReactInstall": {
+    "version": "0.1.75",
+    "react": "18.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true
+  },
+  "freshRegistryReactInstall": {
+    "version": "0.1.75",
+    "react": "19.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "invalidSignatures": 0,
+    "missingSignatures": 0
+  },
+  "expectedHermesDesktopSessionUrl": "hermes://open/20261129_145401_a1b2c3",
+  "productionHermesDesktopControlsTrustedClicks": 6,
+  "previewHermesDesktopControlsTrustedClicks": 6,
+  "nativeHermesMacVisibleConfiguredSessionChecks": 3
+}

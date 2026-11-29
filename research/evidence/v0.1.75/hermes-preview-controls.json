@@ -1,0 +1,65 @@
+{
+  "site": "https://f87e0e54.agent-deeplinks.pages.dev/",
+  "expected": "hermes://open/20261129_145401_a1b2c3",
+  "launch": "hermes://launch",
+  "browsers": [
+    {
+      "name": "Chromium",
+      "version": "158.0.8127.18",
+      "asset": "/assets/index-BJYStwrU.js",
+      "results": [
+        {
+          "iconOnly": false,
+          "exactLink": "hermes://open/20261129_145401_a1b2c3",
+          "trustedClick": true,
+          "invalidDestinationsRejected": 3
+        },
+        {
+          "iconOnly": true,
+          "exactLink": "hermes://open/20261129_145401_a1b2c3",
+          "trustedClick": true,
+          "invalidDestinationsRejected": 3
+        }
+      ]
+    },
+    {
+      "name": "Firefox",
+      "version": "159.0",
+      "asset": "/assets/index-BJYStwrU.js",
+      "results": [
+        {
+          "iconOnly": false,
+          "exactLink": "hermes://open/20261129_145401_a1b2c3",
+          "trustedClick": true,
+          "invalidDestinationsRejected": 3
+        },
+        {
+          "iconOnly": true,
+          "exactLink": "hermes://open/20261129_145401_a1b2c3",
+          "trustedClick": true,
+          "invalidDestinationsRejected": 3
+        }
+      ]
+    },
+    {
+      "name": "WebKit",
+      "version": "27.2",
+      "asset": "/assets/index-BJYStwrU.js",
+      "results": [
+        {
+          "iconOnly": false,
+          "exactLink": "hermes://open/20261129_145401_a1b2c3",
+          "trustedClick": true,
+          "invalidDestinationsRejected": 3
+        },
+        {
+          "iconOnly": true,
+          "exactLink": "hermes://open/20261129_145401_a1b2c3",
+          "trustedClick": true,
+          "invalidDestinationsRejected": 3
+        }
+      ]
+    }
+  ],
+  "success": true
+}
