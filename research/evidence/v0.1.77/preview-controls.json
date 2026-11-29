@@ -1,0 +1,222 @@
+{
+  "source": "https://e08bfc08.agent-deeplinks.pages.dev/",
+  "bundle": "/assets/index-B5uQ3nQB.js",
+  "bundleSha256": "a631fc095b98b707f95b3ce3c0a0173c31150d4cdc22365b12442a6cc06020f4",
+  "profiles": [
+    {
+      "brand": "Desktop Chromium",
+      "platform": "web",
+      "browserVersion": "158.0.8127.18",
+      "cases": [
+        {
+          "agent": "kimi-code",
+          "iconOnly": false,
+          "href": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+          "signInVisible": true,
+          "signInReturn": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+          "trustedClick": true
+        },
+        {
+          "agent": "cursor",
+          "iconOnly": false,
+          "href": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+          "offMapAllowed": true,
+          "trustedClick": true,
+          "destinationOpened": false
+        },
+        {
+          "agent": "zcode",
+          "iconOnly": false,
+          "href": "https://zcode.z.ai/share/manage",
+          "signedOutTitle": "Sign in to manage your shares",
+          "trustedClick": true
+        },
+        {
+          "agent": "kimi-code",
+          "iconOnly": true,
+          "href": "https://code-rc.kimi.com/devices/00000000-0000-4000-8000-000000000077/?rc=1&from=kimi_code_desktop",
+          "signInVisible": true,
+          "signInReturn": "https://code-rc.kimi.com/devices/00000000-0000-4000-8000-000000000077/?rc=1&from=kimi_code_desktop",
+          "trustedClick": true
+        },
+        {
+          "agent": "cursor",
+          "iconOnly": true,
+          "href": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+          "offMapAllowed": true,
+          "trustedClick": true,
+          "destinationOpened": false
+        },
+        {
+          "agent": "zcode",
+          "iconOnly": true,
+          "href": "https://zcode.z.ai/cn/share/manage",
+          "signedOutTitle": "登录后管理分享",
+          "trustedClick": true
+        }
+      ]
+    },
+    {
+      "brand": "Desktop WebKit",
+      "platform": "web",
+      "browserVersion": "27.2",
+      "cases": [
+        {
+          "agent": "kimi-code",
+          "iconOnly": false,
+          "href": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+          "signInVisible": true,
+          "signInReturn": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+          "trustedClick": true
+        },
+        {
+          "agent": "cursor",
+          "iconOnly": false,
+          "href": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+          "offMapAllowed": true,
+          "trustedClick": true,
+          "destinationOpened": false
+        },
+        {
+          "agent": "zcode",
+          "iconOnly": false,
+          "href": "https://zcode.z.ai/share/manage",
+          "signedOutTitle": "Sign in to manage your shares",
+          "trustedClick": true
+        },
+        {
+          "agent": "kimi-code",
+          "iconOnly": true,
+          "href": "https://code-rc.kimi.com/devices/00000000-0000-4000-8000-000000000077/?rc=1&from=kimi_code_desktop",
+          "signInVisible": true,
+          "signInReturn": "https://code-rc.kimi.com/devices/00000000-0000-4000-8000-000000000077/?rc=1&from=kimi_code_desktop",
+          "trustedClick": true
+        },
+        {
+          "agent": "cursor",
+          "iconOnly": true,
+          "href": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+          "offMapAllowed": true,
+          "trustedClick": true,
+          "destinationOpened": false
+        },
+        {
+          "agent": "zcode",
+          "iconOnly": true,
+          "href": "https://zcode.z.ai/cn/share/manage",
+          "signedOutTitle": "登录后管理分享",
+          "trustedClick": true
+        }
+      ]
+    },
+    {
+      "brand": "Pixel Chromium",
+      "platform": "android",
+      "browserVersion": "158.0.8127.18",
+      "cases": [
+        {
+          "agent": "kimi-code",
+          "iconOnly": false,
+          "href": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+          "signInVisible": true,
+          "signInReturn": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+          "trustedClick": true
+        },
+        {
+          "agent": "cursor",
+          "iconOnly": false,
+          "href": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+          "offMapAllowed": true,
+          "trustedClick": true,
+          "destinationOpened": false
+        },
+        {
+          "agent": "zcode",
+          "iconOnly": false,
+          "href": "https://zcode.z.ai/share/manage",
+          "signedOutTitle": "Sign in to manage your shares",
+          "trustedClick": true
+        },
+        {
+          "agent": "kimi-code",
+          "iconOnly": true,
+          "href": "https://code-rc.kimi.com/devices/00000000-0000-4000-8000-000000000077/?rc=1&from=kimi_code_desktop",
+          "signInVisible": true,
+          "signInReturn": "https://code-rc.kimi.com/devices/00000000-0000-4000-8000-000000000077/?rc=1&from=kimi_code_desktop",
+          "trustedClick": true
+        },
+        {
+          "agent": "cursor",
+          "iconOnly": true,
+          "href": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+          "offMapAllowed": true,
+          "trustedClick": true,
+          "destinationOpened": false
+        },
+        {
+          "agent": "zcode",
+          "iconOnly": true,
+          "href": "https://zcode.z.ai/cn/share/manage",
+          "signedOutTitle": "登录后管理分享",
+          "trustedClick": true
+        }
+      ]
+    },
+    {
+      "brand": "iPhone WebKit",
+      "platform": "ios",
+      "browserVersion": "27.2",
+      "cases": [
+        {
+          "agent": "kimi-code",
+          "iconOnly": false,
+          "href": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+          "signInVisible": true,
+          "signInReturn": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+          "trustedClick": true
+        },
+        {
+          "agent": "cursor",
+          "iconOnly": false,
+          "href": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+          "offMapAllowed": false,
+          "trustedClick": true,
+          "destinationOpened": false
+        },
+        {
+          "agent": "zcode",
+          "iconOnly": false,
+          "href": "https://zcode.z.ai/share/manage",
+          "signedOutTitle": "Sign in to manage your shares",
+          "trustedClick": true
+        },
+        {
+          "agent": "kimi-code",
+          "iconOnly": true,
+          "href": "https://code-rc.kimi.com/devices/00000000-0000-4000-8000-000000000077/?rc=1&from=kimi_code_desktop",
+          "signInVisible": true,
+          "signInReturn": "https://code-rc.kimi.com/devices/00000000-0000-4000-8000-000000000077/?rc=1&from=kimi_code_desktop",
+          "trustedClick": true
+        },
+        {
+          "agent": "cursor",
+          "iconOnly": true,
+          "href": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+          "offMapAllowed": false,
+          "trustedClick": true,
+          "destinationOpened": false
+        },
+        {
+          "agent": "zcode",
+          "iconOnly": true,
+          "href": "https://zcode.z.ai/cn/share/manage",
+          "signedOutTitle": "登录后管理分享",
+          "trustedClick": true
+        }
+      ]
+    }
+  ],
+  "accountsUsed": false,
+  "nativeDispatch": false,
+  "passed": true
+}

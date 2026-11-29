@@ -1,0 +1,80 @@
+{
+  "version": "0.1.77",
+  "tagCommit": "d58220117196a513b2f25047c109f586fa3473d7",
+  "ci": "https://github.com/lalalune/agent-deeplinks/actions/runs/46323954874",
+  "releaseWorkflow": "https://github.com/lalalune/agent-deeplinks/actions/runs/46323955353",
+  "registryPublication": "https://github.com/lalalune/agent-deeplinks/actions/runs/46323955302",
+  "release": "https://github.com/lalalune/agent-deeplinks/releases/tag/v0.1.77",
+  "zip": "https://github.com/lalalune/agent-deeplinks/releases/download/v0.1.77/agent-deeplinks.zip",
+  "npm": "https://www.npmjs.com/package/agent-deeplinks/v/0.1.77",
+  "production": "https://deeplinks.fun/",
+  "productionDeployment": "https://ba3c3dd2.agent-deeplinks.pages.dev/",
+  "playgroundAliasDeployment": "https://cebaeccf.agent-deeplinks.pages.dev/",
+  "previewDeployment": "https://e08bfc08.agent-deeplinks.pages.dev/",
+  "sitesMatchingZip": [
+    "https://agent-deeplinks.pages.dev/",
+    "https://ba3c3dd2.agent-deeplinks.pages.dev/",
+    "https://cebaeccf.agent-deeplinks.pages.dev/",
+    "https://deeplinks.fun/",
+    "https://e08bfc08.agent-deeplinks.pages.dev/",
+    "https://playground.agent-deeplinks.pages.dev/"
+  ],
+  "registryGitHubAndZipTarballSha256": "7d057daa1aec899ad2f7cdf00250eac39f3207dad9dbaa52014ec3eb72ff22ca",
+  "githubReleaseZipSha256": "a5b1b2b82aa53fb846af16b60bbda50b28ee10f4db3df0c1f510e62c93bf8ca8",
+  "productionAndZipHtmlSha256": "6946452110de22dd31fdfba329c37f6de522b69a0d17e20f2dea6d89c2b9dbe6",
+  "productionAndZipJavaScriptSha256": "a631fc095b98b707f95b3ce3c0a0173c31150d4cdc22365b12442a6cc06020f4",
+  "productionAndZipCssSha256": "a7f9c3d3799edfcd276a86530e6d5cfe8dc7dc8f0ea4e94419a5b356f210bbcf",
+  "bundle": "/assets/index-B5uQ3nQB.js",
+  "localPackageTestsPassed": 73,
+  "freshZipReactInstall": {
+    "version": "0.1.77",
+    "react": "18.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "agent": "kimi-code",
+        "platform": "web",
+        "href": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli"
+      },
+      {
+        "agent": "cursor",
+        "platform": "ios",
+        "href": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901"
+      },
+      {
+        "agent": "zcode",
+        "platform": "android",
+        "href": "https://zcode.z.ai/cn/share/manage"
+      }
+    ]
+  },
+  "freshRegistryReactInstall": {
+    "version": "0.1.77",
+    "react": "19.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "agent": "kimi-code",
+        "platform": "web",
+        "href": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli"
+      },
+      {
+        "agent": "cursor",
+        "platform": "ios",
+        "href": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901"
+      },
+      {
+        "agent": "zcode",
+        "platform": "android",
+        "href": "https://zcode.z.ai/cn/share/manage"
+      }
+    ],
+    "invalidSignatures": 0,
+    "missingSignatures": 0
+  },
+  "productionTrustedClicks": 24,
+  "previewTrustedClicks": 24,
+  "productionCatalogProfiles": 5
+}
