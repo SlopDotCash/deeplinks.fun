@@ -1,8 +1,8 @@
-name: OpenCode 2.4.2 Windows ARM64 cold draft QA
+name: OpenCode 2.4.2 Windows ARM64 owned-window QA
 
 on:
   push:
-    branches: [codex/opencode-win242-proof]
+    branches: [codex/opencode-win242-window-proof]
     paths:
       - .github/qa/opencode-windows-242.ps1
       - .github/workflows/opencode-windows-242-qa.yml
@@ -44,7 +44,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: opencode-2.4.2-windows-arm64-cold-draft
+          name: opencode-2.4.2-windows-arm64-owned-window
           path: ${{ runner.temp }}/opencode-cold-renderer-qa/evidence
           if-no-files-found: warn
           retention-days: 7

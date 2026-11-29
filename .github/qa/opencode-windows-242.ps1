@@ -40,15 +40,16 @@ function Find-ExactDraft([string]$marker) {
       foreach ($item in $items) {
         $bounds = $item.Current.BoundingRectangle
         if ($item.Current.IsOffscreen -or !$item.Current.IsEnabled -or $item.Current.IsPassword -or $bounds.Width -le 0 -or $bounds.Height -le 0) { continue }
+        $match = @{ phase = $script:currentPhase; pid = $process.Id; window = $process.MainWindowTitle; control = $item.Current.Name; exactValue = $true; bounds = @{ x = $bounds.X; y = $bounds.Y; width = $bounds.Width; height = $bounds.Height } }
         $value = $null
         if ($item.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$value)) {
           if (!$value.Current.IsReadOnly -and $value.Current.Value -ceq $marker) {
-            return @{ phase = $script:currentPhase; window = $process.MainWindowTitle; control = $item.Current.Name; exactValue = $true }
+            return $match
           }
         } else {
           $text = $null
           if ($item.TryGetCurrentPattern([System.Windows.Automation.TextPattern]::Pattern, [ref]$text) -and $text.DocumentRange.GetText(-1).TrimEnd([char[]]"`r`n") -ceq $marker) {
-            return @{ phase = $script:currentPhase; window = $process.MainWindowTitle; control = $item.Current.Name; exactValue = $true }
+            return $match
           }
         }
       }
@@ -58,27 +59,57 @@ function Find-ExactDraft([string]$marker) {
   }
 }
 
-function Save-OwnedWindow([string]$filename) {
-  $process = Get-OwnedProcesses | Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero } | Select-Object -First 1
-  if (!$process) { return }
+function Save-OwnedWindow([int]$draftPid, [uint32]$flags) {
+  $capture = [ordered]@{ method = 'PrintWindow'; flags = $flags; eligibleWindow = $false; callSucceeded = $false }
   try {
+    $process = Get-OwnedProcesses | Where-Object { $_.Id -eq $draftPid -and $_.MainWindowHandle -ne [IntPtr]::Zero } | Select-Object -First 1
+    if (!$process) { return $capture }
+    $window = $process.MainWindowHandle
+    [uint32]$ownerPid = 0
+    if (![WindowsBounds]::GetWindowThreadProcessId($window, [ref]$ownerPid) -or $ownerPid -ne $draftPid) { return $capture }
+    $capture.eligibleWindow = $true
+    $capture.ownerPid = $ownerPid
     $rectangle = [WindowsBounds+RECT]::new()
-    if (![WindowsBounds]::GetWindowRect($process.MainWindowHandle, [ref]$rectangle)) { return }
+    if (![WindowsBounds]::GetWindowRect($window, [ref]$rectangle)) { return $capture }
     $width = $rectangle.Right - $rectangle.Left
     $height = $rectangle.Bottom - $rectangle.Top
-    if ($width -lt 100 -or $height -lt 100 -or $width -gt 3840 -or $height -gt 2160) { return }
-    $bitmap = [System.Drawing.Bitmap]::new($width, $height)
+    $capture.windowRect = @{ x = $rectangle.Left; y = $rectangle.Top; width = $width; height = $height }
+    if ($width -lt 100 -or $height -lt 100 -or $width -gt 3840 -or $height -gt 2160) { return $capture }
+    $bitmap = [System.Drawing.Bitmap]::new($width, $height, [System.Drawing.Imaging.PixelFormat]::Format24bppRgb)
     $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
     try {
-      $graphics.CopyFromScreen($rectangle.Left, $rectangle.Top, 0, 0, $bitmap.Size)
-      $bitmap.Save((Join-Path $evidenceDir $filename), [System.Drawing.Imaging.ImageFormat]::Png)
+      $sentinel = [System.Drawing.Color]::FromArgb(234, 18, 219)
+      $graphics.Clear($sentinel)
+      $deviceContext = $graphics.GetHdc()
+      try {
+        $capture.callSucceeded = [WindowsBounds]::PrintWindow($window, $deviceContext, $flags)
+      } finally {
+        $graphics.ReleaseHdc($deviceContext)
+      }
+      $colors = [System.Collections.Generic.HashSet[int]]::new()
+      $unpainted = 0
+      $step = [Math]::Max(4, [int]([Math]::Min($width, $height) / 45))
+      for ($y = 0; $y -lt $height; $y += $step) {
+        for ($x = 0; $x -lt $width; $x += $step) {
+          $argb = $bitmap.GetPixel($x, $y).ToArgb()
+          if ($argb -eq $sentinel.ToArgb()) { $unpainted++ }
+          [void]$colors.Add($argb)
+        }
+      }
+      $capture.sampledDistinctColors = $colors.Count
+      $capture.sampledUnpainted = $unpainted
+      $capture.file = "cold-shell-owned-printwindow-$flags.png"
+      $path = Join-Path $evidenceDir $capture.file
+      $bitmap.Save($path, [System.Drawing.Imaging.ImageFormat]::Png)
+      $capture.sha256 = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
     } finally {
       $graphics.Dispose()
       $bitmap.Dispose()
     }
   } catch {
-    Write-Host "Window capture unavailable: $($_.Exception.GetType().Name)"
+    $capture.error = $_.Exception.Message
   }
+  return $capture
 }
 
 try {
@@ -159,6 +190,8 @@ using System.Runtime.InteropServices;
 public static class WindowsBounds {
   public struct RECT { public int Left, Top, Right, Bottom; }
   [DllImport("user32.dll")] public static extern bool GetWindowRect(System.IntPtr h, out RECT r);
+  [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(System.IntPtr h, out uint pid);
+  [DllImport("user32.dll")] public static extern bool PrintWindow(System.IntPtr h, System.IntPtr dc, uint flags);
 }
 '@
   if (!$record.registrationAfterInstall) {
@@ -197,7 +230,11 @@ public static class WindowsBounds {
       $record.exactVisibleDraft = $true
     } else { Start-Sleep -Milliseconds 750 }
   }
-  Save-OwnedWindow 'cold-shell-window.png'
+  if ($record.exactVisibleDraft) {
+    Start-Sleep -Milliseconds 400
+    $record.ownedWindowCaptures = @((Save-OwnedWindow $record.visibleDraft.pid 2), (Save-OwnedWindow $record.visibleDraft.pid 0))
+    $record.exactDraftAfterCapture = [bool](Find-ExactDraft $probe)
+  }
   $record.nativeWindows = @(Get-OwnedProcesses | Where-Object MainWindowHandle -ne 0 | Select-Object Id, MainWindowTitle)
   if (!$record.exactDispatch) { throw 'No exact encoded query reached the stock installed OpenCode process.' }
   if ($shellProcess -and $shellProcess.HasExited) { $record.shellExitCode = $shellProcess.ExitCode }
