@@ -1,0 +1,83 @@
+name: Kimi Code 1.5.1 Linux workspace handoff
+
+on:
+  push:
+    branches: [codex/kimi-code-151-linux-xdg]
+
+permissions:
+  contents: read
+
+jobs:
+  stock-uri:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Install the official checksum-pinned 1.5.1 package
+        shell: bash
+        run: |
+          mkdir "$RUNNER_TEMP/kimi-code-qa-results"
+          package="$RUNNER_TEMP/KimiCode-1.5.1-linux-amd64.deb"
+          url='https://github.com/MoonshotAI/kimi-code/releases/download/kimi-code-desktop%401.5.1/KimiCode-1.5.1-linux-amd64.deb'
+          curl --fail --silent --show-error --location --retry 1 --max-time 90 --max-filesize 118000000 --output "$package" "$url"
+          test "$(stat --format=%s "$package")" = 117103028
+          printf '%s  %s\n' c9032d57c92f2fe2bc61252ca73fb62727b7d3d8a5a6aa13c534aa784e2cc1ac "$package" | sha256sum --check
+          test "$(openssl dgst -sha512 -binary "$package" | openssl base64 -A)" = 'DMoq8Ez3yZDJ+PtrTmn521KA70NTd91YBaGpUHNQwLh7RroaaeiuX9BbBjW4VBRjdB7UB36i8HU6Sx1oSvGoqw=='
+          test "$(dpkg-deb --field "$package" Version)" = 1.5.1
+          test "$(dpkg-deb --field "$package" Architecture)" = amd64
+          updater='https://github.com/MoonshotAI/kimi-code/releases/download/kimi-code-desktop%401.5.1/latest-linux.yml'
+          curl --fail --silent --show-error --location --retry 1 --max-time 30 "$updater" > "$RUNNER_TEMP/kimi-code-qa-results/latest-linux.yml"
+          printf '%s  %s\n' 48983912600b9244177f4d0608bc3690ad2ec35171561217854c3d250519d22d "$RUNNER_TEMP/kimi-code-qa-results/latest-linux.yml" | sha256sum --check
+          . /etc/os-release
+          printf '%s\n' "$PRETTY_NAME" "$(uname -m)" > "$RUNNER_TEMP/kimi-code-qa-results/os.txt"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb xauth dbus-x11 libglib2.0-bin desktop-file-utils xdg-utils xdotool scrot tesseract-ocr "$package"
+          binary_package="$(dpkg-deb --field "$package" Package)"
+          desktop_file="$(dpkg-query -L "$binary_package" | awk '/\/applications\/[^/]+\.desktop$/ { print; exit }')"
+          binary="$(dpkg-query -L "$binary_package" | awk '/^\/opt\/.*\/kimi-code$/ { print; exit }')"
+          test -n "$desktop_file"
+          test -x "$binary"
+          grep -E '^(Name|Exec|MimeType)=' "$desktop_file" | tee "$RUNNER_TEMP/kimi-code-qa-results/desktop-entry.txt"
+          grep -Fq 'x-scheme-handler/kimi-code' "$desktop_file"
+          grep -Eq '^Exec=.*%[Uu]' "$desktop_file"
+          printf '%s\n' "$desktop_file" "$binary" > "$RUNNER_TEMP/kimi-code-installed"
+      - name: Install the read-only renderer probe
+        shell: bash
+        run: |
+          library="$RUNNER_TEMP/kimi-code-library"
+          mkdir "$library"
+          curl --fail --silent --show-error --location --retry 1 --max-time 40 'https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.76.tgz' > "$library/agent-deeplinks.tgz"
+          printf '%s  %s\n' 176ea98c0710cb04dd6c0c391d76234c5721e0416bdf5bff15e03f8178cd9cb2 "$library/agent-deeplinks.tgz" | sha256sum --check
+          tar -xzf "$library/agent-deeplinks.tgz" -C "$library"
+          npm install --ignore-scripts --no-save --prefix "$RUNNER_TEMP/kimi-code-probe" playwright-core@1.58.2
+      - name: Dispatch the link in a loopback-only virtual desktop
+        shell: bash
+        run: |
+          scratch="$(mktemp -d "$RUNNER_TEMP/kimi-code-linux-XXXXXX")"
+          mkdir -m 700 "$scratch/home" "$scratch/config" "$scratch/data" "$scratch/cache" "$scratch/state" "$scratch/runtime"
+          sudo unshare --net -- bash -c '
+            ip link set lo up
+            test "$(ip -o link show | wc -l)" -eq 1
+            ip -o link show > "$4/kimi-code-qa-results/network.txt"
+            exec runuser -u "$1" -- env -i \
+              PATH="$2:/usr/local/bin:/usr/bin:/bin" HOME="$3/home" \
+              XDG_CONFIG_HOME="$3/config" XDG_DATA_HOME="$3/data" XDG_CACHE_HOME="$3/cache" \
+              XDG_STATE_HOME="$3/state" XDG_RUNTIME_DIR="$3/runtime" XDG_CURRENT_DESKTOP=GNOME \
+              XDG_DATA_DIRS=/usr/local/share:/usr/share KIMI_CODE_HOME="$3/state/kimi-code" \
+              LANG=en_US.UTF-8 BROWSER=false RUNNER_TEMP="$4" KIMI_QA_SCRATCH="$3" \
+              xvfb-run -a --server-args="-screen 0 1366x900x24" dbus-run-session -- \
+              "$2/node" .github/qa/kimi-code-linux-native.mjs
+          ' kimi-code-qa "$(id -un)" "$(dirname "$(command -v node)")" "$scratch" "$RUNNER_TEMP"
+      - name: Save native evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: kimi-code-1.5.1-linux-evidence
+          path: ${{ runner.temp }}/kimi-code-qa-results
+          if-no-files-found: warn
+          retention-days: 7
