@@ -1,0 +1,105 @@
+{
+  "package": "Kimi Code Desktop 1.5.1 amd64",
+  "libraryVersion": "0.1.76",
+  "binary": "/opt/Kimi Code/kimi-code",
+  "signedIn": false,
+  "sent": false,
+  "stockGio": "Default application for “x-scheme-handler/kimi-code”: kimi-code.desktop\nRegistered applications:\n\tkimi-code.desktop\nRecommended applications:\n\tkimi-code.desktop",
+  "stockDefault": "kimi-code.desktop",
+  "effectiveDefault": "kimi-code.desktop",
+  "coldUri": "kimi-code://open?root=%2Fhome%2Frunner%2Fwork%2F_temp%2Fkimi-code-linux-4ORfyE%2FKimi%20Cold%20Workspace%20%2B%20%26%20caf%C3%A9&new=1",
+  "coldShell": {
+    "code": 0,
+    "signal": null
+  },
+  "coldProcess": {
+    "pid": 3897,
+    "args": [
+      "/opt/Kimi Code/kimi-code",
+      "kimi-code://open?root=%2Fhome%2Frunner%2Fwork%2F_temp%2Fkimi-code-linux-4ORfyE%2FKimi%20Cold%20Workspace%20%2B%20%26%20caf%C3%A9&new=1",
+      ""
+    ]
+  },
+  "coldWindow": {
+    "windowId": "2097154",
+    "title": "Kimi Code",
+    "screenshot": "cold.png",
+    "ocr": "Trust this project\n\nUntil trusted, you can't send messages in this project, and\n\nproject-level configurations such as agent instructions and\n\nMcP config stay disabled. These files can direct Kimi to run\n\ncommands, so make sure you trust their authors. After\n\ntrusting, tool calls still ask for your approval one by one, and\n\ntrust is remembered for future config changes.\n\nTrust project\n\nB. Reject"
+  },
+  "trustedRememberedEmptyColdWorkspace": true,
+  "skippedOnboarding": [
+    "Skip"
+  ],
+  "warmUri": "kimi-code://open?root=%2Fhome%2Frunner%2Fwork%2F_temp%2Fkimi-code-linux-4ORfyE%2FKimi%20Fresh%20Workspace%20%2B%20%26%20caf%C3%A9&new=1",
+  "warmShell": {
+    "code": 0,
+    "signal": null
+  },
+  "selectedWorkspace": {
+    "workspace": "Kimi Fresh Workspace + & café",
+    "workspaceControls": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "text": "Kimi Fresh Workspace + & café",
+        "title": ""
+      }
+    ],
+    "emptyEditors": [
+      {
+        "tag": "DIV",
+        "placeholder": null,
+        "label": "Message input"
+      }
+    ]
+  },
+  "warmGioArg": "kimi-code://open?root=%2Fhome%2Frunner%2Fwork%2F_temp%2Fkimi-code-linux-4ORfyE%2FKimi%20Fresh%20Workspace%20%2B%20%26%20caf%C3%A9&new=1",
+  "warmPrimaryPid": 4122,
+  "workspaceScreenshots": {
+    "trustRenderer": "workspace-trust-renderer.png",
+    "readyRenderer": "workspace-ready-renderer.png",
+    "readyNative": "workspace-ready-native.png"
+  },
+  "trustedEmptyScratchWorkspace": true,
+  "warmReady": {
+    "workspace": "Kimi Fresh Workspace + & café",
+    "blankComposer": true,
+    "hitTestableComposer": true,
+    "noConversations": true,
+    "signedOut": true
+  },
+  "host": "Ubuntu 24.04.5 LTS x86_64",
+  "desktopEntry": [
+    "Name=Kimi Code",
+    "Exec=\"/opt/Kimi Code/kimi-code\" %U",
+    "MimeType=x-scheme-handler/kimi-code;"
+  ],
+  "networkInterfaces": [
+    "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\\    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00"
+  ],
+  "screenshots": {
+    "bytesFromHostedArtifact": {
+      "cold.png": "55f121044168ba6c03c42d620cc3562acbebcab971a79ee79f1282dadf171a1e",
+      "workspace-ready-native.png": "c7d6462ae1644c0bf520b807b2bf68eb38493f1555ae36b5cfac933569a46b9d",
+      "workspace-trust-renderer.png": "6f560652057a5e4d1f5394d6d8400eb2582e3fa5be12430ffce589ebcfffb060"
+    },
+    "visuallyInspected": [
+      "cold.png",
+      "workspace-ready-native.png",
+      "workspace-trust-renderer.png"
+    ]
+  },
+  "provenance": {
+    "libraryTarballSha256": "176ea98c0710cb04dd6c0c391d76234c5721e0416bdf5bff15e03f8178cd9cb2",
+    "publisherTagCommit": "62402f173c5a838a1c1f8fa263b637a22486fa39",
+    "deb": "https://github.com/MoonshotAI/kimi-code/releases/download/kimi-code-desktop%401.5.1/KimiCode-1.5.1-linux-amd64.deb",
+    "debSize": 117103028,
+    "debSha256": "c9032d57c92f2fe2bc61252ca73fb62727b7d3d8a5a6aa13c534aa784e2cc1ac",
+    "debSha512Base64": "DMoq8Ez3yZDJ+PtrTmn521KA70NTd91YBaGpUHNQwLh7RroaaeiuX9BbBjW4VBRjdB7UB36i8HU6Sx1oSvGoqw==",
+    "updaterManifestSha256": "48983912600b9244177f4d0608bc3690ad2ec35171561217854c3d250519d22d",
+    "workflowCommit": "003293e8d5e4a9902055d2953e778d92d83ceeb7",
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/46323475207/job/141536764011",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46323475207/artifacts/15334668664",
+    "artifactSha256": "900615b52e8456504281a6f52c49b82f2b3f09729f1cf87693279e78024d1124"
+  }
+}
