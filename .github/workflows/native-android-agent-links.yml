@@ -25,11 +25,11 @@ jobs:
           mkdir -p "$qa"/{evidence,grok,sdk}
           test "$(uname -m)" = aarch64
           printf '%s\n' "$(uname -m)" "$(uname -r)" > "$qa/evidence/host.txt"
-          download() {
-            curl -fsSL --proto '=https' --connect-timeout 20 --retry 1 --max-time 140 --max-filesize 150000000 \
-              "https://d.apkpure.net/b/APK/$1?version=latest" -o "$qa/$2.apk"
-          }
-          download ai.x.grok grok & download_pid=$!
+          apk_url='https://d.apkpure.net/b/XAPK/ai.x.grok?nc=arm64-v8a&sv=32&versionCode=11260200'
+          printf '%s\n' "$apk_url" > "$qa/evidence/apk-source.txt"
+          curl -fsSL --proto '=https' --connect-timeout 20 --retry 1 --max-time 140 --max-filesize 150000000 \
+            "$apk_url" -o "$qa/grok.apk" &
+          download_pid=$!
           image='docker.io/redroid/redroid@sha256:dc2024a999dd0acb1112a23cddc9537ec8cb60a0dbe5a87ce9fbd75a2f5e94d2'
           timeout 240 docker pull --platform linux/arm64 "$image" > "$qa/evidence/image-pull.txt" 2>&1 &
           image_pid=$!
@@ -79,4 +79,35 @@ jobs:
           name: android-grok-imagine-post-proof
           path: ${{ runner.temp }}/android-agent-links/evidence/
           if-no-files-found: warn
+          retention-days: 14
+  apple-association:
+    runs-on: macos-26
+    timeout-minutes: 5
+    steps:
+      - name: Match the canonical Imagine link on both Apple association documents
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/grok-imagine-apple"
+          mkdir -p "$evidence"
+          sw_vers > "$evidence/host.txt"
+          curl -fsSL --proto '=https' --max-time 20 https://grok.com/.well-known/apple-app-site-association -o "$evidence/origin.json"
+          curl -fsSL --proto '=https' --max-time 20 https://app-site-association.cdn-apple.com/a/v1/grok.com -o "$evidence/apple-cdn.json"
+          diff -u <(jq -S '.applinks' "$evidence/origin.json") <(jq -S '.applinks' "$evidence/apple-cdn.json") > "$evidence/applinks-comparison.txt"
+          (cd "$evidence" && shasum -a 256 origin.json apple-cdn.json) | tee "$evidence/association.sha256"
+          post='https://grok.com/imagine/post/8d29841d-c4d9-4029-88e0-341a1c7dc019'
+          bundle='N66CZ3Y3BX.ai.x.GrokApp'
+          for document in origin apple-cdn; do
+            sudo -n /usr/bin/swcutil verify -d grok.com -j "$evidence/$document.json" -u "$post" > "$evidence/$document-clean.txt" 2>&1 || true
+            sudo -n /usr/bin/swcutil verify -d grok.com -j "$evidence/$document.json" -u "$post?stay_in_browser=true" > "$evidence/$document-web.txt" 2>&1 || true
+            cat "$evidence/$document-clean.txt" "$evidence/$document-web.txt"
+            awk -v bundle="$bundle" 'index($0,"a = " bundle ",") && /s = applinks/ && /" matched\.$/ {found=1} END {exit !found}' "$evidence/$document-clean.txt"
+            awk -v bundle="$bundle" 'index($0,"a = " bundle ",") && /s = applinks/ && /" blocked match\.$/ {found=1} END {exit !found}' "$evidence/$document-web.txt"
+          done
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: grok-imagine-apple-association-proof
+          path: ${{ runner.temp }}/grok-imagine-apple/
+          if-no-files-found: error
           retention-days: 14
