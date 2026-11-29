@@ -1,0 +1,33 @@
+{
+  "sourceCommit": "c9db351ff31a459b41d6ac19336701ec45e84e99",
+  "builtActionsSha256": "801b6e0c9e16da8ef1a12166324b03742b8013b4fd341c98654a7736aa97eba1",
+  "uri": "grokbot://app/v1/settings?id=appearance",
+  "packageAction": "settings",
+  "signedBundle": "/Applications/Grok Bot.app",
+  "publisherVersion": "1.3.0",
+  "accountUsed": false,
+  "termsChanged": false,
+  "settingChanged": false,
+  "promptSubmitted": false,
+  "launchServices": {
+    "bundleId": "com.anysphere.sand",
+    "bundlePath": "/Applications/Grok Bot.app",
+    "pid": 4173,
+    "resolvedDefault": "/Applications/Grok Bot.app",
+    "uri": "grokbot://app/v1/settings?id=appearance"
+  },
+  "boundary": "The OS accepted the exact URI and selected the signed app. Authenticated appearance settings remain unverified.",
+  "window": {
+    "outcome": "signed-out native window",
+    "screenshotSha256": "a029644545e976ec259cddde18b77f355822c663847a5bf592aca5b34593e7c2",
+    "maxOwnedWindows": 1,
+    "maxRendererTargets": 0
+  },
+  "macOS": "26.7.2 (25G332) ARM64",
+  "stage": "Stock LaunchServices cold URI dispatch and visible owned sign-in window",
+  "publisherVerification": "Pinned official DMG checksum, strict app signature, Gatekeeper Notarized Developer ID",
+  "run": "https://github.com/lalalune/agent-deeplinks/actions/runs/46311815995",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46311815995/artifacts/15330216810",
+  "artifactSha256": "0c7878300a23365d561f463d85fe393fdf220cd5928eaad452f525e53506582d",
+  "screenshot": "macos-signed-out.png"
+}

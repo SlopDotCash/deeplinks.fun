@@ -1,0 +1,148 @@
+{
+  "source": "https://96593d01.agent-deeplinks.pages.dev/",
+  "module": "/assets/index-COIPOupl.js",
+  "assetSha256": "c4338488542195f08618a568ed434e6c5bb25ac60b1775801a2d1ef54c7cfcee",
+  "cases": [
+    {
+      "agent": "grok-bot",
+      "platform": "desktop",
+      "profile": "Desktop Chromium",
+      "browser": "158.0.8127.18",
+      "iconOnly": false,
+      "variant": "id",
+      "href": "grokbot://app/v1/settings?id=appearance",
+      "trustedClick": true,
+      "nativeLaunch": false
+    },
+    {
+      "agent": "grok-bot",
+      "platform": "desktop",
+      "profile": "Desktop Chromium",
+      "browser": "158.0.8127.18",
+      "iconOnly": false,
+      "variant": "copied-link",
+      "href": "grokbot://app/v1/settings?id=update-status",
+      "trustedClick": true,
+      "nativeLaunch": false
+    },
+    {
+      "agent": "grok-bot",
+      "platform": "desktop",
+      "profile": "Desktop Chromium",
+      "browser": "158.0.8127.18",
+      "iconOnly": false,
+      "variant": "quick-link",
+      "href": "grokbot://app/v1/settings?id=appearance",
+      "trustedClick": true,
+      "nativeLaunch": false
+    },
+    {
+      "agent": "grok-bot",
+      "platform": "desktop",
+      "profile": "Desktop Chromium",
+      "browser": "158.0.8127.18",
+      "iconOnly": true,
+      "variant": "id",
+      "href": "grokbot://app/v1/settings?id=appearance",
+      "trustedClick": true,
+      "nativeLaunch": false
+    },
+    {
+      "agent": "grok-bot",
+      "platform": "desktop",
+      "profile": "Desktop Chromium",
+      "browser": "158.0.8127.18",
+      "iconOnly": true,
+      "variant": "copied-link",
+      "href": "grokbot://app/v1/settings?id=update-status",
+      "trustedClick": true,
+      "nativeLaunch": false
+    },
+    {
+      "agent": "grok-bot",
+      "platform": "desktop",
+      "profile": "Desktop Chromium",
+      "browser": "158.0.8127.18",
+      "iconOnly": true,
+      "variant": "quick-link",
+      "href": "grokbot://app/v1/settings?id=appearance",
+      "trustedClick": true,
+      "nativeLaunch": false
+    },
+    {
+      "agent": "zcode",
+      "platform": "web",
+      "profile": "Desktop Chromium",
+      "browser": "158.0.8127.18",
+      "iconOnly": false,
+      "href": "https://zcode.z.ai/remote/v4?sid=agent-deeplinks-fixture-sid&mid=00000000-0000-4000-8000-000000000075&name=Deeplinks+QA+%2B+%26+caf%C3%A9&app_version=4.0.0",
+      "trustedClick": true,
+      "newTab": true,
+      "httpStatus": 200,
+      "signInVisible": true
+    },
+    {
+      "agent": "zcode",
+      "platform": "web",
+      "profile": "Desktop Chromium",
+      "browser": "158.0.8127.18",
+      "iconOnly": true,
+      "href": "https://zcode.z.ai/remote/v4?sid=agent-deeplinks-fixture-sid&mid=00000000-0000-4000-8000-000000000075&name=Deeplinks+QA+%2B+%26+caf%C3%A9&app_version=4.0.0",
+      "trustedClick": true,
+      "newTab": true,
+      "httpStatus": 200,
+      "signInVisible": true
+    },
+    {
+      "agent": "zcode",
+      "platform": "android",
+      "profile": "Pixel Chromium",
+      "browser": "158.0.8127.18",
+      "iconOnly": false,
+      "href": "https://zcode.z.ai/remote/v4?sid=agent-deeplinks-fixture-sid&mid=00000000-0000-4000-8000-000000000075&name=Deeplinks+QA+%2B+%26+caf%C3%A9&app_version=4.0.0",
+      "trustedClick": true,
+      "newTab": true,
+      "httpStatus": 200,
+      "signInVisible": true
+    },
+    {
+      "agent": "zcode",
+      "platform": "android",
+      "profile": "Pixel Chromium",
+      "browser": "158.0.8127.18",
+      "iconOnly": true,
+      "href": "https://zcode.z.ai/remote/v4?sid=agent-deeplinks-fixture-sid&mid=00000000-0000-4000-8000-000000000075&name=Deeplinks+QA+%2B+%26+caf%C3%A9&app_version=4.0.0",
+      "trustedClick": true,
+      "newTab": true,
+      "httpStatus": 200,
+      "signInVisible": true
+    },
+    {
+      "agent": "zcode",
+      "platform": "ios",
+      "profile": "iPhone WebKit",
+      "browser": "27.2",
+      "iconOnly": false,
+      "href": "https://zcode.z.ai/remote/v4?sid=agent-deeplinks-fixture-sid&mid=00000000-0000-4000-8000-000000000075&name=Deeplinks+QA+%2B+%26+caf%C3%A9&app_version=4.0.0",
+      "trustedClick": true,
+      "newTab": true,
+      "httpStatus": 200,
+      "signInVisible": true
+    },
+    {
+      "agent": "zcode",
+      "platform": "ios",
+      "profile": "iPhone WebKit",
+      "browser": "27.2",
+      "iconOnly": true,
+      "href": "https://zcode.z.ai/remote/v4?sid=agent-deeplinks-fixture-sid&mid=00000000-0000-4000-8000-000000000075&name=Deeplinks+QA+%2B+%26+caf%C3%A9&app_version=4.0.0",
+      "trustedClick": true,
+      "newTab": true,
+      "httpStatus": 200,
+      "signInVisible": true
+    }
+  ],
+  "accountUsed": false,
+  "nativeLaunch": false,
+  "passed": true
+}

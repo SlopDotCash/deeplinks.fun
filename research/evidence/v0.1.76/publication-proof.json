@@ -1,0 +1,70 @@
+{
+  "version": "0.1.76",
+  "tagCommit": "d5c2925dcc170c29d8c25d96ee5ad5cb1c362baf",
+  "ci": "https://github.com/lalalune/agent-deeplinks/actions/runs/46311880488",
+  "releaseWorkflow": "https://github.com/lalalune/agent-deeplinks/actions/runs/46311881182",
+  "registryPublication": "https://github.com/lalalune/agent-deeplinks/actions/runs/46311881174",
+  "release": "https://github.com/lalalune/agent-deeplinks/releases/tag/v0.1.76",
+  "zip": "https://github.com/lalalune/agent-deeplinks/releases/download/v0.1.76/agent-deeplinks.zip",
+  "npm": "https://www.npmjs.com/package/agent-deeplinks/v/0.1.76",
+  "production": "https://deeplinks.fun/",
+  "productionDeployment": "https://c0305c70.agent-deeplinks.pages.dev/",
+  "playgroundAliasDeployment": "https://61cab991.agent-deeplinks.pages.dev/",
+  "previewDeployment": "https://96593d01.agent-deeplinks.pages.dev/",
+  "sitesMatchingZip": [
+    "https://61cab991.agent-deeplinks.pages.dev/",
+    "https://96593d01.agent-deeplinks.pages.dev/",
+    "https://agent-deeplinks.pages.dev/",
+    "https://c0305c70.agent-deeplinks.pages.dev/",
+    "https://deeplinks.fun/",
+    "https://playground.agent-deeplinks.pages.dev/"
+  ],
+  "registryGitHubAndZipTarballSha256": "176ea98c0710cb04dd6c0c391d76234c5721e0416bdf5bff15e03f8178cd9cb2",
+  "githubReleaseZipSha256": "60e6703bb96f3bec0e7328d2cde87cf84de11579b6057ed8133708e6ec7bac54",
+  "productionAndZipHtmlSha256": "94afa7e3bd6e776a878742c5fb024a45d6e5a16f3e206be71d3cc2fec7726e99",
+  "productionAndZipJavaScriptSha256": "c4338488542195f08618a568ed434e6c5bb25ac60b1775801a2d1ef54c7cfcee",
+  "productionAndZipCssSha256": "a7f9c3d3799edfcd276a86530e6d5cfe8dc7dc8f0ea4e94419a5b356f210bbcf",
+  "bundle": "/assets/index-COIPOupl.js",
+  "localPackageTestsPassed": 70,
+  "freshZipReactInstall": {
+    "version": "0.1.76",
+    "react": "18.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "agent": "grok-bot",
+        "platform": "desktop",
+        "href": "grokbot://app/v1/settings?id=appearance"
+      },
+      {
+        "agent": "zcode",
+        "platform": "web",
+        "href": "https://zcode.z.ai/remote/v4?sid=agent-deeplinks-fixture-sid&mid=00000000-0000-4000-8000-000000000075&name=Deeplinks+QA+%2B+%26+caf%C3%A9&app_version=4.0.0"
+      }
+    ]
+  },
+  "freshRegistryReactInstall": {
+    "version": "0.1.76",
+    "react": "19.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "agent": "grok-bot",
+        "platform": "desktop",
+        "href": "grokbot://app/v1/settings?id=appearance"
+      },
+      {
+        "agent": "zcode",
+        "platform": "web",
+        "href": "https://zcode.z.ai/remote/v4?sid=agent-deeplinks-fixture-sid&mid=00000000-0000-4000-8000-000000000075&name=Deeplinks+QA+%2B+%26+caf%C3%A9&app_version=4.0.0"
+      }
+    ],
+    "invalidSignatures": 0,
+    "missingSignatures": 0
+  },
+  "productionTrustedClicks": 12,
+  "previewTrustedClicks": 12,
+  "productionBrowserProfiles": 5
+}
