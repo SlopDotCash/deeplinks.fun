@@ -1,0 +1,69 @@
+name: OpenCode 2.4.3 native project confirmation
+
+on:
+  push:
+    branches:
+      - codex/opencode-243-project-review-qa
+
+permissions:
+  contents: read
+
+jobs:
+  opencode-linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 11
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build the candidate and verify the public comparison tarball
+        run: |
+          npm ci
+          npm run build:package
+          scratch="$RUNNER_TEMP/opencode-qa-library"
+          mkdir "$scratch"
+          curl --fail --silent --show-error --location --retry 1 --max-time 40 "https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.77.tgz" > "$scratch/agent-deeplinks.tgz"
+          printf '%s  %s\n' 7d057daa1aec899ad2f7cdf00250eac39f3207dad9dbaa52014ec3eb72ff22ca "$scratch/agent-deeplinks.tgz" | sha256sum --check
+          tar -xzf "$scratch/agent-deeplinks.tgz" -C "$scratch"
+      - name: Install the checksum-pinned vendor package
+        run: |
+          mkdir -p "$RUNNER_TEMP/opencode-qa-results"
+          package="$RUNNER_TEMP/opencode-desktop-linux-amd64.deb"
+          url='https://github.com/anomalyco/opencode/releases/download/v2.4.3/opencode-desktop-linux-amd64.deb'
+          curl --fail --location --retry 1 --max-time 90 --max-filesize 265000000 --output "$package" "$url"
+          printf '%s  %s\n' 2bca6be7eb9449622ca73d493bbca49c761e5edabb594ca6bd5f28e67c890979 "$package" | sha256sum --check
+          test "$(stat --format=%s "$package")" = 258036748
+          test "$(dpkg-deb --field "$package" Version)" = 2.4.3
+          test "$(dpkg-deb --field "$package" Architecture)" = amd64
+          test "$(uname -m)" = x86_64
+          . /etc/os-release
+          printf '%s\n' "$PRETTY_NAME" "$(uname -m)" > "$RUNNER_TEMP/opencode-qa-results/os.txt"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb xauth dbus-x11 libglib2.0-bin desktop-file-utils xdotool xclip scrot tesseract-ocr "$package"
+          dpkg-query -W "$(dpkg-deb --field "$package" Package)"
+          command -v xdg-open
+          grep -E '^(Name|Exec|MimeType)=' /usr/share/applications/ai.opencode.desktop.desktop | tee "$RUNNER_TEMP/opencode-qa-results/desktop-entry.txt"
+          grep -Fq 'x-scheme-handler/opencode;' /usr/share/applications/ai.opencode.desktop.desktop
+          grep -Eq '^Exec=.*%U' /usr/share/applications/ai.opencode.desktop.desktop
+      - name: Dispatch through the stock XDG handler in a loopback-only desktop
+        run: |
+          scratch="$(mktemp -d "$RUNNER_TEMP/opencode-linux-XXXXXX")"
+          mkdir -m 700 "$scratch/home" "$scratch/config" "$scratch/data" "$scratch/cache" "$scratch/state" "$scratch/runtime"
+          sudo unshare --net -- bash -c '
+            ip link set lo up
+            test "$(ip -o link show | wc -l)" -eq 1
+            ip -o link show > "$4/opencode-qa-results/network.txt"
+            exec runuser -u "$1" -- env -i               PATH="$2:/usr/local/bin:/usr/bin:/bin" HOME="$3/home"               XDG_CONFIG_HOME="$3/config" XDG_DATA_HOME="$3/data"               XDG_CACHE_HOME="$3/cache" XDG_STATE_HOME="$3/state" XDG_RUNTIME_DIR="$3/runtime"               XDG_CURRENT_DESKTOP=GNOME XDG_DATA_DIRS=/usr/local/share:/usr/share               LANG=C.UTF-8 BROWSER=false OPENCODE_TEST_ONBOARDING=1                             RUNNER_TEMP="$4" OPENCODE_QA_SCRATCH="$3"               xvfb-run -a --server-args="-screen 0 1366x900x24" dbus-run-session --               "$2/node" .github/qa/opencode-243-native-review.mjs
+          ' opencode-qa "$(id -un)" "$(dirname "$(command -v node)")" "$scratch" "$RUNNER_TEMP"
+      - name: Save native runtime evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: opencode-243-linux-native-review
+          path: ${{ runner.temp }}/opencode-qa-results
+          if-no-files-found: ignore
+          retention-days: 30
