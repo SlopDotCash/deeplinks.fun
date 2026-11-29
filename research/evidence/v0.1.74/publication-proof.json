@@ -42,5 +42,6 @@
     "missingSignatures": 0
   },
   "productionGrokPublishedAppTrustedClicks": 4,
+  "productionHermesSavedSessionTrustedClicks": 6,
   "hermesLocalSignedGatewayTrustedClicks": 6
 }
