@@ -56,7 +56,9 @@ const cursorCustomizationName = /^(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$)(?!.
 const cursorDeeplinkDocs = "https://cursor.com/docs/reference/deeplinks";
 const cursorMcpDocs = "https://cursor.com/docs/mcp/install-links";
 const cursorOriginDocs = "https://cursor.com/docs/origin/pull-requests";
-const cursorOriginPullRequestPath = /^[A-Za-z0-9][A-Za-z0-9_-]*\/(?!\.{1,2}\/)[A-Za-z0-9_.-]+\/pull\/[1-9][0-9]*$/u;
+const cursorOriginPullRequestPath = /^([A-Za-z0-9][A-Za-z0-9_-]*\/(?!\.{1,2}\/)[A-Za-z0-9_.-]+)\/(github\/)?pull\/[1-9][0-9]*$/u;
+const cursorIosMirror = "anysphere/everysphere";
+const cursorMirroredPullRequestChecks = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/cursor-mirrored-pull-request/proof.json";
 const cursorOriginPullRequestChecks = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/cursor-origin-pull-request/proof.json";
 const t3PullRequestSource = "https://github.com/pingdotgg/t3code/blob/v0.1.13/packages/shared/src/promptLinks.ts";
 const t3AddEnvironmentSource = "https://github.com/pingdotgg/t3code/blob/7deb51b5503c172eb3abddc6f0efec701e685cd4/apps/mobile/src/Stack.tsx#L313-L317";
@@ -393,18 +395,23 @@ function cursorPullRequest(platform: "web" | "ios" | "android"): ActionDefinitio
     sources: [
       cursorOriginDocs,
       cursorOriginPullRequestChecks,
+      cursorMirroredPullRequestChecks,
       ...(isIos ? ["https://app-site-association.cdn-apple.com/a/v1/cursor.com"] : []),
       ...(platform === "android" ? ["https://cursor.com/.well-known/assetlinks.json"] : []),
     ],
     fields: { target: "" }, required: ["target"],
     inputs: [input("target", "Origin pull request URL", "https://cursor.com/codebase/acme/rocket/pull/1")],
     note: isIos
-      ? "The production iOS association claims the Origin pull request path. Review in the app requires access to the repository and still needs a signed-in device check."
-      : "Opens the Origin pull request URL in a browser. Cursor keeps the exact destination when asking the recipient to sign in. Review requires access to the repository.",
+      ? "Cursor's iOS association claims Origin pull requests and the anysphere/everysphere GitHub mirror. Use the web link for other mirrors. Native review requires repository access."
+      : "Opens an Origin or mirrored GitHub pull request in the Cursor browser. Cursor keeps the exact destination through sign-in. Review requires repository access.",
     prepare: ({ target }, url) => {
       if (!target || unsafeCharacters.test(target)) return null;
       const link = target.trim().replace(/\/$/u, "");
-      return link.startsWith(url) && cursorOriginPullRequestPath.test(link.slice(url.length)) ? link : null;
+      if (!link.startsWith(url)) return null;
+      const match = cursorOriginPullRequestPath.exec(link.slice(url.length));
+      if (!match) return null;
+      const [, repository, githubMirror] = match;
+      return githubMirror && isIos && repository !== cursorIosMirror ? null : link;
     },
   };
 }
