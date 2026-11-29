@@ -1,0 +1,73 @@
+{
+  "verifiedAtUtc": "2026-11-29T20:01:16.368403+00:00",
+  "baseCommit": "04d28216e74c230408097a824aa7d51690581524",
+  "publisherPages": [
+    "https://www.kimi.com/en/products/download",
+    "https://www.kimi.com/products/download"
+  ],
+  "browserDownload": {
+    "browser": "Pixel 9 Chromium",
+    "browserVersion": "158.0.8127.18",
+    "en": "https://www.kimi.com/en/products/download",
+    "listingStatus": 200,
+    "button": "Download for Android",
+    "href": "https://appsupport.moonshot.cn/api/app/pkg/latest/android/download",
+    "downloadEventUrl": "https://kimi-img.moonshot.cn/app/download/android/kimi_3.1.5.apk",
+    "expectedPublisherCDN": "https://kimi-img.moonshot.cn/app/download/android/kimi_3.1.5.apk",
+    "filename": "kimi_3.1.5.apk",
+    "sha256": "948ebb54e9f7ba8a69de69312e068b041032d7c74636f5fc0e872043bb69de78"
+  },
+  "publisherDownload": {
+    "request": "https://appsupport.moonshot.cn/api/app/pkg/latest/android/download",
+    "redirectStatus": 302,
+    "redirect": "https://kimi-img.moonshot.cn/app/download/android/kimi_3.1.5.apk",
+    "finalStatus": 200,
+    "contentType": "application/vnd.android.package-archive",
+    "filename": "kimi_3.1.5.apk",
+    "bytes": 40751193,
+    "sha256": "948ebb54e9f7ba8a69de69312e068b041032d7c74636f5fc0e872043bb69de78",
+    "package": "com.moonshot.kimichat",
+    "version": "3.1.5",
+    "build": 382,
+    "targetSdk": 36,
+    "abis": [
+      "arm64-v8a"
+    ],
+    "signatureScheme": "APK Signature Scheme v2 verified",
+    "sourceStamp": false,
+    "certificateSha256": "ffe237c0e032ca5d2ee217d685edf253382ac7c54316b5b7b7b099e40dbbec3b",
+    "liveAssociation": "https://kimi.onelink.me/.well-known/assetlinks.json",
+    "associationSha256": "6a117890a69e697a4ae4fae7bb50127378194e6d818f9b8f656f662b1b39d81a",
+    "certificateMatchesLiveAssociation": true,
+    "byteIdenticalToPriorConsentTest": true
+  },
+  "playListings": [
+    {
+      "url": "https://play.google.com/store/apps/details?id=ai.x.grok",
+      "updated": "2026-11-27",
+      "officialDownloadGuide": "https://x.ai/grok",
+      "publisherDirectApkLocated": false
+    },
+    {
+      "url": "https://play.google.com/store/apps/details?id=ai.x.grok.bot",
+      "updated": "2026-11-24",
+      "officialDownloadGuide": "https://docs.x.ai/grok-bot/mobile",
+      "publisherDirectApkLocated": false
+    },
+    {
+      "url": "https://play.google.com/store/apps/details?id=com.moonshot.kimichat",
+      "updated": "2026-11-26",
+      "publisherDirectApkLocated": true
+    }
+  ],
+  "relatedEvidence": [
+    "../kimi-android-318-play/proof.json",
+    "../kimi-android-stock-share/proof.json"
+  ],
+  "runtime": {
+    "attemptedStockImage": "Google APIs Android 16 ARM64 SDK revision 7",
+    "checkpoint": "Guest boot began, ADB remained offline before install or dispatch in this follow-up.",
+    "provenPriorRuntimeForSameBytes": "Official APK SHA-256 equals the 3.1.5 build already observed at first-run consent."
+  },
+  "boundary": "Current publisher download and signing provenance. No Google account, Kimi login, terms choice, or prompt submission."
+}
