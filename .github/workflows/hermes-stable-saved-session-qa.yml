@@ -1,0 +1,73 @@
+name: Hermes stable macOS saved-session QA
+
+on:
+  push:
+    branches: [codex/hermes-stable-saved-session]
+    paths:
+      - .github/qa/hermes-stable-saved-session.mjs
+      - .github/qa/hermes-stable-resolve.swift
+      - .github/workflows/hermes-stable-saved-session-qa.yml
+
+permissions:
+  contents: read
+
+jobs:
+  stable-session:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify the stable app and public package
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/hermes-stable-session"
+          output="$scratch/evidence"
+          mkdir -p "$output" "$scratch/library" "$scratch/mount" "$scratch/model-server"
+          sw_vers > "$output/system.txt"
+          uname -m >> "$output/system.txt"
+          test "$(uname -m)" = arm64
+          curl -fLsS --proto '=https' --max-time 30 https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.75.tgz -o "$scratch/package.tgz"
+          test "$(shasum -a 256 "$scratch/package.tgz" | cut -d' ' -f1)" = da31b582f27813b06d551d8a9346653cd8b843318e2d5f50d60ef4e337fe9ed4
+          tar -xf "$scratch/package.tgz" -C "$scratch/library"
+          curl -fLsS --proto '=https' --max-time 240 https://hermes-assets.nousresearch.com/releases/tag/rc.3-v0.22.0/HermesBundled-0.22.0-mac-arm64.dmg -o "$scratch/Hermes.dmg"
+          test "$(stat -f %z "$scratch/Hermes.dmg")" = 1555570514
+          hash=$(openssl dgst -sha512 -binary "$scratch/Hermes.dmg" | openssl base64 -A)
+          test "$hash" = 'AoSIZ9q9f1K3eW65/NculpeOa3VmaZUIyDFXvHVb8qG5msI4iFDDL4ZH8X+nyZFU+u8CtBfL31kD4ZqBN56ewQ=='
+          printf '%s\\n' "$hash" > "$output/vendor-checksum.txt"
+          hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$scratch/mount" "$scratch/Hermes.dmg" > "$output/mount.txt"
+          apps=("$scratch/mount/"*.app)
+          test "${#apps[@]}" = 1 && test -d "${apps[0]}"
+          app="${apps[0]}"
+          printf '%s\\n' "$app" > "$scratch/app-path.txt"
+          info="$app/Contents/Info.plist"
+          test "$(plutil -extract CFBundleShortVersionString raw "$info")" = 0.22.0
+          codesign --verify --strict --ignore-resources -R='anchor apple generic and certificate leaf[subject.OU] = "763K57MW7Z"' "$app"
+          codesign -dv --verbose=4 "$app" > "$output/signature.txt" 2>&1
+          /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$app"
+          swiftc .github/qa/hermes-stable-resolve.swift -o "$scratch/resolve"
+          npm install --prefix "$scratch" --no-audit --no-fund --ignore-scripts --save-exact playwright-core@1.65.1
+      - name: Prepare the official local model fixture
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/hermes-stable-session"
+          curl -fLsS --proto '=https' --max-time 80 https://github.com/ggml-org/llama.cpp/releases/download/b12800/llama-b12800-bin-macos-arm64.tar.gz -o "$scratch/llama.tar.gz"
+          test "$(shasum -a 256 "$scratch/llama.tar.gz" | cut -d' ' -f1)" = 64edf843bc6ccae39db457754a2d81478bee3013adaeb53a48307b5736423659
+          tar -xf "$scratch/llama.tar.gz" -C "$scratch/model-server"
+          curl -fLsS --proto '=https' --max-time 90 https://huggingface.co/unsloth/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q4_K_M.gguf -o "$scratch/model.gguf"
+          test "$(shasum -a 256 "$scratch/model.gguf" | cut -d' ' -f1)" = ed5fa30c487b282ec156c29062f1222e5c20875a944ac98289dbd242e947f747
+      - name: Check both saved sessions with stock LaunchServices
+        run: node .github/qa/hermes-stable-saved-session.mjs "$RUNNER_TEMP/hermes-stable-session"
+      - name: Preserve runtime evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: hermes-022-stable-macos-saved-session
+          path: ${{ runner.temp }}/hermes-stable-session/evidence
+          if-no-files-found: warn
+          retention-days: 14
