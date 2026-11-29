@@ -1,0 +1,50 @@
+name: OpenCode 2.4.2 Windows cold draft QA
+
+on:
+  push:
+    branches: [codex/opencode-win242-proof]
+    paths:
+      - .github/qa/opencode-windows-242.ps1
+      - .github/workflows/opencode-windows-242-qa.yml
+
+permissions:
+  contents: read
+
+jobs:
+  windows-draft:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Resolve the exact published package
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'opencode-draft-sdk'
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          $asset = Join-Path $dir 'agent-deeplinks-0.1.75.tgz'
+          curl.exe -fLsS --max-time 25 https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.75.tgz -o $asset
+          if ($LASTEXITCODE -ne 0) { throw 'The pinned npm archive did not download.' }
+          $hash = (Get-FileHash -LiteralPath $asset -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($hash -cne 'da31b582f27813b06d551d8a9346653cd8b843318e2d5f50d60ef4e337fe9ed4') { throw 'Unexpected npm tarball digest.' }
+          tar.exe -xzf $asset -C $dir
+          if ($LASTEXITCODE -ne 0) { throw 'The signed-off public npm tarball did not extract.' }
+          $manifest = Get-Content -LiteralPath (Join-Path $dir 'package/package.json') -Raw | ConvertFrom-Json
+          if ($manifest.version -cne '0.1.75') { throw 'Unexpected package version.' }
+          "OPENCODE_QA_SDK_ENTRY=$(Join-Path $dir 'package/dist/index.js')" >> $env:GITHUB_ENV
+      - name: Cold-open the exact stock Windows Shell draft
+        shell: pwsh
+        run: ./.github/qa/opencode-windows-242.ps1
+      - name: Preserve installed version and native composer evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: opencode-2.4.2-windows-cold-draft
+          path: ${{ runner.temp }}/opencode-cold-renderer-qa/evidence
+          if-no-files-found: warn
+          retention-days: 7
