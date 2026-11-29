@@ -1432,6 +1432,38 @@ test("opens the exact loopback URL printed by ZCode Web", () => {
   assert.equal(getAgentLink("zcode", "desktop", { action, target: "http://127.0.0.1:3030/" }), null);
 });
 
+test("preserves credential-free ZCode Remote Control computer links in browsers", () => {
+  const action = "remote-computer";
+  const base = "https://zcode.z.ai/remote/v4";
+  const target = base + "?sid=agent-deeplinks-fixture-sid&mid=00000000-0000-4000-8000-000000000075&name=Deeplinks+QA+%2B+%26+caf%C3%A9&app_version=4.0.0";
+  for (const platform of ["web", "ios", "android"]) {
+    const options = { action, target };
+    assert.equal(getAgentLink("zcode", platform, options), target);
+    for (const iconOnly of [true, false]) {
+      const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "zcode", platform, options, iconOnly }));
+      assert.ok(markup.includes(`href="${target.replaceAll("&", "&amp;")}"`));
+    }
+  }
+  const minimal = base + "/?sid=computer-123&app_version=4.0.0";
+  assert.equal(getAgentLink("zcode", "web", { action, target: `  ${minimal}  ` }), minimal);
+  assert.equal(getAgentLink("zcode", "desktop", { action, target }), null);
+  for (const invalid of [
+    base, base + "?app_version=4.0.0", base + "?sid=computer",
+    base + "?sid=+&app_version=4.0.0", base + "?sid=computer&app_version=latest",
+    base + "?sid=" + "é".repeat(65) + "&app_version=4.0.0",
+    target.replace("00000000-0000-4000-8000-000000000075", "x".repeat(129)), target + "&%73id=other",
+    target + "&name=other", target + "&app_version=4.0.1", target + "&hash=legacy",
+    target + "&t=legacy", target + "&token=secret", target + "&state=redirect",
+    target + "&task=unsupported", target + "#", target + "#token=secret",
+    target.replace("caf%C3%A9", "bad%80"), target.replace("caf%C3%A9", "bad%"),
+    target.replace("caf%C3%A9", "bad%0A"), target.replace("https:", "http:"),
+    target.replace("zcode.z.ai", "zcode.z.ai.example"), target.replace("https://", "https://owner@"),
+    target.replace("/remote/v4", "/remote/v4/inbox"), target.replace("/remote/v4", "/elsewhere/../remote/v4"),
+  ]) {
+    assert.equal(getAgentLink("zcode", "web", { action, target: invalid }), null, invalid);
+  }
+});
+
 test("builds ZCode share viewers on web and mobile", () => {
   const action = "shared-chat";
   const code = "Demo_42~hello.test";

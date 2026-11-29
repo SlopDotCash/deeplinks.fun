@@ -1,0 +1,179 @@
+{
+  "link": "https://zcode.z.ai/remote/v4?sid=agent-deeplinks-fixture-sid&mid=00000000-0000-4000-8000-000000000075&name=Deeplinks+QA+%2B+%26+caf%C3%A9&app_version=4.0.0",
+  "fields": {
+    "baseUrl": "https://zcode.z.ai/remote/v4",
+    "deviceSid": "agent-deeplinks-fixture-sid",
+    "deviceMid": "00000000-0000-4000-8000-000000000075",
+    "deviceName": "Deeplinks QA + & café",
+    "appVersion": "4.0.0"
+  },
+  "vendorCommit": "a4b4445141eb7d3b3e99eada9292775383bfc44e",
+  "usedAccount": false,
+  "submittedCredentials": false,
+  "authorizationCompleted": false,
+  "syntheticMachine": true,
+  "profiles": [
+    {
+      "label": "desktop-chrome",
+      "browserVersion": "158.0.8127.37",
+      "cases": [
+        {
+          "region": "Global",
+          "relayRequests": 0,
+          "status": 200,
+          "htmlSha256": "b7624b8535a60709e95450262059e061c992d88617334c664ddcccc6fcc2109e",
+          "entry": "/remote/v4/4.0.0/assets/index-FxFL5k5N.js",
+          "pageUrlBeforeAuthorize": "https://zcode.z.ai/remote/v4?sid=agent-deeplinks-fixture-sid&mid=00000000-0000-4000-8000-000000000075&name=Deeplinks+QA+%2B+%26+caf%C3%A9&app_version=4.0.0",
+          "authorization": {
+            "origin": "https://chat.z.ai",
+            "pathname": "/api/oauth/authorize",
+            "returnTarget": {
+              "origin": "https://zcode.z.ai",
+              "pathname": "/remote/v4",
+              "query": {
+                "app_version": "4.0.0",
+                "sid": "agent-deeplinks-fixture-sid",
+                "mid": "00000000-0000-4000-8000-000000000075",
+                "name": "Deeplinks QA + & café"
+              },
+              "hash": ""
+            },
+            "opaqueStatePresent": true
+          }
+        },
+        {
+          "region": "China",
+          "relayRequests": 0,
+          "status": 200,
+          "htmlSha256": "b7624b8535a60709e95450262059e061c992d88617334c664ddcccc6fcc2109e",
+          "entry": "/remote/v4/4.0.0/assets/index-FxFL5k5N.js",
+          "pageUrlBeforeAuthorize": "https://zcode.z.ai/remote/v4?sid=agent-deeplinks-fixture-sid&mid=00000000-0000-4000-8000-000000000075&name=Deeplinks+QA+%2B+%26+caf%C3%A9&app_version=4.0.0",
+          "authorization": {
+            "origin": "https://zchat.z.ai",
+            "pathname": "/api/oauth/authorize",
+            "returnTarget": {
+              "origin": "https://zcode.z.ai",
+              "pathname": "/remote/v4",
+              "query": {
+                "app_version": "4.0.0",
+                "sid": "agent-deeplinks-fixture-sid",
+                "mid": "00000000-0000-4000-8000-000000000075",
+                "name": "Deeplinks QA + & café"
+              },
+              "hash": ""
+            },
+            "opaqueStatePresent": true
+          }
+        }
+      ]
+    },
+    {
+      "label": "pixel-chromium",
+      "browserVersion": "158.0.8127.37",
+      "cases": [
+        {
+          "region": "Global",
+          "relayRequests": 0,
+          "status": 200,
+          "htmlSha256": "b7624b8535a60709e95450262059e061c992d88617334c664ddcccc6fcc2109e",
+          "entry": "/remote/v4/4.0.0/assets/index-FxFL5k5N.js",
+          "pageUrlBeforeAuthorize": "https://zcode.z.ai/remote/v4?sid=agent-deeplinks-fixture-sid&mid=00000000-0000-4000-8000-000000000075&name=Deeplinks+QA+%2B+%26+caf%C3%A9&app_version=4.0.0",
+          "authorization": {
+            "origin": "https://chat.z.ai",
+            "pathname": "/api/oauth/authorize",
+            "returnTarget": {
+              "origin": "https://zcode.z.ai",
+              "pathname": "/remote/v4",
+              "query": {
+                "app_version": "4.0.0",
+                "sid": "agent-deeplinks-fixture-sid",
+                "mid": "00000000-0000-4000-8000-000000000075",
+                "name": "Deeplinks QA + & café"
+              },
+              "hash": ""
+            },
+            "opaqueStatePresent": true
+          }
+        },
+        {
+          "region": "China",
+          "relayRequests": 0,
+          "status": 200,
+          "htmlSha256": "b7624b8535a60709e95450262059e061c992d88617334c664ddcccc6fcc2109e",
+          "entry": "/remote/v4/4.0.0/assets/index-FxFL5k5N.js",
+          "pageUrlBeforeAuthorize": "https://zcode.z.ai/remote/v4?sid=agent-deeplinks-fixture-sid&mid=00000000-0000-4000-8000-000000000075&name=Deeplinks+QA+%2B+%26+caf%C3%A9&app_version=4.0.0",
+          "authorization": {
+            "origin": "https://zchat.z.ai",
+            "pathname": "/api/oauth/authorize",
+            "returnTarget": {
+              "origin": "https://zcode.z.ai",
+              "pathname": "/remote/v4",
+              "query": {
+                "app_version": "4.0.0",
+                "sid": "agent-deeplinks-fixture-sid",
+                "mid": "00000000-0000-4000-8000-000000000075",
+                "name": "Deeplinks QA + & café"
+              },
+              "hash": ""
+            },
+            "opaqueStatePresent": true
+          }
+        }
+      ]
+    },
+    {
+      "label": "iphone-webkit",
+      "browserVersion": "27.2",
+      "cases": [
+        {
+          "region": "Global",
+          "relayRequests": 0,
+          "status": 200,
+          "htmlSha256": "b7624b8535a60709e95450262059e061c992d88617334c664ddcccc6fcc2109e",
+          "entry": "/remote/v4/4.0.0/assets/index-FxFL5k5N.js",
+          "pageUrlBeforeAuthorize": "https://zcode.z.ai/remote/v4?sid=agent-deeplinks-fixture-sid&mid=00000000-0000-4000-8000-000000000075&name=Deeplinks+QA+%2B+%26+caf%C3%A9&app_version=4.0.0",
+          "authorization": {
+            "origin": "https://chat.z.ai",
+            "pathname": "/api/oauth/authorize",
+            "returnTarget": {
+              "origin": "https://zcode.z.ai",
+              "pathname": "/remote/v4",
+              "query": {
+                "app_version": "4.0.0",
+                "sid": "agent-deeplinks-fixture-sid",
+                "mid": "00000000-0000-4000-8000-000000000075",
+                "name": "Deeplinks QA + & café"
+              },
+              "hash": ""
+            },
+            "opaqueStatePresent": true
+          }
+        },
+        {
+          "region": "China",
+          "relayRequests": 0,
+          "status": 200,
+          "htmlSha256": "b7624b8535a60709e95450262059e061c992d88617334c664ddcccc6fcc2109e",
+          "entry": "/remote/v4/4.0.0/assets/index-FxFL5k5N.js",
+          "pageUrlBeforeAuthorize": "https://zcode.z.ai/remote/v4?sid=agent-deeplinks-fixture-sid&mid=00000000-0000-4000-8000-000000000075&name=Deeplinks+QA+%2B+%26+caf%C3%A9&app_version=4.0.0",
+          "authorization": {
+            "origin": "https://zchat.z.ai",
+            "pathname": "/api/oauth/authorize",
+            "returnTarget": {
+              "origin": "https://zcode.z.ai",
+              "pathname": "/remote/v4",
+              "query": {
+                "app_version": "4.0.0",
+                "sid": "agent-deeplinks-fixture-sid",
+                "mid": "00000000-0000-4000-8000-000000000075",
+                "name": "Deeplinks QA + & café"
+              },
+              "hash": ""
+            },
+            "opaqueStatePresent": true
+          }
+        }
+      ]
+    }
+  ]
+}

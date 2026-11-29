@@ -5,7 +5,7 @@ export type AgentActionId =
   | "skill" | "skill-install" | "template-install" | "connector" | "mcp-install"
   | "custom-gpt" | "gem" | "project" | "shared-chat" | "team-bot" | "bot-template" | "bot-marketplace" | "bot-page" | "remote-session" | "server-pair"
   | "settings" | "add-ssh-host" | "skills" | "automations" | "command" | "rule" | "pull-request" | "marketplace" | "install" | "ide-open"
-  | "cowork" | "add-environment" | "local-web" | "shared-canvas" | "imagine-post" | "published-app";
+  | "cowork" | "add-environment" | "local-web" | "shared-canvas" | "imagine-post" | "published-app" | "remote-computer";
 
 export type AgentActionField = "target" | "tool" | "appPath" | "marketplace" | "config" | "prompt" | "content" | "folders" | "files";
 
@@ -850,6 +850,43 @@ const zcodeSharedChat: ActionDefinition = {
   },
 };
 
+const zcodeRemoteComputer: ActionDefinition = {
+  id: "remote-computer", label: "Open Remote Control computer", url: "https://zcode.z.ai/remote/v4",
+  behavior: "launch", evidence: "verified",
+  sources: [
+    "https://zcode.z.ai/en/docs/remote-control",
+    "https://github.com/zai-org/ZCode/blob/a4b4445141eb7d3b3e99eada9292775383bfc44e/packages/shared/src/web-remote-control.ts#L169-L207",
+    "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/zcode-remote-computer/browser.json",
+  ],
+  fields: { target: "" }, required: ["target"],
+  inputs: [input("target", "Copied ZCode Remote Control link", "https://zcode.z.ai/remote/v4?sid=…&app_version=4.0.0")],
+  note: "The viewer keeps the computer in the sign-in callback. Connect with the same account and region as the online ZCode desktop.",
+  prepare: ({ target }, url) => {
+    if (!target || unsafeCharacters.test(target)) return null;
+    const value = target.trim();
+    const link = readLink(value, url);
+    if (!link || !/^https:\/\/zcode\.z\.ai\/remote\/v4\/?\?[^#]+$/u.test(value)) return null;
+    try {
+      decodeURIComponent(link.search);
+    } catch {
+      return null;
+    }
+
+    const seen = new Set<string>();
+    for (const [key, field] of link.searchParams) {
+      if (!["sid", "mid", "name", "app_version"].includes(key) || seen.has(key) ||
+        !field.trim() || unsafeCharacters.test(field)) return null;
+      seen.add(key);
+    }
+    const sid = link.searchParams.get("sid");
+    const mid = link.searchParams.get("mid");
+    const version = link.searchParams.get("app_version");
+    if (!sid || new TextEncoder().encode(sid).length > 128 || (mid?.length ?? 0) > 128 ||
+      !version || !/^\d+\.\d+\.\d+(?:-[a-z0-9]+(?:[.-][a-z0-9]+)*)?$/iu.test(version)) return null;
+    return link.href;
+  },
+};
+
 const kimiShareId = /^(?:[a-z0-9]{20}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/iu;
 const kimiShareLocales: Readonly<Record<string, readonly string[]>> = {
   "https://www.kimi.ai": ["ar", "zh-hans", "zh-hant", "en", "fr", "de", "id", "it", "ja", "ko", "pt-br", "ru", "es-419", "th", "tr", "vi"],
@@ -1143,7 +1180,11 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
       note: "The verified Claude App Link opened the signed Android app to sign-in. Viewing the shared snapshot in the app still needs a check.",
     })],
   },
-  zcode: { web: [zcodeSharedChat, zcodeLocalWeb], ios: [zcodeSharedChat], android: [zcodeSharedChat] },
+  zcode: {
+    web: [zcodeSharedChat, zcodeLocalWeb, zcodeRemoteComputer],
+    ios: [zcodeSharedChat, zcodeRemoteComputer],
+    android: [zcodeSharedChat, zcodeRemoteComputer],
+  },
   kimi: { web: [kimiSharedChat], ios: [kimiSharedChat], android: [kimiSharedChat] },
   gemini: { web: [geminiGem] },
   perplexity: { web: [perplexityProject], ios: [perplexityProject] },

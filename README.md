@@ -266,6 +266,8 @@ Use **Shared chat** to paste a ChatGPT, Claude, Codex, Grok, Kimi, or ZCode shar
 
 Use **ZCode → Local Web workspace** after starting `zcode --web`. Copy the loopback URL printed in the terminal and pass it to `getAgentLink("zcode", "web", { action: "local-web", target: copiedUrl })` or paste it in the playground. ZCode picks an available port when you omit `--port`. [ZCode CLI distribution](https://github.com/zai-org/ZCode/blob/v4.0.0/README.en.md#zcode-cli-distribution)
 
+Use **ZCode → Remote Control computer** for a link copied from the desktop app’s Mobile remote control panel. Pass it to `getAgentLink("zcode", platform, { action: "remote-computer", target: copiedUrl })` on web, iOS, or Android. The viewer keeps the computer target through the sign-in handoff. Connect with the same ZCode account and region as the online computer. [ZCode Remote Control](https://zcode.z.ai/en/docs/remote-control)
+
 Use **Grok Bot → Public Page** to open a shared Page in a desktop or mobile browser. In your code, call `getAgentLink("grok-bot", "web", { action: "bot-page", target: copiedPageUrl })` with the full `https://<name>.pages.grok.bot/` address from Grok Bot’s share menu. [Grok Bot Page sharing](https://docs.x.ai/grok-bot/files-and-results#share-a-page)
 
 Use **Grok Bot → Settings** on desktop to open a pane such as Appearance. Pass a supported Settings ID or the app’s copied link to `getAgentLink("grok-bot", "desktop", { action: "settings", target: "appearance" })`. [Grok Bot settings](https://docs.x.ai/grok-bot/settings-and-notifications)
