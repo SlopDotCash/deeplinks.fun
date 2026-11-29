@@ -1,0 +1,58 @@
+{
+  "observedAtUtc": "2026-11-29T20:19:04Z",
+  "platform": {
+    "os": "Windows Server 2025 Datacenter",
+    "architecture": "x64",
+    "minimumBuildDeclared": "10.0.22621.0"
+  },
+  "publisher": {
+    "release": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261129T161541Z-v0.23.5",
+    "displayVersion": "0.23.5+canary.20261129T161541Z",
+    "gitCommit": "4b8866474cc77db7ae114af514ef0f7bf4fac236",
+    "asset": "https://hermes-assets.nousresearch.com/releases/tag/canary.20261129T161541Z-v0.23.5/HermesBundled-0.23.5%2Bcanary.20261129T161541Z-win-x64.msix",
+    "msixBytes": 2761988786,
+    "sha256": "3c1e65bf01aa417c8fec6d48af050817a7f975beef79c220ec7b496376face86",
+    "receipt": "https://hermes-assets.nousresearch.com/releases/tag/canary.20261129T161541Z-v0.23.5/handoff-win32-x64.json",
+    "authenticode": "Valid",
+    "verificationCommand": "Get-AuthenticodeSignature",
+    "certificateSubject": "CN=Nous Research Inc., O=Nous Research Inc., L=Austin, S=Texas, C=US",
+    "certificateThumbprint": "B85526490E54B56414A7ABB9C97228F65527AB04"
+  },
+  "stockInstall": {
+    "packageVersion": "26.1129.16.1541",
+    "packageFullName": "NousResearch.HermesBundledCanary_26.1129.16.1541_x64__e60prshbsznhj",
+    "stockAddAppxPackageSucceeded": true,
+    "elapsedSeconds": 537.3,
+    "registeredScheme": "hermes",
+    "manifestExecutable": "app\\hermes-canary.exe"
+  },
+  "checkpoint": {
+    "stage": "seed disposable sessions through the installed SessionDB",
+    "fixtureInterpreterRelativePath": "app\\resources\\agent-payload\\venv\\Scripts\\python.exe",
+    "error": "Installed bundled python.exe could not be started from the unmodified package location because access was denied.",
+    "fixtureSeeded": false,
+    "shellUriDispatched": false,
+    "transcriptObserved": false,
+    "accountUsed": false,
+    "providerConfigured": false,
+    "promptSubmitted": false
+  },
+  "sdkComparison": {
+    "version": "0.1.75",
+    "npmIntegrity": "sha512-ZxQZgjYc12kZEGde6gpyqbAyPVJgfJsw0YLDEfGA/iKGdgjH/2UUgO0kl8WJ6niybf12CtzcZ4RPfmRmnk0C5g==",
+    "githubReleaseTarballSha256": "da31b582f27813b06d551d8a9346653cd8b843318e2d5f50d60ef4e337fe9ed4",
+    "bothPublishedArtifactsGeneratedExactFixtureUris": [
+      "hermes://open/20261129_193301_a7f6d2",
+      "hermes://open/20261129_193302_f1c4a8"
+    ]
+  },
+  "hosted": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/46304646841/job/141477101859",
+    "conclusion": "failure",
+    "harnessCommit": "16dc74ce0e422b2b0891c55495cdde12bfc433ab",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46304646841/artifacts/15327673573",
+    "artifactSha256": "832a5fc131e8a6413863b20c25d57699d92af992fb1b67132835e357c7c499e0",
+    "retry": "https://github.com/lalalune/agent-deeplinks/actions/runs/46306095793",
+    "retryHarnessCommit": "7e9ded4d98ef3f42a5aae22333ce929a67e494f3"
+  }
+}
