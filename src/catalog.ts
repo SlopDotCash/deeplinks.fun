@@ -961,9 +961,11 @@ const catalog = {
       desktop: {
         url: "opencode://new-session",
         launchUrl: "opencode://",
-        behavior: "draft",
+        behavior: "confirm",
         evidence: "verified",
         sources: [
+          "https://github.com/anomalyco/opencode/blob/v2.4.3/packages/app/src/shell/deep-links/deep-links.tsx",
+          "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/opencode-linux-243-project-review/proof.json",
           `${openCodeDesktopTag}/packages/app/src/shell/deep-links/deep-links.ts`,
           `${openCodeDesktopTag}/packages/app/src/shell/deep-links/machine.ts`,
           "https://github.com/lalalune/agent-deeplinks/actions/runs/45441299990",
@@ -974,7 +976,7 @@ const catalog = {
         ],
         fields: { prompt: "prompt", directory: "directory" },
         required: ["directory"],
-        note: "OpenCode 2.4.1 showed the requested project and exact unsent draft from a cold launch on macOS, Ubuntu x64, and Windows. OpenCode 2.4.2 also passed on Ubuntu ARM64. Warm delivery passed on macOS and Windows.",
+        note: "OpenCode 2.4.3 shows a folder and optional prompt review. Use Open project to populate the unsent draft. Older OpenCode versions can open the draft directly.",
       },
       ios: {
         url: "http://localhost:4096",

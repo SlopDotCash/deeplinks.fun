@@ -507,6 +507,30 @@ test("requires opt-in before opening web links with submission or unknown behavi
   assert.equal(openCodeDraft.searchParams.get("prompt"), special);
 });
 
+test("builds a project-only desktop review without changing existing OpenCode draft links", () => {
+  const project = { action: "project" };
+  const routes = [
+    ["/tmp/Scratch + & café", "%2Ftmp%2FScratch%20%2B%20%26%20caf%C3%A9"],
+    ["C:\\Scratch + & café", "C%3A%5CScratch%20%2B%20%26%20caf%C3%A9"],
+  ];
+  for (const [directory, encoded] of routes) {
+    assert.equal(getAgentLink("opencode", "desktop", { ...project, target: directory }), `opencode://open-project?directory=${encoded}`);
+    assert.equal(getAgentLink("opencode", "desktop", { directory, prompt: "only + %2F" }),
+      `opencode://new-session?directory=${encoded}&prompt=only%20%2B%20%252F`);
+  }
+  assert.equal(getAgentRoute("opencode", "desktop").behavior, "confirm");
+  assert.equal(getAgentRoute("opencode", "desktop", project.action).behavior, "confirm");
+  assert.equal(getAgentLink("opencode", "desktop"), "opencode://");
+  assert.equal(getAgentLink("opencode", "desktop", { ...project, target: "/tmp/scratch", prompt: "not a project option" }), null);
+  for (const platform of ["web", "ios", "android"]) {
+    assert.equal(getAgentLink("opencode", platform, { ...project, target: "/tmp/scratch" }), null);
+  }
+  for (const directory of ["./scratch", "/tmp/./scratch", "/tmp/../scratch", "/net/mount/project", "//server/share", "/\\server/share", "C:\\tmp\\.\\scratch", "/tmp/a\u202eb"]) {
+    assert.equal(getAgentLink("opencode", "desktop", { directory }), null);
+    assert.equal(getAgentLink("opencode", "desktop", { ...project, target: directory }), null);
+  }
+});
+
 test("opens an exact, new, or last OpenCode session on the current paired Android server", () => {
   const session = "ses_def5b4057ffeE4y13yx0KVfUlG";
   assert.equal(getAgentLink("opencode", "android"), "opencode://");
