@@ -1,0 +1,56 @@
+{
+  "os": "Microsoft Windows NT 10.0.26100.0",
+  "expectedVersion": "2.4.2",
+  "installerSignature": "Valid",
+  "exactDispatch": true,
+  "exactVisibleDraft": true,
+  "signedIn": false,
+  "sent": false,
+  "launches": [],
+  "installerBytes": 275562904,
+  "installerUrl": "https://github.com/anomalyco/opencode/releases/download/v2.4.2/opencode-desktop-win-x64.exe",
+  "installerSha256": "034c7886557c5eb015cc6f49e0ec18350e1f5e5c40cdd6aabcbe6c4e742f1990",
+  "publisher": "CN=\"Anomaly Innovations, Inc https://anoma.ly/\", O=\"Anomaly Innovations, Inc https://anoma.ly/\", L=Dover, S=Delaware, C=US",
+  "appVersion": "2.4.2.0",
+  "installedExeSignature": "Valid",
+  "installedExePublisher": "CN=\"Anomaly Innovations, Inc https://anoma.ly/\", O=\"Anomaly Innovations, Inc https://anoma.ly/\", L=Dover, S=Delaware, C=US",
+  "registrationAfterInstall": null,
+  "windowsProfilePreserved": true,
+  "libraryVersion": "0.1.75",
+  "registryTarballSha256": "da31b582f27813b06d551d8a9346653cd8b843318e2d5f50d60ef4e337fe9ed4",
+  "libraryURI": "opencode://new-session?prompt=OpenCode%202.4.2%20Windows%20cold%20QA%20%2B%20%26%20caf%C3%A9%20%E2%98%83%20literal%20%252F&directory=D%3A%5Ca%5C_temp%5Copencode-cold-renderer-qa%5CProject%20%2B%20%26%20caf%C3%A9",
+  "project": "D:\\a\\_temp\\opencode-cold-renderer-qa\\Project + & café",
+  "registrationProcessId": 7984,
+  "effectiveRegistryCommand": "\"D:\\a\\_temp\\opencode-cold-renderer-qa\\app\\OpenCode.exe\" \"%1\"",
+  "processesBeforeCold": [],
+  "freshColdProfile": true,
+  "shellPid": 8480,
+  "dispatch": {
+    "ProcessId": 8480,
+    "CommandLine": "\"D:\\a\\_temp\\opencode-cold-renderer-qa\\app\\OpenCode.exe\" \"opencode://new-session/?prompt=OpenCode%202.4.2%20Windows%20cold%20QA%20%2B%20%26%20caf%C3%A9%20%E2%98%83%20literal%20%252F&directory=D%3A%5Ca%5C_temp%5Copencode-cold-renderer-qa%5CProject%20%2B%20%26%20caf%C3%A9\"",
+    "ExecutablePath": "D:\\a\\_temp\\opencode-cold-renderer-qa\\app\\OpenCode.exe"
+  },
+  "visibleDraft": {
+    "phase": "cold stock Shell",
+    "window": "OpenCode",
+    "control": "Prompt",
+    "exactValue": true
+  },
+  "nativeWindows": [
+    {
+      "Id": 8480,
+      "MainWindowTitle": "OpenCode"
+    }
+  ],
+  "routeSignals": [
+    "[2026-11-29 20:27:02.924] [info]  (main) deep link received at launch {",
+    "[2026-11-29 20:27:03.030] [info]  (main) layers ready {",
+    "[2026-11-29 20:27:04.478] [info]  (main)       v2 CLI background service ready {"
+  ],
+  "harnessCommit": "637e8f18cf3b0db67d15b3a814e25d1680f7a879",
+  "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/46306497893/job/141482925803",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46306497893/artifacts/15328325797",
+  "artifactSha256": "65e0c34e0198720f81bf45bb53a1eacc06388345206cb2b4e4e58dc229a630fc",
+  "screenshotSha256": "c5711ed2d66eae302803deab8820dbb01ac44276752aa2755f02bd7fdd8f2ca5",
+  "screenshotShowsRequestedProject": true
+}
