@@ -1,0 +1,254 @@
+{
+  "checked": "2026-11-29",
+  "candidateCommit": "f064526",
+  "vendorDocumentation": "https://cursor.com/docs/origin/pull-requests#mirrored-github-repositories",
+  "inputScope": "Synthetic on-map, off-map, and ordinary Origin PR fixtures. No assumption that the PR number or off-map repository exists.",
+  "appleAssociation": {
+    "publisher": "https://cursor.com/.well-known/apple-app-site-association",
+    "cdn": "https://app-site-association.cdn-apple.com/a/v1/cursor.com",
+    "originAndCdnSha256": "9a346045e8cd7dc0666db068a4e187f2cdf05efc107280b93b969576fe1f1d6e",
+    "matcherHost": "ProductName: macOS ProductVersion: 26.7.2 BuildVersion: 25G332",
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/46322716932/job/141534356410",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46322716932/artifacts/15333873810",
+    "artifactSha256": "440ecc47a5e89b809a147c9edee3ce76ecc587efb190e17836e926f351f4cc43",
+    "cases": [
+      {
+        "target": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+        "ios": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+        "web": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+        "android": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+        "match": true,
+        "productionCursorAppIds": {
+          "DCNK4UB866.co.anysphere.cursor": "matched",
+          "N66CZ3Y3BX.co.anysphere.cursor": "matched"
+        }
+      },
+      {
+        "target": "https://cursor.com/codebase/acme/rocket/github/pull/345678901",
+        "ios": null,
+        "web": "https://cursor.com/codebase/acme/rocket/github/pull/345678901",
+        "android": "https://cursor.com/codebase/acme/rocket/github/pull/345678901",
+        "match": false,
+        "productionCursorAppIds": {
+          "DCNK4UB866.co.anysphere.cursor": "blocked match",
+          "N66CZ3Y3BX.co.anysphere.cursor": "blocked match"
+        }
+      },
+      {
+        "target": "https://cursor.com/codebase/acme/rocket/pull/345678901",
+        "ios": "https://cursor.com/codebase/acme/rocket/pull/345678901",
+        "web": "https://cursor.com/codebase/acme/rocket/pull/345678901",
+        "android": "https://cursor.com/codebase/acme/rocket/pull/345678901",
+        "match": true,
+        "productionCursorAppIds": {
+          "DCNK4UB866.co.anysphere.cursor": "matched",
+          "N66CZ3Y3BX.co.anysphere.cursor": "matched"
+        }
+      }
+    ]
+  },
+  "androidAssociation": {
+    "publisher": "https://cursor.com/.well-known/assetlinks.json",
+    "packageNames": [
+      "ai.x.grok.bot",
+      "ai.x.grok.bot.internal",
+      "ai.x.grok.build",
+      "ai.x.grok.build.internal"
+    ],
+    "cursorClaimed": false
+  },
+  "browserProfiles": [
+    {
+      "id": "Desktop Chromium",
+      "platform": "web",
+      "browser": "158.0.8127.18",
+      "cases": [
+        {
+          "case": "mapped",
+          "request": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+          "status": 307,
+          "loginReturnUrl": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+          "authFinalStatus": 403,
+          "signInVisible": false,
+          "browserChallengeVisible": true,
+          "playgroundHrefBothStyles": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+          "bothStylesChecked": true,
+          "bothIconsDecoded": true,
+          "explicitlyBlockedInPlayground": false
+        },
+        {
+          "case": "unmapped",
+          "request": "https://cursor.com/codebase/acme/rocket/github/pull/345678901",
+          "status": 307,
+          "loginReturnUrl": "https://cursor.com/codebase/acme/rocket/github/pull/345678901",
+          "authFinalStatus": 403,
+          "signInVisible": false,
+          "browserChallengeVisible": true,
+          "playgroundHrefBothStyles": "https://cursor.com/codebase/acme/rocket/github/pull/345678901",
+          "bothStylesChecked": true,
+          "bothIconsDecoded": true,
+          "explicitlyBlockedInPlayground": false
+        },
+        {
+          "case": "origin-control",
+          "request": "https://cursor.com/codebase/acme/rocket/pull/345678901",
+          "status": 307,
+          "loginReturnUrl": "https://cursor.com/codebase/acme/rocket/pull/345678901",
+          "authFinalStatus": 403,
+          "signInVisible": false,
+          "browserChallengeVisible": true,
+          "playgroundHrefBothStyles": "https://cursor.com/codebase/acme/rocket/pull/345678901",
+          "bothStylesChecked": true,
+          "bothIconsDecoded": true,
+          "explicitlyBlockedInPlayground": false
+        }
+      ]
+    },
+    {
+      "id": "Desktop WebKit",
+      "platform": "web",
+      "browser": "27.2",
+      "cases": [
+        {
+          "case": "mapped",
+          "request": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+          "status": 307,
+          "loginReturnUrl": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+          "authFinalStatus": 200,
+          "signInVisible": true,
+          "browserChallengeVisible": false,
+          "playgroundHrefBothStyles": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+          "bothStylesChecked": true,
+          "bothIconsDecoded": true,
+          "explicitlyBlockedInPlayground": false
+        },
+        {
+          "case": "unmapped",
+          "request": "https://cursor.com/codebase/acme/rocket/github/pull/345678901",
+          "status": 307,
+          "loginReturnUrl": "https://cursor.com/codebase/acme/rocket/github/pull/345678901",
+          "authFinalStatus": 200,
+          "signInVisible": true,
+          "browserChallengeVisible": false,
+          "playgroundHrefBothStyles": "https://cursor.com/codebase/acme/rocket/github/pull/345678901",
+          "bothStylesChecked": true,
+          "bothIconsDecoded": true,
+          "explicitlyBlockedInPlayground": false
+        },
+        {
+          "case": "origin-control",
+          "request": "https://cursor.com/codebase/acme/rocket/pull/345678901",
+          "status": 307,
+          "loginReturnUrl": "https://cursor.com/codebase/acme/rocket/pull/345678901",
+          "authFinalStatus": 200,
+          "signInVisible": true,
+          "browserChallengeVisible": false,
+          "playgroundHrefBothStyles": "https://cursor.com/codebase/acme/rocket/pull/345678901",
+          "bothStylesChecked": true,
+          "bothIconsDecoded": true,
+          "explicitlyBlockedInPlayground": false
+        }
+      ]
+    },
+    {
+      "id": "Pixel Chromium",
+      "platform": "android",
+      "browser": "158.0.8127.18",
+      "cases": [
+        {
+          "case": "mapped",
+          "request": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+          "status": 307,
+          "loginReturnUrl": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+          "authFinalStatus": 200,
+          "signInVisible": true,
+          "browserChallengeVisible": false,
+          "playgroundHrefBothStyles": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+          "bothStylesChecked": true,
+          "bothIconsDecoded": true,
+          "explicitlyBlockedInPlayground": false
+        },
+        {
+          "case": "unmapped",
+          "request": "https://cursor.com/codebase/acme/rocket/github/pull/345678901",
+          "status": 307,
+          "loginReturnUrl": "https://cursor.com/codebase/acme/rocket/github/pull/345678901",
+          "authFinalStatus": 200,
+          "signInVisible": true,
+          "browserChallengeVisible": false,
+          "playgroundHrefBothStyles": "https://cursor.com/codebase/acme/rocket/github/pull/345678901",
+          "bothStylesChecked": true,
+          "bothIconsDecoded": true,
+          "explicitlyBlockedInPlayground": false
+        },
+        {
+          "case": "origin-control",
+          "request": "https://cursor.com/codebase/acme/rocket/pull/345678901",
+          "status": 307,
+          "loginReturnUrl": "https://cursor.com/codebase/acme/rocket/pull/345678901",
+          "authFinalStatus": 200,
+          "signInVisible": true,
+          "browserChallengeVisible": false,
+          "playgroundHrefBothStyles": "https://cursor.com/codebase/acme/rocket/pull/345678901",
+          "bothStylesChecked": true,
+          "bothIconsDecoded": true,
+          "explicitlyBlockedInPlayground": false
+        }
+      ]
+    },
+    {
+      "id": "iPhone WebKit",
+      "platform": "ios",
+      "browser": "27.2",
+      "cases": [
+        {
+          "case": "mapped",
+          "request": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+          "status": 307,
+          "loginReturnUrl": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+          "authFinalStatus": 200,
+          "signInVisible": true,
+          "browserChallengeVisible": false,
+          "playgroundHrefBothStyles": "https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901",
+          "bothStylesChecked": true,
+          "bothIconsDecoded": true,
+          "explicitlyBlockedInPlayground": false
+        },
+        {
+          "case": "unmapped",
+          "request": "https://cursor.com/codebase/acme/rocket/github/pull/345678901",
+          "status": 307,
+          "loginReturnUrl": "https://cursor.com/codebase/acme/rocket/github/pull/345678901",
+          "authFinalStatus": 200,
+          "signInVisible": true,
+          "browserChallengeVisible": false,
+          "playgroundHrefBothStyles": null,
+          "bothStylesChecked": true,
+          "bothIconsDecoded": false,
+          "explicitlyBlockedInPlayground": true
+        },
+        {
+          "case": "origin-control",
+          "request": "https://cursor.com/codebase/acme/rocket/pull/345678901",
+          "status": 307,
+          "loginReturnUrl": "https://cursor.com/codebase/acme/rocket/pull/345678901",
+          "authFinalStatus": 200,
+          "signInVisible": true,
+          "browserChallengeVisible": false,
+          "playgroundHrefBothStyles": "https://cursor.com/codebase/acme/rocket/pull/345678901",
+          "bothStylesChecked": true,
+          "bothIconsDecoded": true,
+          "explicitlyBlockedInPlayground": false
+        }
+      ]
+    }
+  ],
+  "site": {
+    "build": "local production Vite output",
+    "entry": "/assets/index-yUWWLEiB.js",
+    "entrySha256": "07493cc84fe9ca2116cc4586d9a7535193c5e5fc271ee3a6add3d21451c21281"
+  },
+  "accountUsed": false,
+  "reviewSubmitted": false,
+  "installedAppDispatchVerified": false
+}
