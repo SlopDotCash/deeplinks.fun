@@ -59,13 +59,14 @@ function Get-WindowSnapshot([IntPtr]$Handle) {
   } catch {}
 }
 
-function Get-HitTestedControl([IntPtr]$Handle, [string]$Name, [string]$ExpectedType) {
+function Get-HitTestedControl([IntPtr]$Handle, [string]$Name, [string]$ExpectedType, [switch]$OptionalProviderButton) {
   if ($Handle -eq [IntPtr]::Zero) { return }
   try {
     Add-Type -AssemblyName WindowsBase, UIAutomationClient, UIAutomationTypes
     $root = [System.Windows.Automation.AutomationElement]::FromHandle($Handle)
     $condition = [System.Windows.Automation.PropertyCondition]::new(
       [System.Windows.Automation.AutomationElement]::NameProperty, $Name)
+    if ($OptionalProviderButton) { $condition = [System.Windows.Automation.Condition]::TrueCondition }
     $elements = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $condition)
     $walker = [System.Windows.Automation.TreeWalker]::RawViewWalker
     for ($i = 0; $i -lt $elements.Count; $i++) {
@@ -73,8 +74,13 @@ function Get-HitTestedControl([IntPtr]$Handle, [string]$Name, [string]$ExpectedT
       $current = $element.Current
       if ($current.IsOffscreen -or !$current.IsEnabled -or
           $current.ControlType.ProgrammaticName -notmatch $ExpectedType) { continue }
+      if ($OptionalProviderButton -and ([string]$current.Name -replace '[\u2018\u2019]', "'").Trim() -cne $Name) { continue }
       $point = New-Object System.Windows.Point
-      if (!$element.TryGetClickablePoint([ref]$point)) { continue }
+      if (!$element.TryGetClickablePoint([ref]$point)) {
+        if (!$OptionalProviderButton -or $current.BoundingRectangle.IsEmpty) { continue }
+        $box = $current.BoundingRectangle
+        $point = [System.Windows.Point]::new($box.Left + ($box.Width / 2), $box.Top + ($box.Height / 2))
+      }
       $hit = [System.Windows.Automation.AutomationElement]::FromPoint($point)
       $runtimeId = $element.GetRuntimeId() -join '.'
       for ($depth = 0; $hit -and $depth -lt 6; $depth++) {
@@ -99,6 +105,15 @@ public static class HermesQAWnd {
   public struct Rect { public int Left, Top, Right, Bottom; }
   [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr window, out Rect bounds);
   [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr window, IntPtr target, uint flags);
+  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr window);
+}
+
+function Get-ScreenshotText([string]$Filename, [string]$Target = '', [string]$Alternate = '') {
+  $ocrScript = Join-Path $PSScriptRoot 'hermes-windows-saved-session-pixels.py'
+  $path = Join-Path $evidence $Filename
+  $data = if ($Target) { & python $ocrScript $path $Target $Alternate } else { & python $ocrScript $path }
+  if ($LASTEXITCODE -ne 0) { throw 'The independent screenshot text reader failed.' }
+  return ($data | ConvertFrom-Json)
 }
 '@
   }
@@ -365,11 +380,12 @@ with SessionDB() as db:
 
   $stage = 'start registered Windows app with stock Shell'
   Start-Process -FilePath 'hermes://launch' -ErrorAction Stop
-  $stage = 'wait for scratch Gateway and dismiss only optional first-run choices'
+  $stage = 'wait for scratch Gateway and dismiss only the optional provider chooser'
   $clock = [Diagnostics.Stopwatch]::StartNew()
   $blocker = '(?i)backend\s+(checking|connecting|failed|error|offline|stopped|disconnected)|CONN\s*ECTING|reconnecting|connecting to Hermes|setting up Hermes|failed to start'
   $interactiveGate = '(?i)agree to|accept terms|accept and|allow permissions|sign in to continue'
   $handle = [IntPtr]::Zero
+  $chooseLater = "I'll choose a provider later"
   do {
     $app = @(Get-OwnedProcesses | ForEach-Object { Get-Process -Id $_.ProcessId -ErrorAction SilentlyContinue } |
       Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero } | Select-Object -First 1)
@@ -387,26 +403,28 @@ with SessionDB() as db:
     $record.connecting = $all -match $blocker
     if ($record.logInSeededHome -and ($record.appLoggedBackendReady -or $record.ownedBackendHealthReady) -and
         !$record.connecting -and $all -notmatch $interactiveGate) {
-      $skip = $null
-      if ($view -contains 'What should I call you?' -and $view -contains 'Skip setup' -and
-          'Skip setup' -notin $record.optionalDismissals) { $skip = 'Skip setup' }
-      if ($all -match '(?i)(choose|connect).{0,22}provider' -and "I'll choose a provider later" -in $view -and
-          "I'll choose a provider later" -notin $record.optionalDismissals) { $skip = "I'll choose a provider later" }
-      if ($skip) {
-        $element = Get-HitTestedControl $handle $skip '^ControlType\.Button$'
+      if (!(Save-OwnedWindow $handle 'setup-observation.png')) { Start-Sleep -Seconds 2; continue }
+      $record.latestSetupPixels = Get-ScreenshotText 'setup-observation.png'
+      if ($record.latestSetupPixels.setupVisible -and $record.latestSetupPixels.optionalDismissalTextVisible -and
+          $chooseLater -notin $record.optionalDismissals) {
+        $null = [HermesQAWnd]::SetForegroundWindow($handle)
+        $element = Get-HitTestedControl $handle $chooseLater '^ControlType\.Button$' -OptionalProviderButton
         $action = $null
+        $record.exactEnabledChooserHitTest = [bool]$element
         if ($element -and $element.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$action)) {
+          Copy-Item -LiteralPath (Join-Path $evidence 'setup-observation.png') -Destination (Join-Path $evidence 'provider-gate-before.png')
           $action.Invoke()
-          $record.optionalDismissals += $skip
+          $record.optionalDismissals += $chooseLater
           Start-Sleep -Seconds 1
           continue
         }
-      } else {
+      } elseif (!$record.latestSetupPixels.setupVisible -and $record.latestSetupPixels.anyText) {
         $composer = Get-HitTestedControl $handle 'Message' '^ControlType\.(Edit|Document|Group|Custom)$'
         if (!$composer) { $composer = Get-HitTestedControl $handle 'New session' '^ControlType\.(Button|TabItem|Group)$' }
         if ($composer) {
-          $record.workspaceReached = Save-OwnedWindow $handle 'ready-workspace.png'
-          if ($record.workspaceReached) { break }
+          Copy-Item -LiteralPath (Join-Path $evidence 'setup-observation.png') -Destination (Join-Path $evidence 'ready-workspace.png')
+          $record.workspaceReached = $true
+          break
         }
       }
     }
@@ -444,8 +462,15 @@ with SessionDB() as db:
           ($view -join "`n") -notmatch $blocker) {
         $case.windowOwnerPid = $main.Id
         $case.screenshot = 'saved-session-' + ($index + 1) + '.png'
-        $case.windowCaptured = Save-OwnedWindow $handle $case.screenshot
-        if ($case.windowCaptured) { break }
+        if (Save-OwnedWindow $handle $case.screenshot) {
+          $case.pixelCheck = Get-ScreenshotText $case.screenshot $item.marker $other.marker
+          $case.windowCaptured = $case.pixelCheck.targetMarkerVisible -and !$case.pixelCheck.alternateMarkerVisible -and
+            !$case.pixelCheck.setupVisible
+          if ($case.windowCaptured) {
+            $case.pixelSha256 = (Get-FileHash -LiteralPath (Join-Path $evidence $case.screenshot) -Algorithm SHA256).Hash.ToLowerInvariant()
+            break
+          }
+        }
       }
       Start-Sleep -Seconds 2
     } while ($replay.Elapsed.TotalSeconds -lt 55)
@@ -453,6 +478,9 @@ with SessionDB() as db:
       $case.boundaryCapture = Save-OwnedWindow $handle ('unconfirmed-' + ($index + 1) + '.png')
       throw 'The requested session transcript did not satisfy both renderer and visible native criteria.'
     }
+  }
+  if ($record.cases[0].pixelSha256 -eq $record.cases[1].pixelSha256) {
+    throw 'Two different requested transcripts produced the same screenshot bytes.'
   }
   $stage = 'complete'
 } catch {

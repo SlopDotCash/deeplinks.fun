@@ -22,6 +22,9 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - name: Install the independent screenshot text reader
+        run: |
+          python -m pip --disable-pip-version-check install --only-binary=:all: "https://files.pythonhosted.org/packages/ba/12/1e5497183bdbe782dbb91bad1d0d2297dba4d2831b2652657f7517bfc6df/rapidocr_onnxruntime-1.4.4-py3-none-any.whl#sha256=971d7d5f223a7a808662229df1ef69893809d8457d834e6373d3854bc1782cbf"
       - name: Install the signed canary and open two idle saved sessions
         shell: powershell
         run: ./.github/qa/hermes-windows-saved-session.ps1
