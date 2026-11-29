@@ -1372,6 +1372,38 @@ test("opens Grok Imagine posts by ID or copied share link", () => {
   }
 });
 
+test("opens supported Grok Bot desktop settings IDs and copied links", () => {
+  const action = "settings";
+  const base = "grokbot://app/v1/settings";
+  for (const id of [
+    "general", "appearance", "notifications", "system", "bot",
+    "computer", "vault", "usage-and-billing", "updates", "update-status",
+  ]) {
+    const href = `${base}?id=${id}`;
+    assert.equal(getAgentLink("grok-bot", "desktop", { action, target: id }), href);
+    assert.equal(getAgentLink("grok-bot", "desktop", { action, target: href }), href);
+  }
+  const href = `${base}?id=appearance`;
+  for (const target of [
+    "", "unknown", "reset-computer", base, href + "#drop", href + "&id=updates",
+    href + "&tracking=inert", href + "\n", "grokbot://other/v1/settings?id=appearance",
+    "grokbot://other@app/v1/settings?id=appearance", "grokbot://app/v1/open?id=appearance",
+    "https://cursor.com/grok-bot/link/v1/settings?id=appearance",
+  ]) {
+    assert.equal(getAgentLink("grok-bot", "desktop", { action, target }), null, target);
+  }
+  assert.equal(getAgentLink("grok-bot", "desktop", { action, target: href, prompt: special }), null);
+  for (const platform of ["web", "ios", "android"]) {
+    assert.equal(getAgentLink("grok-bot", platform, { action, target: href }), null);
+  }
+  for (const iconOnly of [true, false]) {
+    const markup = renderToStaticMarkup(createElement(AgentLink, {
+      agent: "grok-bot", platform: "desktop", options: { action, target: href }, iconOnly,
+    }));
+    assert.ok(markup.includes(`href="${href}"`));
+  }
+});
+
 test("opens the exact loopback URL printed by ZCode Web", () => {
   const action = "local-web";
   for (const [target, href] of [

@@ -351,6 +351,32 @@ const grokBotPage: ActionDefinition = {
   prepare: prepareHostedPage,
 };
 
+const grokBotSettingsUrl = "grokbot://app/v1/settings";
+const grokBotSettingsIds = new Set([
+  "general", "appearance", "notifications", "system", "bot",
+  "computer", "vault", "usage-and-billing", "updates", "update-status",
+]);
+const grokBotSettings: ActionDefinition = {
+  id: "settings", label: "Open Grok Bot Settings", url: grokBotSettingsUrl,
+  behavior: "launch", evidence: "source",
+  sources: [
+    "https://x.ai/changelog/bot",
+    "https://docs.x.ai/grok-bot/settings-and-notifications",
+    "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/grok-bot-settings/proof.json",
+  ],
+  fields: { target: "" }, required: ["target"],
+  inputs: [input("target", "Settings ID or copied Grok Bot link", "appearance")],
+  note: "Opens a Settings pane or section in the installed desktop app. Access depends on the current account and rollout.",
+  prepare: ({ target }, url) => {
+    if (!target || unsafeCharacters.test(target)) return null;
+    const value = target.trim();
+    const copied = readLink(value, url);
+    const id = copied && copied.pathname === "/v1/settings" && !copied.hash && copied.searchParams.size === 1
+      ? copied.searchParams.get("id") : value;
+    return id && grokBotSettingsIds.has(id) ? `${url}?id=${id}` : null;
+  },
+};
+
 const cursorPlugin = pathAction({
   id: "plugin", label: "Open marketplace plugin", url: "https://cursor.com/marketplace/",
   behavior: "launch", evidence: "observed", sources: ["https://cursor.com/docs/plugins", "https://cursor.com/marketplace/cursor/google-drive"],
@@ -1040,7 +1066,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
   },
   "grok-bot": {
     web: [grokPlugin, grokTeamBot.web, grokBotTemplate.web, grokBotMarketplace, grokBotPage],
-    desktop: [grokPlugin, grokTeamPlugin, grokTeamBot.desktop, grokBotTemplate.desktop],
+    desktop: [grokPlugin, grokTeamPlugin, grokTeamBot.desktop, grokBotTemplate.desktop, grokBotSettings],
     ios: [...grokMobileActions, grokBotMarketplace, grokBotPage],
     android: [
       {

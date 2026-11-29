@@ -268,6 +268,8 @@ Use **ZCode → Local Web workspace** after starting `zcode --web`. Copy the loo
 
 Use **Grok Bot → Public Page** to open a shared Page in a desktop or mobile browser. In your code, call `getAgentLink("grok-bot", "web", { action: "bot-page", target: copiedPageUrl })` with the full `https://<name>.pages.grok.bot/` address from Grok Bot’s share menu. [Grok Bot Page sharing](https://docs.x.ai/grok-bot/files-and-results#share-a-page)
 
+Use **Grok Bot → Settings** on desktop to open a pane such as Appearance. Pass a supported Settings ID or the app’s copied link to `getAgentLink("grok-bot", "desktop", { action: "settings", target: "appearance" })`. [Grok Bot settings](https://docs.x.ai/grok-bot/settings-and-notifications)
+
 Use **Grok → Imagine post** to open a shared creation in a browser. Pass the copied Imagine post link or its UUID to `getAgentLink("grok", "web", { action: "imagine-post", target: copiedPostUrl })`. [Public Imagine example](https://grok.com/imagine/post/8d29841d-c4d9-4029-88e0-341a1c7dc019)
 
 Use **Grok → Published app** with a `https://<name>.grok.me/` address from Grok Build Mode. Pass it to `getAgentLink("grok", "web", { action: "published-app", target: copiedAppUrl })` to open the app in a browser. [Grok Build Mode publishing](https://x.ai/news/grok-build-for-everyone#publish-to-a-link-share-it-anywhere) · [Tiny City example](https://tiny-city.grok.me/)

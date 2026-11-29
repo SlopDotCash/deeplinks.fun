@@ -178,6 +178,8 @@ const DESTINATION_EXAMPLES: readonly DestinationExample[] = [
     placeholder: "https://tiny-city.grok.me/", action: "published-app" },
   { agent: "grok-bot", label: "Public Page", inputLabel: "Public Grok Bot Page link",
     placeholder: "https://bot-team-kanban-example-2ncd.pages.grok.bot/", action: "bot-page" },
+  { agent: "grok-bot", label: "Settings", inputLabel: "Settings ID or copied Grok Bot link",
+    placeholder: "appearance", action: "settings", platform: "desktop" },
   { agent: "kimi", label: "Shared chat", inputLabel: "Kimi share link or ID",
     placeholder: "https://www.kimi.ai/share/…", action: "shared-chat" },
   { agent: "zcode", label: "Shared chat", inputLabel: "ZCode share link or code",
@@ -327,6 +329,10 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     },
   },
   "grok-bot": {
+    settings: {
+      label: "Appearance settings",
+      options: () => ({ target: "appearance" }),
+    },
     plugin: {
       label: "Marketplace plugin",
       options: () => ({ target: "https://x.ai/bot/plugin/674" }),
