@@ -1,0 +1,33 @@
+{
+  "browser": "158.0.8127.18",
+  "launchCommand": "python3 -m http.server <ephemeral> --bind 127.0.0.1 --directory demo",
+  "entry": "/assets/index-COIPOupl.js",
+  "controls": [
+    {
+      "platform": "desktop",
+      "agent": "grok-bot",
+      "iconOnly": false,
+      "href": "grokbot://app/v1/settings?id=appearance"
+    },
+    {
+      "platform": "web",
+      "agent": "zcode",
+      "iconOnly": false,
+      "href": "https://zcode.z.ai/remote/v4?sid=agent-deeplinks-fixture-sid&app_version=4.0.0"
+    },
+    {
+      "platform": "desktop",
+      "agent": "grok-bot",
+      "iconOnly": true,
+      "href": "grokbot://app/v1/settings?id=appearance"
+    },
+    {
+      "platform": "web",
+      "agent": "zcode",
+      "iconOnly": true,
+      "href": "https://zcode.z.ai/remote/v4?sid=agent-deeplinks-fixture-sid&app_version=4.0.0"
+    }
+  ],
+  "thirdPartyRequestsAllowed": false,
+  "passed": true
+}
