@@ -1,0 +1,69 @@
+{
+  "os": "Windows 10 Enterprise",
+  "osDisplayVersion": "25H2",
+  "osBuild": "26200",
+  "osRevision": 9974,
+  "processorArchitecture": 12,
+  "libraryVersion": "0.1.76",
+  "libraryArchiveSha256": "176ea98c0710cb04dd6c0c391d76234c5721e0416bdf5bff15e03f8178cd9cb2",
+  "action": "settings",
+  "target": "appearance",
+  "signedIn": false,
+  "termsChanged": false,
+  "settingChanged": false,
+  "sent": false,
+  "registryBefore": null,
+  "cleanUserData": true,
+  "releaseFeed": "https://api2.cursor.sh/updates/api/download/stable/win32-arm64-user/sand",
+  "download": "https://downloads.cursor.com/grokbot/stable/win32-arm64/1.3.0/Grok_Bot_1.3.0_Setup.exe",
+  "commitSha": "bfb372966cec77c6ec2750957965f2a2268da17d",
+  "bytes": 123435032,
+  "installer": {
+    "status": "Valid",
+    "publisher": "Anysphere, Inc.",
+    "subject": "CN=\"Anysphere, Inc.\", O=\"Anysphere, Inc.\", L=San Francisco, S=California, C=US",
+    "thumbprint": "F7E4666B3B15D9AD3B997639D5E364E97FE1D8B9",
+    "sha256": "ffbf081608f7f55c43db7bec85bb3640a1a515ee6f5ebe33a1c1a441127b7cb8",
+    "machine": "0x014c"
+  },
+  "installExit": 0,
+  "installedVersion": "1.3.0.0",
+  "installedExecutable": {
+    "status": "Valid",
+    "publisher": "Anysphere, Inc.",
+    "subject": "CN=\"Anysphere, Inc.\", O=\"Anysphere, Inc.\", L=San Francisco, S=California, C=US",
+    "thumbprint": "F7E4666B3B15D9AD3B997639D5E364E97FE1D8B9",
+    "sha256": "3df4080c285338d27eace27dbfb23205b85cd484f3099d2e0550e33ce6ad5a0c",
+    "machine": "0xaa64"
+  },
+  "registrationAfterSetup": null,
+  "registrationAfterLaunch": "\"C:\\Users\\runneradmin\\AppData\\Local\\Programs\\Grok Bot\\Grok Bot.exe\" -- \"%1\"",
+  "registration": "\"C:\\Users\\runneradmin\\AppData\\Local\\Programs\\Grok Bot\\Grok Bot.exe\" -- \"%1\"",
+  "url": "grokbot://app/v1/settings?id=appearance",
+  "exactProcess": {
+    "ProcessId": 9736,
+    "ExecutablePath": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\Grok Bot\\Grok Bot.exe",
+    "CommandLine": "\"C:\\Users\\runneradmin\\AppData\\Local\\Programs\\Grok Bot\\Grok Bot.exe\" -- \"grokbot://app/v1/settings?id=appearance\""
+  },
+  "nativeWindow": "Grok Bot",
+  "nativeWindowOwnerPid": 9736,
+  "screenshot": "windows-arm64-signed-out.png",
+  "screenshotSha256": "69d354d848851acae5df841b1ef0d522b30fbc822473abcb2bb51ce69a012bfd",
+  "visibleNames": [
+    "Close",
+    "Grok Bot",
+    "Maximize",
+    "Minimize"
+  ],
+  "ownedProcessesAfterCleanup": 0,
+  "platform": "GitHub-hosted Windows 11 ARM64, build 26200.9974",
+  "run": "https://github.com/lalalune/agent-deeplinks/actions/runs/46322475386/job/141533558932",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46322475386/artifacts/15334846332",
+  "artifactSha256": "a02a3f10a3e5266ff7d9b1bb8eed0ba2767ac8d7458cd9fe00568d047fa667e3",
+  "screenshotInspected": true,
+  "recognizableWindowText": [
+    "Grok Bot",
+    "Sign in"
+  ],
+  "scope": "Native Shell dispatch to the signed app and visible sign-in in the owned window. Account-bound Appearance pane not observed."
+}

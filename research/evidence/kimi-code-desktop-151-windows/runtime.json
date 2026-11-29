@@ -1,0 +1,61 @@
+{
+  "os": "Windows Server 2025 Datacenter",
+  "signedIn": false,
+  "sent": false,
+  "bytes": 133897296,
+  "signature": "Valid",
+  "publisher": "CN=NOVASCENT PRIVATE LIMITED, O=NOVASCENT PRIVATE LIMITED, L=Singapore, C=SG",
+  "sha256": "df89e2161fbaa19638b559da58c3ba1498e34dbb2d0f6b717c63a56eb25a53ed",
+  "installExit": 0,
+  "installedVersion": "1.5.1.0",
+  "registrationAfterSetup": "\"C:\\Users\\runneradmin\\AppData\\Local\\Programs\\Kimi Code\\Kimi Code.exe\" \"%1\"",
+  "registration": "\"C:\\Users\\runneradmin\\AppData\\Local\\Programs\\Kimi Code\\Kimi Code.exe\" \"%1\"",
+  "directory": "D:\\a\\_temp\\kimi-code-windows-qa\\Kimi Code workspace + & café ☃",
+  "url": "kimi-code://open?root=D%3A%5Ca%5C_temp%5Ckimi-code-windows-qa%5CKimi%20Code%20workspace%20%2B%20%26%20caf%C3%A9%20%E2%98%83&new=1",
+  "deliveredUri": "kimi-code://open/?root=D%3A%5Ca%5C_temp%5Ckimi-code-windows-qa%5CKimi%20Code%20workspace%20%2B%20%26%20caf%C3%A9%20%E2%98%83&new=1",
+  "exactProcess": {
+    "ProcessId": 1424,
+    "ExecutablePath": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\Kimi Code\\Kimi Code.exe",
+    "CommandLine": "\"C:\\Users\\runneradmin\\AppData\\Local\\Programs\\Kimi Code\\Kimi Code.exe\" \"kimi-code://open/?root=D%3A%5Ca%5C_temp%5Ckimi-code-windows-qa%5CKimi%20Code%20workspace%20%2B%20%26%20caf%C3%A9%20%E2%98%83&new=1\""
+  },
+  "nativeWindow": "Kimi Code",
+  "workspaceFlow": {
+    "trusted": true,
+    "skippedWelcome": true,
+    "before": "Trust this project\n\nUntil trusted, you can't send messages in this project, and\n\nproject-level configurations such as agent instructions and\n\nMCP config stay disabled. These files can direct Kimi to run\n\ncommands, so make sure you trust their authors. After\n\ntrusting, tool calls still ask for your approval one by one, and\n\ntrust is remembered for future config changes.\n\nA. Trust project\n\n[en)(a)\n\nB. Reject",
+    "catalogBefore": {
+      "projectsCount": 1,
+      "matchingRoot": "D:\\a\\_temp\\kimi-code-windows-qa\\Kimi Code workspace + & café ☃",
+      "matchingName": "Kimi Code workspace + & café ☃",
+      "trustCount": 0,
+      "trustedRoot": null
+    },
+    "focusedWindowPid": 1424,
+    "click": {
+      "x": 384,
+      "y": 442
+    },
+    "catalogAfterTrust": {
+      "projectsCount": 1,
+      "matchingRoot": "D:\\a\\_temp\\kimi-code-windows-qa\\Kimi Code workspace + & café ☃",
+      "matchingName": "Kimi Code workspace + & café ☃",
+      "trustCount": 1,
+      "trustedRoot": "D:\\a\\_temp\\kimi-code-windows-qa\\Kimi Code workspace + & café ☃"
+    },
+    "after": "[m}\n\nxX\n\n(wm\n\n>\n\nWelcome to Kimi Code\n\nThe Al coding workbench for profess\n\nnal\n\nelopers\n\nLanguage\n\n®) English\n\nfies\n\nAppearance\n\n3\n\nSystem\n\nMoon bright Moon dark\n\nSkip",
+    "ready": "& KimiCode OD\n\nFile\n\nEdit\n\nView\n\nHelp\n\nX\n\n® New Session\n\nBG 0\n\nQ search\n\n© Kimi Code workspace + & café &\n\nNo\n\ns yet\n\nKIMI (Code)\n\n© Kimi Code workspace + & café & v\n\nao\n\nType |@\n\nto reference files, or start with\n\nfor commands and skills\n\n+  ® Always Ask\n\n’) Signin\n\n1\n\n& Not signed in",
+    "visibleProject": true,
+    "visibleBlankComposer": false,
+    "stillSignedOut": true
+  },
+  "run": "https://github.com/lalalune/agent-deeplinks/actions/runs/46322469523/job/141533540146",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46322469523/artifacts/15334074283",
+  "artifactSha256": "993698b59ee27747677da8f86fca1eaa012f3cc712d8ca61d8f92e48e20480cf",
+  "workflowCommit": "8df690bdc3653186e7c0e70ba470830e64320e23",
+  "libraryVersion": "0.1.76",
+  "screenshotSha256": {
+    "before-trust-native-window.png": "3b04a46e1c1c5cbc1adf572ed211cc8236667f8378c986ddc07550b8bb789ae3",
+    "workspace-ready-native-window.png": "4237449855b17e47fe375fe0941d12e55f5dfa739f322a6324955f7367f0944d"
+  },
+  "manualScreenshotCheck": "Requested workspace displayed in the sidebar and composer toolbar. The image shows the placeholder and no draft content. OCR did not match the placeholder as a single line."
+}
