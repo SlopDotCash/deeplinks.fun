@@ -39,12 +39,13 @@ jobs:
           test "$(stat -f %z "$scratch/Hermes.dmg")" = 1555570514
           hash=$(openssl dgst -sha512 -binary "$scratch/Hermes.dmg" | openssl base64 -A)
           test "$hash" = 'AoSIZ9q9f1K3eW65/NculpeOa3VmaZUIyDFXvHVb8qG5msI4iFDDL4ZH8X+nyZFU+u8CtBfL31kD4ZqBN56ewQ=='
-          printf '%s\\n' "$hash" > "$output/vendor-checksum.txt"
+          printf '%s\n' "$hash" > "$output/vendor-checksum.txt"
           hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$scratch/mount" "$scratch/Hermes.dmg" > "$output/mount.txt"
           apps=("$scratch/mount/"*.app)
           test "${#apps[@]}" = 1 && test -d "${apps[0]}"
           app="${apps[0]}"
-          printf '%s\\n' "$app" > "$scratch/app-path.txt"
+          printf '%s\n' "$app" > "$scratch/app-path.txt"
+          test -d "$(cat "$scratch/app-path.txt")"
           info="$app/Contents/Info.plist"
           test "$(plutil -extract CFBundleShortVersionString raw "$info")" = 0.22.0
           codesign --verify --strict --ignore-resources -R='anchor apple generic and certificate leaf[subject.OU] = "763K57MW7Z"' "$app"
