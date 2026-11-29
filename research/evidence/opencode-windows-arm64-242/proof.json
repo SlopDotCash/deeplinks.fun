@@ -1,0 +1,60 @@
+{
+  "os": "Microsoft Windows NT 10.0.26200.0",
+  "architecture": "Arm64",
+  "expectedVersion": "2.4.2",
+  "installerSignature": "Valid",
+  "exactDispatch": true,
+  "exactVisibleDraft": true,
+  "signedIn": false,
+  "sent": false,
+  "launches": [],
+  "installerBytes": 262276208,
+  "installerUrl": "https://github.com/anomalyco/opencode/releases/download/v2.4.2/opencode-desktop-win-arm64.exe",
+  "installerSha256": "b335bbcc374cb902ea0689721329182c7b2c2879f2239d8b116a142a332556cd",
+  "publisher": "CN=\"Anomaly Innovations, Inc https://anoma.ly/\", O=\"Anomaly Innovations, Inc https://anoma.ly/\", L=Dover, S=Delaware, C=US",
+  "appVersion": "2.4.2.0",
+  "installedExeSignature": "Valid",
+  "installedExePublisher": "CN=\"Anomaly Innovations, Inc https://anoma.ly/\", O=\"Anomaly Innovations, Inc https://anoma.ly/\", L=Dover, S=Delaware, C=US",
+  "installedMachineId": "0xAA64",
+  "registrationAfterInstall": null,
+  "windowsProfilePreserved": true,
+  "libraryVersion": "0.1.75",
+  "registryTarballSha256": "da31b582f27813b06d551d8a9346653cd8b843318e2d5f50d60ef4e337fe9ed4",
+  "libraryURI": "opencode://new-session?prompt=OpenCode%202.4.2%20Windows%20ARM64%20cold%20QA%20%2B%20%26%20caf%C3%A9%20%E2%98%83%20literal%20%252F&directory=C%3A%5Ca%5C_temp%5Copencode-cold-renderer-qa%5CProject%20%2B%20%26%20caf%C3%A9",
+  "project": "C:\\a\\_temp\\opencode-cold-renderer-qa\\Project + & café",
+  "registrationProcessId": 9740,
+  "effectiveRegistryCommand": "\"C:\\a\\_temp\\opencode-cold-renderer-qa\\app\\OpenCode.exe\" \"%1\"",
+  "processesBeforeCold": [],
+  "freshColdProfile": true,
+  "shellPid": 10120,
+  "dispatch": {
+    "ProcessId": 10120,
+    "CommandLine": "\"C:\\a\\_temp\\opencode-cold-renderer-qa\\app\\OpenCode.exe\" \"opencode://new-session/?prompt=OpenCode%202.4.2%20Windows%20ARM64%20cold%20QA%20%2B%20%26%20caf%C3%A9%20%E2%98%83%20literal%20%252F&directory=C%3A%5Ca%5C_temp%5Copencode-cold-renderer-qa%5CProject%20%2B%20%26%20caf%C3%A9\"",
+    "ExecutablePath": "C:\\a\\_temp\\opencode-cold-renderer-qa\\app\\OpenCode.exe"
+  },
+  "visibleDraft": {
+    "window": "OpenCode",
+    "phase": "cold stock Shell",
+    "control": "Prompt",
+    "exactValue": true
+  },
+  "nativeWindows": [
+    {
+      "Id": 10120,
+      "MainWindowTitle": "OpenCode"
+    }
+  ],
+  "routeSignals": [
+    "[2026-11-29 12:32:32.568] [info]  (main) deep link received at launch {",
+    "[2026-11-29 12:32:32.701] [info]  (main) layers ready {",
+    "[2026-11-29 12:32:35.273] [info]  (main)       v2 CLI background service ready {"
+  ],
+  "harnessCommit": "0f6b123467f2f9953eb5d1f42179588dfceecc97",
+  "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/46306996646/job/141484512574",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46306996646/artifacts/15328970216",
+  "artifactSha256": "e8960968040757391ebc09655cde7902dfe3d6863dd472a2c879bcfe01a8dcb3",
+  "screenshotSha256": "342b357b23c335946d94237d670f85a5fa6afce009c12452ea671c8cc10d9fc0",
+  "screenshotShowsRequestedProject": false,
+  "foregroundPixelsConfirmed": false,
+  "scope": "Native Arm64 executable received exact stock Shell argument. The owned app editable Prompt control matched the exact unsent draft in UI Automation. An OS privacy setup window covered the desktop capture; no privacy settings were changed."
+}
