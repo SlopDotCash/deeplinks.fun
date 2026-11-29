@@ -4,6 +4,18 @@
   "ci": "https://github.com/lalalune/agent-deeplinks/actions/runs/46100846915",
   "releaseWorkflow": "https://github.com/lalalune/agent-deeplinks/actions/runs/46100847110",
   "registryPublication": "https://github.com/lalalune/agent-deeplinks/actions/runs/46100847176",
+  "registryPublishCompletedAt": "2026-11-28T06:12:03Z",
+  "registryTarballSha256": "6de5f09030cbde3a48dac3ec3419916f25db0e66fbc78e6d485e547edb57d1e9",
+  "registryAndGitHubUncompressedTarSha256": "44fe9f2fc53916e39efab88c82f9eeb8f3052c7a5c01b9f0174f2a9e6ac56f82",
+  "freshRegistryReactInstall": {
+    "version": "0.1.73",
+    "react": "19.3.1",
+    "newActionsVerified": 2,
+    "bothReactVariants": true,
+    "svgExports": 21,
+    "invalidSignatures": 0,
+    "missingSignatures": 0
+  },
   "release": "https://github.com/lalalune/agent-deeplinks/releases/tag/v0.1.73",
   "zip": "https://github.com/lalalune/agent-deeplinks/releases/download/v0.1.73/agent-deeplinks.zip",
   "production": "https://deeplinks.fun/",
