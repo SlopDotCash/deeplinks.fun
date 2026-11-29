@@ -209,7 +209,10 @@ const DESTINATION_EXAMPLES: readonly DestinationExample[] = [
   { agent: "antigravity", label: "IDE file or folder", inputLabel: "Absolute local path",
     placeholder: "/absolute/path/to/project", action: "ide-open" },
   { agent: "opencode", label: "project draft", inputLabel: "Absolute local folder",
-    placeholder: "/absolute/path/to/project", field: "directory", platform: "desktop" },
+    placeholder: "/absolute/path/to/project", field: "directory", platform: "desktop",
+    note: "OpenCode 2.4.3 asks you to review the folder and optional draft before opening it." },
+  { agent: "opencode", label: "project folder", inputLabel: "Absolute local folder",
+    placeholder: "/absolute/path/to/project", action: "project", platform: "desktop" },
   { agent: "opencode", label: "server pairing", inputLabel: "OpenCode CLI or Copy/Share pairing URL",
     placeholder: "opencode-ios://pair?…", action: "server-pair", platform: "android", linkLabel: "Review OpenCode pairing" },
   { agent: "hermes", label: "saved session", inputLabel: "Session ID or copied Hermes URL",
@@ -710,7 +713,7 @@ function DestinationLinkSetup({ example, platform, iconOnly }: {
   const [value, setValue] = useState("");
   const [prompt, setPrompt] = useState("");
   const isIdePath = example.action === "ide-open";
-  const isLocalDirectory = example.field === "directory";
+  const isLocalDirectory = example.field === "directory" || (example.agent === "opencode" && example.action === "project");
   const isPairing = example.action === "server-pair";
   const target = isIdePath || isLocalDirectory ? value : value.trim();
   const actionRoute = example.action ? getAgentRoute(example.agent, platform, example.action) : null;
@@ -741,7 +744,7 @@ function DestinationLinkSetup({ example, platform, iconOnly }: {
             autoComplete="off" autoCapitalize="off" spellCheck={false} />
         )}
       </label>
-      {(promptLimit !== undefined || isLocalDirectory) && (
+      {(promptLimit !== undefined || example.field === "directory") && (
         <label>
           Draft prompt (optional)
           <textarea value={prompt} onChange={(event) => setPrompt(event.target.value)} rows={2} maxLength={promptLimit} />

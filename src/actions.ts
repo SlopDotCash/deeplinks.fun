@@ -78,6 +78,8 @@ const grokShareDocs = "https://x.ai/legal/faq";
 const grokShareAndroidChecks = "https://github.com/lalalune/agent-deeplinks/actions/runs/45693298941/artifacts/15058854516";
 const grokShareAndroid14Checks = "https://github.com/lalalune/agent-deeplinks/actions/runs/46086846186/artifacts/15238959705";
 const grokShareChecks = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/grok-public-share/proof.json";
+const openCodeDesktopReviewSource = "https://github.com/anomalyco/opencode/blob/v2.4.3/packages/app/src/shell/deep-links/machine.ts";
+const openCodeDesktopReviewProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/opencode-linux-243-project-review/proof.json";
 const openCodePairDocs = "https://opencode.ai/docs/cli/commands#pair";
 const openCodePairSource = "https://github.com/anomalyco/opencode-android/blob/v0.8.9/server/src/main/kotlin/ai/opencode/server/OpenCodePairingLink.kt";
 const openCodePairingUrl = /^([A-Za-z]+:\/\/[^/@\\?#]+)\/auth\/connect\/([A-Za-z0-9_-]+)$/u;
@@ -500,6 +502,22 @@ function cursorMcp(url: string, behavior: "confirm" | "handoff"): ActionDefiniti
     },
   };
 }
+
+export function isOpenCodeDesktopDirectory(path: string): boolean {
+  return (/^\/(?![\\/])|^[a-z]:[\\/]/iu.test(path)) && !unsafeCharacters.test(path) &&
+    !path.split(/[\\/]/u).some((segment) => segment === "." || segment === "..") &&
+    !/^\/net(?:[\\/]|$)/iu.test(path);
+}
+
+const openCodeOpenProject: ActionDefinition = {
+  id: "project", label: "Open an OpenCode desktop project", url: "opencode://open-project",
+  behavior: "confirm", evidence: "verified",
+  sources: [openCodeDesktopReviewSource, openCodeDesktopReviewProof],
+  fields: { target: "directory" }, required: ["target"],
+  inputs: [input("target", "Absolute local folder", "/absolute/path/to/project")],
+  note: "OpenCode 2.4.3 asks for confirmation before opening the local folder in a blank draft.",
+  prepare: ({ target }, url) => target && isOpenCodeDesktopDirectory(target) ? url : null,
+};
 
 const antigravityIdeOpen: ActionDefinition = {
   id: "ide-open", label: "Open a file or folder in Antigravity IDE", url: "antigravity-ide://file",
@@ -1241,6 +1259,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     }],
   },
   opencode: {
+    desktop: [openCodeOpenProject],
     web: [openCodePairing({
       url: "https://code.example.com/auth/connect/", label: "Sign in to a server", behavior: "launch", evidence: "verified",
       sources: [openCodePairDocs, "https://opencode.ai/docs/cli/web/"],

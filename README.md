@@ -211,7 +211,12 @@ getAgentLink("hermes", "desktop", { session: "20261127_222101_a1b2c3" })
 
 ### OpenCode browser sessions and desktop drafts
 
-On **Web** or **Mobile → iOS**, choose **Configure OpenCode**. Enter your OpenCode 2.x server origin and paste a session ID or copy the session's address from your browser. Sign in to that server in the browser where you open the link. On **Desktop**, choose **OpenCode → project draft** to open a local folder and optionally prefill an unsent prompt. [OpenCode Web guide](https://opencode.ai/docs/cli/web/) · [Live playground](https://deeplinks.fun/)
+On **Web** or **Mobile → iOS**, choose **Configure OpenCode**. Enter your OpenCode 2.x server origin and paste a session ID or copy the session's address from your browser. Sign in to that server in the browser where you open the link. On **Desktop**, choose **OpenCode → project draft** to open a local folder with an optional unsent prompt, or choose **project folder** for the folder-only link. OpenCode 2.4.3 displays the folder and any prompt preview before **Open project**. [OpenCode Web guide](https://opencode.ai/docs/cli/web/) · [Live playground](https://deeplinks.fun/)
+
+```ts
+getAgentLink("opencode", "desktop", { action: "project", target: "/absolute/path/to/project" })
+```
+
 
 ```ts
 getAgentLink("opencode", "web", {

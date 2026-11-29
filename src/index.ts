@@ -1,6 +1,6 @@
 import { getAgentRoute } from "./catalog.js";
 import type { AgentActionField, AgentActionId, AgentId, AgentRoute, LinkField, Platform } from "./catalog.js";
-import { getActionDefinition } from "./actions.js";
+import { getActionDefinition, isOpenCodeDesktopDirectory } from "./actions.js";
 import { iconSources } from "./generated-icons.js";
 
 export * from "./catalog.js";
@@ -310,6 +310,8 @@ export function getAgentLink(
   if ([fields.cwd, fields.path, fields.directory, fields.folder].some((path) => path !== undefined && !isLocalPath(path))) {
     return null;
   }
+  if (agent === "opencode" && platform === "desktop" && fields.directory &&
+    !isOpenCodeDesktopDirectory(fields.directory)) return null;
   if ((fields.sshHost || fields.sshPort || fields.sshFolder) &&
     (fields.folder || !isSshTarget(fields.sshHost ?? "", fields.sshPort, fields.sshFolder))) return null;
   if (fields.model && !fields.provider) return null;
