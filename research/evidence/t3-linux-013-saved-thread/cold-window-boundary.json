@@ -1,0 +1,76 @@
+{
+  "checkedAt": "2026-11-29",
+  "completedAtUtc": "2026-11-28T09:44:16Z",
+  "revision": "T3 Code 0.1.13 Linux amd64 DEB",
+  "linuxDistribution": "Ubuntu 24.04.5 LTS",
+  "binary": "/opt/T3 Code (Beta)/t3code",
+  "sdkVersion": "0.1.72",
+  "isolation": {
+    "loopbackOnly": true,
+    "accountUsed": false,
+    "providerConnected": false,
+    "promptSubmitted": false
+  },
+  "provenance": {
+    "harnessCommit": "e7382646376fdb2684091bc8bf46e49c2eda1dcd",
+    "jobConclusion": "failure",
+    "hostedJob": "https://github.com/lalalune/agent-deeplinks/actions/runs/46106728908/job/140861044081",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46106728908/artifacts/15257607337",
+    "artifactZipSha256": "642b570a32cec0005f2c2f643e7f442efc096208ab9416138590f27eea066500",
+    "vendorRelease": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.13",
+    "debSha256": "630dfe9d041b42622d9e5d5b1138b3f1068136eb12af85ec34d491e33aeaa061",
+    "cliArchiveSha256": "64e0f8446d3f618b157d4e5a0a6808ab3c8bf1a1b3e44eab3100e554be05e5d7",
+    "npmIntegrity": "sha512-nzw5UHbWGzh5NehruQ0q1ShMtrTN1jxWzK4gn+4KdQxP6qYM0znH8jVGYPCPxQnw+QdOWwI7a3+RnmI9g7oW9A=="
+  },
+  "fixture": {
+    "environmentId": "88bf7335-0a1e-40ef-bfff-efae1c8b755d",
+    "threadId": "thread:project:02389feb-fe18-4fe2-bb5a-a0310cb90044:00322ec7-5f70-44bd-933c-0a0bb2672659",
+    "blank": "t3code://threads/88bf7335-0a1e-40ef-bfff-efae1c8b755d/thread%3Aproject%3A02389feb-fe18-4fe2-bb5a-a0310cb90044%3A00322ec7-5f70-44bd-933c-0a0bb2672659",
+    "draft": "t3code://threads/88bf7335-0a1e-40ef-bfff-efae1c8b755d/thread%3Aproject%3A02389feb-fe18-4fe2-bb5a-a0310cb90044%3A00322ec7-5f70-44bd-933c-0a0bb2672659?prompt=LinuxProof8296%20T3%20saved%20thread%20%2B%20%26%20%252F%20caf%C3%A9%20%E2%98%83%0ASecond%20line%20stays%20unsent",
+    "marker": "LinuxProof8296 T3 saved thread + & %2F café ☃\nSecond line stays unsent",
+    "initialCounts": {
+      "threads": 1,
+      "runs": 0,
+      "provider_sessions": 0,
+      "provider_turns": 0
+    }
+  },
+  "ordinaryStartup": {
+    "observedWindow": {
+      "id": "4194307",
+      "title": "T3 Code (Beta)",
+      "pid": 4313
+    },
+    "chromiumObserverMatchedT3App": true,
+    "observedView": "New thread for the fixture project, empty composer, no provider enabled",
+    "sourceScreenshot": "ordinary-ready.png",
+    "installedHandler": {
+      "selected": "com.t3tools.T3Code.desktop",
+      "selectedExec": "Exec=\"/opt/T3 Code (Beta)/t3code\" %U"
+    },
+    "processAbsentBeforeCold": true
+  },
+  "coldDispatch": {
+    "gioLaunchedSignal": {
+      "desktopEntry": "com.t3tools.T3Code.desktop",
+      "exactUri": "t3code://threads/88bf7335-0a1e-40ef-bfff-efae1c8b755d/thread%3Aproject%3A02389feb-fe18-4fe2-bb5a-a0310cb90044%3A00322ec7-5f70-44bd-933c-0a0bb2672659?prompt=LinuxProof8296%20T3%20saved%20thread%20%2B%20%26%20%252F%20caf%C3%A9%20%E2%98%83%0ASecond%20line%20stays%20unsent",
+      "pid": 4791
+    },
+    "gioReportedPidMatchedInstalledExecutable": true,
+    "sampledT3Processes": 9,
+    "sampledExactUriInProcCmdline": false,
+    "processObservationStartedSecondsAfterGioLaunch": 6.9,
+    "initialExecveArgumentsCaptured": false,
+    "rendererObservationTimeoutSeconds": 90,
+    "matchingForegroundWindowObserved": false,
+    "coldScreenshotPresent": false,
+    "savedThreadDraftObserved": false,
+    "finalDatabaseSnapshotCaptured": false
+  },
+  "taggedSource": {
+    "linuxDesktopRegistration": "https://github.com/pingdotgg/t3code/blob/v0.1.13/apps/desktop/src/app/DesktopLinuxUrlHandler.ts#L77-L96",
+    "coldArgumentHandling": "https://github.com/pingdotgg/t3code/blob/v0.1.13/apps/desktop/src/app/DesktopClerk.ts#L218-L225",
+    "argumentSource": "https://github.com/pingdotgg/t3code/blob/v0.1.13/packages/shared/src/HostProcess.ts#L84-L88"
+  },
+  "result": "Stock GIO reported the exact URI and the installed T3 binary ran at that PID. Post-launch process sampling found no URI argument, and no matching foreground X11 window or saved-thread draft was observed. The trace does not establish the arguments at process creation."
+}
