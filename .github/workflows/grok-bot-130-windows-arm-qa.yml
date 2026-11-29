@@ -1,8 +1,8 @@
-name: Grok Bot 1.3.0 stock Windows ARM64 deeplink QA
+name: Grok Bot 1.3.0 stock Windows ARM64 Settings QA
 
 on:
   push:
-    branches: [codex/grok-bot-130-windows-arm-qa]
+    branches: [codex/grok-bot-settings-windows-qa]
 
 permissions:
   contents: read
@@ -19,18 +19,28 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - name: Build the exact link helper
+      - name: Resolve the exact published link helper
+        shell: pwsh
         run: |
-          npm ci
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          npm run build:package
-      - name: Observe the signed stock ARM64 app through the Windows Shell
+          $dir = Join-Path $env:RUNNER_TEMP 'grok-bot-settings-sdk'
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          $asset = Join-Path $dir 'agent-deeplinks-0.1.76.tgz'
+          curl.exe -fLsS --max-time 25 https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.76.tgz -o $asset
+          if ($LASTEXITCODE -ne 0) { throw 'The pinned npm archive did not download.' }
+          $hash = (Get-FileHash -LiteralPath $asset -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($hash -cne '176ea98c0710cb04dd6c0c391d76234c5721e0416bdf5bff15e03f8178cd9cb2') { throw 'Unexpected npm tarball digest.' }
+          tar.exe -xzf $asset -C $dir
+          if ($LASTEXITCODE -ne 0) { throw 'The pinned npm archive did not extract.' }
+          $manifest = Get-Content -LiteralPath (Join-Path $dir 'package/package.json') -Raw | ConvertFrom-Json
+          if ($manifest.version -cne '0.1.76') { throw 'Unexpected package version.' }
+          "GROK_BOT_QA_SDK_ENTRY=$(Join-Path $dir 'package/dist/index.js')" >> $env:GITHUB_ENV
+      - name: Observe the signed stock ARM64 app through an exact Windows Shell URI
         shell: powershell
         run: .github/qa/grok-bot-windows-arm.ps1
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: grok-bot-1.3.0-windows-arm64-native-evidence
+          name: grok-bot-1.3.0-windows-arm64-settings-native-evidence
           path: ${{ runner.temp }}/grok-bot-windows-arm-qa/evidence
           if-no-files-found: warn
           retention-days: 14

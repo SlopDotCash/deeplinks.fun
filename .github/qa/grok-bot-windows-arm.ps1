@@ -8,8 +8,15 @@ $record = [ordered]@{
   os = $windowsVersion.ProductName
   osDisplayVersion = $windowsVersion.DisplayVersion
   osBuild = $windowsVersion.CurrentBuildNumber
+  osRevision = $windowsVersion.UBR
   processorArchitecture = (Get-CimInstance Win32_Processor | Select-Object -First 1).Architecture
+  libraryVersion = '0.1.76'
+  libraryArchiveSha256 = '176ea98c0710cb04dd6c0c391d76234c5721e0416bdf5bff15e03f8178cd9cb2'
+  action = 'settings'
+  target = 'appearance'
   signedIn = $false
+  termsChanged = $false
+  settingChanged = $false
   sent = $false
 }
 $expectedPublisher = 'Anysphere, Inc.'
@@ -138,7 +145,10 @@ try {
   $record.bytes = (Get-Item -LiteralPath $installer).Length
   $record.installer = Get-VendorSignature -Path $installer
   if ($record.installer.status -ne 'Valid' -or $record.installer.publisher -cne $expectedPublisher -or
-      $record.bytes -ne 123435032) { throw 'The pinned installer did not match its known size and vendor signature.' }
+      $record.bytes -ne 123435032 -or
+      $record.installer.sha256 -cne 'ffbf081608f7f55c43db7bec85bb3640a1a515ee6f5ebe33a1c1a441127b7cb8') {
+    throw 'The pinned installer did not match its known size, digest, and vendor signature.'
+  }
   $setup = Start-Process -FilePath $installer -ArgumentList '/S' -PassThru -Wait
   $record.installExit = $setup.ExitCode
   if ($setup.ExitCode) { throw 'Stock per-user Grok Bot setup failed.' }
@@ -149,7 +159,8 @@ try {
   $record.installedExecutable = Get-VendorSignature -Path $expectedExecutable
   if ($record.installedVersion -notmatch '^1\.3\.0(?:\.0)?$' -or
       $record.installedExecutable.machine -ne '0xaa64' -or $record.installedExecutable.status -ne 'Valid' -or
-      $record.installedExecutable.publisher -cne $expectedPublisher) {
+      $record.installedExecutable.publisher -cne $expectedPublisher -or
+      $record.installedExecutable.sha256 -cne '3df4080c285338d27eace27dbfb23205b85cd484f3099d2e0550e33ce6ad5a0c') {
     throw 'The installed executable did not match the signed ARM64 Grok Bot 1.3.0 release.'
   }
   $record.registrationAfterSetup = Get-Registration
@@ -166,7 +177,7 @@ try {
   Start-Sleep -Seconds 1
   if (@(Get-OwnedProcesses).Count) { throw 'Could not establish cold launch.' }
 
-  $record.url = (& node .github/qa/grok-bot-link.mjs print).Trim()
+  $record.url = (& node .github/qa/grok-bot-link.mjs).Trim()
   if ($LASTEXITCODE -ne 0 -or !$record.url) { throw 'Package link generation failed.' }
   Start-Process -FilePath $record.url -ErrorAction Stop
   for ($attempt = 0; $attempt -lt 40 -and !$record.exactProcess; $attempt++) {
@@ -184,6 +195,7 @@ try {
       $owner = Get-Process -Id $process.ProcessId -ErrorAction SilentlyContinue
       if ($owner -and $record.exactProcess.ProcessId -eq $owner.Id -and $owner.MainWindowHandle -ne [IntPtr]::Zero -and $owner.MainWindowTitle) {
         $record.nativeWindow = $owner.MainWindowTitle
+        $record.nativeWindowOwnerPid = $owner.Id
         $handle = $owner.MainWindowHandle
         break
       }
@@ -193,6 +205,9 @@ try {
   if ($record.nativeWindow) {
     Start-Sleep -Seconds 10
     $record.screenshot = Save-OwnedWindow -Handle $handle -Agent 'grok-bot'
+    if ($record.screenshot) {
+      $record.screenshotSha256 = (Get-FileHash -LiteralPath (Join-Path $evidence 'grok-bot-native-window.png') -Algorithm SHA256).Hash.ToLowerInvariant()
+    }
     try {
       $record.visibleNames = @(Read-OwnedWindowControlNames -Handle $handle)
     } catch {

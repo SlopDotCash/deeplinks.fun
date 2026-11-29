@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import { getAgentLink } from "../../dist/index.js";
+import { pathToFileURL } from "node:url";
 
-export const prompt = "Agent Deeplinks Grok Bot native check + & café ☃";
-export const url = getAgentLink("grok-bot", "desktop", { prompt });
-assert.equal(new URL(url).searchParams.get("text"), prompt);
-if (process.argv[2] === "print") console.log(url);
+const { getAgentLink } = await import(pathToFileURL(process.env.GROK_BOT_QA_SDK_ENTRY));
+const url = getAgentLink("grok-bot", "desktop", { action: "settings", target: "appearance" });
+assert.equal(url, "grokbot://app/v1/settings?id=appearance");
+console.log(url);
