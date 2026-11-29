@@ -270,6 +270,8 @@ Use **ZCode → Local Web workspace** after starting `zcode --web`. Copy the loo
 
 Use **ZCode → Remote Control computer** for a link copied from the desktop app’s Mobile remote control panel. Pass it to `getAgentLink("zcode", platform, { action: "remote-computer", target: copiedUrl })` on web, iOS, or Android. The viewer keeps the computer target through the sign-in handoff. Connect with the same ZCode account and region as the online computer. [ZCode Remote Control](https://zcode.z.ai/en/docs/remote-control)
 
+Use `getAgentLink("zcode", platform, { action: "manage-shares" })` to open **My shares** on web, iOS, or Android. The page defaults to English. Set `target: "zh-CN"` for Simplified Chinese. Sign in with the account that created the shares. [ZCode share management](https://github.com/zai-org/ZCode/blob/a4b4445141eb7d3b3e99eada9292775383bfc44e/docs/conversation-share-v1.md#L555-L571)
+
 Use **Kimi Code → Remote Control device or session** for a link copied from Kimi Code Desktop, `kimi rc`, or the CLI’s `/remote-control` command. Pass it to `getAgentLink("kimi-code", platform, { action: "remote-computer", target: copiedUrl })` on web, iOS, or Android. Sign in with the same Kimi account and region as the host. [Kimi Code Remote Control](https://www.kimi.com/code/docs/en/kimi-code-cli/guides/remote-control.html)
 
 Use **Grok Bot → Public Page** to open a shared Page in a desktop or mobile browser. In your code, call `getAgentLink("grok-bot", "web", { action: "bot-page", target: copiedPageUrl })` with the full `https://<name>.pages.grok.bot/` address from Grok Bot’s share menu. [Grok Bot Page sharing](https://docs.x.ai/grok-bot/files-and-results#share-a-page)

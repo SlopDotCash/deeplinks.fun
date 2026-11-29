@@ -1493,6 +1493,25 @@ test("preserves credential-free ZCode Remote Control computer links in browsers"
   }
 });
 
+test("opens the official ZCode share management pages by language", () => {
+  const action = "manage-shares";
+  const english = "https://zcode.z.ai/share/manage";
+  const chinese = "https://zcode.z.ai/cn/share/manage";
+  for (const platform of ["web", "ios", "android"]) {
+    assert.equal(getAgentLink("zcode", platform, { action }), english);
+    assert.equal(getAgentLink("zcode", platform, { action, target: "en-US" }), english);
+    assert.equal(getAgentLink("zcode", platform, { action, target: "zh-CN" }), chinese);
+    assert.equal(getAgentLink("zcode", platform, { action, target: "zh-CN", prompt: "fixture" }), null);
+    assert.equal(getAgentLink("zcode", platform, { action, target: chinese + "?token=fixture" }), null);
+    for (const iconOnly of [true, false]) {
+      const options = { action, target: "zh-CN" };
+      const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "zcode", platform, options, iconOnly }));
+      assert.ok(markup.includes(`href="${chinese}"`));
+    }
+  }
+  assert.equal(getAgentLink("zcode", "desktop", { action }), null);
+});
+
 test("builds ZCode share viewers on web and mobile", () => {
   const action = "shared-chat";
   const code = "Demo_42~hello.test";

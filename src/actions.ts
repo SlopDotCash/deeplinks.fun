@@ -5,7 +5,7 @@ export type AgentActionId =
   | "skill" | "skill-install" | "template-install" | "connector" | "mcp-install"
   | "custom-gpt" | "gem" | "project" | "shared-chat" | "team-bot" | "bot-template" | "bot-marketplace" | "bot-page" | "remote-session" | "server-pair"
   | "settings" | "add-ssh-host" | "skills" | "automations" | "command" | "rule" | "pull-request" | "marketplace" | "install" | "ide-open"
-  | "cowork" | "add-environment" | "local-web" | "shared-canvas" | "imagine-post" | "published-app" | "remote-computer";
+  | "cowork" | "add-environment" | "local-web" | "shared-canvas" | "imagine-post" | "published-app" | "remote-computer" | "manage-shares";
 
 export type AgentActionField = "target" | "tool" | "appPath" | "marketplace" | "config" | "prompt" | "content" | "folders" | "files";
 
@@ -837,6 +837,23 @@ const zcodeLocalWeb: ActionDefinition = {
 const zcodeShareCode = /^(?!(?:\.{1,2}|manage|callback)$)[A-Za-z0-9._~-]{1,512}$/u;
 const zcodeShare = "https://zcode.z.ai/share/";
 const zcodeChineseShare = "https://zcode.z.ai/cn/share/";
+const zcodeManageShares: ActionDefinition = {
+  id: "manage-shares", label: "Manage ZCode shares", url: zcodeShare + "manage",
+  behavior: "launch", evidence: "verified",
+  sources: [
+    "https://github.com/zai-org/ZCode/blob/a4b4445141eb7d3b3e99eada9292775383bfc44e/docs/conversation-share-v1.md#L555-L571",
+    "https://github.com/zai-org/ZCode/blob/a4b4445141eb7d3b3e99eada9292775383bfc44e/packages/web-share/src/main.tsx#L111-L127",
+    "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/zcode-manage-shares/browser.json",
+  ],
+  fields: { target: "" }, required: [],
+  inputs: [{
+    field: "target", label: "Page language",
+    choices: [{ label: "English", value: "en-US" }, { label: "简体中文", value: "zh-CN" }],
+  }],
+  note: "Opens My shares. Sign in with the account you used to create the shares.",
+  prepare: ({ target = "en-US" }, url) =>
+    target === "" || target === "en-US" ? url : target === "zh-CN" ? zcodeChineseShare + "manage" : null,
+};
 const zcodeSharedChat: ActionDefinition = {
   id: "shared-chat", label: "Open shared conversation", url: zcodeShare,
   behavior: "launch", evidence: "verified",
@@ -1218,9 +1235,9 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     })],
   },
   zcode: {
-    web: [zcodeSharedChat, zcodeLocalWeb, zcodeRemoteComputer],
-    ios: [zcodeSharedChat, zcodeRemoteComputer],
-    android: [zcodeSharedChat, zcodeRemoteComputer],
+    web: [zcodeSharedChat, zcodeManageShares, zcodeLocalWeb, zcodeRemoteComputer],
+    ios: [zcodeSharedChat, zcodeManageShares, zcodeRemoteComputer],
+    android: [zcodeSharedChat, zcodeManageShares, zcodeRemoteComputer],
   },
   kimi: { web: [kimiSharedChat], ios: [kimiSharedChat], android: [kimiSharedChat] },
   "kimi-code": { web: [kimiCodeRemoteComputer], ios: [kimiCodeRemoteComputer], android: [kimiCodeRemoteComputer] },

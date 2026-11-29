@@ -1,0 +1,152 @@
+{
+  "source": "Local Vite production build",
+  "entry": "/assets/index-BTlC_jDV.js",
+  "entrySha256": "9d8e643b81d23a9ab7b196706bc2078c3768f8a530704981dad8eb79c4b43da6",
+  "cases": [
+    {
+      "platform": "ios",
+      "profile": "iphone-webkit",
+      "browserVersion": "27.2",
+      "target": "en-US",
+      "iconOnly": false,
+      "href": "https://zcode.z.ai/share/manage",
+      "httpStatus": 200,
+      "gate": "Sign in to manage your shares",
+      "trustedClick": true,
+      "iconDecoded": true
+    },
+    {
+      "platform": "web",
+      "profile": "desktop-chrome",
+      "browserVersion": "158.0.8127.37",
+      "target": "en-US",
+      "iconOnly": false,
+      "href": "https://zcode.z.ai/share/manage",
+      "httpStatus": 200,
+      "gate": "Sign in to manage your shares",
+      "trustedClick": true,
+      "iconDecoded": true
+    },
+    {
+      "platform": "android",
+      "profile": "pixel-chromium",
+      "browserVersion": "158.0.8127.37",
+      "target": "en-US",
+      "iconOnly": false,
+      "href": "https://zcode.z.ai/share/manage",
+      "httpStatus": 200,
+      "gate": "Sign in to manage your shares",
+      "trustedClick": true,
+      "iconDecoded": true
+    },
+    {
+      "platform": "ios",
+      "profile": "iphone-webkit",
+      "browserVersion": "27.2",
+      "target": "en-US",
+      "iconOnly": true,
+      "href": "https://zcode.z.ai/share/manage",
+      "httpStatus": 200,
+      "gate": "Sign in to manage your shares",
+      "trustedClick": true,
+      "iconDecoded": true
+    },
+    {
+      "platform": "ios",
+      "profile": "iphone-webkit",
+      "browserVersion": "27.2",
+      "target": "zh-CN",
+      "iconOnly": false,
+      "href": "https://zcode.z.ai/cn/share/manage",
+      "httpStatus": 200,
+      "gate": "登录后管理分享",
+      "trustedClick": true,
+      "iconDecoded": true
+    },
+    {
+      "platform": "web",
+      "profile": "desktop-chrome",
+      "browserVersion": "158.0.8127.37",
+      "target": "en-US",
+      "iconOnly": true,
+      "href": "https://zcode.z.ai/share/manage",
+      "httpStatus": 200,
+      "gate": "Sign in to manage your shares",
+      "trustedClick": true,
+      "iconDecoded": true
+    },
+    {
+      "platform": "android",
+      "profile": "pixel-chromium",
+      "browserVersion": "158.0.8127.37",
+      "target": "en-US",
+      "iconOnly": true,
+      "href": "https://zcode.z.ai/share/manage",
+      "httpStatus": 200,
+      "gate": "Sign in to manage your shares",
+      "trustedClick": true,
+      "iconDecoded": true
+    },
+    {
+      "platform": "ios",
+      "profile": "iphone-webkit",
+      "browserVersion": "27.2",
+      "target": "zh-CN",
+      "iconOnly": true,
+      "href": "https://zcode.z.ai/cn/share/manage",
+      "httpStatus": 200,
+      "gate": "登录后管理分享",
+      "trustedClick": true,
+      "iconDecoded": true
+    },
+    {
+      "platform": "web",
+      "profile": "desktop-chrome",
+      "browserVersion": "158.0.8127.37",
+      "target": "zh-CN",
+      "iconOnly": false,
+      "href": "https://zcode.z.ai/cn/share/manage",
+      "httpStatus": 200,
+      "gate": "登录后管理分享",
+      "trustedClick": true,
+      "iconDecoded": true
+    },
+    {
+      "platform": "android",
+      "profile": "pixel-chromium",
+      "browserVersion": "158.0.8127.37",
+      "target": "zh-CN",
+      "iconOnly": false,
+      "href": "https://zcode.z.ai/cn/share/manage",
+      "httpStatus": 200,
+      "gate": "登录后管理分享",
+      "trustedClick": true,
+      "iconDecoded": true
+    },
+    {
+      "platform": "web",
+      "profile": "desktop-chrome",
+      "browserVersion": "158.0.8127.37",
+      "target": "zh-CN",
+      "iconOnly": true,
+      "href": "https://zcode.z.ai/cn/share/manage",
+      "httpStatus": 200,
+      "gate": "登录后管理分享",
+      "trustedClick": true,
+      "iconDecoded": true
+    },
+    {
+      "platform": "android",
+      "profile": "pixel-chromium",
+      "browserVersion": "158.0.8127.37",
+      "target": "zh-CN",
+      "iconOnly": true,
+      "href": "https://zcode.z.ai/cn/share/manage",
+      "httpStatus": 200,
+      "gate": "登录后管理分享",
+      "trustedClick": true,
+      "iconDecoded": true
+    }
+  ],
+  "accountUsed": false
+}

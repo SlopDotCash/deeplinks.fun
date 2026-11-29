@@ -188,6 +188,8 @@ const DESTINATION_EXAMPLES: readonly DestinationExample[] = [
     note: "Copy a Remote Control link from Kimi Code Desktop or the CLI. Sign in with the same Kimi account and region as the host." },
   { agent: "zcode", label: "Shared chat", inputLabel: "ZCode share link or code",
     placeholder: "https://zcode.z.ai/share/…", action: "shared-chat" },
+  { agent: "zcode", label: "Manage shares", inputLabel: "Page language", action: "manage-shares",
+    linkLabel: "Manage ZCode shares", note: "Sign in with the account you used to create the shares." },
   { agent: "zcode", label: "Local Web workspace", inputLabel: "Local ZCode Web URL",
     placeholder: "http://127.0.0.1:3030/", action: "local-web" },
   { agent: "zcode", label: "Remote Control computer", inputLabel: "Copied ZCode Remote Control link",

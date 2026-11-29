@@ -1,0 +1,314 @@
+{
+  "sourceTag": "v4.0.0",
+  "sourceCommit": "a4b4445141eb7d3b3e99eada9292775383bfc44e",
+  "accountUsed": false,
+  "authorizationCompleted": false,
+  "profiles": [
+    {
+      "profile": "iphone-webkit",
+      "browserVersion": "27.2",
+      "url": "https://zcode.z.ai/share/manage",
+      "locale": "en-US",
+      "selectedProvider": "global",
+      "shareApiRequests": 0,
+      "documentStatus": 200,
+      "htmlSha256": "f1edd0bae1496b6f9509f9e7411877c2d1c19920c3348713e3effed10f71e987",
+      "script": "/cn/share/assets/index-COmlG0go.js",
+      "visibleGate": "Sign in to manage your shares",
+      "title": "My shares · ZCode",
+      "htmlLang": "en-US",
+      "finalUrl": "https://zcode.z.ai/share/manage",
+      "buttons": [
+        "Connect to Z.aiGlobal",
+        "Connect to BigModelCN"
+      ],
+      "authorization": {
+        "provider": "https://chat.z.ai",
+        "authorizePath": "/api/oauth/authorize",
+        "callback": "https://zcode.z.ai/cn/share/callback",
+        "returnPath": "/share/manage"
+      }
+    },
+    {
+      "profile": "iphone-webkit",
+      "browserVersion": "27.2",
+      "url": "https://zcode.z.ai/share/manage",
+      "locale": "en-US",
+      "selectedProvider": "china",
+      "shareApiRequests": 0,
+      "documentStatus": 200,
+      "htmlSha256": "f1edd0bae1496b6f9509f9e7411877c2d1c19920c3348713e3effed10f71e987",
+      "script": "/cn/share/assets/index-COmlG0go.js",
+      "visibleGate": "Sign in to manage your shares",
+      "title": "My shares · ZCode",
+      "htmlLang": "en-US",
+      "finalUrl": "https://zcode.z.ai/share/manage",
+      "buttons": [
+        "Connect to Z.aiGlobal",
+        "Connect to BigModelCN"
+      ],
+      "authorization": {
+        "provider": "https://bigmodel.cn",
+        "authorizePath": "/login",
+        "callback": "https://zcode.z.ai/cn/share/callback",
+        "returnPath": "/share/manage"
+      }
+    },
+    {
+      "profile": "desktop-chrome",
+      "browserVersion": "158.0.8127.37",
+      "url": "https://zcode.z.ai/share/manage",
+      "locale": "en-US",
+      "selectedProvider": "global",
+      "shareApiRequests": 0,
+      "documentStatus": 200,
+      "htmlSha256": "f1edd0bae1496b6f9509f9e7411877c2d1c19920c3348713e3effed10f71e987",
+      "script": "/cn/share/assets/index-COmlG0go.js",
+      "visibleGate": "Sign in to manage your shares",
+      "title": "My shares · ZCode",
+      "htmlLang": "en-US",
+      "finalUrl": "https://zcode.z.ai/share/manage",
+      "buttons": [
+        "Connect to Z.aiGlobal",
+        "Connect to BigModelCN"
+      ],
+      "authorization": {
+        "provider": "https://chat.z.ai",
+        "authorizePath": "/api/oauth/authorize",
+        "callback": "https://zcode.z.ai/cn/share/callback",
+        "returnPath": "/share/manage"
+      }
+    },
+    {
+      "profile": "pixel-chromium",
+      "browserVersion": "158.0.8127.37",
+      "url": "https://zcode.z.ai/share/manage",
+      "locale": "en-US",
+      "selectedProvider": "global",
+      "shareApiRequests": 0,
+      "documentStatus": 200,
+      "htmlSha256": "f1edd0bae1496b6f9509f9e7411877c2d1c19920c3348713e3effed10f71e987",
+      "script": "/cn/share/assets/index-COmlG0go.js",
+      "visibleGate": "Sign in to manage your shares",
+      "title": "My shares · ZCode",
+      "htmlLang": "en-US",
+      "finalUrl": "https://zcode.z.ai/share/manage",
+      "buttons": [
+        "Connect to Z.aiGlobal",
+        "Connect to BigModelCN"
+      ],
+      "authorization": {
+        "provider": "https://chat.z.ai",
+        "authorizePath": "/api/oauth/authorize",
+        "callback": "https://zcode.z.ai/cn/share/callback",
+        "returnPath": "/share/manage"
+      }
+    },
+    {
+      "profile": "iphone-webkit",
+      "browserVersion": "27.2",
+      "url": "https://zcode.z.ai/cn/share/manage",
+      "locale": "zh-CN",
+      "selectedProvider": "global",
+      "shareApiRequests": 0,
+      "documentStatus": 200,
+      "htmlSha256": "f1edd0bae1496b6f9509f9e7411877c2d1c19920c3348713e3effed10f71e987",
+      "script": "/cn/share/assets/index-COmlG0go.js",
+      "visibleGate": "登录后管理分享",
+      "title": "我的分享 · ZCode",
+      "htmlLang": "zh-CN",
+      "finalUrl": "https://zcode.z.ai/cn/share/manage",
+      "buttons": [
+        "连接 Z.ai 继续使用全球",
+        "连接 BigModel 继续使用中国"
+      ],
+      "authorization": {
+        "provider": "https://chat.z.ai",
+        "authorizePath": "/api/oauth/authorize",
+        "callback": "https://zcode.z.ai/cn/share/callback",
+        "returnPath": "/cn/share/manage"
+      }
+    },
+    {
+      "profile": "iphone-webkit",
+      "browserVersion": "27.2",
+      "url": "https://zcode.z.ai/cn/share/manage",
+      "locale": "zh-CN",
+      "selectedProvider": "china",
+      "shareApiRequests": 0,
+      "documentStatus": 200,
+      "htmlSha256": "f1edd0bae1496b6f9509f9e7411877c2d1c19920c3348713e3effed10f71e987",
+      "script": "/cn/share/assets/index-COmlG0go.js",
+      "visibleGate": "登录后管理分享",
+      "title": "我的分享 · ZCode",
+      "htmlLang": "zh-CN",
+      "finalUrl": "https://zcode.z.ai/cn/share/manage",
+      "buttons": [
+        "连接 Z.ai 继续使用全球",
+        "连接 BigModel 继续使用中国"
+      ],
+      "authorization": {
+        "provider": "https://bigmodel.cn",
+        "authorizePath": "/login",
+        "callback": "https://zcode.z.ai/cn/share/callback",
+        "returnPath": "/cn/share/manage"
+      }
+    },
+    {
+      "profile": "desktop-chrome",
+      "browserVersion": "158.0.8127.37",
+      "url": "https://zcode.z.ai/share/manage",
+      "locale": "en-US",
+      "selectedProvider": "china",
+      "shareApiRequests": 0,
+      "documentStatus": 200,
+      "htmlSha256": "f1edd0bae1496b6f9509f9e7411877c2d1c19920c3348713e3effed10f71e987",
+      "script": "/cn/share/assets/index-COmlG0go.js",
+      "visibleGate": "Sign in to manage your shares",
+      "title": "My shares · ZCode",
+      "htmlLang": "en-US",
+      "finalUrl": "https://zcode.z.ai/share/manage",
+      "buttons": [
+        "Connect to Z.aiGlobal",
+        "Connect to BigModelCN"
+      ],
+      "authorization": {
+        "provider": "https://bigmodel.cn",
+        "authorizePath": "/login",
+        "callback": "https://zcode.z.ai/cn/share/callback",
+        "returnPath": "/share/manage"
+      }
+    },
+    {
+      "profile": "pixel-chromium",
+      "browserVersion": "158.0.8127.37",
+      "url": "https://zcode.z.ai/share/manage",
+      "locale": "en-US",
+      "selectedProvider": "china",
+      "shareApiRequests": 0,
+      "documentStatus": 200,
+      "htmlSha256": "f1edd0bae1496b6f9509f9e7411877c2d1c19920c3348713e3effed10f71e987",
+      "script": "/cn/share/assets/index-COmlG0go.js",
+      "visibleGate": "Sign in to manage your shares",
+      "title": "My shares · ZCode",
+      "htmlLang": "en-US",
+      "finalUrl": "https://zcode.z.ai/share/manage",
+      "buttons": [
+        "Connect to Z.aiGlobal",
+        "Connect to BigModelCN"
+      ],
+      "authorization": {
+        "provider": "https://bigmodel.cn",
+        "authorizePath": "/login",
+        "callback": "https://zcode.z.ai/cn/share/callback",
+        "returnPath": "/share/manage"
+      }
+    },
+    {
+      "profile": "desktop-chrome",
+      "browserVersion": "158.0.8127.37",
+      "url": "https://zcode.z.ai/cn/share/manage",
+      "locale": "zh-CN",
+      "selectedProvider": "global",
+      "shareApiRequests": 0,
+      "documentStatus": 200,
+      "htmlSha256": "f1edd0bae1496b6f9509f9e7411877c2d1c19920c3348713e3effed10f71e987",
+      "script": "/cn/share/assets/index-COmlG0go.js",
+      "visibleGate": "登录后管理分享",
+      "title": "我的分享 · ZCode",
+      "htmlLang": "zh-CN",
+      "finalUrl": "https://zcode.z.ai/cn/share/manage",
+      "buttons": [
+        "连接 Z.ai 继续使用全球",
+        "连接 BigModel 继续使用中国"
+      ],
+      "authorization": {
+        "provider": "https://chat.z.ai",
+        "authorizePath": "/api/oauth/authorize",
+        "callback": "https://zcode.z.ai/cn/share/callback",
+        "returnPath": "/cn/share/manage"
+      }
+    },
+    {
+      "profile": "pixel-chromium",
+      "browserVersion": "158.0.8127.37",
+      "url": "https://zcode.z.ai/cn/share/manage",
+      "locale": "zh-CN",
+      "selectedProvider": "global",
+      "shareApiRequests": 0,
+      "documentStatus": 200,
+      "htmlSha256": "f1edd0bae1496b6f9509f9e7411877c2d1c19920c3348713e3effed10f71e987",
+      "script": "/cn/share/assets/index-COmlG0go.js",
+      "visibleGate": "登录后管理分享",
+      "title": "我的分享 · ZCode",
+      "htmlLang": "zh-CN",
+      "finalUrl": "https://zcode.z.ai/cn/share/manage",
+      "buttons": [
+        "连接 Z.ai 继续使用全球",
+        "连接 BigModel 继续使用中国"
+      ],
+      "authorization": {
+        "provider": "https://chat.z.ai",
+        "authorizePath": "/api/oauth/authorize",
+        "callback": "https://zcode.z.ai/cn/share/callback",
+        "returnPath": "/cn/share/manage"
+      }
+    },
+    {
+      "profile": "desktop-chrome",
+      "browserVersion": "158.0.8127.37",
+      "url": "https://zcode.z.ai/cn/share/manage",
+      "locale": "zh-CN",
+      "selectedProvider": "china",
+      "shareApiRequests": 0,
+      "documentStatus": 200,
+      "htmlSha256": "f1edd0bae1496b6f9509f9e7411877c2d1c19920c3348713e3effed10f71e987",
+      "script": "/cn/share/assets/index-COmlG0go.js",
+      "visibleGate": "登录后管理分享",
+      "title": "我的分享 · ZCode",
+      "htmlLang": "zh-CN",
+      "finalUrl": "https://zcode.z.ai/cn/share/manage",
+      "buttons": [
+        "连接 Z.ai 继续使用全球",
+        "连接 BigModel 继续使用中国"
+      ],
+      "authorization": {
+        "provider": "https://bigmodel.cn",
+        "authorizePath": "/login",
+        "callback": "https://zcode.z.ai/cn/share/callback",
+        "returnPath": "/cn/share/manage"
+      }
+    },
+    {
+      "profile": "pixel-chromium",
+      "browserVersion": "158.0.8127.37",
+      "url": "https://zcode.z.ai/cn/share/manage",
+      "locale": "zh-CN",
+      "selectedProvider": "china",
+      "shareApiRequests": 0,
+      "documentStatus": 200,
+      "htmlSha256": "f1edd0bae1496b6f9509f9e7411877c2d1c19920c3348713e3effed10f71e987",
+      "script": "/cn/share/assets/index-COmlG0go.js",
+      "visibleGate": "登录后管理分享",
+      "title": "我的分享 · ZCode",
+      "htmlLang": "zh-CN",
+      "finalUrl": "https://zcode.z.ai/cn/share/manage",
+      "buttons": [
+        "连接 Z.ai 继续使用全球",
+        "连接 BigModel 继续使用中国"
+      ],
+      "authorization": {
+        "provider": "https://bigmodel.cn",
+        "authorizePath": "/login",
+        "callback": "https://zcode.z.ai/cn/share/callback",
+        "returnPath": "/cn/share/manage"
+      }
+    }
+  ],
+  "deployedViewer": {
+    "scriptUrl": "https://zcode.z.ai/cn/share/assets/index-COmlG0go.js",
+    "scriptSha256": "cfc792cf7554d74fa195812e74b09463ca593101087532bf842636ad6d0d72e7"
+  },
+  "date": "2026-11-29",
+  "scope": "Fresh signed-out profiles opened both live management pages. Each provider handoff was intercepted before navigation to the identity provider. Recorded only the public callback URL and decoded return path, with no auth state values or credentials."
+}
