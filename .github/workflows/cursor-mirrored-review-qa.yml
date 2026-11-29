@@ -1,0 +1,68 @@
+name: Verify Cursor mirrored pull request association
+
+on:
+  push:
+    branches: [codex/cursor-mirrored-review-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  apple-association:
+    runs-on: macos-26
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Build exact candidate links
+        run: npm ci && npm run build:package
+      - name: Match production iOS routes with Apple swcutil
+        shell: bash
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/cursor-mirrored-pull-request"
+          mkdir -p "$proof"
+          node --input-type=module - "$proof" <<'NODE'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {getAgentLink} from './dist/index.js';
+          const mapped='https://cursor.com/codebase/anysphere/everysphere/github/pull/345678901';
+          const unmapped='https://cursor.com/codebase/acme/rocket/github/pull/345678901';
+          const origin='https://cursor.com/codebase/acme/rocket/pull/345678901';
+          const build=(target, platform)=>getAgentLink('cursor', platform, {action:'pull-request', target});
+          const cases=[
+            {target:mapped, ios:build(mapped,'ios'), web:build(mapped,'web'), android:build(mapped,'android'), match:true},
+            {target:unmapped, ios:build(unmapped,'ios'), web:build(unmapped,'web'), android:build(unmapped,'android'), match:false},
+            {target:origin, ios:build(origin,'ios'), web:build(origin,'web'), android:build(origin,'android'), match:true},
+          ];
+          for (const check of cases) {
+            assert.equal(check.web, check.target);
+            assert.equal(check.android, check.target);
+            assert.equal(check.ios, check.match ? check.target : null);
+          }
+          fs.writeFileSync(process.argv[2]+'/exact.json',JSON.stringify(cases,null,2)+'\n');
+          NODE
+          curl -fsSL --retry 2 --max-time 20 'https://cursor.com/.well-known/apple-app-site-association' > "$proof/origin.json"
+          curl -fsSL --retry 2 --max-time 20 'https://app-site-association.cdn-apple.com/a/v1/cursor.com' > "$proof/apple.json"
+          cmp "$proof/origin.json" "$proof/apple.json"
+          sw_vers > "$proof/macos.txt"
+          while IFS=$'\t' read -r name url expected; do
+            sudo -n /usr/bin/swcutil verify -d cursor.com -j "$proof/apple.json" -u "$url" > "$proof/$name.txt" 2>&1
+            for team in DCNK4UB866 N66CZ3Y3BX; do
+              entries=$(grep -F "{ s = applinks, a = $team.co.anysphere.cursor, d = cursor.com }:" "$proof/$name.txt")
+              if [[ "$expected" == true ]]; then
+                grep -F "\"$url\" matched." <<< "$entries"
+              else
+                if grep -F "\"$url\" matched." <<< "$entries"; then exit 1; fi
+                grep -i 'block\|exclu\|not match' <<< "$entries"
+              fi
+            done
+          done < <(jq -r 'to_entries[] | [.key,.value.target,.value.match] | @tsv' "$proof/exact.json")
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cursor-mirrored-pull-request
+          path: ${{ runner.temp }}/cursor-mirrored-pull-request
+          if-no-files-found: error
