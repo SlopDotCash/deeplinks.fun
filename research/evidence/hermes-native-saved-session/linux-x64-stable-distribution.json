@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-29",
+  "platform": "Linux x64",
+  "publisherPlatformSupport": "https://hermes-agent.nousresearch.com/docs/getting-started/platform-support#build-targets-and-support-priority",
+  "stableSource": {
+    "tag": "v0.23.5",
+    "commit": "a428f5344f777ccafe389c79d5b09384abef1437",
+    "githubReleaseAssetCount": 0,
+    "linuxAppImagePublication": "diagnostic candidate outside the stable publication manifest",
+    "supportsColdArgumentAndWarmSingleInstanceDelivery": true,
+    "deepLinkProtocolSha256": "f406c0ea94bf0ce5fd18582401903040b29f8d8e504d90b778b6f474e22b3ecf",
+    "openTargetResolverSha256": "83e855f154cecf7da29b45f0c349887101d5ff9d6f15b28060cd7c1e4311d966"
+  },
+  "library": {
+    "version": "0.1.76",
+    "archiveUrl": "https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.76.tgz",
+    "archiveSha256": "176ea98c0710cb04dd6c0c391d76234c5721e0416bdf5bff15e03f8178cd9cb2",
+    "caseResults": [
+      {
+        "url": "hermes://open/20261129_153400_a1b2c3",
+        "exactArgumentExtracted": true,
+        "normalizedPath": "/20261129_153400_a1b2c3"
+      },
+      {
+        "url": "hermes://open/20261129_153401_d4e5f6",
+        "exactArgumentExtracted": true,
+        "normalizedPath": "/20261129_153401_d4e5f6"
+      }
+    ]
+  },
+  "archive": {
+    "origin": "https://hermes-assets.nousresearch.com",
+    "method": "HEAD",
+    "candidatePathsReturning404": [
+      "/releases/linux/stable/stable-linux.yml",
+      "/releases/linux/stable/latest-linux.yml",
+      "/releases/tag/rc.3-v0.22.0/handoff-linux-x64.json",
+      "/releases/tag/v0.22.0/handoff-linux-x64.json",
+      "/releases/tag/v0.23.4/handoff-linux-x64.json",
+      "/releases/tag/v0.23.5/handoff-linux-x64.json"
+    ],
+    "macosStableControl": {
+      "path": "/releases/darwin/stable/stable-mac.yml",
+      "status": 200,
+      "version": "0.22.0"
+    },
+    "linuxCanaryControl": {
+      "receiptPath": "/releases/tag/canary.20261129T161541Z-v0.23.5/handoff-linux-x64.json",
+      "status": 200,
+      "appImageName": "HermesBundled-0.23.5+canary.20261129T161541Z-linux-x86_64.AppImage",
+      "appImageSize": 2024066972,
+      "appImageSha256FromReceipt": "eadc974861003d2f1b7d2df42b60d7b80e3e4c05ac037c3285700cde493eea37"
+    }
+  },
+  "stockStableLinuxDesktopInstalled": false,
+  "xdgOpenTried": false,
+  "visibleTranscriptVerified": false
+}
