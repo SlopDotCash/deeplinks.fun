@@ -32,8 +32,8 @@ jobs:
           sw_vers > "$output/system.txt"
           uname -m >> "$output/system.txt"
           test "$(uname -m)" = arm64
-          curl -fLsS --proto '=https' --max-time 30 https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.75.tgz -o "$scratch/package.tgz"
-          test "$(shasum -a 256 "$scratch/package.tgz" | cut -d' ' -f1)" = da31b582f27813b06d551d8a9346653cd8b843318e2d5f50d60ef4e337fe9ed4
+          curl -fLsS --proto '=https' --max-time 30 https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.76.tgz -o "$scratch/package.tgz"
+          test "$(shasum -a 256 "$scratch/package.tgz" | cut -d' ' -f1)" = 176ea98c0710cb04dd6c0c391d76234c5721e0416bdf5bff15e03f8178cd9cb2
           tar -xf "$scratch/package.tgz" -C "$scratch/library"
           curl -fLsS --proto '=https' --max-time 240 https://hermes-assets.nousresearch.com/releases/tag/rc.3-v0.22.0/HermesBundled-0.22.0-mac-arm64.dmg -o "$scratch/Hermes.dmg"
           test "$(stat -f %z "$scratch/Hermes.dmg")" = 1555570514

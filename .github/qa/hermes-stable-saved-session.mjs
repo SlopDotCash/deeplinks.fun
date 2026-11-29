@@ -26,7 +26,6 @@ const isolated={
   PYTHONPATH:source,
   HERMES_DESKTOP_ISOLATED_BACKEND:'1', HERMES_DESKTOP_IGNORE_EXISTING:'1',
   HERMES_DESKTOP_SKIP_QUIT_CONFIRM:'1', HERMES_DESKTOP_CDP_PORT:'off',
-  HERMES_WEBAPP_DIST:join(source,'apps/desktop/dist-webapp'),
 };
 for (const [key,name] of Object.entries({
   HERMES_HOME:'profile', HERMES_DESKTOP_USER_DATA_DIR:'app-data', XDG_CONFIG_HOME:'config',
@@ -54,9 +53,9 @@ const token=randomBytes(40).toString('base64url');
 const modelPort=await freePort();
 const gatewayPort=await freePort();
 const modelOrigin='http://127.0.0.1:'+modelPort;
-const gatewayOrigin='http://hermes.stable.qa.localhost:'+gatewayPort;
+const gatewayOrigin='http://127.0.0.1:'+gatewayPort;
 const modelID='smollm2-135m-qa';
-const proof={stage:'prepare', appVersion:'0.22.0', signedStockBundle:true, libraryVersion:'0.1.75',
+const proof={stage:'prepare', appVersion:'0.22.0', signedStockBundle:true, libraryVersion:'0.1.76',
   fixtures:sessionFixtures, noExternalAccount:true, noPromptSubmitted:true, cases:[]};
 const persist=()=>writeFileSync(join(output,'proof.json'),JSON.stringify(proof,null,2)+'\n');
 const sandbox='(version 1) (allow default) (deny network*) (allow network-bind (local ip "localhost:*")) (allow network-inbound (local ip "localhost:*")) (allow network-outbound (remote ip "localhost:*")) (allow network* (local unix-socket))';
@@ -96,7 +95,6 @@ try {
   assert.deepEqual(proof.databaseBefore.sessions.map(row=>row.id),sessionFixtures.map(row=>row.id));
   assert.equal(proof.databaseBefore.messages.length,2);
   writeFileSync(join(isolated.HERMES_HOME,'config.yaml'),[
-    'webapp:','  enabled: true','  host: 127.0.0.1','  port: '+gatewayPort,'  public_url: '+gatewayOrigin,
     'model:','  provider: custom','  default: '+modelID,'  base_url: '+modelOrigin+'/v1','  context_length: 4096','',
   ].join('\n'),{mode:0o600});
 
@@ -113,16 +111,20 @@ try {
   },70000,'A locally loaded model did not advertise its name');
   proof.stage='loopback Gateway';
   persist();
-  gateway=spawnLoopback(join(payload,'bin/hermes'),['gateway','run'],{...isolated,HERMES_DASHBOARD_SESSION_TOKEN:token},'gateway');
+  const args = ['serve','--host','127.0.0.1','--port',String(gatewayPort)];
+  const gatewayEnv = {...isolated,HERMES_DESKTOP:'1',HERMES_DASHBOARD_SESSION_TOKEN:token};
+  gateway=spawnLoopback(join(payload,'bin/hermes'),args,gatewayEnv,'gateway');
   await poll(async()=>{
     if (gateway.exitCode!==null) throw Error('The stock Gateway process exited');
     const url=gatewayOrigin+'/api/profiles';
     const secured=await fetch(url,{headers:{'X-Hermes-Session-Token':token},signal:AbortSignal.timeout(1600)}).catch(()=>null);
+    proof.gatewayLastCredentialedStatus=secured?.status ?? null;
     if (!secured?.ok) return false;
     await secured.body?.cancel();
     const anonymous=await fetch(url,{redirect:'manual',signal:AbortSignal.timeout(1600)}).catch(()=>null);
     if (!anonymous) return false;
     await anonymous.body?.cancel();
+    proof.gatewayLastAnonymousStatus=anonymous.status;
     if (anonymous.status!==401) return false;
     proof.gatewayAuth={anonymous:anonymous.status,credentialed:secured.status};
     return true;
@@ -184,6 +186,10 @@ try {
   proof.error=String(error.message).replaceAll(token,'[redacted]').split('\n')[0];
   process.exitCode=1;
 } finally {
+  if (proof.stage==='loopback Gateway' && gateway) {
+    const log=readFileSync(join(scratch,'gateway.log'),'utf8').replaceAll(token,'[redacted]');
+    proof.gatewayStartupClues=log.split('\n').filter(line=>/RuntimeError:|ImportError:|ModuleNotFoundError:|Error:|Listening|Uvicorn running/u.test(line)).slice(-12);
+  }
   if (application) {
     const done=await Promise.race([application.close().then(()=>true,()=>false),delay(10000,false)]);
     if (!done) application.process().kill();
