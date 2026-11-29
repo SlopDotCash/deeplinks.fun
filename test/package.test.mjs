@@ -1432,6 +1432,35 @@ test("opens the exact loopback URL printed by ZCode Web", () => {
   assert.equal(getAgentLink("zcode", "desktop", { action, target: "http://127.0.0.1:3030/" }), null);
 });
 
+test("preserves copied Kimi Code Remote Control device and session links", () => {
+  const action = "remote-computer";
+  const device = "/devices/00000000-0000-4000-8000-000000000077";
+  const session = "/sessions/session_00000000-0000-4000-8000-000000000078";
+  for (const origin of ["https://code-rc.kimi.ai", "https://code-rc.kimi.com"]) {
+    const deviceLink = origin + device + "/?rc=1&from=kimi_code_desktop";
+    const sessionLink = origin + device + session + "?rc=1&from=kimi_code_cli";
+    for (const platform of ["web", "ios", "android"]) {
+      for (const target of [origin + device + "/", deviceLink, sessionLink]) {
+        const options = { action, target };
+        assert.equal(getAgentLink("kimi-code", platform, options), target);
+        for (const iconOnly of [true, false]) {
+          const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "kimi-code", platform, options, iconOnly }));
+          assert.ok(markup.includes(`href="${target.replaceAll("&", "&amp;")}"`));
+        }
+      }
+    }
+    assert.equal(getAgentLink("kimi-code", "desktop", { action, target: deviceLink }), null);
+    for (const target of [
+      origin, origin + "/login?redirect_uri=" + encodeURIComponent(sessionLink),
+      deviceLink + "#", deviceLink + "#token=secret", deviceLink + "&token=secret", deviceLink + "&rc=1",
+      origin + device + "/?rc=0", origin + device + "/?from=other", origin + device + "/?from=kimi_code_cli&",
+      origin + "/before/.." + device, origin + device + "/sessions/%2e%2e", origin + "/devices/a%2Fb",
+      origin.replace("https://", "http://") + device, origin + ".example" + device,
+      origin.replace("https://", "https://name@") + device, origin + ":443" + device,
+    ]) assert.equal(getAgentLink("kimi-code", "web", { action, target }), null, target);
+  }
+});
+
 test("preserves credential-free ZCode Remote Control computer links in browsers", () => {
   const action = "remote-computer";
   const base = "https://zcode.z.ai/remote/v4";

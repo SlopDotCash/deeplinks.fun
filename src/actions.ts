@@ -887,6 +887,36 @@ const zcodeRemoteComputer: ActionDefinition = {
   },
 };
 
+const kimiCodeRemoteComputer: ActionDefinition = {
+  id: "remote-computer", label: "Open Remote Control device or session", url: "https://code-rc.kimi.ai/",
+  behavior: "launch", evidence: "verified",
+  sources: [
+    "https://www.kimi.com/code/docs/en/kimi-code-cli/guides/remote-control.html",
+    "https://github.com/MoonshotAI/kimi-code/blob/62402f173c5a838a1c1f8fa263b637a22486fa39/packages/remote-control/src/remote-control.ts#L185-L201",
+    "https://github.com/MoonshotAI/kimi-code/blob/62402f173c5a838a1c1f8fa263b637a22486fa39/apps/kimi-code/src/tui/commands/web.ts#L88-L103",
+    "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/kimi-code-remote-computer/sign-in.json",
+  ],
+  fields: { target: "" }, required: ["target"],
+  inputs: [input("target", "Copied Kimi Code Remote Control link", "https://code-rc.kimi.ai/devices/…/")],
+  note: "Preserves a device or session in the sign-in return URL. Use the same Kimi account and region as the host.",
+  prepare: ({ target }) => {
+    if (!target || unsafeCharacters.test(target)) return null;
+    const value = target.trim();
+    const link = parseUrl(value);
+    if (!link || (link.origin !== "https://code-rc.kimi.ai" && link.origin !== "https://code-rc.kimi.com") ||
+      link.href !== value || link.username || link.password || value.includes("#") ||
+      !/^\/devices\/[a-zA-Z0-9_-]+(?:\/sessions\/[a-zA-Z0-9_-]+)?\/?$/u.test(link.pathname) ||
+      (link.search && !/^\?[a-z_]+=[a-z0-9_]+(?:&[a-z_]+=[a-z0-9_]+)*$/u.test(link.search))) return null;
+    const flags = new Set<string>();
+    for (const [key, flag] of link.searchParams) {
+      if (flags.has(key) || !(key === "rc" && flag === "1" ||
+        key === "from" && (flag === "kimi_code_desktop" || flag === "kimi_code_cli"))) return null;
+      flags.add(key);
+    }
+    return link.href;
+  },
+};
+
 const kimiShareId = /^(?:[a-z0-9]{20}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/iu;
 const kimiShareLocales: Readonly<Record<string, readonly string[]>> = {
   "https://www.kimi.ai": ["ar", "zh-hans", "zh-hant", "en", "fr", "de", "id", "it", "ja", "ko", "pt-br", "ru", "es-419", "th", "tr", "vi"],
@@ -1186,6 +1216,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     android: [zcodeSharedChat, zcodeRemoteComputer],
   },
   kimi: { web: [kimiSharedChat], ios: [kimiSharedChat], android: [kimiSharedChat] },
+  "kimi-code": { web: [kimiCodeRemoteComputer], ios: [kimiCodeRemoteComputer], android: [kimiCodeRemoteComputer] },
   gemini: { web: [geminiGem] },
   perplexity: { web: [perplexityProject], ios: [perplexityProject] },
 };

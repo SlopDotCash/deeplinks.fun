@@ -1,0 +1,117 @@
+{
+  "candidateBase": "effd4d5",
+  "siteBuild": "local production Vite output",
+  "entry": "/assets/index-NnznduxH.js",
+  "entrySha256": "241cb3d7a4812b3f952c31df0681e1240bfaf9748524820aecec9ab74a3c2fdf",
+  "cases": [
+    {
+      "platform": "android",
+      "profile": "pixel-chromium",
+      "browserVersion": "158.0.8127.18",
+      "iconOnly": false,
+      "legacyCredentialRejected": true,
+      "syntheticUrl": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "signInReturn": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "httpStatus": 302,
+      "signInVisible": true,
+      "tab": "new-tab",
+      "click": {
+        "trusted": true,
+        "active": true
+      },
+      "containsText": true,
+      "iconDecoded": true
+    },
+    {
+      "platform": "web",
+      "profile": "desktop-chrome",
+      "browserVersion": "158.0.8127.18",
+      "iconOnly": false,
+      "legacyCredentialRejected": true,
+      "syntheticUrl": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "signInReturn": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "httpStatus": 302,
+      "signInVisible": true,
+      "tab": "new-tab",
+      "click": {
+        "trusted": true,
+        "active": true
+      },
+      "containsText": true,
+      "iconDecoded": true
+    },
+    {
+      "platform": "ios",
+      "profile": "iphone-webkit",
+      "browserVersion": "27.2",
+      "iconOnly": false,
+      "legacyCredentialRejected": true,
+      "syntheticUrl": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "signInReturn": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "httpStatus": 302,
+      "signInVisible": true,
+      "tab": "new-tab",
+      "click": {
+        "trusted": true,
+        "active": true
+      },
+      "containsText": true,
+      "iconDecoded": true
+    },
+    {
+      "platform": "android",
+      "profile": "pixel-chromium",
+      "browserVersion": "158.0.8127.18",
+      "iconOnly": true,
+      "legacyCredentialRejected": true,
+      "syntheticUrl": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "signInReturn": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "httpStatus": 302,
+      "signInVisible": true,
+      "tab": "new-tab",
+      "click": {
+        "trusted": true,
+        "active": true
+      },
+      "containsText": false,
+      "iconDecoded": true
+    },
+    {
+      "platform": "web",
+      "profile": "desktop-chrome",
+      "browserVersion": "158.0.8127.18",
+      "iconOnly": true,
+      "legacyCredentialRejected": true,
+      "syntheticUrl": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "signInReturn": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "httpStatus": 302,
+      "signInVisible": true,
+      "tab": "new-tab",
+      "click": {
+        "trusted": true,
+        "active": true
+      },
+      "containsText": false,
+      "iconDecoded": true
+    },
+    {
+      "platform": "ios",
+      "profile": "iphone-webkit",
+      "browserVersion": "27.2",
+      "iconOnly": true,
+      "legacyCredentialRejected": true,
+      "syntheticUrl": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "signInReturn": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "httpStatus": 302,
+      "signInVisible": true,
+      "tab": "new-tab",
+      "click": {
+        "trusted": true,
+        "active": true
+      },
+      "containsText": false,
+      "iconDecoded": true
+    }
+  ],
+  "accountUsed": false
+}

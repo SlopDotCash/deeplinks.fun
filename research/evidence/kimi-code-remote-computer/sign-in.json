@@ -1,0 +1,139 @@
+{
+  "providerSourceCommit": "62402f173c5a838a1c1f8fa263b637a22486fa39",
+  "browserCases": [
+    {
+      "profile": "Pixel Chromium",
+      "browserVersion": "158.0.8127.18",
+      "destination": "device",
+      "requested": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/?rc=1&from=kimi_code_desktop",
+      "loginPath": "/login",
+      "redirectUri": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/?rc=1&from=kimi_code_desktop",
+      "httpStatus": 200,
+      "signInVisible": true,
+      "visibility": "Sign in to Kimi Code\n\nRemote Control session\n\nThis Remote Control session requires authorization. Sign in with your Kimi account to continue.\n\nSign in"
+    },
+    {
+      "profile": "Desktop Chromium",
+      "browserVersion": "158.0.8127.18",
+      "destination": "device",
+      "requested": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/?rc=1&from=kimi_code_desktop",
+      "loginPath": "/login",
+      "redirectUri": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/?rc=1&from=kimi_code_desktop",
+      "httpStatus": 200,
+      "signInVisible": true,
+      "visibility": "Sign in to Kimi Code\n\nRemote Control session\n\nThis Remote Control session requires authorization. Sign in with your Kimi account to continue.\n\nSign in"
+    },
+    {
+      "profile": "iPhone WebKit",
+      "browserVersion": "27.2",
+      "destination": "device",
+      "requested": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/?rc=1&from=kimi_code_desktop",
+      "loginPath": "/login",
+      "redirectUri": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/?rc=1&from=kimi_code_desktop",
+      "httpStatus": 200,
+      "signInVisible": true,
+      "visibility": "Sign in to Kimi Code\n\nRemote Control session\n\nThis Remote Control session requires authorization. Sign in with your Kimi account to continue.\n\nSign in"
+    },
+    {
+      "profile": "Desktop Chromium",
+      "browserVersion": "158.0.8127.18",
+      "destination": "session",
+      "requested": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "loginPath": "/login",
+      "redirectUri": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "httpStatus": 200,
+      "signInVisible": true,
+      "visibility": "Sign in to Kimi Code\n\nRemote Control session\n\nThis Remote Control session requires authorization. Sign in with your Kimi account to continue.\n\nSign in"
+    },
+    {
+      "profile": "Pixel Chromium",
+      "browserVersion": "158.0.8127.18",
+      "destination": "session",
+      "requested": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "loginPath": "/login",
+      "redirectUri": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "httpStatus": 200,
+      "signInVisible": true,
+      "visibility": "Sign in to Kimi Code\n\nRemote Control session\n\nThis Remote Control session requires authorization. Sign in with your Kimi account to continue.\n\nSign in"
+    },
+    {
+      "profile": "iPhone WebKit",
+      "browserVersion": "27.2",
+      "destination": "session",
+      "requested": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "loginPath": "/login",
+      "redirectUri": "https://code-rc.kimi.ai/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "httpStatus": 200,
+      "signInVisible": true,
+      "visibility": "Sign in to Kimi Code\n\nRemote Control session\n\nThis Remote Control session requires authorization. Sign in with your Kimi account to continue.\n\nSign in"
+    },
+    {
+      "profile": "Desktop Chromium",
+      "browserVersion": "158.0.8127.18",
+      "destination": "device",
+      "requested": "https://code-rc.kimi.com/devices/00000000-0000-4000-8000-000000000077/?rc=1&from=kimi_code_desktop",
+      "loginPath": "/login",
+      "redirectUri": "https://code-rc.kimi.com/devices/00000000-0000-4000-8000-000000000077/?rc=1&from=kimi_code_desktop",
+      "httpStatus": 200,
+      "signInVisible": true,
+      "visibility": "Sign in to Kimi Code\n\nRemote Control session\n\nThis Remote Control session requires authorization. Sign in with your Kimi account to continue.\n\nSign in"
+    },
+    {
+      "profile": "iPhone WebKit",
+      "browserVersion": "27.2",
+      "destination": "device",
+      "requested": "https://code-rc.kimi.com/devices/00000000-0000-4000-8000-000000000077/?rc=1&from=kimi_code_desktop",
+      "loginPath": "/login",
+      "redirectUri": "https://code-rc.kimi.com/devices/00000000-0000-4000-8000-000000000077/?rc=1&from=kimi_code_desktop",
+      "httpStatus": 200,
+      "signInVisible": true,
+      "visibility": "Sign in to Kimi Code\n\nRemote Control session\n\nThis Remote Control session requires authorization. Sign in with your Kimi account to continue.\n\nSign in"
+    },
+    {
+      "profile": "Pixel Chromium",
+      "browserVersion": "158.0.8127.18",
+      "destination": "device",
+      "requested": "https://code-rc.kimi.com/devices/00000000-0000-4000-8000-000000000077/?rc=1&from=kimi_code_desktop",
+      "loginPath": "/login",
+      "redirectUri": "https://code-rc.kimi.com/devices/00000000-0000-4000-8000-000000000077/?rc=1&from=kimi_code_desktop",
+      "httpStatus": 200,
+      "signInVisible": true,
+      "visibility": "Sign in to Kimi Code\n\nRemote Control session\n\nThis Remote Control session requires authorization. Sign in with your Kimi account to continue.\n\nSign in"
+    },
+    {
+      "profile": "Desktop Chromium",
+      "browserVersion": "158.0.8127.18",
+      "destination": "session",
+      "requested": "https://code-rc.kimi.com/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "loginPath": "/login",
+      "redirectUri": "https://code-rc.kimi.com/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "httpStatus": 200,
+      "signInVisible": true,
+      "visibility": "Sign in to Kimi Code\n\nRemote Control session\n\nThis Remote Control session requires authorization. Sign in with your Kimi account to continue.\n\nSign in"
+    },
+    {
+      "profile": "iPhone WebKit",
+      "browserVersion": "27.2",
+      "destination": "session",
+      "requested": "https://code-rc.kimi.com/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "loginPath": "/login",
+      "redirectUri": "https://code-rc.kimi.com/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "httpStatus": 200,
+      "signInVisible": true,
+      "visibility": "Sign in to Kimi Code\n\nRemote Control session\n\nThis Remote Control session requires authorization. Sign in with your Kimi account to continue.\n\nSign in"
+    },
+    {
+      "profile": "Pixel Chromium",
+      "browserVersion": "158.0.8127.18",
+      "destination": "session",
+      "requested": "https://code-rc.kimi.com/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "loginPath": "/login",
+      "redirectUri": "https://code-rc.kimi.com/devices/00000000-0000-4000-8000-000000000077/sessions/session_00000000-0000-4000-8000-000000000078?rc=1&from=kimi_code_cli",
+      "httpStatus": 200,
+      "signInVisible": true,
+      "visibility": "Sign in to Kimi Code\n\nRemote Control session\n\nThis Remote Control session requires authorization. Sign in with your Kimi account to continue.\n\nSign in"
+    }
+  ],
+  "accountUsed": false,
+  "connectionsStarted": false
+}
