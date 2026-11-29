@@ -1,0 +1,39 @@
+{
+  "workflow": {
+    "executedAtUtc": "2026-11-28T09:09:48Z",
+    "runId": 46106569078,
+    "jobId": 140860555586,
+    "commit": "a5818d1e030371d141fcf6ddc241aff090f55671",
+    "runner": "macos-15-arm64",
+    "systemVersion": "15.8.2",
+    "systemBuild": "24H232",
+    "artifactId": 15257440198,
+    "artifactSha256": "512ddb9065b9940d8004c203f39b6abbf33fe336be2278b0b5af5b33dcfbf676"
+  },
+  "production": {
+    "version": "0.1.73",
+    "url": "https://deeplinks.fun/",
+    "htmlSha256": "dc6bdea692475fe8b7efb9d1346d392f8153f1cb035820eff0f6882eb8ef99f3",
+    "entryUrl": "https://deeplinks.fun/assets/index-BAbBPTu6.js",
+    "entrySha256": "0e5190afab4f1e3a3e0dd12226a08cf4732eb05429ca5d9b4678f03fd8b47534",
+    "entryReferenceUnchangedAfterClick": true
+  },
+  "npmComparator": {
+    "version": "0.1.72",
+    "url": "https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.72.tgz",
+    "sha256": "4a51021c6227eab8020d2aa3f15f47b2763af224cbd86ce43e71f5c25858820b",
+    "desktopUrl": "https://agent.meta.ai/chat"
+  },
+  "muse": {
+    "installerSha256": "af5e2bbc7dda9490bb7ddcf5cbedbb5289281fac9b2f8be0fdb428e56ace6985",
+    "identifier": "com.meta.endo",
+    "versionAtClick": "14.1",
+    "teamIdentifier": "V9WTTPBFK9",
+    "signingAuthority": "Developer ID Application: Meta Platforms, Inc. (V9WTTPBFK9)",
+    "cdHash": "86f345d1f2017cdfe52974f6564baed01b1800b2",
+    "passedStrictVerificationAtClick": true,
+    "gatekeeperSourceAtClick": "Notarized Developer ID",
+    "associatedDomain": "agent.meta.ai",
+    "associatedDomainApproval": "approved"
+  }
+}

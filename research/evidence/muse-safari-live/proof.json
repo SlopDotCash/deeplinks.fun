@@ -1,0 +1,96 @@
+{
+  "site": "https://deeplinks.fun/",
+  "uri": "https://agent.meta.ai/chat",
+  "packageVersion": "0.1.72",
+  "signedMuse": "/Users/runner/Applications/Muse.app",
+  "accountUsed": false,
+  "consentSubmitted": false,
+  "safariVersion": "27.2",
+  "museVersion": "14.1",
+  "before": {
+    "frontmost": {
+      "bundleId": "com.apple.Safari",
+      "path": "/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app",
+      "pid": 1806
+    },
+    "frontmostOwnedVisibleWindows": [
+      {
+        "frame": "{{0, 25}, {1024, 681}}",
+        "id": 37
+      }
+    ],
+    "muse": []
+  },
+  "beforeOCR": "Safari\nFile\nEdit\nView\nHistory\nBookmarks\nWindow\nHelp\ndeeplinks.fun\ndeeplinks.fun\nQ\nSat Nov 28 9:10 AM\n+\n$P GitHub\nAgents are the new frontend.\nOpen your app directly inside ChatGPT, Claude, Cursor, Codex, and more with a\nsingle deep link.\nWeb\nMobile\nDesktop\nChatGPT\nT3 Code\nZCode\nConfigure link\nIcons + names\nIcons only\nClaude\nOpenClaw\nHermes Agent\nCursor\nAntigravity\nClaude Code\nOpenCode\nCodex\nKimi\nGitHub Copilot\nKimi Code\nConfigure link\nGrok Bot\nMeta Muse\nApps and plugins\nChatGPT\nClaude\nCursor\nCursor\n28\nCursor\ntv\nCodex\nCodex",
+  "contextPointer": {
+    "applied": {
+      "x": 883.862069737931,
+      "y": 520.72413772766
+    },
+    "safari": {
+      "bundleId": "com.apple.Safari",
+      "path": "/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app",
+      "pid": 1806
+    }
+  },
+  "contextOCR": "Safari\nFile\nEdit\nView\nHistory\nBookmarks\nWindow\nHelp\ndeeplinks.fun\ndeeplinks.fun\nQ\n8 • Sat Nov 28 9:10 AM\n+\n$P GitHub\nAgents are the new frontend.\nOpen your app directly inside ChatGPT, Claude, Cursor, Codex, and more with a\nsingle deep link.\nDesktop\nWeb\nChatGPT\nT3 Code\nZCode\nConfigure link\nApps and plugins\nChatGPT\nMobile\nClaude\nCursor\nOpenClaw\nAntigravity\nHermes Agent\nClaude\nCursor\nClaude Code\nOpenCode\nCursor\n28\nCodex\nKimi\nOpen Link\nOpen Link in \"Muse\"\nOpen Link in New Tab\nOpen Link in New Window\nOpen Link in Tab Group\nDownload Linked File\nDownload Linked File As...\nAdd Link to Bookmarks...\nAdd Link to Reading List\nCopy Link\nShare...\nServices\nCursor\ntv\nIcons only\nBot\nMuse\ncodex",
+  "copyPointer": {
+    "applied": {
+      "x": 711.7241390013552,
+      "y": 620.1379306784315
+    },
+    "safari": {
+      "bundleId": "com.apple.Safari",
+      "path": "/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app",
+      "pid": 1806
+    }
+  },
+  "copiedSafariLink": "https://agent.meta.ai/chat",
+  "beforeClick": {
+    "frontmost": {
+      "bundleId": "com.apple.Safari",
+      "path": "/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app",
+      "pid": 1806
+    },
+    "frontmostOwnedVisibleWindows": [
+      {
+        "frame": "{{0, 25}, {1024, 681}}",
+        "id": 37
+      }
+    ],
+    "muse": []
+  },
+  "clickPointer": {
+    "applied": {
+      "x": 883.8620701793103,
+      "y": 521.9999999368395
+    },
+    "safari": {
+      "bundleId": "com.apple.Safari",
+      "path": "/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app",
+      "pid": 1806
+    }
+  },
+  "after": {
+    "frontmost": {
+      "bundleId": "com.meta.endo",
+      "path": "/Users/runner/Applications/Muse.app",
+      "pid": 2037
+    },
+    "frontmostOwnedVisibleWindows": [
+      {
+        "frame": "{{0, 25}, {1024, 681}}",
+        "id": 47
+      }
+    ],
+    "muse": [
+      {
+        "bundleId": "com.meta.endo",
+        "path": "/Users/runner/Applications/Muse.app",
+        "pid": 2037
+      }
+    ]
+  },
+  "nativeWindow": "Welcome to Muse\nLogin\nO Meta",
+  "result": "signed Muse cold-opened from the exact live Safari button and showed native sign-in"
+}
