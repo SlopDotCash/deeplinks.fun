@@ -1,0 +1,106 @@
+{
+  "os": "Microsoft Windows NT 10.0.26200.0",
+  "architecture": "Arm64",
+  "expectedVersion": "2.4.2",
+  "installerSignature": "Valid",
+  "exactDispatch": true,
+  "exactVisibleDraft": true,
+  "signedIn": false,
+  "sent": false,
+  "launches": [],
+  "installerBytes": 262276208,
+  "installerUrl": "https://github.com/anomalyco/opencode/releases/download/v2.4.2/opencode-desktop-win-arm64.exe",
+  "installerSha256": "b335bbcc374cb902ea0689721329182c7b2c2879f2239d8b116a142a332556cd",
+  "publisher": "CN=\"Anomaly Innovations, Inc https://anoma.ly/\", O=\"Anomaly Innovations, Inc https://anoma.ly/\", L=Dover, S=Delaware, C=US",
+  "appVersion": "2.4.2.0",
+  "installedExeSignature": "Valid",
+  "installedExePublisher": "CN=\"Anomaly Innovations, Inc https://anoma.ly/\", O=\"Anomaly Innovations, Inc https://anoma.ly/\", L=Dover, S=Delaware, C=US",
+  "installedMachineId": "0xAA64",
+  "registrationAfterInstall": null,
+  "windowsProfilePreserved": true,
+  "libraryVersion": "0.1.75",
+  "registryTarballSha256": "da31b582f27813b06d551d8a9346653cd8b843318e2d5f50d60ef4e337fe9ed4",
+  "libraryURI": "opencode://new-session?prompt=OpenCode%202.4.2%20Windows%20ARM64%20cold%20QA%20%2B%20%26%20caf%C3%A9%20%E2%98%83%20literal%20%252F&directory=C%3A%5Ca%5C_temp%5Copencode-cold-renderer-qa%5CProject%20%2B%20%26%20caf%C3%A9",
+  "project": "C:\\a\\_temp\\opencode-cold-renderer-qa\\Project + & café",
+  "registrationProcessId": 1488,
+  "effectiveRegistryCommand": "\"C:\\a\\_temp\\opencode-cold-renderer-qa\\app\\OpenCode.exe\" \"%1\"",
+  "processesBeforeCold": [],
+  "freshColdProfile": true,
+  "shellPid": 828,
+  "dispatch": {
+    "ProcessId": 828,
+    "CommandLine": "\"C:\\a\\_temp\\opencode-cold-renderer-qa\\app\\OpenCode.exe\" \"opencode://new-session/?prompt=OpenCode%202.4.2%20Windows%20ARM64%20cold%20QA%20%2B%20%26%20caf%C3%A9%20%E2%98%83%20literal%20%252F&directory=C%3A%5Ca%5C_temp%5Copencode-cold-renderer-qa%5CProject%20%2B%20%26%20caf%C3%A9\"",
+    "ExecutablePath": "C:\\a\\_temp\\opencode-cold-renderer-qa\\app\\OpenCode.exe"
+  },
+  "visibleDraft": {
+    "control": "Prompt",
+    "phase": "cold stock Shell",
+    "bounds": {
+      "height": 45.0,
+      "y": 349.0,
+      "width": 872.0,
+      "x": 72.0
+    },
+    "window": "OpenCode",
+    "pid": 828,
+    "exactValue": true
+  },
+  "ownedWindowCaptures": [
+    {
+      "method": "PrintWindow",
+      "flags": 2,
+      "eligibleWindow": true,
+      "callSucceeded": true,
+      "ownerPid": 828,
+      "windowRect": {
+        "height": 728,
+        "y": 0,
+        "width": 1040,
+        "x": -8
+      },
+      "sampledDistinctColors": 41,
+      "sampledUnpainted": 0,
+      "file": "cold-shell-owned-printwindow-2.png",
+      "sha256": "59b5279107a03a8d287f983ad65279dc3b2151ce985a09aa2d65325b28d049e5"
+    },
+    {
+      "method": "PrintWindow",
+      "flags": 0,
+      "eligibleWindow": true,
+      "callSucceeded": true,
+      "ownerPid": 828,
+      "windowRect": {
+        "height": 728,
+        "y": 0,
+        "width": 1040,
+        "x": -8
+      },
+      "sampledDistinctColors": 2,
+      "sampledUnpainted": 46,
+      "file": "cold-shell-owned-printwindow-0.png",
+      "sha256": "076305693b99a91676e4cb8adccea58effb8f014b6ac5bfc977eb0a24fc059e1"
+    }
+  ],
+  "exactDraftAfterCapture": true,
+  "nativeWindows": [
+    {
+      "Id": 828,
+      "MainWindowTitle": "OpenCode"
+    }
+  ],
+  "routeSignals": [
+    "[2026-11-29 13:28:18.366] [info]  (main) deep link received at launch {",
+    "[2026-11-29 13:28:18.498] [info]  (main)    layers ready {",
+    "[2026-11-29 13:28:22.418] [info]  (main)       v2 CLI background service ready {"
+  ],
+  "verification": {
+    "run": "https://github.com/lalalune/agent-deeplinks/actions/runs/46312224544/job/141500978248",
+    "workflowCommit": "0ed7e04b920ba327b539c62c6ddce8aa19bad3f4",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46312224544/artifacts/15330486231",
+    "artifactSha256": "3c7d7058152f02ba0340cf6513b973323d0a2bc66b7071639ac18e46328682ac",
+    "localScreenshot": "composer.png",
+    "humanInspected": true,
+    "visualScope": "Pixels captured from the OpenCode-owned window. The editable draft and selected path are visible in this capture.",
+    "windowsPrivacySettingsChanged": false
+  }
+}
