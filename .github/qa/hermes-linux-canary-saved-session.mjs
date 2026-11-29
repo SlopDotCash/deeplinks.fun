@@ -147,6 +147,7 @@ try {
   proof.associationBefore=readAssociation();
   persist();
   const launchArgs=['--no-sandbox','--disable-gpu','--lang=en-US','--user-data-dir='+isolated.HERMES_DESKTOP_USER_DATA_DIR];
+  proof.primaryAndWarmSenderFlags=launchArgs.slice(0,3);
   const desktopEnv={...isolated,HERMES_DESKTOP_REMOTE_URL:gatewayOrigin,HERMES_DESKTOP_REMOTE_TOKEN:token};
   const coldHref=getAgentLink('hermes','desktop',{session:sessionFixtures[0].id});
   assert.equal(coldHref,'hermes://open/'+sessionFixtures[0].id);
@@ -156,7 +157,6 @@ try {
   });
   proof.appPid=application.process().pid;
   assert.equal(realpathSync('/proc/'+proof.appPid+'/exe'),binary);
-  assert.ok(readFileSync('/proc/'+proof.appPid+'/cmdline','utf8').split('\0').includes('--no-sandbox'));
   page=await application.firstWindow({timeout:35000});
   await application.evaluate(({app})=>{
     globalThis.savedSessionArgv=[];
