@@ -1,0 +1,68 @@
+name: Kimi Code 1.5.1 native workspace QA
+
+on:
+  push:
+    branches: [codex/kimi-code-151-native-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  launchservices:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify the npm release and prepare the UI driver
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/kimi-code-mac-qa"
+          mkdir -p "$scratch/evidence"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 400000 'https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.75.tgz' --output "$scratch/agent-deeplinks.tgz"
+          printf '%s  %s\n' 'da31b582f27813b06d551d8a9346653cd8b843318e2d5f50d60ef4e337fe9ed4' "$scratch/agent-deeplinks.tgz" | shasum -a 256 -c | tee "$scratch/evidence/npm-sha256.txt"
+          tar -xf "$scratch/agent-deeplinks.tgz" -C "$scratch"
+          npm install --no-audit --no-fund --ignore-scripts --no-save --prefix "$RUNNER_TEMP/kimi-code-mac-qa" playwright-core@1.58.2
+      - name: Verify and register Moonshot's signed Apple Silicon app
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/kimi-code-mac-qa"
+          output="$scratch/evidence"
+          sw_vers | tee "$output/system.txt"
+          uname -m | tee -a "$output/system.txt"
+          test "$(uname -m)" = arm64
+          url='https://github.com/MoonshotAI/kimi-code/releases/download/kimi-code-desktop%401.5.1/KimiCode-1.5.1-mac-arm64.dmg'
+          curl --fail --silent --show-error --location --proto '=https' --connect-timeout 20 --max-time 125 --max-filesize 600000000 --output "$scratch/KimiCode.dmg" "$url"
+          printf '%s  %s\n' '7810786e6fdfa5d39ca79178607e60e511310589c7d416ea62199e49d913eacc' "$scratch/KimiCode.dmg" | shasum -a 256 -c | tee "$output/installer-sha256.txt"
+          mkdir -p "$scratch/mount" "$scratch/apps"
+          hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$scratch/mount" "$scratch/KimiCode.dmg"
+          trap 'hdiutil detach "$scratch/mount" >/dev/null' EXIT
+          source=$(find "$scratch/mount" -mindepth 1 -maxdepth 1 -type d -name '*.app' -print -quit)
+          test -n "$source"
+          app="$scratch/apps/$(basename "$source")"
+          ditto "$source" "$app"
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = '1.5.1'
+          plutil -extract CFBundleURLTypes json -o "$output/schemes.json" "$app/Contents/Info.plist"
+          node -e 'if (!require(process.argv[1]).some(e=>e.CFBundleURLSchemes?.includes("kimi-code"))) process.exit(1)' "$output/schemes.json"
+          codesign --verify --deep --strict "$app"
+          codesign -dv --verbose=4 "$app" 2>&1 | tee "$output/signature.txt"
+          grep -Fx 'Identifier=com.kimi.code.desktop' "$output/signature.txt"
+          spctl --assess --type execute --verbose=4 "$app" 2>&1 | tee "$output/gatekeeper.txt"
+          grep -Fx 'source=Notarized Developer ID' "$output/gatekeeper.txt"
+          /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$app"
+          printf '%s\n' "$app" > "$scratch/app-path.txt"
+      - name: Cold and warm stock LaunchServices workspace launch
+        run: node .github/qa/kimi-code-macos-native.mjs
+      - name: Save native scheme and workspace UI evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: kimi-code-1.5.1-macos-evidence
+          path: ${{ runner.temp }}/kimi-code-mac-qa/evidence
+          if-no-files-found: warn
+          retention-days: 7
