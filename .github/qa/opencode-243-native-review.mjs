@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { mkdirSync, readFileSync, readdirSync, readlinkSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -112,6 +112,17 @@ function clickVisible(button) {
   shell("xdotool", ["mousemove", "--window", window, x, y, "click", "1"], 2000);
 }
 
+function dispatch(url) {
+  const handoff = spawn("xdg-open", [url], { stdio: "ignore" });
+  return new Promise((resolve, reject) => {
+    handoff.once("error", reject);
+    handoff.once("spawn", () => {
+      handoff.unref();
+      resolve();
+    });
+  });
+}
+
 function readFocusedDraft() {
   shell("xdotool", ["windowfocus", "--sync", window], 1000);
   shell("xdotool", ["key", "--clearmodifiers", "ctrl+a", "ctrl+c"], 1500);
@@ -130,7 +141,7 @@ try {
 
   stage = "cold review";
   assert.equal(findColdProcess(), null);
-  shell("xdg-open", [draftUrl], 12_000);
+  await dispatch(draftUrl);
   native = await until(findColdProcess, 20_000, "No cold OpenCode process included the exact URI");
   proof.coldProcess = native;
   window = await until(() => shell("xdotool", ["search", "--onlyvisible", "--pid", String(native.pid)], 2000).trim().split("\n").at(-1),
@@ -149,7 +160,7 @@ try {
   proof.cases.push({ phase:"cancel cold review", absentProject:true, absentDraft:true, screenshot:"cold-cancelled.png", text:cancelled });
 
   stage = "warm draft review";
-  shell("xdg-open", [draftUrl], 12_000);
+  await dispatch(draftUrl);
   const warm = await review(draftProject, prompt, "warm-draft-review.png");
   proof.cases.push({ phase:"warm draft preview", project:draftProject, exactPrompt:prompt, ...warm });
   clickVisible(warm.buttons.accept);
@@ -163,7 +174,7 @@ try {
   proof.cases.push({ phase:"warm accepted draft", project:draftProject, exactFocusedComposer:prompt, screenshot:"warm-accepted-draft.png", text:draftReady });
 
   stage = "warm project-only review";
-  shell("xdg-open", [blankUrl], 12_000);
+  await dispatch(blankUrl);
   const blank = await review(blankProject, null, "warm-project-review.png");
   proof.cases.push({ phase:"warm project-only preview", project:blankProject, noPromptPreview:true, ...blank });
   clickVisible(blank.buttons.accept);
