@@ -1,0 +1,230 @@
+{
+  "verifiedAtUtc": "2026-11-30T01:37:22.299Z",
+  "publisherSource": "https://x.ai/news/grok-build-for-everyone",
+  "policy": "Fresh signed-out profiles. Read-only vendor requests. WebSockets blocked. Open Grok, Sign in, and Send remained untouched.",
+  "iosScreenshot": {
+    "file": "iphone-publisher-click.jpg",
+    "sha256": "fe4c5f8fd31942711a8196afbbe947e1dc6f43874df2bc89512c4dcde9e89ddc"
+  },
+  "browserResults": [
+    {
+      "profile": "desktop-chromium",
+      "version": "158.0.8127.18",
+      "publisher": {
+        "status": 200,
+        "title": "Grok Build on web and mobile | SpaceXSI",
+        "links": [
+          "https://grok.com/?referrer=website&mode=build",
+          "https://grok.com/?referrer=website&mode=build"
+        ]
+      },
+      "cases": [
+        {
+          "name": "publisher",
+          "requested": "https://grok.com/?referrer=website&mode=build",
+          "status": 200,
+          "final": "https://grok.com/?referrer=website&mode=build",
+          "title": "Grok",
+          "signInVisible": true,
+          "mobileAppOfferVisible": false,
+          "composer": [
+            {
+              "placeholder": null,
+              "label": "Message Grok",
+              "editable": "true",
+              "value": ""
+            }
+          ],
+          "visibleBuildControl": []
+        },
+        {
+          "name": "browser",
+          "requested": "https://grok.com/?referrer=website&mode=build&stay_in_browser=true",
+          "status": 200,
+          "final": "https://grok.com/?referrer=website&mode=build",
+          "title": "Grok",
+          "signInVisible": true,
+          "mobileAppOfferVisible": false,
+          "composer": [
+            {
+              "placeholder": null,
+              "label": "Message Grok",
+              "editable": "true",
+              "value": ""
+            }
+          ],
+          "visibleBuildControl": []
+        },
+        {
+          "name": "control",
+          "requested": "https://grok.com/?stay_in_browser=true",
+          "status": 200,
+          "final": "https://grok.com/",
+          "title": "Grok",
+          "signInVisible": true,
+          "mobileAppOfferVisible": false,
+          "composer": [
+            {
+              "placeholder": null,
+              "label": "Message Grok",
+              "editable": "true",
+              "value": ""
+            }
+          ],
+          "visibleBuildControl": []
+        }
+      ]
+    },
+    {
+      "profile": "pixel-9-chromium",
+      "version": "158.0.8127.18",
+      "publisher": {
+        "status": 200,
+        "title": "Grok Build on web and mobile | SpaceXSI",
+        "links": [
+          "https://grok.com/?referrer=website&mode=build",
+          "https://grok.com/?referrer=website&mode=build"
+        ]
+      },
+      "cases": [
+        {
+          "name": "publisher",
+          "requested": "https://grok.com/?referrer=website&mode=build",
+          "status": 200,
+          "final": "https://grok.com/?referrer=website&mode=build",
+          "title": "Grok",
+          "signInVisible": true,
+          "mobileAppOfferVisible": true,
+          "composer": [
+            {
+              "placeholder": "Ask anything…",
+              "label": "Ask Grok anything",
+              "editable": null,
+              "value": ""
+            }
+          ],
+          "visibleBuildControl": []
+        },
+        {
+          "name": "browser",
+          "requested": "https://grok.com/?referrer=website&mode=build&stay_in_browser=true",
+          "status": 200,
+          "final": "https://grok.com/?referrer=website&mode=build",
+          "title": "Grok",
+          "signInVisible": true,
+          "mobileAppOfferVisible": true,
+          "composer": [
+            {
+              "placeholder": "Ask anything…",
+              "label": "Ask Grok anything",
+              "editable": null,
+              "value": ""
+            }
+          ],
+          "visibleBuildControl": []
+        },
+        {
+          "name": "control",
+          "requested": "https://grok.com/?stay_in_browser=true",
+          "status": 200,
+          "final": "https://grok.com/",
+          "title": "Grok",
+          "signInVisible": true,
+          "mobileAppOfferVisible": true,
+          "composer": [
+            {
+              "placeholder": "Ask anything…",
+              "label": "Ask Grok anything",
+              "editable": null,
+              "value": ""
+            }
+          ],
+          "visibleBuildControl": []
+        }
+      ]
+    },
+    {
+      "profile": "iphone-15-webkit",
+      "version": "27.2",
+      "publisher": {
+        "status": 200,
+        "title": "Grok Build on web and mobile | SpaceXSI",
+        "links": [
+          "https://grok.com/?referrer=website&mode=build",
+          "https://grok.com/?referrer=website&mode=build"
+        ]
+      },
+      "cases": [
+        {
+          "name": "publisher",
+          "requested": "https://grok.com/?referrer=website&mode=build",
+          "status": 200,
+          "final": "https://grok.com/?referrer=website&mode=build",
+          "title": "Grok",
+          "signInVisible": true,
+          "mobileAppOfferVisible": true,
+          "composer": [
+            {
+              "placeholder": "Ask anything…",
+              "label": "Ask Grok anything",
+              "editable": null,
+              "value": ""
+            }
+          ],
+          "visibleBuildControl": []
+        },
+        {
+          "name": "browser",
+          "requested": "https://grok.com/?referrer=website&mode=build&stay_in_browser=true",
+          "status": 200,
+          "final": "https://grok.com/?referrer=website&mode=build",
+          "title": "Grok",
+          "signInVisible": true,
+          "mobileAppOfferVisible": true,
+          "composer": [
+            {
+              "placeholder": "Ask anything…",
+              "label": "Ask Grok anything",
+              "editable": null,
+              "value": ""
+            }
+          ],
+          "visibleBuildControl": []
+        },
+        {
+          "name": "control",
+          "requested": "https://grok.com/?stay_in_browser=true",
+          "status": 200,
+          "final": "https://grok.com/",
+          "title": "Grok",
+          "signInVisible": true,
+          "mobileAppOfferVisible": true,
+          "composer": [
+            {
+              "placeholder": "Ask anything…",
+              "label": "Ask Grok anything",
+              "editable": null,
+              "value": ""
+            }
+          ],
+          "visibleBuildControl": []
+        }
+      ]
+    }
+  ],
+  "mobileAssociation": {
+    "apple": {
+      "source": "https://grok.com/.well-known/apple-app-site-association",
+      "documentSha256": "7e5b44a79d96af59fc8bbb02b0b6466cfae5e03f3deba95de569cfa9df9d57f2",
+      "consumerAppId": "N66CZ3Y3BX.ai.x.GrokApp"
+    },
+    "android": {
+      "source": "https://grok.com/.well-known/assetlinks.json",
+      "documentSha256": "c75e075e4cec9ad9643e5c8ba1cf7bc7e94ebc615fbf4abdd8ca03627c8ad5e5",
+      "consumerPackage": "ai.x.grok"
+    },
+    "unflaggedUrlMatchesConsumerCatchAll": true,
+    "browserFlagExcluded": true,
+    "scope": "Association source only. Native dispatch and in-app behavior need an installed device check."
+  }
+}
