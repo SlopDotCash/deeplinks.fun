@@ -1,0 +1,81 @@
+{
+  "version": "0.1.80",
+  "tagCommit": "4f1e189315060bea465c8a42e0946c896f32ade0",
+  "ci": "https://github.com/lalalune/agent-deeplinks/actions/runs/46338252144",
+  "releaseWorkflow": "https://github.com/lalalune/agent-deeplinks/actions/runs/46338252243",
+  "registryPublication": "https://github.com/lalalune/agent-deeplinks/actions/runs/46338252350",
+  "release": "https://github.com/lalalune/agent-deeplinks/releases/tag/v0.1.80",
+  "zip": "https://github.com/lalalune/agent-deeplinks/releases/download/v0.1.80/agent-deeplinks.zip",
+  "npm": "https://www.npmjs.com/package/agent-deeplinks/v/0.1.80",
+  "production": "https://deeplinks.fun/",
+  "productionDeployment": "https://301bb486.agent-deeplinks.pages.dev/",
+  "playgroundAliasDeployment": "https://7fe5115f.agent-deeplinks.pages.dev/",
+  "previewDeployment": "https://158b0e8d.agent-deeplinks.pages.dev/",
+  "sitesMatchingZip": [
+    "https://158b0e8d.agent-deeplinks.pages.dev/",
+    "https://301bb486.agent-deeplinks.pages.dev/",
+    "https://7fe5115f.agent-deeplinks.pages.dev/",
+    "https://agent-deeplinks.pages.dev/",
+    "https://deeplinks.fun/",
+    "https://playground.agent-deeplinks.pages.dev/"
+  ],
+  "registryGitHubAndZipTarballSha256": "48efd0848e91421c81348163cc7c4bd725870ccfc9fcff300601bcdd6dbdb3de",
+  "githubReleaseZipSha256": "a490ce6c651e40ce18ab994bbe727ab6d0d1a0f61542e221639c0df60fe4313f",
+  "productionAndZipHtmlSha256": "2ee12c13ffbc3b04608b2f0ee6c3658c891bba7166558a462bae4e5aa066b9ab",
+  "productionAndZipJavaScriptSha256": "948f9035208f0967ca884e3d485b56fcbfa1c4457a32afd611478130a4bf675c",
+  "productionAndZipCssSha256": "a7f9c3d3799edfcd276a86530e6d5cfe8dc7dc8f0ea4e94419a5b356f210bbcf",
+  "bundle": "/assets/index-CrkhCQPM.js",
+  "localPackageTestsPassed": 79,
+  "freshZipReactInstall": {
+    "version": "0.1.80",
+    "react": "18.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "agent": "opencode",
+        "platform": "ios",
+        "href": "https://apps.apple.com/us/app/opencode/id6788226734"
+      },
+      {
+        "agent": "opencode",
+        "platform": "ios",
+        "href": "opencode-ios://pair?code=qa_code&url=https%3A%2F%2Fcode.example.com"
+      },
+      {
+        "agent": "opencode",
+        "platform": "ios",
+        "href": "https://code.example.com"
+      }
+    ]
+  },
+  "freshRegistryReactInstall": {
+    "version": "0.1.80",
+    "react": "19.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "agent": "opencode",
+        "platform": "ios",
+        "href": "https://apps.apple.com/us/app/opencode/id6788226734"
+      },
+      {
+        "agent": "opencode",
+        "platform": "ios",
+        "href": "opencode-ios://pair?code=qa_code&url=https%3A%2F%2Fcode.example.com"
+      },
+      {
+        "agent": "opencode",
+        "platform": "ios",
+        "href": "https://code.example.com"
+      }
+    ],
+    "invalidSignatures": 0,
+    "missingSignatures": 0
+  },
+  "productionTrustedClicks": 4,
+  "previewTrustedClicks": 4,
+  "storeDeliveryEvidence": "../opencode-ios-app-store/distribution-proof.json",
+  "productionCatalogProfiles": 5
+}

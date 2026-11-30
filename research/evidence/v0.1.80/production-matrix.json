@@ -1,0 +1,289 @@
+{
+  "source": "https://deeplinks.fun/",
+  "comparator": "SDK build byte-identical to the digest-verified npm v0.1.80 release",
+  "scope": "Visible links and exact core SDK output. No provider destination visited.",
+  "results": [
+    {
+      "person": "Desktop Chromium",
+      "version": "158.0.8127.18",
+      "actualModule": "/assets/index-CrkhCQPM.js",
+      "blockedRequests": 2,
+      "results": [
+        {
+          "platform": "desktop",
+          "variants": [
+            {
+              "iconOnly": false,
+              "primary": 16,
+              "configured": 2,
+              "staticActions": 24
+            },
+            {
+              "iconOnly": true,
+              "primary": 16,
+              "configured": 2,
+              "staticActions": 24
+            }
+          ]
+        },
+        {
+          "platform": "web",
+          "variants": [
+            {
+              "iconOnly": false,
+              "primary": 21,
+              "configured": 2,
+              "staticActions": 26
+            },
+            {
+              "iconOnly": true,
+              "primary": 21,
+              "configured": 2,
+              "staticActions": 26
+            }
+          ]
+        },
+        {
+          "platform": "ios",
+          "variants": [
+            {
+              "iconOnly": false,
+              "primary": 19,
+              "configured": 2,
+              "staticActions": 15
+            },
+            {
+              "iconOnly": true,
+              "primary": 19,
+              "configured": 2,
+              "staticActions": 15
+            }
+          ]
+        },
+        {
+          "platform": "android",
+          "variants": [
+            {
+              "iconOnly": false,
+              "primary": 18,
+              "configured": 2,
+              "staticActions": 14
+            },
+            {
+              "iconOnly": true,
+              "primary": 18,
+              "configured": 2,
+              "staticActions": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "person": "Pixel Chromium",
+      "version": "158.0.8127.18",
+      "actualModule": "/assets/index-CrkhCQPM.js",
+      "blockedRequests": 2,
+      "results": [
+        {
+          "platform": "android",
+          "variants": [
+            {
+              "iconOnly": false,
+              "primary": 18,
+              "configured": 2,
+              "staticActions": 14
+            },
+            {
+              "iconOnly": true,
+              "primary": 18,
+              "configured": 2,
+              "staticActions": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "person": "Firefox at 375px",
+      "version": "159.0",
+      "actualModule": "/assets/index-CrkhCQPM.js",
+      "blockedRequests": 2,
+      "results": [
+        {
+          "platform": "desktop",
+          "variants": [
+            {
+              "iconOnly": false,
+              "primary": 16,
+              "configured": 2,
+              "staticActions": 24
+            },
+            {
+              "iconOnly": true,
+              "primary": 16,
+              "configured": 2,
+              "staticActions": 24
+            }
+          ]
+        },
+        {
+          "platform": "web",
+          "variants": [
+            {
+              "iconOnly": false,
+              "primary": 21,
+              "configured": 2,
+              "staticActions": 26
+            },
+            {
+              "iconOnly": true,
+              "primary": 21,
+              "configured": 2,
+              "staticActions": 26
+            }
+          ]
+        },
+        {
+          "platform": "ios",
+          "variants": [
+            {
+              "iconOnly": false,
+              "primary": 19,
+              "configured": 2,
+              "staticActions": 15
+            },
+            {
+              "iconOnly": true,
+              "primary": 19,
+              "configured": 2,
+              "staticActions": 15
+            }
+          ]
+        },
+        {
+          "platform": "android",
+          "variants": [
+            {
+              "iconOnly": false,
+              "primary": 18,
+              "configured": 2,
+              "staticActions": 14
+            },
+            {
+              "iconOnly": true,
+              "primary": 18,
+              "configured": 2,
+              "staticActions": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "person": "Desktop WebKit",
+      "version": "27.2",
+      "actualModule": "/assets/index-CrkhCQPM.js",
+      "blockedRequests": 2,
+      "results": [
+        {
+          "platform": "desktop",
+          "variants": [
+            {
+              "iconOnly": false,
+              "primary": 16,
+              "configured": 2,
+              "staticActions": 24
+            },
+            {
+              "iconOnly": true,
+              "primary": 16,
+              "configured": 2,
+              "staticActions": 24
+            }
+          ]
+        },
+        {
+          "platform": "web",
+          "variants": [
+            {
+              "iconOnly": false,
+              "primary": 21,
+              "configured": 2,
+              "staticActions": 26
+            },
+            {
+              "iconOnly": true,
+              "primary": 21,
+              "configured": 2,
+              "staticActions": 26
+            }
+          ]
+        },
+        {
+          "platform": "ios",
+          "variants": [
+            {
+              "iconOnly": false,
+              "primary": 19,
+              "configured": 2,
+              "staticActions": 15
+            },
+            {
+              "iconOnly": true,
+              "primary": 19,
+              "configured": 2,
+              "staticActions": 15
+            }
+          ]
+        },
+        {
+          "platform": "android",
+          "variants": [
+            {
+              "iconOnly": false,
+              "primary": 18,
+              "configured": 2,
+              "staticActions": 14
+            },
+            {
+              "iconOnly": true,
+              "primary": 18,
+              "configured": 2,
+              "staticActions": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "person": "iPhone WebKit",
+      "version": "27.2",
+      "actualModule": "/assets/index-CrkhCQPM.js",
+      "blockedRequests": 2,
+      "results": [
+        {
+          "platform": "ios",
+          "variants": [
+            {
+              "iconOnly": false,
+              "primary": 19,
+              "configured": 2,
+              "staticActions": 15
+            },
+            {
+              "iconOnly": true,
+              "primary": 19,
+              "configured": 2,
+              "staticActions": 15
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "passed": true,
+  "firefoxHostedRun": "https://github.com/lalalune/agent-deeplinks/actions/runs/46339059903",
+  "firefoxArtifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46339059903/artifacts/15341700152",
+  "firefoxArtifactSha256": "b065f3633707ba235e6339292d6889343714752d99e08994e7eb560cf2e6e86b"
+}

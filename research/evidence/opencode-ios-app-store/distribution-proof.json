@@ -29,8 +29,13 @@
     "appleCdnStatus": 200,
     "publishedAppId": "5NZ4Q7NXJ4.ai.opencode.mobilecode",
     "components": [
-      { "/": "/pair", "comment": "pairing links, payload in the fragment" },
-      { "/": "/pair/*" }
+      {
+        "/": "/pair",
+        "comment": "pairing links, payload in the fragment"
+      },
+      {
+        "/": "/pair/*"
+      }
     ],
     "barePairPageHttpStatus": 404
   },
@@ -45,5 +50,11 @@
     "appInstalled": false,
     "pairingDispatched": false,
     "savedSessionDispatched": false
+  },
+  "iosUserAgentStoreResponse": {
+    "request": "https://apps.apple.com/us/app/opencode/id6788226734",
+    "status": 301,
+    "location": "itms-appss://apps.apple.com/us/app/opencode/id6788226734",
+    "profile": "HTTP GET with Safari iOS 26 User-Agent; redirect recorded without native dispatch"
   }
 }

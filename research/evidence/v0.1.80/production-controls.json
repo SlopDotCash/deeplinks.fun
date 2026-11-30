@@ -1,0 +1,66 @@
+{
+  "source": "https://deeplinks.fun/",
+  "bundle": "/assets/index-CrkhCQPM.js",
+  "bundleSha256": "948f9035208f0967ca884e3d485b56fcbfa1c4457a32afd611478130a4bf675c",
+  "profiles": [
+    {
+      "brand": "Desktop Chromium",
+      "platform": "ios",
+      "browserVersion": "158.0.8127.18",
+      "cases": [
+        {
+          "agent": "opencode",
+          "iconOnly": false,
+          "href": "https://apps.apple.com/us/app/opencode/id6788226734",
+          "trustedClick": true
+        },
+        {
+          "agent": "opencode",
+          "iconOnly": true,
+          "href": "https://apps.apple.com/us/app/opencode/id6788226734",
+          "trustedClick": true
+        }
+      ]
+    },
+    {
+      "brand": "iPhone WebKit",
+      "platform": "ios",
+      "browserVersion": "27.2",
+      "cases": [
+        {
+          "agent": "opencode",
+          "iconOnly": false,
+          "href": "https://apps.apple.com/us/app/opencode/id6788226734",
+          "trustedClick": true
+        },
+        {
+          "agent": "opencode",
+          "iconOnly": true,
+          "href": "https://apps.apple.com/us/app/opencode/id6788226734",
+          "trustedClick": true
+        }
+      ]
+    },
+    {
+      "brand": "Pixel Chromium",
+      "platform": "android",
+      "browserVersion": "158.0.8127.18",
+      "cases": []
+    },
+    {
+      "brand": "Desktop WebKit",
+      "platform": "web",
+      "browserVersion": "27.2",
+      "cases": []
+    },
+    {
+      "brand": "Desktop Chromium",
+      "platform": "desktop",
+      "browserVersion": "158.0.8127.18",
+      "cases": []
+    }
+  ],
+  "accountsUsed": false,
+  "nativeDispatch": false,
+  "passed": true
+}
