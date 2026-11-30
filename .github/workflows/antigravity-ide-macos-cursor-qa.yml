@@ -1,0 +1,67 @@
+name: Signed Antigravity IDE macOS exact editor cursor
+on:
+  push:
+    branches: [codex/antigravity-ide-macos-cursor-qa]
+permissions:
+  contents: read
+jobs:
+  stock-arm:
+    runs-on: macos-26
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify and install the official notarized IDE
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$(uname -m)" = arm64
+          scratch="$RUNNER_TEMP/antigravity-ide-cursor"
+          evidence="$scratch/evidence"
+          mountpoint="$scratch/ide-mount"
+          ide='/Applications/Antigravity IDE.app'
+          mkdir -p "$evidence" "$mountpoint" "$scratch/library"
+          { sw_vers; uname -m; } > "$evidence/system.txt"
+
+          ide_url='https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/2.8.0-6733682917113856/darwin-arm/Antigravity%20IDE.dmg'
+          package_url='https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.78.tgz'
+          curl -fsSL --proto '=https' --connect-timeout 15 --max-time 160 --max-filesize 190000000 "$ide_url" -o "$scratch/ide.dmg"
+          curl -fsSL --proto '=https' --max-time 35 --max-filesize 550000 "$package_url" -o "$scratch/package.tgz"
+          printf '%s  %s\n' '68aa6d8eefef64812bb4e6d59a8566c4d31dca43a9af5d3ca320d472729a91d4' "$scratch/ide.dmg" \
+            '564f9344d4005f820c53047c1306e1320e00625a31ddc38c177708ef0f42f289' "$scratch/package.tgz" |
+            shasum -a 256 -c | tee "$evidence/digests.txt"
+          hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$mountpoint" "$scratch/ide.dmg"
+          test ! -e "$ide"
+          /usr/bin/ditto "$mountpoint/Antigravity IDE.app" "$ide"
+          hdiutil detach "$mountpoint"
+          test "$(plutil -extract CFBundleShortVersionString raw "$ide/Contents/Info.plist")" = 2.8.0
+          test "$(plutil -extract CFBundleIdentifier raw "$ide/Contents/Info.plist")" = com.google.antigravity-ide
+          codesign --verify --deep --strict "$ide"
+          codesign -dv --verbose=4 "$ide" 2>&1 | tee "$evidence/ide-signature.txt" | grep -Fxq TeamIdentifier=EQHXZ8M8AV
+          spctl --assess --type execute --verbose=4 "$ide" 2>&1 | tee "$evidence/ide-gatekeeper.txt"
+          plutil -extract CFBundleURLTypes json -o "$evidence/ide-url-types.json" "$ide/Contents/Info.plist"
+          tar -xzf "$scratch/package.tgz" -C "$scratch/library"
+          xcrun swiftc .github/qa/antigravity-ide-macos-observe.swift -o "$scratch/observe"
+          /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$ide"
+      - name: Open exact file destinations through default LaunchServices
+        run: node .github/qa/antigravity-ide-macos-cursor.mjs "${RUNNER_TEMP}/antigravity-ide-cursor"
+      - name: Unmount vendor image after a failed install
+        if: always()
+        shell: bash
+        run: |
+          mountpoint="$RUNNER_TEMP/antigravity-ide-cursor/ide-mount"
+          if /sbin/mount | grep -Fq " on $mountpoint "; then hdiutil detach "$mountpoint"; fi
+      - name: Upload signed IDE review and editor evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: antigravity-ide-macos-cursor
+          path: ${{ runner.temp }}/antigravity-ide-cursor/evidence/
+          if-no-files-found: error
+          retention-days: 30
