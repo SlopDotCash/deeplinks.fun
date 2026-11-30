@@ -1,0 +1,27 @@
+{
+  "checkedAtUtc": "2026-11-30",
+  "scope": "Publisher documentation, official community forum search, and indexed public links with attributable publication",
+  "vendorDocs": {
+    "url": "https://cursor.com/help/ai-features/shared-transcripts.md",
+    "status": 200,
+    "example": "https://cursor.com/s/abc123",
+    "role": "format placeholder",
+    "publicShareEligibility": "Teams and Enterprise accounts, subject to visibility and privacy settings"
+  },
+  "officialForumSearch": {
+    "url": "https://forum.cursor.com/search.json?q=%22https%3A%2F%2Fcursor.com%2Fs%2F%22",
+    "posts": 0
+  },
+  "officialGitHubRepository": {
+    "url": "https://github.com/cursor/cursor",
+    "issuesEnabled": false
+  },
+  "targetedPublicSearch": [
+    "site:cursor.com/s Cursor Shared Chat",
+    "exact Cursor transcript URL on official product documentation and changelog",
+    "exact Cursor transcript URL published with a public issue or by a named author"
+  ],
+  "intentionallyPublishedActiveFixtureFound": false,
+  "liveTranscriptRendered": false,
+  "previousRouteProof": "browser-proof.json"
+}
