@@ -1,0 +1,48 @@
+name: Verify Claude existing destination iOS association
+
+on:
+  push:
+    branches: [codex/claude-existing-destinations-apple]
+
+permissions:
+  contents: read
+
+jobs:
+  apple:
+    runs-on: macos-26
+    timeout-minutes: 6
+    steps:
+      - name: Match production Claude routes with swcutil
+        shell: bash
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/claude-apple"
+          mkdir -p "$proof"
+          sw_vers > "$proof/macos.txt"
+          curl -fsSL --retry 1 --max-time 20 'https://claude.ai/.well-known/apple-app-site-association' > "$proof/origin.json"
+          curl -fsSL --retry 1 --max-time 20 'https://app-site-association.cdn-apple.com/a/v1/claude.ai' > "$proof/apple.json"
+          diff <(jq -S . "$proof/origin.json") <(jq -S . "$proof/apple.json")
+          printf '%s\t%s\t%s\n' \
+            claude-project 'https://claude.ai/project/00000000-0000-4000-8000-000000000080' false \
+            claude-chat 'https://claude.ai/chat/00000000-0000-4000-8000-000000000081' true \
+            claude-cowork-session 'https://claude.ai/cowork/session_agent_deeplinks_fixture_00000082' true \
+            claude-cowork-cse 'https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083' true \
+            claude-chat-browser 'https://claude.ai/chat/00000000-0000-4000-8000-000000000081#no_universal_links' false \
+            claude-cowork-browser 'https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083#no_universal_links' false > "$proof/cases.tsv"
+          while IFS=$'\t' read -r label url match; do
+            # shellcheck disable=SC2024
+            sudo -n /usr/bin/swcutil verify -d claude.ai -j "$proof/apple.json" -u "$url" > "$proof/$label.txt" 2>&1
+            for app_id in Q6L2SF6YDW.com.anthropic.claude Q6L2SF6YDW.com.anthropic.dexter; do
+              lines=$(grep -F "{ s = applinks, a = $app_id, d = claude.ai }:" "$proof/$label.txt" || true)
+              if [[ "$match" == true ]]; then
+                grep -F "\"$url\" matched." <<< "$lines"
+              elif grep -F "\"$url\" matched." <<< "$lines"; then
+                exit 1
+              fi
+            done
+          done < "$proof/cases.tsv"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: claude-existing-destinations-apple
+          path: ${{ runner.temp }}/claude-apple
