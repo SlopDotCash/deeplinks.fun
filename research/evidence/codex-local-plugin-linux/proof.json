@@ -1,0 +1,39 @@
+{
+  "status": "Stock signed preview displayed the local plugin details. The share experiment remained on the same details page.",
+  "platform": "Ubuntu 24.04 x64",
+  "appVersion": "26.1120.50957",
+  "stockMode": "ChatGPT Work",
+  "accountUsed": false,
+  "sourceCommit": "e47e9077c25026ceb13135726d79c251cb2a0eae",
+  "sdkBuiltFromSourceSha256": "0dcafec4b3eb0622ccb2974e78f5e65774e2f4de7088aabb92bed42bbfd34f4f",
+  "hostedRun": "https://github.com/lalalune/agent-deeplinks/actions/runs/46331724783",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46331724783/artifacts/15338057919",
+  "artifactSha256": "7181770ae0d35a9f411e6ee490dea67e34f787784b92b33255c2f3e1e52bd404",
+  "fixtureMarketplace": {
+    "listed": true,
+    "status": 0,
+    "pluginListed": true,
+    "pluginStatus": 0
+  },
+  "detail": {
+    "exactGioDelivery": true,
+    "uri": "codex://plugins/deeplink-qa-metadata?marketplacePath=%2Fhome%2Frunner%2Fwork%2F_temp%2Fchatgpt-linux-qa%2Fprofile%2Fhome%2F.agents%2Fplugins%2Fmarketplace.json",
+    "fixtureVisibleBefore": false,
+    "fixtureHeadingAndDescriptionVisibleAfter": true,
+    "installControlVisible": true,
+    "screenshot": "detail.png",
+    "screenshotSha256": "5365b46051d03e102b14a8594a19d5891b8590918e277afd43ed53ebcee76f52"
+  },
+  "share": {
+    "exactGioDelivery": true,
+    "uri": "codex://plugins/deeplink-qa-metadata?marketplacePath=%2Fhome%2Frunner%2Fwork%2F_temp%2Fchatgpt-linux-qa%2Fprofile%2Fhome%2F.agents%2Fplugins%2Fmarketplace.json&mode=share",
+    "startedFromSamePluginDetails": true,
+    "sameDetailViewPresentAfterDispatch": true,
+    "shareControlDetected": false,
+    "screenshotSha256": "5365b46051d03e102b14a8594a19d5891b8590918e277afd43ed53ebcee76f52"
+  },
+  "pluginInstalled": false,
+  "installClicked": false,
+  "turnStarted": false,
+  "providerRequests": []
+}
