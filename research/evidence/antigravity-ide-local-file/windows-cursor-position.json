@@ -1,0 +1,78 @@
+{
+  "result": "verified-cold-and-warm-editor-positions",
+  "verifiedAtUtc": "2026-11-30T01:33:45Z",
+  "platform": "Windows Server 2025 x64 (Microsoft Windows NT 10.0.26100.0)",
+  "product": "Standalone Google Antigravity IDE",
+  "vendorDownload": "https://antigravity.google/download",
+  "vendorInstaller": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/2.8.0-6733682917113856/windows-x64/Antigravity%20IDE.exe",
+  "installer": {
+    "sha256": "0f63d94c0be212e25157125eb3757272b5aa95ea06538298631c14a3d7709197",
+    "signature": "Valid",
+    "signer": "CN=Google LLC, O=Google LLC, L=Mountain View, S=California, C=US, SERIALNUMBER=3582691, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Delaware, OID.1.3.6.1.4.1.311.60.2.1.3=US"
+  },
+  "installedExecutable": {
+    "commit": "8dc5315afe097a21a6cb38dda76edc0835dfabfa",
+    "shippedGoToPosition": true,
+    "signature": "NotSigned",
+    "sha256": "199f7d901dcbdeccb447c54927a4adc2c8fda4617f9c6c7c5ddad97dbddbd8d1",
+    "shippedFileConfirmation": true,
+    "fromVerifiedInstaller": true,
+    "signer": null,
+    "version": "2.8.0"
+  },
+  "npmVersion": "0.1.79",
+  "npmArchive": "https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.79.tgz",
+  "npmArchiveSha256": "5b529c72fd0c0ac5a258f2377cfcaa258dbbeed2f95c91b883557b8de325cc75",
+  "fixture": "D:\\a\\_temp\\antigravity-ide\\QA Antigravity IDE exact file opener 7812.txt",
+  "dispatch": "Default Windows Shell via ProcessStartInfo.UseShellExecute",
+  "stockRegistryHandler": "\"D:\\a\\_temp\\antigravity-ide\\installed\\Antigravity IDE.exe\" \"--open-url\" \"--\" \"%1\"",
+  "ownedProcessesBeforeCold": 0,
+  "mode": "Restricted Mode",
+  "accountUsed": false,
+  "termsAccepted": false,
+  "workspaceTrustGranted": false,
+  "permanentConfirmationChanged": false,
+  "hostedAppNotice": "The user-scope IDE installation was running as Administrator on the hosted runner, so the app disabled updates.",
+  "cases": [
+    {
+      "start": "cold",
+      "exactUri": "antigravity-ide://file/D:/a/_temp/antigravity-ide/QA%20Antigravity%20IDE%20exact%20file%20opener%207812.txt%3A12%3A8",
+      "shellReceiver": {
+        "pid": 712,
+        "arguments": "\"D:\\a\\_temp\\antigravity-ide\\installed\\Antigravity IDE.exe\" \"--open-url\" \"--\" \"antigravity-ide://file/D:/a/_temp/antigravity-ide/QA%20Antigravity%20IDE%20exact%20file%20opener%207812.txt%3A12%3A8\""
+      },
+      "nativeReview": "An external application wants to open 'D:\\a\\_temp\\antigravity-ide\\QA Antigravity IDE exact file opener 7812.txt:12:8' in Antigravity IDE. Do you want to open this file or folder?",
+      "oneTimeConsentClicked": true,
+      "clickedGetStarted": true,
+      "visibleEditorTitle": "Antigravity IDE - QA Antigravity IDE exact file opener 7812.txt",
+      "editorProcessId": 712,
+      "editorWindowHandle": 328218,
+      "visibleFixtureLine": "Cold cursor target twelve",
+      "visibleEditorPosition": "Ln 12, Col 8",
+      "screenshot": "windows-cursor-cold.png",
+      "screenshotSha256": "7c0fc676ccf3ecb16bf02553c02ce207880da5cadbb669afd6eeb9d05bf2649f"
+    },
+    {
+      "start": "warm",
+      "exactUri": "antigravity-ide://file/D:/a/_temp/antigravity-ide/QA%20Antigravity%20IDE%20exact%20file%20opener%207812.txt%3A20%3A4",
+      "shellReceiver": {
+        "pid": 4488,
+        "arguments": "\"D:\\a\\_temp\\antigravity-ide\\installed\\Antigravity IDE.exe\" \"--open-url\" \"--\" \"antigravity-ide://file/D:/a/_temp/antigravity-ide/QA%20Antigravity%20IDE%20exact%20file%20opener%207812.txt%3A20%3A4\""
+      },
+      "nativeReview": "An external application wants to open 'D:\\a\\_temp\\antigravity-ide\\QA Antigravity IDE exact file opener 7812.txt:20:4' in Antigravity IDE. Do you want to open this file or folder?",
+      "oneTimeConsentClicked": true,
+      "clickedGetStarted": false,
+      "visibleEditorTitle": "Antigravity IDE - QA Antigravity IDE exact file opener 7812.txt [Administrator]",
+      "editorProcessId": 712,
+      "editorWindowHandle": 328218,
+      "visibleFixtureLine": "Warm cursor target twenty",
+      "visibleEditorPosition": "Ln 20, Col 4",
+      "screenshot": "windows-cursor-warm.png",
+      "screenshotSha256": "5aeaba02863bcc5dcd2dc931ce03a2b8f9da395d5cfa04fb6a9a9db21bd4900b"
+    }
+  ],
+  "workflow": "https://github.com/lalalune/agent-deeplinks/actions/runs/46335365839/job/141574369856",
+  "workflowHead": "7b1fae00f5e17d4719fa57fe86a0a0314c7c5a79",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46335365839/artifacts/15339284295",
+  "artifactSha256": "6d40f02c263b5118e5ec3d234809440a98be688dfa1666fbb57ceef1be5447e1"
+}
