@@ -1,0 +1,55 @@
+{
+  "result": "verified-cold-and-warm-editor-positions",
+  "verifiedAtUtc": "2026-11-30T00:42:54Z",
+  "platform": "macOS 26.7.2 (25G332), arm64",
+  "product": "Standalone Google Antigravity IDE",
+  "productVersion": "2.8.0",
+  "vendorDownload": "https://antigravity.google/download?app=antigravity-ide",
+  "vendorArchive": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/2.8.0-6733682917113856/darwin-arm/Antigravity%20IDE.dmg",
+  "vendorArchiveSha256": "68aa6d8eefef64812bb4e6d59a8566c4d31dca43a9af5d3ca320d472729a91d4",
+  "publisher": "Google LLC",
+  "teamIdentifier": "EQHXZ8M8AV",
+  "gatekeeper": "accepted, Notarized Developer ID",
+  "npmVersion": "0.1.78",
+  "npmArchive": "https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.78.tgz",
+  "npmArchiveSha256": "564f9344d4005f820c53047c1306e1320e00625a31ddc38c177708ef0f42f289",
+  "dispatch": "Default LaunchServices handler via /usr/bin/open",
+  "fixture": "/Users/runner/work/_temp/antigravity-ide-cursor/QA exact Antigravity IDE position 7812.txt",
+  "nativeReceiver": {
+    "id": "com.google.antigravity-ide",
+    "path": "/Applications/Antigravity IDE.app",
+    "pid": "5948"
+  },
+  "mode": "Restricted Mode",
+  "accountUsed": false,
+  "termsAccepted": false,
+  "workspaceTrustGranted": false,
+  "permanentConfirmationChanged": false,
+  "isolatedAppNotice": "The IDE displayed its automatic terminal auto-execution default migration notice in the disposable profile.",
+  "cases": [
+    {
+      "start": "cold",
+      "exactUri": "antigravity-ide://file/Users/runner/work/_temp/antigravity-ide-cursor/QA%20exact%20Antigravity%20IDE%20position%207812.txt%3A12%3A8",
+      "oneTimeConsentClicked": true,
+      "clickedGetStarted": true,
+      "visibleFixtureLine": "Cold cursor target twelve",
+      "visibleEditorPosition": "Ln 12, Col 8",
+      "screenshot": "macos-cursor-cold.png",
+      "screenshotSha256": "1853983ac726ed25028bf3237015217ad0606a8e6328320875392469596d801f"
+    },
+    {
+      "start": "warm",
+      "exactUri": "antigravity-ide://file/Users/runner/work/_temp/antigravity-ide-cursor/QA%20exact%20Antigravity%20IDE%20position%207812.txt%3A20%3A4",
+      "oneTimeConsentClicked": true,
+      "clickedGetStarted": false,
+      "visibleFixtureLine": "Warm cursor target twenty",
+      "visibleEditorPosition": "Ln 20, Col 4",
+      "screenshot": "macos-cursor-warm.png",
+      "screenshotSha256": "fbb60eb64bf25545e65c3cac871df969ca943c815a4227c7a343a7e997c3c1e6"
+    }
+  ],
+  "workflow": "https://github.com/lalalune/agent-deeplinks/actions/runs/46330245973/job/141558161203",
+  "workflowHead": "9aba53a5d2d1f07b08ece4e42815470d1c1b2991",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46330245973/artifacts/15337038500",
+  "artifactSha256": "aa04da84f54152c854ee765f2aa38df48983f0a51108605843d7e1cdeb5952c7"
+}
