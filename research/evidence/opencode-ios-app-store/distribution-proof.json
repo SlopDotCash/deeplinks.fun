@@ -1,0 +1,49 @@
+{
+  "checkedAtUtc": "2026-11-30",
+  "publisherCta": {
+    "url": "https://opencode.ai/mobile",
+    "httpStatus": 200,
+    "iphoneHref": "https://apps.apple.com/us/app/opencode/id6788226734",
+    "androidHref": "https://play.google.com/store/apps/details?id=ai.opencode.mobilecode"
+  },
+  "appleListing": {
+    "lookupUrl": "https://itunes.apple.com/lookup?id=6788226734&country=us",
+    "httpStatus": 200,
+    "storefront": "US",
+    "id": 6788226734,
+    "name": "OpenCode",
+    "seller": "Anomaly Innovations, Inc.",
+    "bundleId": "ai.opencode.mobilecode",
+    "version": "1.0.2",
+    "price": 0,
+    "releaseDate": "2026-11-28T08:00:00Z",
+    "currentVersionReleaseDate": "2026-11-29T18:27:20Z",
+    "minimumIosVersion": "26.0",
+    "appleSiliconCompatibility": "Apple M1 or later and macOS 26.0 or later",
+    "macosListingLabel": "Designed for iPad. Not verified for macOS."
+  },
+  "appleAssociation": {
+    "publisherUrl": "https://opencode.ai/.well-known/apple-app-site-association",
+    "appleCdnUrl": "https://app-site-association.cdn-apple.com/a/v1/opencode.ai",
+    "publisherStatus": 200,
+    "appleCdnStatus": 200,
+    "publishedAppId": "5NZ4Q7NXJ4.ai.opencode.mobilecode",
+    "components": [
+      { "/": "/pair", "comment": "pairing links, payload in the fragment" },
+      { "/": "/pair/*" }
+    ],
+    "barePairPageHttpStatus": 404
+  },
+  "otherDistributions": {
+    "testFlightUrl": "https://testflight.apple.com/join/M9eFEE1q",
+    "testFlightState": "This beta is full",
+    "publicIosSourceOrSimulatorArtifactFound": false,
+    "officialOpenCodeTagChecked": "v2.4.3",
+    "androidGithubTagWithoutBinaryAssets": "https://github.com/anomalyco/opencode-android/releases/tag/v0.8.16"
+  },
+  "nativeVerification": {
+    "appInstalled": false,
+    "pairingDispatched": false,
+    "savedSessionDispatched": false
+  }
+}
