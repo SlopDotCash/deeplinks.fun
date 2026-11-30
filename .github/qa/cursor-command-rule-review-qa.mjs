@@ -18,7 +18,7 @@ const escape = value => encodeURIComponent(encodeURIComponent(value));
 const version = JSON.parse(readFileSync(join(scratch, "sdk", "package", "package.json"), "utf8")).version;
 assert.equal(version, "0.1.80");
 const { getAgentLink } = await import(pathToFileURL(join(scratch, "sdk", "package", "dist", "index.js")));
-const uri = getAgentLink("cursor", "desktop", { action, target: name, prompt: marker });
+const uri = getAgentLink("cursor", "desktop", { action, target: name, content: marker });
 assert.equal(uri, `cursor://anysphere.cursor-deeplink/${action}?name=${escape(name)}&text=${escape(marker)}`);
 const choice = action === "command" ? "Decline" : "Add to Home";
 const proof = { version, action, name, marker, uri, reviewTitle, choice, signedIn: false, reviewApproved: false,
