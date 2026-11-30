@@ -56,7 +56,7 @@ observe() {
   adb_qa shell am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "$target" \
     | tee "$evidence/$label-dispatch.txt"
   sleep 5
-  adb_qa shell dumpsys activity activities | rg 'topResumedActivity|mResumedActivity' | tee "$evidence/$label-top-activity.txt" || true
+  adb_qa shell dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity' | tee "$evidence/$label-top-activity.txt" || true
   adb_qa exec-out screencap -p >"$evidence/$label.png"
   if adb_qa shell uiautomator dump /sdcard/deeplinks-qa-ui.xml; then
     adb_qa shell cat /sdcard/deeplinks-qa-ui.xml >"$evidence/$label-ui.xml"
@@ -73,5 +73,7 @@ PY
 observe grok 'https://play.google.com/store/apps/details?id=ai.x.grok'
 observe grok-bot 'https://play.google.com/store/apps/details?id=ai.x.grok.bot'
 for label in grok grok-bot; do
-  rg -q 'com\.android\.vending/' "$evidence/$label-top-activity.txt"
+  grep -Fq 'com.android.vending/' "$evidence/$label-top-activity.txt"
+  grep -Fxq 'Sign in' "$evidence/$label-visible.txt"
+  test -s "$evidence/$label.png"
 done
