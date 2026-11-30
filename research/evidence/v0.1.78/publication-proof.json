@@ -1,0 +1,90 @@
+{
+  "version": "0.1.78",
+  "tagCommit": "0ce30c8e497031fac49e7ea299957a8ac9a3df77",
+  "ci": "https://github.com/lalalune/agent-deeplinks/actions/runs/46328527568",
+  "releaseWorkflow": "https://github.com/lalalune/agent-deeplinks/actions/runs/46328527470",
+  "registryPublication": "https://github.com/lalalune/agent-deeplinks/actions/runs/46328527413",
+  "release": "https://github.com/lalalune/agent-deeplinks/releases/tag/v0.1.78",
+  "zip": "https://github.com/lalalune/agent-deeplinks/releases/download/v0.1.78/agent-deeplinks.zip",
+  "npm": "https://www.npmjs.com/package/agent-deeplinks/v/0.1.78",
+  "production": "https://deeplinks.fun/",
+  "productionDeployment": "https://944bb6c0.agent-deeplinks.pages.dev/",
+  "playgroundAliasDeployment": "https://00f8d0bb.agent-deeplinks.pages.dev/",
+  "previewDeployment": "https://20f7968e.agent-deeplinks.pages.dev/",
+  "sitesMatchingZip": [
+    "https://00f8d0bb.agent-deeplinks.pages.dev/",
+    "https://20f7968e.agent-deeplinks.pages.dev/",
+    "https://944bb6c0.agent-deeplinks.pages.dev/",
+    "https://agent-deeplinks.pages.dev/",
+    "https://deeplinks.fun/",
+    "https://playground.agent-deeplinks.pages.dev/"
+  ],
+  "registryGitHubAndZipTarballSha256": "564f9344d4005f820c53047c1306e1320e00625a31ddc38c177708ef0f42f289",
+  "githubReleaseZipSha256": "257160d60700b8d36ec63f603acdf023710c2387cee2b477d217b222a26a545c",
+  "productionAndZipHtmlSha256": "f2d632ded9d346ee228124146278a619b6dc176f3b368165ef05e57be0236943",
+  "productionAndZipJavaScriptSha256": "0243649ed8c2d165d67cb2910cac9bdadccf967340b83b6cb9bda313f8e20dd0",
+  "productionAndZipCssSha256": "a7f9c3d3799edfcd276a86530e6d5cfe8dc7dc8f0ea4e94419a5b356f210bbcf",
+  "bundle": "/assets/index-Bc9B8v3h.js",
+  "localPackageTestsPassed": 76,
+  "freshZipReactInstall": {
+    "version": "0.1.78",
+    "react": "18.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "agent": "claude",
+        "platform": "desktop",
+        "href": "claude://claude.ai/project/00000000-0000-4000-8000-000000000080"
+      },
+      {
+        "agent": "claude",
+        "platform": "ios",
+        "href": "https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083"
+      },
+      {
+        "agent": "grok",
+        "platform": "android",
+        "href": "https://grok.com/imagine/post/8d29841d-c4d9-4029-88e0-341a1c7dc019"
+      },
+      {
+        "agent": "opencode",
+        "platform": "desktop",
+        "href": "opencode://open-project?directory=%2Ftmp%2FAgent%20Deeplinks%20%2B%20%26%20caf%C3%A9"
+      }
+    ]
+  },
+  "freshRegistryReactInstall": {
+    "version": "0.1.78",
+    "react": "19.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "agent": "claude",
+        "platform": "desktop",
+        "href": "claude://claude.ai/project/00000000-0000-4000-8000-000000000080"
+      },
+      {
+        "agent": "claude",
+        "platform": "ios",
+        "href": "https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083"
+      },
+      {
+        "agent": "grok",
+        "platform": "android",
+        "href": "https://grok.com/imagine/post/8d29841d-c4d9-4029-88e0-341a1c7dc019"
+      },
+      {
+        "agent": "opencode",
+        "platform": "desktop",
+        "href": "opencode://open-project?directory=%2Ftmp%2FAgent%20Deeplinks%20%2B%20%26%20caf%C3%A9"
+      }
+    ],
+    "invalidSignatures": 0,
+    "missingSignatures": 0
+  },
+  "productionTrustedClicks": 40,
+  "previewTrustedClicks": 40,
+  "productionCatalogProfiles": 5
+}

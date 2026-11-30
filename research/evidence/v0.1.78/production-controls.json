@@ -1,0 +1,365 @@
+{
+  "source": "https://deeplinks.fun/",
+  "bundle": "/assets/index-Bc9B8v3h.js",
+  "bundleSha256": "0243649ed8c2d165d67cb2910cac9bdadccf967340b83b6cb9bda313f8e20dd0",
+  "profiles": [
+    {
+      "brand": "Desktop Chromium",
+      "platform": "web",
+      "browserVersion": "158.0.8127.18",
+      "cases": [
+        {
+          "agent": "claude",
+          "title": "Claude Existing chat",
+          "iconOnly": false,
+          "href": "https://claude.ai/chat/00000000-0000-4000-8000-000000000081#no_universal_links",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude",
+          "title": "Claude Project",
+          "iconOnly": false,
+          "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude",
+          "title": "Claude Cowork session",
+          "iconOnly": false,
+          "href": "https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083#no_universal_links",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "title": "Grok Imagine post",
+          "iconOnly": false,
+          "href": "https://grok.com/imagine/post/8d29841d-c4d9-4029-88e0-341a1c7dc019?stay_in_browser=true",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude",
+          "title": "Claude Existing chat",
+          "iconOnly": true,
+          "href": "https://claude.ai/chat/00000000-0000-4000-8000-000000000081#no_universal_links",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude",
+          "title": "Claude Project",
+          "iconOnly": true,
+          "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude",
+          "title": "Claude Cowork session",
+          "iconOnly": true,
+          "href": "https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083#no_universal_links",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "title": "Grok Imagine post",
+          "iconOnly": true,
+          "href": "https://grok.com/imagine/post/8d29841d-c4d9-4029-88e0-341a1c7dc019?stay_in_browser=true",
+          "invalidRejected": true,
+          "trustedClick": true
+        }
+      ]
+    },
+    {
+      "brand": "Desktop Chromium",
+      "platform": "desktop",
+      "browserVersion": "158.0.8127.18",
+      "cases": [
+        {
+          "agent": "claude",
+          "title": "Claude Existing chat",
+          "iconOnly": false,
+          "href": "claude://claude.ai/chat/00000000-0000-4000-8000-000000000081",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude",
+          "title": "Claude Project",
+          "iconOnly": false,
+          "href": "claude://claude.ai/project/00000000-0000-4000-8000-000000000080",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "opencode",
+          "title": "OpenCode project folder",
+          "iconOnly": false,
+          "href": "opencode://open-project?directory=%2Ftmp%2FAgent%20Deeplinks%20%2B%20%26%20caf%C3%A9",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "opencode",
+          "title": "OpenCode project draft",
+          "iconOnly": false,
+          "href": "opencode://new-session?prompt=Review%20only%20%2B%20%26%20caf%C3%A9%20%E2%98%83%20literal%20%252F&directory=%2Ftmp%2FAgent%20Deeplinks%20%2B%20%26%20caf%C3%A9",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude",
+          "title": "Claude Existing chat",
+          "iconOnly": true,
+          "href": "claude://claude.ai/chat/00000000-0000-4000-8000-000000000081",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude",
+          "title": "Claude Project",
+          "iconOnly": true,
+          "href": "claude://claude.ai/project/00000000-0000-4000-8000-000000000080",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "opencode",
+          "title": "OpenCode project folder",
+          "iconOnly": true,
+          "href": "opencode://open-project?directory=%2Ftmp%2FAgent%20Deeplinks%20%2B%20%26%20caf%C3%A9",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "opencode",
+          "title": "OpenCode project draft",
+          "iconOnly": true,
+          "href": "opencode://new-session?prompt=Review%20only%20%2B%20%26%20caf%C3%A9%20%E2%98%83%20literal%20%252F&directory=%2Ftmp%2FAgent%20Deeplinks%20%2B%20%26%20caf%C3%A9",
+          "invalidRejected": true,
+          "trustedClick": true
+        }
+      ]
+    },
+    {
+      "brand": "Desktop WebKit",
+      "platform": "web",
+      "browserVersion": "27.2",
+      "cases": [
+        {
+          "agent": "claude",
+          "title": "Claude Existing chat",
+          "iconOnly": false,
+          "href": "https://claude.ai/chat/00000000-0000-4000-8000-000000000081#no_universal_links",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude",
+          "title": "Claude Project",
+          "iconOnly": false,
+          "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude",
+          "title": "Claude Cowork session",
+          "iconOnly": false,
+          "href": "https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083#no_universal_links",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "title": "Grok Imagine post",
+          "iconOnly": false,
+          "href": "https://grok.com/imagine/post/8d29841d-c4d9-4029-88e0-341a1c7dc019?stay_in_browser=true",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude",
+          "title": "Claude Existing chat",
+          "iconOnly": true,
+          "href": "https://claude.ai/chat/00000000-0000-4000-8000-000000000081#no_universal_links",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude",
+          "title": "Claude Project",
+          "iconOnly": true,
+          "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude",
+          "title": "Claude Cowork session",
+          "iconOnly": true,
+          "href": "https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083#no_universal_links",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "title": "Grok Imagine post",
+          "iconOnly": true,
+          "href": "https://grok.com/imagine/post/8d29841d-c4d9-4029-88e0-341a1c7dc019?stay_in_browser=true",
+          "invalidRejected": true,
+          "trustedClick": true
+        }
+      ]
+    },
+    {
+      "brand": "Pixel Chromium",
+      "platform": "android",
+      "browserVersion": "158.0.8127.18",
+      "cases": [
+        {
+          "agent": "claude",
+          "title": "Claude Existing chat",
+          "iconOnly": false,
+          "href": "https://claude.ai/chat/00000000-0000-4000-8000-000000000081",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude",
+          "title": "Claude Project",
+          "iconOnly": false,
+          "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude",
+          "title": "Claude Cowork session",
+          "iconOnly": false,
+          "href": "https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "title": "Grok Imagine post",
+          "iconOnly": false,
+          "href": "https://grok.com/imagine/post/8d29841d-c4d9-4029-88e0-341a1c7dc019",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude",
+          "title": "Claude Existing chat",
+          "iconOnly": true,
+          "href": "https://claude.ai/chat/00000000-0000-4000-8000-000000000081",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude",
+          "title": "Claude Project",
+          "iconOnly": true,
+          "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude",
+          "title": "Claude Cowork session",
+          "iconOnly": true,
+          "href": "https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "title": "Grok Imagine post",
+          "iconOnly": true,
+          "href": "https://grok.com/imagine/post/8d29841d-c4d9-4029-88e0-341a1c7dc019",
+          "invalidRejected": true,
+          "trustedClick": true
+        }
+      ]
+    },
+    {
+      "brand": "iPhone WebKit",
+      "platform": "ios",
+      "browserVersion": "27.2",
+      "cases": [
+        {
+          "agent": "claude",
+          "title": "Claude Existing chat",
+          "iconOnly": false,
+          "href": "https://claude.ai/chat/00000000-0000-4000-8000-000000000081",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude",
+          "title": "Claude Project",
+          "iconOnly": false,
+          "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude",
+          "title": "Claude Cowork session",
+          "iconOnly": false,
+          "href": "https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "title": "Grok Imagine post",
+          "iconOnly": false,
+          "href": "https://grok.com/imagine/post/8d29841d-c4d9-4029-88e0-341a1c7dc019",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude",
+          "title": "Claude Existing chat",
+          "iconOnly": true,
+          "href": "https://claude.ai/chat/00000000-0000-4000-8000-000000000081",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude",
+          "title": "Claude Project",
+          "iconOnly": true,
+          "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude",
+          "title": "Claude Cowork session",
+          "iconOnly": true,
+          "href": "https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "title": "Grok Imagine post",
+          "iconOnly": true,
+          "href": "https://grok.com/imagine/post/8d29841d-c4d9-4029-88e0-341a1c7dc019",
+          "invalidRejected": true,
+          "trustedClick": true
+        }
+      ]
+    }
+  ],
+  "accountsUsed": false,
+  "nativeDispatch": false,
+  "passed": true
+}
