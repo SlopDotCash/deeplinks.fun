@@ -1,0 +1,96 @@
+{
+  "result": "verified-folder-review-cancel-and-approval",
+  "verifiedAtUtc": "2026-11-30T02:29:31Z",
+  "platform": "Windows Server 2025 x64 (Microsoft Windows NT 10.0.26100.0)",
+  "appVersion": "2.4.3.0",
+  "publisher": "CN=\"Anomaly Innovations, Inc https://anoma.ly/\", O=\"Anomaly Innovations, Inc https://anoma.ly/\", L=Dover, S=Delaware, C=US",
+  "installer": {
+    "url": "https://github.com/anomalyco/opencode/releases/download/v2.4.3/opencode-desktop-win-x64.exe",
+    "bytes": 274649440,
+    "sha256": "e24eb869946e70a6686090038c9661e287f0eb245bbe007ce18110a9bb269b45",
+    "authenticode": "Valid"
+  },
+  "installedExecutableAuthenticode": "Valid",
+  "installedExecutablePublisher": "CN=\"Anomaly Innovations, Inc https://anoma.ly/\", O=\"Anomaly Innovations, Inc https://anoma.ly/\", L=Dover, S=Delaware, C=US",
+  "npmVersion": "0.1.80",
+  "npmArchive": "https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.80.tgz",
+  "npmArchiveSha256": "48efd0848e91421c81348163cc7c4bd725870ccfc9fcff300601bcdd6dbdb3de",
+  "packageUri": "opencode://open-project?directory=D%3A%5Ca%5C_temp%5Copencode-243-qa%5CQA%20%2B%20%26%20caf%C3%A9",
+  "stockRegistryCommand": "\"D:\\a\\_temp\\opencode-243-qa\\app\\OpenCode.exe\" \"%1\"",
+  "observedColdShellUri": "opencode://open-project/?directory=D%3A%5Ca%5C_temp%5Copencode-243-qa%5CQA%20%2B%20%26%20caf%C3%A9",
+  "coldReceiverCommandLine": "\"D:\\a\\_temp\\opencode-243-qa\\app\\OpenCode.exe\" \"opencode://open-project/?directory=D%3A%5Ca%5C_temp%5Copencode-243-qa%5CQA%20%2B%20%26%20caf%C3%A9\"",
+  "project": "D:\\a\\_temp\\opencode-243-qa\\QA + & café",
+  "processId": 1240,
+  "windowHandle": 327976,
+  "signedIn": false,
+  "sent": false,
+  "gitHeadBeforeAndAfter": "0912fc9841ad4b1100730359e766c84f416f1668",
+  "workingTreeEntriesBeforeAndAfter": [
+    ".git"
+  ],
+  "finalGitStatus": [],
+  "cases": [
+    {
+      "phase": "cold Cancel",
+      "shellReturnedPid": 1240,
+      "reviewUiAutomation": [
+        "Open “QA + & café” as a project?",
+        "A link asked OpenCode to open this folder.",
+        "Folder",
+        "D:\\a\\_temp\\opencode-243-qa\\QA + & café",
+        "Cancel",
+        "Open project"
+      ],
+      "cancelFocused": true,
+      "choice": "Cancel",
+      "visibleProjectAfterChoice": "Default Project",
+      "composer": {
+        "control": "Prompt",
+        "pid": 1240,
+        "exactValue": "",
+        "title": "OpenCode",
+        "hwnd": 327976
+      },
+      "reviewScreenshotNote": "The cold capture showed the startup surface. The cold confirmation was verified through owned UI Automation.",
+      "destinationImage": {
+        "file": "cold-cancelled.png",
+        "sha256": "faf316af40cd852cbc8ee82d0d7bbe0667d037f9ba930a7bce839d38efaf017f"
+      }
+    },
+    {
+      "phase": "warm Open project",
+      "shellReturnedPid": 5220,
+      "reviewUiAutomation": [
+        "Open “QA + & café” as a project?",
+        "A link asked OpenCode to open this folder.",
+        "Folder",
+        "D:\\a\\_temp\\opencode-243-qa\\QA + & café",
+        "Cancel",
+        "Open project"
+      ],
+      "cancelFocused": true,
+      "choice": "Open project",
+      "visibleProjectAfterChoice": "D:\\a\\_temp\\opencode-243-qa\\QA + & café",
+      "composer": {
+        "control": "Prompt",
+        "pid": 1240,
+        "exactValue": "",
+        "title": "OpenCode",
+        "hwnd": 327976
+      },
+      "reviewImage": {
+        "file": "warm-approval-review.png",
+        "sha256": "d27b88a06c9f3b1609ab1e00ddf9f1c9c059712d186e2a2b5116d45c51c3a444"
+      },
+      "destinationImage": {
+        "file": "warm-approved.png",
+        "sha256": "44e5a4d364d89b027da6063a31f34a966e1c935b50a98c1ee62c556a29f2cc5b"
+      }
+    }
+  ],
+  "sourceArtifactNote": "The raw artifact carries an unused exactDispatch field inherited from the earlier harness. launches[0].dispatch records the verified cold argv.",
+  "workflow": "https://github.com/lalalune/agent-deeplinks/actions/runs/46341104319/job/141592733648",
+  "workflowHead": "1ffed070c1c54b59327008e1956873a9df8cca41",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46341104319/artifacts/15341813978",
+  "artifactSha256": "82e46f6f1f46a6239b90579b21c43ec7a40ae16b2ee8c9c85d7218010a246a76"
+}
