@@ -80,9 +80,8 @@ function windowList() {
     });
 }
 
-function scanScreen() {
-  command("import", ["-window", "root", screenshot]);
-  const result = command("tesseract", [screenshot, "stdout", "--psm", "6", "--dpi", "200", "tsv"]);
+function scanImage(path) {
+  const result = command("tesseract", [path, "stdout", "--psm", "6", "--dpi", "200", "tsv"]);
   const words = result.stdout.split("\n").slice(1).map((line) => line.split("\t"))
     .filter((fields) => fields[0] === "5" && fields[11])
     .map((fields) => ({
@@ -91,6 +90,11 @@ function scanScreen() {
       y: Number(fields[7]) + Number(fields[9]) / 2,
     }));
   return { words, text: words.map((word) => word.text).join(" ") };
+}
+
+function scanScreen() {
+  command("import", ["-window", "root", screenshot]);
+  return scanImage(screenshot);
 }
 
 try {
@@ -137,19 +141,27 @@ try {
         if (!coldReceiver) continue;
         const owners = new Set(candidates.map(({ pid }) => pid));
         check.ownedWindows = windowList().filter(({ pid }) => owners.has(pid));
-        const { text, words } = scanScreen();
+        const review = check.ownedWindows.find(({ line }) => line.endsWith(" Antigravity IDE"));
+        if (!review) continue;
+        const focus = command("xdotool", ["getwindowfocus"], { attempt: true });
+        if (focus.status !== 0 || Number(focus.stdout) !== Number(review.id)) continue;
+
+        const modal = join(output, `${check.name}-focused-file-review.png`);
+        command("import", ["-window", review.id, "-resize", "200%", modal]);
+        const { text, words } = scanImage(modal);
         check.lastObserved = text;
         const wording = /external application wants to open/i.test(text) && /open this file or folder/i.test(text);
+        const exactPath = `${fileName}:${check.line}:${check.column}`;
         const yes = words.filter((word) => word.text === "Yes");
         const no = words.filter((word) => word.text === "No");
         const showsPersistentChoice = /Allow opening local paths without asking/i.test(text);
-        if (!wording || !text.includes(fileName) || yes.length !== 1 || no.length !== 1 || !showsPersistentChoice) continue;
+        if (!wording || !text.includes(exactPath) || yes.length !== 1 || no.length !== 1 || !showsPersistentChoice) continue;
 
-        const focus = command("xdotool", ["getwindowfocus", "getwindowpid"], { attempt: true });
-        if (focus.status !== 0 || !owners.has(Number(focus.stdout))) continue;
+        scanScreen();
         await copyFile(screenshot, join(output, `${check.name}-native-file-review.png`));
         const click = yes[0];
-        command("xdotool", ["mousemove", "--sync", String(Math.round(click.x)), String(Math.round(click.y)), "click", "1"]);
+        command("xdotool", ["mousemove", "--window", review.id, "--sync",
+          String(Math.round(click.x / 2)), String(Math.round(click.y / 2)), "click", "1"]);
         check.oneTimeConsentClicked = true;
         break;
       }
