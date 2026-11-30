@@ -51,13 +51,30 @@ jobs:
         run: |
           scratch=/tmp/opencode-route-check
           mkdir -m 700 "$scratch"
-          mkdir -m 700 "$scratch/config" "$scratch/data" "$scratch/cache" "$scratch/state" "$scratch/runtime"
-          sudo unshare --net -- bash -c '
-            ip link set lo up
-            test "$(ip -o link show | wc -l)" -eq 1
-            ip -o link show > "$4/opencode-qa-results/network.txt"
-            exec runuser -u "$1" -- env -i               PATH="$2:/usr/local/bin:/usr/bin:/bin"               XDG_CONFIG_HOME="$3/config" XDG_DATA_HOME="$3/data"               XDG_CACHE_HOME="$3/cache" XDG_STATE_HOME="$3/state" XDG_RUNTIME_DIR="$3/runtime"               XDG_CURRENT_DESKTOP=GNOME XDG_DATA_DIRS=/usr/local/share:/usr/share               LANG=C.UTF-8 BROWSER=false OPENCODE_TEST_ONBOARDING=1                             RUNNER_TEMP="$4" OPENCODE_QA_SCRATCH="$3"               xvfb-run -a --server-args="-screen 0 1366x900x24" dbus-run-session --               "$2/node" .github/qa/opencode-243-native-review.mjs
-          ' opencode-qa "$(id -un)" "$(dirname "$(command -v node)")" "$scratch" "$RUNNER_TEMP"
+          result=0
+          for scenario in cancel draft folder; do
+            fixture="$scratch/$scenario"
+            mkdir -m 700 "$fixture"
+            mkdir -m 700 "$fixture/config" "$fixture/data" "$fixture/cache" "$fixture/state" "$fixture/runtime"
+            mkdir "$RUNNER_TEMP/opencode-qa-results/$scenario"
+            # Desktop intentionally keeps its managed server alive after closing a window.
+            # New loopback and PID namespaces remove the old listener between independent cases.
+            sudo unshare --net --pid --fork --mount-proc -- bash -ec '
+              ip link set lo up
+              test "$(ip -o link show | wc -l)" -eq 1
+              ip -o link show > "$4/opencode-qa-results/$5/network.txt"
+              exec runuser -u "$1" -- env -i \
+                PATH="$2:/usr/local/bin:/usr/bin:/bin" \
+                XDG_CONFIG_HOME="$3/config" XDG_DATA_HOME="$3/data" \
+                XDG_CACHE_HOME="$3/cache" XDG_STATE_HOME="$3/state" XDG_RUNTIME_DIR="$3/runtime" \
+                XDG_CURRENT_DESKTOP=GNOME XDG_DATA_DIRS=/usr/local/share:/usr/share \
+                LANG=C.UTF-8 BROWSER=false OPENCODE_TEST_ONBOARDING=1 \
+                RUNNER_TEMP="$4" OPENCODE_QA_SCRATCH="$3" OPENCODE_QA_CASE="$5" \
+                xvfb-run -a --server-args="-screen 0 1366x900x24" dbus-run-session -- \
+                "$2/node" .github/qa/opencode-243-native-review.mjs
+            ' opencode-qa "$(id -un)" "$(dirname "$(command -v node)")" "$fixture" "$RUNNER_TEMP" "$scenario" || result=1
+          done
+          exit "$result"
       - name: Save native runtime evidence
         if: always()
         uses: actions/upload-artifact@v6
