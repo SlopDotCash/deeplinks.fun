@@ -1157,6 +1157,27 @@ test("prefills a Codex plugin mention in an unsent message and opens explicit in
   assert.equal(getAgentLink("codex", "desktop", { action: "plugin-chat", target: "bad](https://example.com)", prompt: special }), null);
 });
 
+test("opens a local Codex plugin’s detail or share flow from an absolute marketplace path", () => {
+  const options = { action: "local-plugin", target: "my-plugin", marketplacePath: "/Users/example/Market é & #%2F/.agents/plugins/marketplace.json" };
+  const expected = `codex://plugins/${options.target}?marketplacePath=${encodeURIComponent(options.marketplacePath)}`;
+  for (const agent of ["codex", "chatgpt"]) {
+    assert.equal(getAgentLink(agent, "desktop", options), expected);
+    assert.equal(getAgentLink(agent, "desktop", { ...options, mode: "share" }), `${expected}&mode=share`);
+    const marketplacePath = String.raw`C:\Local Market\marketplace.json`;
+    assert.equal(new URL(getAgentLink(agent, "desktop", { ...options, marketplacePath })).searchParams.get("marketplacePath"), marketplacePath);
+    assert.equal(getAgentLink(agent, "web", options), null);
+    assert.equal(getAgentLink(agent, "ios", options), null);
+  }
+  for (const marketplacePath of [undefined, "marketplace.json", "C:marketplace.json", "//server/share/marketplace.json",
+    "https://example.com/marketplace.json", "/repo/../marketplace.json", "/repo/other.json", "/bad\npath/marketplace.json"]) {
+    assert.equal(getAgentLink("codex", "desktop", { ...options, marketplacePath }), null);
+  }
+  for (const target of ["", "foo@marketplace", "../plugin", "my%2Fplugin"]) {
+    assert.equal(getAgentLink("codex", "desktop", { ...options, target }), null);
+  }
+  assert.equal(getAgentLink("codex", "desktop", { ...options, mode: "install" }), null);
+});
+
 test("builds a ChatGPT Work plugin draft and a separate install review", () => {
   const id = "Plugin_60db802073a48191b7256d1c268d7a47";
   const target = `https://chatgpt.com/plugins/${id}`;

@@ -34,7 +34,7 @@ const TABS: readonly { id: TabId; label: string }[] = [
 const DESKTOP_CHAT_AGENTS = ["chatgpt", "codex"] as const;
 type DesktopChatAgent = (typeof DESKTOP_CHAT_AGENTS)[number];
 
-type DesktopToolField = "cwd" | "repo" | "session" | "workspace" | "path" | "originUrl" | "folders" | "files";
+type DesktopToolField = "cwd" | "repo" | "session" | "workspace" | "path" | "originUrl" | "folders" | "files" | "target" | "marketplacePath" | "mode";
 
 interface DesktopToolExample {
   agent: "claude" | "claude-code" | "github-copilot" | "codex";
@@ -86,6 +86,16 @@ const DESKTOP_TOOL_EXAMPLES: readonly DesktopToolExample[] = [
     ],
     note: "Codex checks the local folder first. If that folder is unavailable, it looks for a workspace with the Git remote.",
     invalidInput: "Enter an absolute local workspace folder.",
+  },
+  {
+    agent: "codex", platform: "desktop", action: "local-plugin", label: "Local plugin", name: "Codex local plugin",
+    fields: [
+      { key: "target", label: "Plugin name", placeholder: "my-plugin" },
+      { key: "marketplacePath", label: "Absolute local marketplace file", placeholder: "/absolute/path/.agents/plugins/marketplace.json" },
+      { key: "mode", label: "Destination", placeholder: "" },
+    ],
+    note: "Use a marketplace.json file on the same computer as the desktop app.",
+    invalidInput: "Enter a plugin name and an absolute path to marketplace.json.",
   },
 ];
 
@@ -925,10 +935,11 @@ function DesktopToolLinkSetup({ example, iconOnly }: { example: DesktopToolExamp
   const [prompt, setPrompt] = useState(LIVE_PROMPT);
   const route = example.action ? getAgentRoute(example.agent, example.platform, example.action)
     : getAgentRoute(example.agent, example.platform);
+  const supportsPrompt = Boolean(route?.fields?.prompt);
   const needsPrompt = route?.required?.includes("prompt") ?? false;
   const { folders, files, ...singleFields } = fields;
   const href = getAgentLink(example.agent, example.platform, {
-    ...singleFields, prompt, action: example.action,
+    ...singleFields, prompt: supportsPrompt ? prompt : undefined, action: example.action,
     folders: folders?.split("\n").filter(Boolean),
     files: files?.split("\n").filter(Boolean),
   });
@@ -938,22 +949,25 @@ function DesktopToolLinkSetup({ example, iconOnly }: { example: DesktopToolExamp
     <div role="region" aria-label={`${example.name} link`} className="workspace-setup">
       <div className="link-setup">
         {example.fields.map(({ key, label: fieldLabel, placeholder }) => {
+          const choices = route && "inputs" in route ? route.inputs.find(({ field }) => field === key)?.choices : undefined;
           const props = {
             value: fields[key] ?? "", placeholder, autoComplete: "off", spellCheck: false,
-            onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+            onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
               setFields({ ...fields, [key]: event.target.value || undefined }),
           };
           return (
             <label key={key}>
               {fieldLabel}
-              {key === "folders" || key === "files" ? <textarea {...props} rows={2} /> : <input {...props} />}
+              {choices ? <select value={props.value} onChange={props.onChange}>
+                {choices.map(({ value, label: choiceLabel }) => <option key={value} value={value}>{choiceLabel}</option>)}
+              </select> : key === "folders" || key === "files" ? <textarea {...props} rows={2} /> : <input {...props} />}
             </label>
           );
         })}
-        <label>
+        {supportsPrompt && <label>
           {needsPrompt ? "Draft prompt" : "Draft prompt (optional)"}
           <textarea value={prompt} onChange={(event) => setPrompt(event.target.value)} rows={2} maxLength={route?.promptLimit} />
-        </label>
+        </label>}
         {href ? (
           <Button asChild variant="ghost" className={iconOnly ? "agent-btn agent-btn-icon" : "agent-btn"}>
             <a href={href} aria-label={label} title={label}>

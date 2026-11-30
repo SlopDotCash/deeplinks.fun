@@ -6,9 +6,9 @@ export type AgentActionId =
   | "custom-gpt" | "gem" | "project" | "shared-chat" | "team-bot" | "bot-template" | "bot-marketplace" | "bot-page" | "remote-session" | "server-pair"
   | "settings" | "add-ssh-host" | "skills" | "automations" | "command" | "rule" | "pull-request" | "marketplace" | "install" | "ide-open"
   | "cowork" | "add-environment" | "local-web" | "shared-canvas" | "imagine-post" | "published-app" | "remote-computer" | "manage-shares"
-  | "existing-chat" | "cowork-session";
+  | "existing-chat" | "cowork-session" | "local-plugin";
 
-export type AgentActionField = "target" | "tool" | "appPath" | "marketplace" | "config" | "prompt" | "content" | "folders" | "files";
+export type AgentActionField = "target" | "tool" | "appPath" | "marketplace" | "marketplacePath" | "mode" | "config" | "prompt" | "content" | "folders" | "files";
 
 export interface AgentActionInput {
   readonly field: AgentActionField;
@@ -216,6 +216,25 @@ const codexPlugin = pathAction({
   behavior: "launch", evidence: "documented", sources: [`${desktopPlugins}#plugin-detail`],
   inputs: [input("target", "Plugin ID or detail link", "openai-developers@openai-curated")],
 }, /^[a-z0-9][a-z0-9_.-]*(?:@[a-z0-9][a-z0-9_.-]*)?$/iu);
+
+const codexLocalPlugin: ActionDefinition = {
+  id: "local-plugin", label: "Open a local plugin", url: codexPlugin.url,
+  behavior: "launch", evidence: "documented", sources: [`${desktopPlugins}#local-plugin`],
+  fields: { target: "", marketplacePath: "marketplacePath", mode: "mode" }, required: ["target", "marketplacePath"],
+  inputs: [
+    input("target", "Plugin name", "my-plugin"),
+    input("marketplacePath", "Absolute local marketplace file", "/absolute/path/.agents/plugins/marketplace.json"),
+    { field: "mode", label: "Destination", choices: [{ value: "", label: "Plugin details" }, { value: "share", label: "Share flow" }] },
+  ],
+  note: "The marketplace file must exist on the recipient’s computer. Choose Share flow to open the desktop app’s sharing UI.",
+  prepare: ({ target, marketplacePath, mode }, url) => {
+    if (!target || !pluginName.test(target) || (mode && mode !== "share") || !marketplacePath ||
+      !/^(?:\/(?![\\/])|[a-z]:[\\/])/iu.test(marketplacePath) || unsafeCharacters.test(marketplacePath)) return null;
+    const segments = marketplacePath.split(/[\\/]/u);
+    if (segments.includes("..") || segments.at(-1) !== "marketplace.json") return null;
+    return `${url}${target}`;
+  },
+};
 
 const codexInstall: ActionDefinition = {
   id: "plugin-install", label: "Open plugin install", url: "codex://plugins/install/",
@@ -1190,7 +1209,7 @@ const codexAutomations: ActionDefinition = {
   prepare: (_fields, url) => url,
 };
 
-const codexDesktopActions = [codexPlugin, codexInstall, codexPluginChat, codexSettings, codexAddSshHost, codexSkills, codexAutomations];
+const codexDesktopActions = [codexPlugin, codexLocalPlugin, codexInstall, codexPluginChat, codexSettings, codexAddSshHost, codexSkills, codexAutomations];
 const claudeCowork: ActionDefinition = {
   id: "cowork", label: "Open Claude Cowork", url: "claude://cowork/new",
   behavior: "draft", evidence: "documented", sources: [
