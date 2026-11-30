@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
-import { mkdirSync, readFileSync, readdirSync, readlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, openSync, closeSync, readFileSync, readdirSync, readlinkSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { setTimeout as wait } from "node:timers/promises";
@@ -38,6 +38,8 @@ let native;
 let window;
 let stage = "association";
 const normalize = text => text.replace(/\s+/gu, " ").trim();
+const compact = text => text.replace(/\s+/gu, "");
+const dispatchLog = join(results, "xdg-open.log");
 
 function findColdProcess() {
   for (const pid of readdirSync("/proc").filter((candidate) => /^\d+$/.test(candidate))) {
@@ -45,7 +47,14 @@ function findColdProcess() {
       const executable = readlinkSync("/proc/" + pid + "/exe");
       if (!executable.startsWith("/opt/") || !executable.toLowerCase().includes("opencode")) continue;
       const args = readFileSync("/proc/" + pid + "/cmdline", "utf8").split("\0");
-      if (args.includes(draftUrl)) return { pid: Number(pid), executable, argument: draftUrl };
+      if (args.some((argument) => argument.startsWith("--type="))) continue;
+      const argument = args.find((value) => value === draftUrl || value === draftUrl.replace("new-session?", "new-session/?"));
+      proof.ownedLaunchCandidates ??= {};
+      proof.ownedLaunchCandidates[pid] = {
+        executable,
+        safeArgs: args.filter(value => value === executable || value.startsWith("opencode://") || value.startsWith("--")),
+      };
+      if (argument) return { pid: Number(pid), executable, argument };
     } catch {}
   }
   return null;
@@ -98,7 +107,7 @@ async function review(project, expectedPrompt, file) {
     const text = screen(file);
     const comparable = normalize(text);
     const hasReview = /as a project\?/i.test(comparable) && /asked OpenCode to open this folder/i.test(comparable);
-    const hasFolder = comparable.includes(basename(project)) && comparable.includes(project);
+    const hasFolder = comparable.includes(basename(project)) && compact(text).includes(compact(project));
     const hasExpectedPrompt = expectedPrompt ? comparable.includes(expectedPrompt) : !comparable.includes(prompt);
     const buttons = hasReview && controls(file);
     return hasReview && hasFolder && hasExpectedPrompt && buttons ? { text, buttons, screenshot: file } : null;
@@ -113,7 +122,12 @@ function clickVisible(button) {
 }
 
 function dispatch(url) {
-  const handoff = spawn("xdg-open", [url], { stdio: "ignore" });
+  const log = openSync(dispatchLog, "a");
+  const handoff = spawn("xdg-open", [url], { stdio: ["ignore", log, log] });
+  closeSync(log);
+  handoff.once("exit", (code, signal) => {
+    (proof.xdgExit ??= []).push({ url, code, signal });
+  });
   return new Promise((resolve, reject) => {
     handoff.once("error", reject);
     handoff.once("spawn", () => {
@@ -192,7 +206,10 @@ try {
   stage = "verified";
 } catch (error) {
   proof.error = error.message;
-  try { if (window) saveShot("failure-native.png"); } catch {}
+  try {
+    if (window) saveShot("failure-native.png");
+    else shell("scrot", ["--overwrite", join(results, "failure-native.png")], 4000);
+  } catch {}
   throw error;
 } finally {
   proof.stage = stage;

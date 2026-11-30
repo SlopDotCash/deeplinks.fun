@@ -52,12 +52,12 @@ jobs:
       - name: Dispatch through the stock XDG handler in a loopback-only desktop
         run: |
           scratch="$(mktemp -d "$RUNNER_TEMP/opencode-linux-XXXXXX")"
-          mkdir -m 700 "$scratch/home" "$scratch/config" "$scratch/data" "$scratch/cache" "$scratch/state" "$scratch/runtime"
+          mkdir -m 700 "$scratch/config" "$scratch/data" "$scratch/cache" "$scratch/state" "$scratch/runtime"
           sudo unshare --net -- bash -c '
             ip link set lo up
             test "$(ip -o link show | wc -l)" -eq 1
             ip -o link show > "$4/opencode-qa-results/network.txt"
-            exec runuser -u "$1" -- env -i               PATH="$2:/usr/local/bin:/usr/bin:/bin" HOME="$3/home"               XDG_CONFIG_HOME="$3/config" XDG_DATA_HOME="$3/data"               XDG_CACHE_HOME="$3/cache" XDG_STATE_HOME="$3/state" XDG_RUNTIME_DIR="$3/runtime"               XDG_CURRENT_DESKTOP=GNOME XDG_DATA_DIRS=/usr/local/share:/usr/share               LANG=C.UTF-8 BROWSER=false OPENCODE_TEST_ONBOARDING=1                             RUNNER_TEMP="$4" OPENCODE_QA_SCRATCH="$3"               xvfb-run -a --server-args="-screen 0 1366x900x24" dbus-run-session --               "$2/node" .github/qa/opencode-243-native-review.mjs
+            exec runuser -u "$1" -- env -i               PATH="$2:/usr/local/bin:/usr/bin:/bin"               XDG_CONFIG_HOME="$3/config" XDG_DATA_HOME="$3/data"               XDG_CACHE_HOME="$3/cache" XDG_STATE_HOME="$3/state" XDG_RUNTIME_DIR="$3/runtime"               XDG_CURRENT_DESKTOP=GNOME XDG_DATA_DIRS=/usr/local/share:/usr/share               LANG=C.UTF-8 BROWSER=false OPENCODE_TEST_ONBOARDING=1                             RUNNER_TEMP="$4" OPENCODE_QA_SCRATCH="$3"               xvfb-run -a --server-args="-screen 0 1366x900x24" dbus-run-session --               "$2/node" .github/qa/opencode-243-native-review.mjs
           ' opencode-qa "$(id -un)" "$(dirname "$(command -v node)")" "$scratch" "$RUNNER_TEMP"
       - name: Save native runtime evidence
         if: always()
