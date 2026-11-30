@@ -81,6 +81,8 @@ const grokShareChecks = "https://github.com/lalalune/agent-deeplinks/blob/main/r
 const openCodeDesktopReviewSource = "https://github.com/anomalyco/opencode/blob/v2.4.3/packages/app/src/shell/deep-links/machine.ts";
 const openCodeDesktopReviewProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/opencode-linux-243-project-review/proof.json";
 const openCodePairDocs = "https://opencode.ai/docs/cli/commands#pair";
+const openCodeMobilePage = "https://opencode.ai/mobile";
+const openCodeIosStore = "https://apps.apple.com/us/app/opencode/id6788226734";
 const openCodePairSource = "https://github.com/anomalyco/opencode-android/blob/v0.8.9/server/src/main/kotlin/ai/opencode/server/OpenCodePairingLink.kt";
 const openCodePairingUrl = /^([A-Za-z]+:\/\/[^/@\\?#]+)\/auth\/connect\/([A-Za-z0-9_-]+)$/u;
 const openCodePairingCode = /^[A-Za-z0-9_-]+$/u;
@@ -1323,9 +1325,15 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     })],
     ios: [openCodePairing({
       url: "opencode-ios://pair", label: "Pair with a server", behavior: "launch", evidence: "source",
-      sources: [openCodePairSource, "https://opencode.ai/mobile", openCodePairDocs],
-      note: "Uses OpenCode’s native iPhone pairing URL. The official iPhone beta is distributed through TestFlight.",
-    })],
+      sources: [openCodePairSource, openCodeMobilePage, openCodePairDocs],
+      note: "Install OpenCode from the App Store and use a one-time pairing link from your OpenCode server.",
+    }), {
+      id: "install", label: "Get OpenCode on the App Store", url: openCodeIosStore,
+      behavior: "handoff", evidence: "verified", sources: [openCodeMobilePage, openCodeIosStore],
+      fields: {}, required: [], inputs: [],
+      note: "Opens the official App Store listing. OpenCode Mobile requires iOS or iPadOS 26 or later and a reachable OpenCode server.",
+      prepare: (_fields, url) => url,
+    }],
     android: [openCodePairing({
       url: "opencode://pair", label: "Pair with a server", behavior: "confirm", evidence: "verified",
       sources: [openCodePairSource, openCodePairDocs,

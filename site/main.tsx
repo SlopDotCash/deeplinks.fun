@@ -440,6 +440,10 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     },
   },
   opencode: {
+    install: {
+      label: "App Store",
+      options: () => ({}),
+    },
     "server-pair": {
       label: "Pair server",
       options: (platform) => platform === "android" ? {} : { target: "https://code.example.com/auth/connect/example_code" },

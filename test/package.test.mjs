@@ -63,6 +63,21 @@ test("opens an OpenCode pairing review from an issued connect link", () => {
   }
 });
 
+test("opens the official iPhone OpenCode App Store listing", () => {
+  const options = { action: "install" };
+  const href = "https://apps.apple.com/us/app/opencode/id6788226734";
+  assert.equal(getAgentLink("opencode", "ios", options), href);
+  assert.equal(getAgentRoute("opencode", "ios", options.action).behavior, "handoff");
+  assert.equal(getAgentLink("opencode", "ios", { ...options, target: "https://example.com/" }), null);
+  for (const platform of ["web", "desktop", "android"]) {
+    assert.equal(getAgentLink("opencode", platform, options), null);
+  }
+  for (const iconOnly of [true, false]) {
+    const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "opencode", platform: "ios", options, iconOnly }));
+    assert.ok(markup.includes(`href="${href}"`));
+  }
+});
+
 test("preserves all server addresses from OpenCode Android Copy/Share pairing links", () => {
   const source = "opencode-ios://pair?code=qa_Code-123&url=https://remote.example.com" +
     "&url=http://192.168.0.20:4096&url=http://[fd12::2]:4096/&name=QA%20Lab%20%2B%20Caf%C3%A9";
