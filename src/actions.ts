@@ -849,18 +849,29 @@ const cursorSharedCanvas: ActionDefinition = {
       ? `${url}${encodeURIComponent(legacyId)}` : null;
   },
 };
-const claudeAndroidInstall: ActionDefinition = {
-  id: "install", label: "Get Claude on Google Play",
-  url: "https://play.google.com/store/apps/details?id=com.anthropic.claude",
-  behavior: "handoff", evidence: "verified",
-  sources: [
-    "https://support.claude.com/en/articles/9612887-install-claude-for-android",
-    "https://github.com/lalalune/agent-deeplinks/actions/runs/45494428908/artifacts/14967049982",
-  ],
-  fields: {}, required: [], inputs: [],
-  note: "Opens Claude's Google Play listing. Installation uses the Play Store account and controls.",
-  prepare: (_fields, url) => url,
-};
+function googlePlayInstall(name: string, packageId: string, sources: string[]): ActionDefinition {
+  return {
+    id: "install", label: `Get ${name} on Google Play`,
+    url: `https://play.google.com/store/apps/details?id=${packageId}`,
+    behavior: "handoff", evidence: "verified", sources,
+    fields: {}, required: [], inputs: [],
+    note: `Opens ${name}'s Google Play listing. Installation uses the Play Store account and controls.`,
+    prepare: (_fields, url) => url,
+  };
+}
+
+const claudeAndroidInstall = googlePlayInstall("Claude", "com.anthropic.claude", [
+  "https://support.claude.com/en/articles/9612887-install-claude-for-android",
+  "https://github.com/lalalune/agent-deeplinks/actions/runs/45494428908/artifacts/14967049982",
+]);
+const grokAndroidInstall = googlePlayInstall("Grok", "ai.x.grok", [
+  "https://grok.com/download",
+  "https://play.google.com/store/apps/details?id=ai.x.grok",
+]);
+const grokBotAndroidInstall = googlePlayInstall("Grok Bot", "ai.x.grok.bot", [
+  "https://docs.x.ai/grok-bot/mobile#requirements",
+  "https://play.google.com/store/apps/details?id=ai.x.grok.bot",
+]);
 const grokSharedChat = "https://grok.com/share/";
 function grokImaginePost(
   route: Pick<ActionDefinition, "evidence" | "sources" | "note">,
@@ -1261,7 +1272,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     android: [sharedChat({
       url: grokSharedChat, evidence: "source", sources: ["https://grok.com/.well-known/assetlinks.json", grokShareAndroidChecks, grokShareAndroid14Checks],
       note: "Stock Android 14 and 15 opened the signed Grok app with the clean share link. Both checks reached Google Play license verification. Opening the conversation requires a licensed install.",
-    }, "", grokShareFormat), grokImaginePostAndroid, grokPublishedApp],
+    }, "", grokShareFormat), grokImaginePostAndroid, grokPublishedApp, grokAndroidInstall],
   },
   "grok-bot": {
     web: [grokPlugin, grokTeamBot.web, grokBotTemplate.web, grokBotMarketplace, grokBotPage],
@@ -1276,7 +1287,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
         ...grokTeamPlugin, sources: [...grokTeamPlugin.sources, grokAndroidPluginCheck],
         note: "The signed Android app received the custom URI and reached Google Play license verification. Team plugin review requires sign-in and access.",
       },
-      grokTeamBot.mobile, grokBotTemplate.mobile, grokBotMarketplace, grokBotPage,
+      grokTeamBot.mobile, grokBotTemplate.mobile, grokBotMarketplace, grokBotPage, grokBotAndroidInstall,
     ],
   },
   cursor: {

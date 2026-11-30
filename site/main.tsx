@@ -347,6 +347,10 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     },
   },
   grok: {
+    install: {
+      label: "Google Play",
+      options: () => ({}),
+    },
     "imagine-post": {
       label: "Public Imagine post",
       options: () => ({ target: "https://grok.com/imagine/post/8d29841d-c4d9-4029-88e0-341a1c7dc019" }),
@@ -357,6 +361,10 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     },
   },
   "grok-bot": {
+    install: {
+      label: "Google Play",
+      options: () => ({}),
+    },
     settings: {
       label: "Appearance settings",
       options: () => ({ target: "appearance" }),

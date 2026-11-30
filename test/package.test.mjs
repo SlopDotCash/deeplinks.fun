@@ -1844,6 +1844,25 @@ test("opens a Claude Cowork draft with ordered local folder and file attachments
   }
 });
 
+test("opens the correct Google Play listing for Grok and Grok Bot", () => {
+  const options = { action: "install" };
+  for (const [agent, packageId] of [["grok", "ai.x.grok"], ["grok-bot", "ai.x.grok.bot"]]) {
+    const href = `https://play.google.com/store/apps/details?id=${packageId}`;
+    assert.equal(getAgentLink(agent, "android", options), href);
+    assert.equal(getAgentRoute(agent, "android", options.action).behavior, "handoff");
+    assert.notEqual(getAgentLink(agent, "android"), href);
+    assert.equal(getAgentLink(agent, "android", { ...options, prompt: special }), null);
+    assert.equal(getAgentLink(agent, "android", { ...options, target: "com.anthropic.claude" }), null);
+    for (const platform of ["web", "desktop", "ios"]) {
+      assert.equal(getAgentLink(agent, platform, options), null);
+    }
+    for (const iconOnly of [true, false]) {
+      const markup = renderToStaticMarkup(createElement(AgentLink, { agent, platform: "android", options, iconOnly }));
+      assert.ok(markup.includes(`href="${href}"`));
+    }
+  }
+});
+
 test("discovers supported actions without replacing default routes and uses them through React", () => {
   assert.deepEqual(getAgentActions("chatgpt", "android").map(({ id }) => id), ["shared-chat"]);
   assert.equal(getAgentLink("chatgpt", "android"), "https://chatgpt.com/open-app");
