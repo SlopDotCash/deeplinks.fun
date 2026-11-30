@@ -1,0 +1,98 @@
+name: Cursor command decline and rule approval QA
+
+on:
+  push:
+    branches: [codex/cursor-native-command-rule-disposition-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  handoff:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Prepare synthetic fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch=$(mktemp -d /tmp/cursor-command-rule-qa.XXXXXX)
+          printf 'CURSOR_QA_SCRATCH=%s\n' "$scratch" >> "$GITHUB_ENV"
+          mkdir -p "$scratch/evidence/command" "$scratch/evidence/rule"
+          cp .github/qa/cursor-command-rule-review-qa.mjs "$scratch/probe.mjs"
+          mkdir -p "$scratch/sdk"
+          cd "$scratch/sdk"
+          curl -fsSL --proto '=https' --max-time 30 https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.80.tgz -o agent-deeplinks-0.1.80.tgz
+          printf '%s  %s\n' 48efd0848e91421c81348163cc7c4bd725870ccfc9fcff300601bcdd6dbdb3de agent-deeplinks-0.1.80.tgz | sha256sum -c
+          tar -xf agent-deeplinks-0.1.80.tgz
+          node -p 'require("./package/package.json").version' > "$scratch/evidence/package-version.txt"
+      - name: Verify and install Cursor from its first-party signed APT repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$CURSOR_QA_SCRATCH"
+          evidence="$scratch/evidence"
+          mkdir -p "$evidence"
+          curl --fail --silent --show-error --proto '=https' --max-time 25 https://downloads.cursor.com/keys/anysphere.asc |
+            gpg --dearmor > "$scratch/anysphere.gpg"
+          gpg --show-keys --with-colons "$scratch/anysphere.gpg" | grep -F 380FF4BCDC34A4BD92A3565342A1772E62E492D6 > "$evidence/apt-key.txt"
+          sudo install -m 0644 "$scratch/anysphere.gpg" /usr/share/keyrings/cursor-browser-qa.gpg
+          printf '%s\n' 'deb [arch=amd64 signed-by=/usr/share/keyrings/cursor-browser-qa.gpg] https://downloads.cursor.com/aptrepo stable main' |
+            sudo tee /etc/apt/sources.list.d/cursor-browser-qa.list
+          sudo apt-get update -o Acquire::Retries=2
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            dbus-x11 desktop-file-utils libglib2.0-bin openbox scrot tesseract-ocr wmctrl xauth xdg-utils xdotool xvfb
+          (
+            cd "$scratch"
+            apt-cache policy cursor > "$evidence/apt-policy.txt"
+            version=$(awk '$1=="Candidate:" {print $2}' "$evidence/apt-policy.txt")
+            [[ "$version" =~ ^[0-9][0-9A-Za-z.+:~-]+$ ]]
+            apt-cache show "cursor=$version" | awk '/^Version:|^Architecture:|^Filename:|^Size:|^SHA256:/' > "$evidence/signed-package-index.txt"
+            expected=$(awk '$1=="SHA256:" {print $2}' "$evidence/signed-package-index.txt")
+            size=$(awk '$1=="Size:" {print $2}' "$evidence/signed-package-index.txt")
+            [[ "$expected" =~ ^[a-f0-9]{64}$ && "$size" =~ ^[0-9]+$ ]]
+            apt-get download "cursor=$version"
+            assets=(cursor_*_amd64.deb)
+            test "${#assets[@]}" = 1
+            asset="${assets[0]}"
+            test "$(stat -c %s "$asset")" = "$size"
+            printf '%s  %s\n' "$expected" "$asset" | sha256sum -c
+            sha256sum "$asset" > "$evidence/sha256.txt"
+            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "./$asset"
+            test "$(dpkg-query -W -f '${Version}' cursor)" = "$version"
+          )
+          dpkg-query -W cursor > "$evidence/installed.txt"
+          lsb_release -d > "$evidence/os.txt"
+          cp /usr/share/applications/cursor-url-handler.desktop "$evidence/"
+      - name: Exercise two independent stock XDG reviews
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$CURSOR_QA_SCRATCH"
+          node_bin="$(command -v node)"
+          status=0
+          for item in command rule; do
+            profile="$scratch/$item"
+            mkdir -p -m 700 "$profile"/{home,config,data,cache,state,runtime}
+            env -i PATH="/usr/bin:/bin" HOME="$profile/home" XDG_CONFIG_HOME="$profile/config" \
+              XDG_DATA_HOME="$profile/data" XDG_CACHE_HOME="$profile/cache" XDG_STATE_HOME="$profile/state" \
+              XDG_RUNTIME_DIR="$profile/runtime" XDG_CURRENT_DESKTOP=GNOME XDG_DATA_DIRS=/usr/local/share:/usr/share \
+              LANG=C.UTF-8 xvfb-run -a --server-args='-screen 0 1440x1000x24' dbus-run-session -- \
+              "$node_bin" "$scratch/probe.mjs" "$scratch" "$item" || status=1
+          done
+          exit "$status"
+      - name: Save native editor evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: cursor-command-rule-disposition-evidence
+          path: ${{ env.CURSOR_QA_SCRATCH }}/evidence
+          if-no-files-found: warn
+          retention-days: 14
