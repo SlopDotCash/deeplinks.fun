@@ -1,0 +1,74 @@
+name: OpenCode 2.4.3 macOS native review QA
+
+on:
+  push:
+    branches: [codex/opencode-243-mac-native-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: macos-15
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        choice: [approve, cancel]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install the public link generator
+        run: |
+          scratch="$RUNNER_TEMP/opencode-macos-cold"
+          mkdir -p "$scratch/consumer"
+          cd "$scratch/consumer"
+          printf '%s\n' '{"name":"opencode-url-check","version":"1.0.0","private":true}' > package.json
+          curl -fsSL --proto '=https' https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.79.tgz -o agent-deeplinks-0.1.79.tgz
+          printf '%s  %s\n' 5b529c72fd0c0ac5a258f2377cfcaa258dbbeed2f95c91b883557b8de325cc75 agent-deeplinks-0.1.79.tgz | shasum -a 256 -c
+          npm install --no-save ./agent-deeplinks-0.1.79.tgz --ignore-scripts --registry=https://registry.npmjs.org/
+      - name: Verify and register the official OpenCode disk image
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/opencode-macos-cold"
+          evidence="$scratch/evidence"
+          mkdir -p "$evidence" "$scratch/mount"
+          sw_vers | tee "$evidence/system.txt"
+          uname -m | tee -a "$evidence/system.txt"
+          test "$(uname -m)" = arm64
+          url=https://github.com/anomalyco/opencode/releases/download/v2.4.3/opencode-desktop-mac-arm64.dmg
+          sha256=b2a2b4d9999e2ad8d969e748bf36d678736afc03a7d4020e720d9d3a649d64c6
+          curl --fail --silent --show-error --location --proto '=https' --connect-timeout 20 --max-time 150 --max-filesize 360000000 "$url" -o "$scratch/OpenCode.dmg"
+          test "$(stat -f %z "$scratch/OpenCode.dmg")" = 344579085
+          printf '%s  %s\n' "$sha256" "$scratch/OpenCode.dmg" | shasum -a 256 -c
+          printf '%s\nSHA-256 %s\n' "$url" "$sha256" >"$evidence/installer.txt"
+          hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$scratch/mount" "$scratch/OpenCode.dmg"
+          trap 'hdiutil detach "$scratch/mount" >/dev/null' EXIT
+          app="$scratch/OpenCode.app"
+          ditto "$scratch/mount/OpenCode.app" "$app"
+          info="$app/Contents/Info.plist"
+          test "$(plutil -extract CFBundleIdentifier raw "$info")" = ai.opencode.desktop
+          test "$(plutil -extract CFBundleShortVersionString raw "$info")" = 2.4.3
+          plutil -extract CFBundleURLTypes json -o "$evidence/schemes.json" "$info"
+          node -e 'const {readFileSync} = require("node:fs"); if (!JSON.parse(readFileSync(process.argv[1])).some(entry => entry.CFBundleURLSchemes?.includes("opencode"))) process.exit(1)' "$evidence/schemes.json"
+          codesign --verify --deep --strict "$app"
+          codesign -dv --verbose=4 "$app" 2>&1 | tee "$evidence/signature.txt"
+          grep -Fx 'TeamIdentifier=5NZ4Q7NXJ4' "$evidence/signature.txt"
+          spctl --assess --type execute --verbose=4 "$app" 2>&1 | tee "$evidence/gatekeeper.txt"
+          /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$app"
+      - name: Check cold LaunchServices delivery and exercise the native review
+        run: node .github/qa/opencode-macos-cold-qa.mjs ${{ matrix.choice }}
+      - name: Upload macOS launch evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: opencode-2.4.3-macos-review-${{ matrix.choice }}
+          path: ${{ runner.temp }}/opencode-macos-cold/evidence
+          if-no-files-found: error
+          retention-days: 14
