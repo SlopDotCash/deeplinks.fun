@@ -4,12 +4,11 @@ import { mkdirSync, openSync, closeSync, readFileSync, readdirSync, readlinkSync
 import { basename, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { setTimeout as wait } from "node:timers/promises";
-import { getAgentLink } from "../../dist/index.js";
 
 const scratch = process.env.OPENCODE_QA_SCRATCH;
 const results = join(process.env.RUNNER_TEMP, "opencode-qa-results");
 const publicPackage = pathToFileURL(join(process.env.RUNNER_TEMP, "opencode-qa-library/package/dist/index.js"));
-const { getAgentLink: published } = await import(publicPackage.href);
+const { getAgentLink } = await import(publicPackage.href);
 const desktopFile = "ai.opencode.desktop.desktop";
 const mime = "x-scheme-handler/opencode";
 const draftProject = join(scratch, "Draft Project + & café");
@@ -18,7 +17,7 @@ const prompt = "OpenCode 2.4.3 review QA + & café literal %2F";
 const shell = (file, args, timeout = 8000) => execFileSync(file, args, { encoding: "utf8", timeout });
 const draftUrl = getAgentLink("opencode", "desktop", { directory: draftProject, prompt });
 const blankUrl = getAgentLink("opencode", "desktop", { action: "project", target: blankProject });
-assert.equal(draftUrl, published("opencode", "desktop", { directory: draftProject, prompt }));
+assert.equal(draftUrl, "opencode://new-session?prompt=" + encodeURIComponent(prompt) + "&directory=" + encodeURIComponent(draftProject));
 assert.equal(new URL(draftUrl).searchParams.get("directory"), draftProject);
 assert.equal(new URL(draftUrl).searchParams.get("prompt"), prompt);
 assert.equal(blankUrl, "opencode://open-project?directory=" + encodeURIComponent(blankProject));
@@ -31,7 +30,7 @@ for (const directory of [draftProject, blankProject]) {
 }
 
 const proof = {
-  app: "OpenCode Desktop 2.4.3 amd64", priorPublishedPackage: "0.1.77", draftUrl, blankUrl,
+  app: "OpenCode Desktop 2.4.3 amd64", publishedPackage: "0.1.78", draftUrl, blankUrl,
   noAccount: true, submitted: false, egress: "loopback only", cases: [],
 };
 let native;

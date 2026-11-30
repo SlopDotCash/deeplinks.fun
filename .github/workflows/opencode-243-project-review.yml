@@ -20,14 +20,12 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - name: Build the candidate and verify the public comparison tarball
+      - name: Verify and unpack the published v0.1.78 package
         run: |
-          npm ci
-          npm run build:package
           scratch="$RUNNER_TEMP/opencode-qa-library"
           mkdir "$scratch"
-          curl --fail --silent --show-error --location --retry 1 --max-time 40 "https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.77.tgz" > "$scratch/agent-deeplinks.tgz"
-          printf '%s  %s\n' 7d057daa1aec899ad2f7cdf00250eac39f3207dad9dbaa52014ec3eb72ff22ca "$scratch/agent-deeplinks.tgz" | sha256sum --check
+          curl --fail --silent --show-error --location --retry 1 --max-time 40 "https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.78.tgz" > "$scratch/agent-deeplinks.tgz"
+          printf '%s  %s\n' 564f9344d4005f820c53047c1306e1320e00625a31ddc38c177708ef0f42f289 "$scratch/agent-deeplinks.tgz" | sha256sum --check
           tar -xzf "$scratch/agent-deeplinks.tgz" -C "$scratch"
       - name: Install the checksum-pinned vendor package
         run: |
@@ -51,7 +49,8 @@ jobs:
           grep -Eq '^Exec=.*%U' /usr/share/applications/ai.opencode.desktop.desktop
       - name: Dispatch through the stock XDG handler in a loopback-only desktop
         run: |
-          scratch="$(mktemp -d "$RUNNER_TEMP/opencode-linux-XXXXXX")"
+          scratch=/tmp/opencode-route-check
+          mkdir -m 700 "$scratch"
           mkdir -m 700 "$scratch/config" "$scratch/data" "$scratch/cache" "$scratch/state" "$scratch/runtime"
           sudo unshare --net -- bash -c '
             ip link set lo up
