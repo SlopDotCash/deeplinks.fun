@@ -1,0 +1,158 @@
+name: OpenClaw published Linux shell and Beta Gateway Weather review
+
+on:
+  push:
+    branches: [codex/openclaw-weather-published-beta-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  stock-appimage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26.13.0
+      - name: Verify the official AppImage and Linux runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/openclaw-stock-appimage"
+          mkdir -p "$scratch/evidence" "$scratch/package"
+          cd "$scratch"
+          app=OpenClaw-2026.11.12-amd64.AppImage
+          base=https://github.com/openclaw/openclaw/releases/download/v2026.11.12
+          curl -fsSL --proto '=https' --connect-timeout 20 --max-time 150 --max-filesize 510000000 "$base/$app" -o "$app"
+          curl -fsSL --proto '=https' --max-time 18 --max-filesize 1000 "$base/SHA256SUMS.linux-app.txt" -o checksums.txt
+          test "$(stat -c %s "$app")" = 498907640
+          grep -Fx "bee1c8ae889519ea55ff2dd5285f32bdfdd07aeb81b841dbe4e053533836b10e  ./$app" checksums.txt | sha256sum -c | tee evidence/vendor-hash.txt
+          chmod 755 "$app"
+          lsb_release -ds | tee evidence/os.txt
+          sudo apt-get update -o Acquire::Retries=2 -qq
+          sudo apt-get install -y --no-install-recommends at-spi2-core dbus-x11 desktop-file-utils iproute2 jq libfuse2t64 libglib2.0-bin libgtk-3-0t64 libwebkit2gtk-4.1-0 libayatana-appindicator3-1 openbox scrot x11-utils xauth xdg-utils xdotool xvfb gnome-keyring tesseract-ocr tcpdump
+      - name: Verify and install the stock CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/openclaw-stock-appimage"
+          mkdir "$scratch/cli"
+          cd "$scratch/cli"
+          tarball='https://registry.npmjs.org/openclaw/-/openclaw-2026.12.1-beta.2.tgz'
+          curl -fsSL --proto '=https' --retry 1 --max-time 90 --max-filesize 200000000 "$tarball" -o openclaw-2026.12.1-beta.2.tgz
+          expected='sha512-auUjNnkmJG7+OpOKh5ps5PtYBBxufCiPUhHBz65K+Nyf+2rjcabrbT24DrXN92b8++EgpOs1srLk3FYo74Ag5g=='
+          actual=$(node -e 'const fs=require("node:fs"),crypto=require("node:crypto");console.log("sha512-"+crypto.createHash("sha512").update(fs.readFileSync("openclaw-2026.12.1-beta.2.tgz")).digest("base64"))')
+          test "$actual" = "$expected"
+          jq -n --arg url "$tarball" --arg digest "$actual" '{url:$url,integrity:$digest}' > "$scratch/evidence/cli-integrity.json"
+          timeout 250 npm install --no-audit --no-fund --ignore-scripts --fetch-retries=1 --fetch-timeout=25000 ./openclaw-2026.12.1-beta.2.tgz
+      - name: Generate exact links from the published library
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/openclaw-stock-appimage"
+          cd "$scratch/package"
+          curl -fsSL --proto '=https' --max-time 20 --max-filesize 300000 \
+            https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.80.tgz -o library.tgz
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';
+          import { createHash } from 'node:crypto';
+          import { readFileSync } from 'node:fs';
+          assert.equal(createHash('sha256').update(readFileSync('library.tgz')).digest('hex'),
+            '48efd0848e91421c81348163cc7c4bd725870ccfc9fcff300601bcdd6dbdb3de');
+          JS
+          tar -xzf library.tgz
+          node --input-type=module - <<'JS' > "$scratch/catalog-links.json"
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          import { getAgentLink } from './package/dist/index.js';
+          assert.equal(JSON.parse(readFileSync('package/package.json', 'utf8')).version, '0.1.80');
+          console.log(JSON.stringify(Object.fromEntries([
+            ['plugin', '@openclaw/discord'],
+            ['skill', '@steipete/weather'],
+            ['template', '@jjjhenriksen/travel-copilot'],
+          ].map(([kind, target]) => [
+            kind + 's', getAgentLink('openclaw', 'desktop', { action: kind + '-install', target }),
+          ]))));
+          JS
+      - name: Cache public ClawHub metadata for the offline review
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/openclaw-stock-appimage"
+          node --input-type=module - <<'JS' > "$scratch/clawhub-metadata.json"
+          import assert from 'node:assert/strict';
+          const skill = '/api/v1/skills/weather';
+          const owner = 'ownerHandle=steipete';
+          const core = [`${skill}?${owner}`,
+            '/api/v1/trending?kind=skills&limit=20'];
+          const cache = {};
+          async function cacheRead(path, required) {
+            try {
+              const url = new URL(path, 'https://clawhub.ai');
+              assert.equal(url.origin, 'https://clawhub.ai');
+              url.searchParams.sort();
+              const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(12000) });
+              assert.equal(response.status, 200);
+              const contentType = response.headers.get('content-type');
+              assert.match(contentType, /application\/json|text\/(?:markdown|plain)/u);
+              const body = await response.text();
+              assert.ok(Buffer.byteLength(body) <= 1024 * 1024);
+              cache[url.pathname + url.search] = { contentType, body };
+            } catch (error) {
+              if (required) throw error;
+            }
+          }
+          await Promise.all(core.map(path => cacheRead(path, true)));
+          const skillItem = JSON.parse(cache[core[0]].body);
+          assert.equal(skillItem.skill.slug, 'weather');
+          assert.equal(skillItem.owner.handle, 'steipete');
+          const trending = JSON.parse(cache['/api/v1/trending?kind=skills&limit=20'].body);
+          assert.ok(Array.isArray(trending.items) && trending.items.length > 0);
+          const release = encodeURIComponent(skillItem.latestVersion.version);
+          const secondary = [
+            `${skill}/versions/${release}?${owner}`,
+            `${skill}/card?${owner}&version=${release}`,
+            '/api/v1/trending?kind=skills&limit=100',
+            '/api/v1/packages?family=skill&limit=20&sort=downloads',
+            '/api/v1/packages?family=template&limit=24',
+            '/api/v1/packages?family=template&limit=100',
+          ];
+          await Promise.all(secondary.map(path => cacheRead(path, false)));
+          console.log(JSON.stringify(cache));
+          JS
+      - name: Open the exact Weather skill from a saved direct Gateway
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/openclaw-stock-appimage"
+          mkdir -m 700 "$scratch/home" "$scratch/config" "$scratch/data" "$scratch/cache" "$scratch/state" "$scratch/runtime" "$scratch/tmp" "$scratch/project"
+          node_path=$(dirname "$(command -v node)")
+          test -c /dev/fuse
+          sudo unshare --net --fork bash -euc '
+            ip link set lo up
+            test "$(ip -o link show | wc -l)" -eq 1
+            ip -j link show > "$2/evidence/links.json"
+            (
+              timeout 650 tcpdump -i lo -s 1100 -A -l tcp 2>/dev/null |
+              sed -u -n -E "s/^.*GET (\/control-proof\/(plugins\/ch_QG9wZW5jbGF3L2Rpc2NvcmQ|skills\?clawhub=%40steipete%2Fweather|templates\/packages\/%40jjjhenriksen%2Ftravel-copilot)) HTTP\/1\.[01].*$/\1/p" |
+              stdbuf -oL tee "$2/evidence/observed-http-paths.txt" >/dev/null
+            ) &
+            relay=$!
+            trap "kill $relay 2>/dev/null || true" EXIT
+            runuser -u "$1" -- env -i PATH="$3:$2/cli/node_modules/.bin:/usr/bin:/bin" HOME="$2/home" LANG=C.UTF-8 TMPDIR="$2/tmp" \
+              XDG_CONFIG_HOME="$2/config" XDG_DATA_HOME="$2/data" XDG_CACHE_HOME="$2/cache" \
+              XDG_STATE_HOME="$2/state" XDG_RUNTIME_DIR="$2/runtime" XDG_CURRENT_DESKTOP=GNOME \
+              XDG_DATA_DIRS=/usr/local/share:/usr/share BROWSER=false \
+              xvfb-run -a --server-args="-screen 0 1366x900x24" dbus-run-session -- \
+              node .github/qa/openclaw-clawhub-review.mjs "$2"
+          ' qa "$(id -un)" "$scratch" "$node_path"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: openclaw-weather-published-beta-linux
+          path: ${{ runner.temp }}/openclaw-stock-appimage/evidence/
+          retention-days: 14
