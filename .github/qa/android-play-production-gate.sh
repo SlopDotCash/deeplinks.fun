@@ -57,10 +57,11 @@ observe() {
     | tee "$evidence/$label-dispatch.txt"
   sleep 5
   adb_qa shell dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity' | tee "$evidence/$label-top-activity.txt" || true
-  adb_qa exec-out screencap -p >"$evidence/$label.png"
-  if adb_qa shell uiautomator dump /sdcard/deeplinks-qa-ui.xml; then
-    adb_qa shell cat /sdcard/deeplinks-qa-ui.xml >"$evidence/$label-ui.xml"
-    python3 - "$evidence/$label-ui.xml" <<'PY' | tee "$evidence/$label-visible.txt"
+  for attempt in {1..5}; do
+    printf '%s hierarchy attempt %s\n' "$label" "$attempt" | tee -a "$evidence/poll.txt"
+    if adb_qa shell uiautomator dump /sdcard/deeplinks-qa-ui.xml; then
+      adb_qa shell cat /sdcard/deeplinks-qa-ui.xml >"$evidence/$label-ui.xml"
+      python3 - "$evidence/$label-ui.xml" <<'PY' | tee "$evidence/$label-visible.txt"
 import sys
 import xml.etree.ElementTree as ET
 for node in ET.parse(sys.argv[1]).iter("node"):
@@ -68,7 +69,11 @@ for node in ET.parse(sys.argv[1]).iter("node"):
     if value:
         print(value)
 PY
-  fi
+      if grep -Fxq 'Sign in' "$evidence/$label-visible.txt"; then break; fi
+    fi
+    sleep 3
+  done
+  adb_qa exec-out screencap -p >"$evidence/$label.png"
 }
 observe grok 'https://play.google.com/store/apps/details?id=ai.x.grok'
 observe grok-bot 'https://play.google.com/store/apps/details?id=ai.x.grok.bot'

@@ -33,7 +33,7 @@ jobs:
           cp "$ANDROID_HOME/system-images/android-35/google_apis_playstore/x86_64/source.properties" "$scratch/evidence/image.properties"
       - name: Verify the native Play Store gate from the exact inert links
         shell: bash
-        timeout-minutes: 3
+        timeout-minutes: 4
         run: bash .github/qa/android-play-production-gate.sh
       - name: Save Android Store boundary evidence
         if: always()
