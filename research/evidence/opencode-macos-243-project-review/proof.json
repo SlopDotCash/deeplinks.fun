@@ -1,0 +1,100 @@
+{
+  "release": "https://github.com/anomalyco/opencode/releases/tag/v2.4.3",
+  "installer": "https://github.com/anomalyco/opencode/releases/download/v2.4.3/opencode-desktop-mac-arm64.dmg",
+  "installerSha256": "b2a2b4d9999e2ad8d969e748bf36d678736afc03a7d4020e720d9d3a649d64c6",
+  "applicationBundleId": "ai.opencode.desktop",
+  "signatureTeam": "5NZ4Q7NXJ4",
+  "gatekeeper": "accepted, Notarized Developer ID",
+  "os": "macOS 15.8.2 (24H232) ARM64",
+  "npmTarball": "https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.79.tgz",
+  "npmTarballSha256": "5b529c72fd0c0ac5a258f2377cfcaa258dbbeed2f95c91b883557b8de325cc75",
+  "workflow": "https://github.com/lalalune/agent-deeplinks/actions/runs/46336036315",
+  "workflowCommit": "f9ecded38a7ee4d83157cf1b9ce42a79af0d5217",
+  "screenshots": {
+    "approved-draft.png": "ac49613c2f8a25df49180393a2071eefcad6506ce50dac9010b4ee2b1dd8bbd8",
+    "cancelled.png": "8cac915538416d8f57d9dc71bfa99b263e83dff749967930cb2739d9cda77b2b",
+    "review.png": "c543a592f7df5ee2a3fd5843f7c04819609a9c17d8c1d890529df850a9281b8b"
+  },
+  "cases": {
+    "approve": {
+      "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/46336036315/job/141576469032",
+      "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46336036315/artifacts/15340445336",
+      "artifactZipSha256": "ab3b6dc47d8e1138042471fb6e541561a3d125fbd05b098f725349a7822064cd",
+      "packageVersion": "0.1.79",
+      "uri": "opencode://new-session?prompt=OpenCode%202.4.3%20review%20QA%20%2B%20%26%20caf%C3%A9%20literal%20%252F&directory=%2FUsers%2Frunner%2Fwork%2F_temp%2Fopencode-macos-cold%2FReview%20Project%20%2B%20%26%20caf%C3%A9",
+      "directory": "/Users/runner/work/_temp/opencode-macos-cold/Review Project + & café",
+      "prompt": "OpenCode 2.4.3 review QA + & café literal %2F",
+      "application": "/Users/runner/work/_temp/opencode-macos-cold/OpenCode.app",
+      "accountUsed": false,
+      "submitted": false,
+      "choice": "approve",
+      "captures": [
+        {
+          "attempt": 1,
+          "windowID": "29",
+          "review": false
+        },
+        {
+          "attempt": 2,
+          "windowID": "29",
+          "review": true
+        }
+      ],
+      "stockHandler": "/Users/runner/work/_temp/opencode-macos-cold/OpenCode.app",
+      "stockOpenAccepted": true,
+      "pid": 1914,
+      "preview": {
+        "screenshot": "review.png",
+        "visible": "O. Session\n+\nAsk anything, / for commands\n+ Build ~\nBig Pickle ~\nD Default Project~\nOpen \"Review Project + & café\" as a project?\nA link asked OpenCode to open this folder.\nFolder\n/Users/runner/work/_temp/opencode-macos-cold/Review Pr\noject + & café\nPrompt\nOpenCode 2.4.3 review QA + & café literal %2F\nOpening a folder runs the plugins and settings inside it. Only open\nfolders you trust.\nCancel\nher/Documents/Default Project\nOpen project\nConnect to 75+ providers to use other models, including Claude, GPT, Gemini, etc ›"
+      },
+      "clicked": "Open project",
+      "result": {
+        "screenshot": "approved-draft.png",
+        "visible": "0. Session\n0. Session\n+\nОдеПСDОе\nOpenCode 2.4.3 review QA + & café literal %2F|\n+ Build v\nBig Pickle ~\nR Review Project + & café ~\nj° main•\n/Users/runner/work/_temp/opencode-macos-cold/Review Project + & café|\nConnect to 75+ providers to use other models, including Claude, GPT, Gemini, etc >"
+      },
+      "scratchFiles": [
+        ".git"
+      ]
+    },
+    "cancel": {
+      "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/46336036315/job/141576469290",
+      "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46336036315/artifacts/15339394949",
+      "artifactZipSha256": "2528b3d92461c1c8812a508568cd6443fff164574cc2fddc8656ae4686973074",
+      "packageVersion": "0.1.79",
+      "uri": "opencode://new-session?prompt=OpenCode%202.4.3%20review%20QA%20%2B%20%26%20caf%C3%A9%20literal%20%252F&directory=%2FUsers%2Frunner%2Fwork%2F_temp%2Fopencode-macos-cold%2FReview%20Project%20%2B%20%26%20caf%C3%A9",
+      "directory": "/Users/runner/work/_temp/opencode-macos-cold/Review Project + & café",
+      "prompt": "OpenCode 2.4.3 review QA + & café literal %2F",
+      "application": "/Users/runner/work/_temp/opencode-macos-cold/OpenCode.app",
+      "accountUsed": false,
+      "submitted": false,
+      "choice": "cancel",
+      "captures": [
+        {
+          "attempt": 1,
+          "windowID": "29",
+          "review": false
+        },
+        {
+          "attempt": 2,
+          "windowID": "29",
+          "review": true
+        }
+      ],
+      "stockHandler": "/Users/runner/work/_temp/opencode-macos-cold/OpenCode.app",
+      "stockOpenAccepted": true,
+      "pid": 2647,
+      "preview": {
+        "screenshot": "review.png",
+        "visible": "O. Session\n+\nAsk anything, / for commands\n+ Build ~\nBig Pickle ~\nD Default Project~\nOpen \"Review Project + & café\" as a project?\nA link asked OpenCode to open this folder.\nFolder\n/Users/runner/work/_temp/opencode-macos-cold/Review Pr\noject + & café\nPrompt\nOpenCode 2.4.3 review QA + & café literal %2F\nOpening a folder runs the plugins and settings inside it. Only open\nfolders you trust.\nCancel\nher/Documents/Default Project\nOpen project\nConnect to 75+ providers to use other models, including Claude, GPT, Gemini, etc ›"
+      },
+      "clicked": "Cancel",
+      "result": {
+        "screenshot": "cancelled.png",
+        "visible": "Q 0\n0. Session\nОрЕПС\nIEODE\nAsk anything, / for commands, @ for context...\n+ Build v\nBig Picklev\nD Default Project ~\n/Users/runner/Documents/Default Project\nConnect to 75+ providers to use other models, including Claude, GPT, Gemini, etc >"
+      },
+      "scratchFiles": [
+        ".git"
+      ]
+    }
+  }
+}
