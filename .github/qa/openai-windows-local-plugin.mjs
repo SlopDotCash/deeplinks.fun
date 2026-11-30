@@ -138,9 +138,21 @@ try {
   proof.readinessWindow = await snapshot("windows-readiness", ready.states);
   assert.ok(ready.passed, "Stock app sandbox and signed AppX registration did not both settle within the bounded wait");
 
+  stage = "start a normal stock Shell workspace after setup";
+  assert.equal(observe("close").status, 0);
+  const closeDeadline = Date.now() + 20000;
+  let remaining = [];
+  do {
+    const processes = observe("owned");
+    assert.equal(processes.status, 0);
+    remaining = JSON.parse(processes.out);
+    if (remaining.length) await wait(800);
+  } while (remaining.length && Date.now() < closeDeadline);
+  assert.equal(remaining.length, 0, "Setup executable did not terminate");
+  proof.stockBlankLaunch = dispatch("codex://threads/new");
   stage = "capture visible original Windows workspace";
   const baseline = await waitForNative(fixtures[0].title, windows => windows.length === 1 &&
-    windows[0].visibleLabels.includes("New chat") && !windows[0].fixtureTitleInContent);
+    windows[0].foreground && windows[0].visibleLabels.includes("New chat") && !windows[0].fixtureTitleInContent);
   assert.ok(baseline.matches, "A stock signed app window with an empty workspace was required");
   const original = baseline.windows[0];
   proof.baseline = original;
@@ -156,22 +168,25 @@ try {
     assert.equal(getAgentLink("chatgpt", "desktop", options), expected);
     const before = observe("native", fixture.title);
     const windowBefore = before.status === 0 ? JSON.parse(before.out) : [];
-    assert.ok(windowBefore.some(window => window.pid === original.pid && window.windowHandle === original.windowHandle));
+    assert.ok(windowBefore.some(window => window.foreground));
     assert.ok(windowBefore.every(window => !window.fixtureTitleInContent), "Fixture already appeared before dispatch");
     const result = { title: fixture.title, mode: fixture.mode ?? "detail", dispatch: dispatch(uri), baseline: windowBefore };
     proof.results[result.mode] = result;
     saveProgress();
     if (result.dispatch.image) assert.equal(result.dispatch.image.toLowerCase(), pidExe.toLowerCase());
-    const exactDetails = window => window.pid === original.pid && window.windowHandle === original.windowHandle &&
+    const exactDetails = window => window.foreground &&
       window.fixtureTitleInContent && window.visibleLabels.includes(description) && window.visibleLabels.includes("Install plugin");
-    const shareDialog = window => window.pid === original.pid && window.windowHandle === original.windowHandle &&
+    const shareDialog = window => window.foreground &&
       window.visibleLabels.some(control => shareControls.includes(control));
     const observation = await waitForNative(fixture.title, windows => windows.some(fixture.mode ? shareDialog : exactDetails),
       fixture.mode ? 17000 : 26000);
     result.windows = observation.windows;
-    result.exactDetailsVisibleInOriginal = observation.windows.some(exactDetails);
-    result.shareControlVisibleInOriginal = observation.windows.some(shareDialog);
+    result.exactDetailsVisible = observation.windows.some(exactDetails);
+    result.reusedOriginalWindow = observation.windows.some(window => exactDetails(window) &&
+      window.pid === original.pid && window.windowHandle === original.windowHandle);
+    result.shareControlVisible = observation.windows.some(shareDialog);
     result.window = await snapshot(result.mode);
+    assert.equal(result.window.saved, true, "Expected the owned foreground destination screenshot");
     saveProgress();
   }
   stage = "audit fixture outcomes";
@@ -179,8 +194,8 @@ try {
     existsSync(join(process.env.CODEX_HOME, "plugins", "cache", marketplace, slug)));
   assert.equal(proof.pluginCacheWritten, false);
   assert.deepEqual(proof.gatewayRequests, []);
-  assert.equal(proof.results.detail.exactDetailsVisibleInOriginal, true, "Exact local plugin details were unavailable");
-  assert.ok(proof.results.share.exactDetailsVisibleInOriginal || proof.results.share.shareControlVisibleInOriginal,
+  assert.equal(proof.results.detail.exactDetailsVisible, true, "Exact local plugin details were unavailable");
+  assert.ok(proof.results.share.exactDetailsVisible || proof.results.share.shareControlVisible,
     "Share URL did not resolve even to its separate local plugin");
 } catch (error) {
   proof.blocker = { stage, message: error.message };

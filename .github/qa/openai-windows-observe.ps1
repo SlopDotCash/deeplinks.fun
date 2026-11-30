@@ -95,6 +95,16 @@ if ($Action -eq 'owned') {
   ConvertTo-Json -InputObject @($apps | ForEach-Object ProcessId) -Compress
   exit
 }
+if ($Action -in @('native','screenshot')) {
+  Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+public static class QaForeground {
+  [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+}
+'@
+  $foregroundHandle = [QaForeground]::GetForegroundWindow()
+}
 if ($Action -eq 'native') {
   if ([string]::IsNullOrWhiteSpace($Value) -or $Value.Length -gt 160) { throw 'Unexpected inert QA marker' }
   Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
@@ -136,7 +146,7 @@ if ($Action -eq 'native') {
         }
       } catch { continue }
     }
-    @{ pid = $window.Id; windowHandle = $window.MainWindowHandle.ToInt64().ToString(); elementCount = $nodes.Count; fixtureTitleInSidebar = $sidebarTitle; fixtureTitleInContent = $contentTitle;
+    @{ pid = $window.Id; windowHandle = $window.MainWindowHandle.ToInt64().ToString(); foreground = ($window.MainWindowHandle -eq $foregroundHandle); elementCount = $nodes.Count; fixtureTitleInSidebar = $sidebarTitle; fixtureTitleInContent = $contentTitle;
        activeThreadTitle = ($sidebarTitle -and $contentTitle); exactEditableDraft = $exactEditableDraft;
        visibleLabels = @($labels | Select-Object -Unique) }
   }
@@ -150,7 +160,7 @@ if ($Action -eq 'close') {
 if ($Action -eq 'screenshot') {
   $app = $apps | Where-Object { $_.CommandLine -notmatch '--type=' } |
     ForEach-Object { Get-Process -Id $_.ProcessId -ErrorAction SilentlyContinue } |
-    Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero } | Select-Object -First 1
+    Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero -and $_.MainWindowHandle -eq $foregroundHandle } | Select-Object -First 1
   if (!$app) { @{ saved = $false; reason = 'No signed-app owned top-level window' } | ConvertTo-Json -Compress; exit }
   Add-Type -AssemblyName System.Drawing
   Add-Type -TypeDefinition @'
