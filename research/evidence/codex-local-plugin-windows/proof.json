@@ -1,0 +1,58 @@
+{
+  "status": "Both distinct fixture details rendered in the original foreground window. The share URI opened the target plugin details without a share dialog.",
+  "platform": "Windows Server 2025 Datacenter x64",
+  "appVersion": "26.1120.6357.0",
+  "authenticode": "Valid",
+  "msixSha256": "70a09c02a0dab1411fff42a6d9ec8ae8a6ef1c03686c0c8fdcfdbf0fc90dbbdc",
+  "packagePublisher": "CN=50BDFD77-8903-4850-9FFE-6E8522F64D5B",
+  "protocolParameters": "--single-argument %1",
+  "signedInStore": false,
+  "signedInOpenAI": false,
+  "appMode": "ChatGPT Work",
+  "npm": "agent-deeplinks@0.1.79",
+  "npmSha256": "5b529c72fd0c0ac5a258f2377cfcaa258dbbeed2f95c91b883557b8de325cc75",
+  "fixtureMarketplace": {
+    "listed": true,
+    "bothPluginsListed": true,
+    "marketplaceExitCode": 0,
+    "pluginsExitCode": 0,
+    "marketplaceDiagnostic": "",
+    "pluginDiagnostic": ""
+  },
+  "stockBlankSetup": "codex://threads/new",
+  "foregroundPid": 8484,
+  "foregroundWindowHandle": "1180130",
+  "run": "https://github.com/lalalune/agent-deeplinks/actions/runs/46336954026/job/141579373892",
+  "qaCommit": "c669b94e8b08e6942e5856d05fae4f202679f1a5",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46336954026/artifacts/15340881073",
+  "artifactSha256": "15ac2c0b5411124af82dd31748f886d82776e43e246754a9c7c3dac45d1becf0",
+  "installClicked": false,
+  "shareClicked": false,
+  "pluginCacheWritten": false,
+  "turnStarted": false,
+  "gatewayRequests": [],
+  "results": {
+    "detail": {
+      "uri": "codex://plugins/windows-qa-note?marketplacePath=C%3A%5CUsers%5Crunneradmin%5C.agents%5Cplugins%5Cmarketplace.json",
+      "shellAccepted": true,
+      "activeWindowReused": true,
+      "uiaFixtureTitle": "Windows plugin detail fixture",
+      "fixtureAbsentBeforeDispatch": true,
+      "exactDetailsVisible": true,
+      "shareControlVisible": false,
+      "screenshot": "detail.png",
+      "screenshotSha256": "96972413ca6f4d104bfbb0b42f4c0f2ccee8c07d833c89a64cc4d133ecf7a87c"
+    },
+    "share": {
+      "uri": "codex://plugins/windows-qa-share?marketplacePath=C%3A%5CUsers%5Crunneradmin%5C.agents%5Cplugins%5Cmarketplace.json&mode=share",
+      "shellAccepted": true,
+      "activeWindowReused": true,
+      "uiaFixtureTitle": "Windows plugin share fixture",
+      "fixtureAbsentBeforeDispatch": true,
+      "exactDetailsVisible": true,
+      "shareControlVisible": false,
+      "screenshot": "share.png",
+      "screenshotSha256": "ae3dacb1946aced63def937f187ebe7d88db1a12358b5a81d9b2c27da00884d4"
+    }
+  }
+}
