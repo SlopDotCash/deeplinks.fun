@@ -39,5 +39,36 @@
   "noAccount": true,
   "submitted": false,
   "scope": "The original screenshot independently proves the visible cold review. Raw process argv, clicking Cancel or Open project, and v2.4.3 project-only runtime were outside the verified portion of this run.",
-  "playground": "playground.json"
+  "playground": "playground.json",
+  "ownedWindowReplay": {
+    "workflowJob": "https://github.com/lalalune/agent-deeplinks/actions/runs/46327975052/job/141551049025",
+    "workflowCommit": "95c8488bbaa2aae11659b92fa54f83649019fce4",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46327975052/artifacts/15335744751",
+    "artifactSha256": "5730354c3d82922b4d2033060d5470aa590f6006fa3221ac1dd0bb5230d64a71",
+    "stockXdgResult": {
+      "url": "opencode://new-session?prompt=OpenCode%202.4.3%20review%20QA%20%2B%20%26%20caf%C3%A9%20literal%20%252F&directory=%2Fhome%2Frunner%2Fwork%2F_temp%2Fopencode-linux-usI963%2FDraft%20Project%20%2B%20%26%20caf%C3%A9",
+      "code": 0,
+      "signal": null
+    },
+    "installedProcess": {
+      "pid": 3505,
+      "executable": "/opt/OpenCode/ai.opencode",
+      "window": "2097155"
+    },
+    "window": {
+      "id": "2097155",
+      "pid": 3505,
+      "title": "OpenCode"
+    },
+    "screenshot": "cold-review-owned-window.png",
+    "screenshotSha256": "8786455e0362e4f4dc2dc5dc118bf7907e0fc619b41bee3103ff8de575cc08f1",
+    "visuallyInspected": true,
+    "exactWorkspaceAndPromptPreview": true,
+    "visibleButtons": {
+      "cancel": "Cancel",
+      "accept": "Open project"
+    },
+    "workflowConclusion": "failure because screenshot OCR confused uppercase I with lowercase i in the temporary directory suffix",
+    "controlsClicked": false
+  }
 }
