@@ -1,0 +1,43 @@
+{
+  "runtimeVersion": "OpenCode Desktop 2.4.3 amd64",
+  "host": "Ubuntu 24.04.5 LTS x86_64",
+  "officialRelease": "https://github.com/anomalyco/opencode/releases/tag/v2.4.3",
+  "officialDebSha256": "2bca6be7eb9449622ca73d493bbca49c761e5edabb594ca6bd5f28e67c890979",
+  "publisherCommit": "4e517ca4987fd57daffef1b47dd16c31c165b114",
+  "publishedLibraryComparison": {
+    "version": "0.1.77",
+    "archiveSha256": "7d057daa1aec899ad2f7cdf00250eac39f3207dad9dbaa52014ec3eb72ff22ca",
+    "equalDefaultDraftUri": true
+  },
+  "workflowJob": "https://github.com/lalalune/agent-deeplinks/actions/runs/46326389216/job/141546046934",
+  "workflowCommit": "fa3f8e483a58bac4b7021c86328f42b870e3bd56",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46326389216/artifacts/15336600226",
+  "artifactSha256": "261dd7f518768560f9b77e40dbee59c32e95d7b7dacc7a1eea8a9c944841e210",
+  "workflowConclusion": "failure at a raw /proc argv assertion after successful XDG dispatch",
+  "stockDesktopEntry": [
+    "Name=OpenCode",
+    "Exec=/opt/OpenCode/ai.opencode %U",
+    "MimeType=x-scheme-handler/opencode;"
+  ],
+  "egress": "loopback only",
+  "cold": {
+    "exactInputUri": "opencode://new-session?prompt=OpenCode%202.4.3%20review%20QA%20%2B%20%26%20caf%C3%A9%20literal%20%252F&directory=%2Fhome%2Frunner%2Fwork%2F_temp%2Fopencode-linux-iU9VHB%2FDraft%20Project%20%2B%20%26%20caf%C3%A9",
+    "stockXdgExitCode": 0,
+    "stockAppProcessesSeen": [
+      "/opt/OpenCode/ai.opencode",
+      "/opt/OpenCode/chrome_crashpad_handler"
+    ],
+    "visualWindow": {
+      "file": "cold-review.png",
+      "sha256": "61b3cbdcc68ef75b070bc2ef6461e4f4d126b7ed57bb2c0c31dafb3bb0329430",
+      "visuallyInspected": true,
+      "exactWorkspaceAndPromptPreview": true,
+      "cancelFocused": true,
+      "openProjectVisible": true
+    }
+  },
+  "noAccount": true,
+  "submitted": false,
+  "scope": "The original screenshot independently proves the visible cold review. Raw process argv, clicking Cancel or Open project, and v2.4.3 project-only runtime were outside the verified portion of this run.",
+  "playground": "playground.json"
+}

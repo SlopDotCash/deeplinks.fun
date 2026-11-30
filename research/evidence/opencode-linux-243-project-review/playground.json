@@ -1,0 +1,66 @@
+{
+  "site": "local production Vite output",
+  "entry": "/assets/index-D7aKvnik.js",
+  "entrySha256": "0520d8508ff841e6f9901d5f2c1a72dd236e537c4c5b62136550c78361d5fdad",
+  "invalidDirectoryRejected": true,
+  "iconDecoded": true,
+  "bothStylesChecked": true,
+  "cases": [
+    {
+      "browser": "Chromium",
+      "version": "158.0.8127.18",
+      "iconOnly": false,
+      "control": "project draft",
+      "link": "opencode://new-session?prompt=Draft%20example%20%2B%20%26%20caf%C3%A9%20%252F&directory=%2Ftmp%2FOpenCode%20%2B%20%26%20caf%C3%A9"
+    },
+    {
+      "browser": "Chromium",
+      "version": "158.0.8127.18",
+      "iconOnly": false,
+      "control": "project folder",
+      "link": "opencode://open-project?directory=%2Ftmp%2FOpenCode%20%2B%20%26%20caf%C3%A9"
+    },
+    {
+      "browser": "Chromium",
+      "version": "158.0.8127.18",
+      "iconOnly": true,
+      "control": "project draft",
+      "link": "opencode://new-session?prompt=Draft%20example%20%2B%20%26%20caf%C3%A9%20%252F&directory=%2Ftmp%2FOpenCode%20%2B%20%26%20caf%C3%A9"
+    },
+    {
+      "browser": "Chromium",
+      "version": "158.0.8127.18",
+      "iconOnly": true,
+      "control": "project folder",
+      "link": "opencode://open-project?directory=%2Ftmp%2FOpenCode%20%2B%20%26%20caf%C3%A9"
+    },
+    {
+      "browser": "WebKit",
+      "version": "27.2",
+      "iconOnly": false,
+      "control": "project draft",
+      "link": "opencode://new-session?prompt=Draft%20example%20%2B%20%26%20caf%C3%A9%20%252F&directory=%2Ftmp%2FOpenCode%20%2B%20%26%20caf%C3%A9"
+    },
+    {
+      "browser": "WebKit",
+      "version": "27.2",
+      "iconOnly": false,
+      "control": "project folder",
+      "link": "opencode://open-project?directory=%2Ftmp%2FOpenCode%20%2B%20%26%20caf%C3%A9"
+    },
+    {
+      "browser": "WebKit",
+      "version": "27.2",
+      "iconOnly": true,
+      "control": "project draft",
+      "link": "opencode://new-session?prompt=Draft%20example%20%2B%20%26%20caf%C3%A9%20%252F&directory=%2Ftmp%2FOpenCode%20%2B%20%26%20caf%C3%A9"
+    },
+    {
+      "browser": "WebKit",
+      "version": "27.2",
+      "iconOnly": true,
+      "control": "project folder",
+      "link": "opencode://open-project?directory=%2Ftmp%2FOpenCode%20%2B%20%26%20caf%C3%A9"
+    }
+  ]
+}
