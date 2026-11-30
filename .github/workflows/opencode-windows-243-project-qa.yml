@@ -1,0 +1,50 @@
+name: OpenCode 2.4.3 Windows project review QA
+
+on:
+  push:
+    branches: [codex/opencode-windows-243-project-review-qa]
+    paths:
+      - .github/qa/opencode-windows-243-project.ps1
+      - .github/workflows/opencode-windows-243-project-qa.yml
+
+permissions:
+  contents: read
+
+jobs:
+  windows-project:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Resolve the exact published package
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'opencode-project-sdk'
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          $asset = Join-Path $dir 'agent-deeplinks-0.1.80.tgz'
+          curl.exe -fLsS --max-time 25 https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.80.tgz -o $asset
+          if ($LASTEXITCODE -ne 0) { throw 'The pinned npm archive did not download.' }
+          $hash = (Get-FileHash -LiteralPath $asset -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($hash -cne '48efd0848e91421c81348163cc7c4bd725870ccfc9fcff300601bcdd6dbdb3de') { throw 'Unexpected npm tarball digest.' }
+          tar.exe -xzf $asset -C $dir
+          if ($LASTEXITCODE -ne 0) { throw 'The signed-off public npm tarball did not extract.' }
+          $manifest = Get-Content -LiteralPath (Join-Path $dir 'package/package.json') -Raw | ConvertFrom-Json
+          if ($manifest.version -cne '0.1.80') { throw 'Unexpected package version.' }
+          "OPENCODE_QA_SDK_ENTRY=$(Join-Path $dir 'package/dist/index.js')" >> $env:GITHUB_ENV
+      - name: Exercise the exact stock Windows Shell project review
+        shell: pwsh
+        run: ./.github/qa/opencode-windows-243-project.ps1
+      - name: Preserve installed version and native project review evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: opencode-2.4.3-windows-project-review
+          path: ${{ runner.temp }}/opencode-243-qa/evidence
+          if-no-files-found: warn
+          retention-days: 7
