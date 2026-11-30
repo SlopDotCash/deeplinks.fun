@@ -1,0 +1,198 @@
+{
+  "host": "Ubuntu 24.04.5 LTS x86_64",
+  "app": "OpenCode Desktop 2.4.3 amd64",
+  "officialRelease": "https://github.com/anomalyco/opencode/releases/tag/v2.4.3",
+  "officialDebSha256": "2bca6be7eb9449622ca73d493bbca49c761e5edabb594ca6bd5f28e67c890979",
+  "package": {
+    "version": "0.1.78",
+    "archiveSha256": "564f9344d4005f820c53047c1306e1320e00625a31ddc38c177708ef0f42f289",
+    "verifiedPublishedUriEquality": true
+  },
+  "workflow": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/46331822854/job/141563180263",
+    "commit": "0da5413b6ae8c1e36d9b9f7c6af40fdf69bb7e32",
+    "conclusion": "success"
+  },
+  "artifact": {
+    "url": "https://github.com/lalalune/agent-deeplinks/actions/runs/46331822854/artifacts/15338038081",
+    "sha256": "a8d3453553657eca308549de9ae87bc35406986fd054a3aa3f230035a0a4ab73"
+  },
+  "desktopEntry": [
+    "Name=OpenCode",
+    "Exec=/opt/OpenCode/ai.opencode %U",
+    "MimeType=x-scheme-handler/opencode;"
+  ],
+  "cases": [
+    {
+      "scenario": "cancel",
+      "visibleWindow": {
+        "id": "2097155",
+        "pid": 138,
+        "executable": "/opt/OpenCode/ai.opencode",
+        "title": "OpenCode"
+      },
+      "stockXdgDispatch": {
+        "url": "opencode://new-session?prompt=OpenCode%202.4.3%20review%20QA%20%2B%20%26%20caf%C3%A9%20literal%20%252F&directory=%2Ftmp%2Fopencode-route-check%2Fcancel%2FDraft%20Project%20%2B%20%26%20caf%C3%A9",
+        "code": 0,
+        "signal": null
+      },
+      "review": {
+        "phase": "cold preview",
+        "project": "/tmp/opencode-route-check/cancel/Draft Project + & café",
+        "exactPrompt": "OpenCode 2.4.3 review QA + & café literal %2F",
+        "text": "Open \"Draft Project + & café” as a project? x\nA link asked OpenCode to open this folder.\nFolder\n\n/tmp/opencode-route-check/cancel/Draft Project + & caf\n\né\nPrompt\n\nOpenCode 2.4.3 review QA + & café literal %2F\nOpening a folder runs the plugins and settings inside it. Only open\nfolders you trust.",
+        "labels": {
+          "cancel": "Cancel",
+          "accept": "Open project"
+        },
+        "buttons": {
+          "cancel": {
+            "x": 685,
+            "y": 506,
+            "width": 74,
+            "height": 38
+          },
+          "accept": {
+            "x": 759,
+            "y": 506,
+            "width": 107,
+            "height": 38
+          }
+        },
+        "screenshot": "cold-review.png"
+      },
+      "result": {
+        "phase": "cancel cold review",
+        "absentProject": true,
+        "absentDraft": true,
+        "screenshot": "cold-cancelled.png",
+        "text": "=\n\n=\n\na\n\nQ © @ Session\n\nAsk anything, / for commands, @ for context...\n\n+\n\nBuild ~\n\nBig Pickle ~\n\ne\n\n/tmp/opencode-onboarding-c67ef2c4-4448-436c-af81-c3bb22cae6c1/documents/Default Project\n\nDefault Project ~\n\nConnect to 75+ providers to use other models, including Claude, GPT, Gemini, ete >"
+      },
+      "screenshotsSha256": {
+        "cold-review.png": "fca81c4bee0e0b1d92cd380cf355f628abc12b3caa3e346588a575bdc07dce40",
+        "cold-cancelled.png": "7bdb5fdb22aa746590736d094a936c995f65604fcfc19c36e3483b600128e82d"
+      },
+      "visuallyInspected": true,
+      "networkInterfaces": [
+        "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\\    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00"
+      ],
+      "projectTreesUnchanged": true,
+      "accountUsed": false,
+      "promptSubmitted": false
+    },
+    {
+      "scenario": "draft",
+      "visibleWindow": {
+        "id": "2097155",
+        "pid": 138,
+        "executable": "/opt/OpenCode/ai.opencode",
+        "title": "OpenCode"
+      },
+      "stockXdgDispatch": {
+        "url": "opencode://new-session?prompt=OpenCode%202.4.3%20review%20QA%20%2B%20%26%20caf%C3%A9%20literal%20%252F&directory=%2Ftmp%2Fopencode-route-check%2Fdraft%2FDraft%20Project%20%2B%20%26%20caf%C3%A9",
+        "code": 0,
+        "signal": null
+      },
+      "review": {
+        "phase": "cold draft preview for approval",
+        "project": "/tmp/opencode-route-check/draft/Draft Project + & café",
+        "exactPrompt": "OpenCode 2.4.3 review QA + & café literal %2F",
+        "text": "Open “Draft Project + & café” as a project? x\nA link asked OpenCode to open this folder.\nFolder\n\n/tmp/opencode-route-check/draft/Draft Project + & café\nPrompt\n\nOpenCode 2.4.3 review QA + & café literal %2F\nOpening a folder runs the plugins and settings inside it. Only open\nfolders you trust.",
+        "labels": {
+          "cancel": "Cancel",
+          "accept": "Open project"
+        },
+        "buttons": {
+          "cancel": {
+            "x": 685,
+            "y": 498,
+            "width": 74,
+            "height": 38
+          },
+          "accept": {
+            "x": 759,
+            "y": 498,
+            "width": 107,
+            "height": 38
+          }
+        },
+        "screenshot": "draft-approval-review.png"
+      },
+      "result": {
+        "phase": "cold accepted draft",
+        "project": "/tmp/opencode-route-check/draft/Draft Project + & café",
+        "exactFocusedComposer": "OpenCode 2.4.3 review QA + & café literal %2F",
+        "screenshot": "accepted-draft.png",
+        "text": "=\n\n=\n\n7\n\n=\n\na\n\nQ\n\n@ Session\n\n@ Session\n\nOpenCode 2.4.3 review QA + & café literal %2F|\n\nBuild ~\n\nBig Pickle ~\n\na\n\nY master\n\n[tmp/opencode-route-check/draft/Draft Project + & café\n\nDraft Project + & café ~\n\nConnect to 75+ providers to use other models, including Claude, GPT, Gemini, ete >"
+      },
+      "screenshotsSha256": {
+        "draft-approval-review.png": "0e58fd004a44618a592256a84f215ee36e2a56d2b64136ee45db506a4707c6bf",
+        "accepted-draft.png": "3e4be5b21e55170e21d8cbb4a1bae9856bba14e5850b4386508c4c1ba3066868"
+      },
+      "visuallyInspected": true,
+      "networkInterfaces": [
+        "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\\    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00"
+      ],
+      "projectTreesUnchanged": true,
+      "accountUsed": false,
+      "promptSubmitted": false
+    },
+    {
+      "scenario": "folder",
+      "visibleWindow": {
+        "id": "2097155",
+        "pid": 138,
+        "executable": "/opt/OpenCode/ai.opencode",
+        "title": "OpenCode"
+      },
+      "stockXdgDispatch": {
+        "url": "opencode://open-project?directory=%2Ftmp%2Fopencode-route-check%2Ffolder%2FBlank%20Project%20%2B%20%26%20caf%C3%A9",
+        "code": 0,
+        "signal": null
+      },
+      "review": {
+        "phase": "cold project-only preview",
+        "project": "/tmp/opencode-route-check/folder/Blank Project + & café",
+        "noPromptPreview": true,
+        "text": "Open \"Blank Project + & café” as a project? x\nA link asked OpenCode to open this folder.\n\nFolder\n\n/tmp/opencode-route-check/folder/Blank Project + & caf\n\né\n\nOpening a folder runs the plugins and settings inside it. Only open\nfolders you trust.",
+        "labels": {
+          "cancel": "Cancel",
+          "accept": "Open project"
+        },
+        "buttons": {
+          "cancel": {
+            "x": 685,
+            "y": 476,
+            "width": 74,
+            "height": 38
+          },
+          "accept": {
+            "x": 759,
+            "y": 476,
+            "width": 107,
+            "height": 38
+          }
+        },
+        "screenshot": "project-approval-review.png"
+      },
+      "result": {
+        "phase": "cold accepted project",
+        "project": "/tmp/opencode-route-check/folder/Blank Project + & café",
+        "emptyComposerPlaceholder": true,
+        "screenshot": "accepted-project.png",
+        "text": "=\n\n=\n\na\n\nQ © @ Session\n\n@ Session\n\n[Ask anything, / for commands, @ for context...\n\nBuild ~\n\n+\n\nBig Pickle ~\n\ne\n\n Nobranch &\n\n[tmp/opencode-route-check/folder/Blank Project + & café\n\n@ Blank Project + & café ~\n\nConnect to 75+ providers to use other models, including Claude, GPT, Gemini, ete >"
+      },
+      "screenshotsSha256": {
+        "project-approval-review.png": "b185865ae46b8a6525cccf58949a76c4685bdfef8fafcae8a0e8c5467f419015",
+        "accepted-project.png": "a9056bdf5ed14c40c89f77116bcb12a3a6c0951987900e21f0ac246233e46c56"
+      },
+      "visuallyInspected": true,
+      "networkInterfaces": [
+        "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\\    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00"
+      ],
+      "projectTreesUnchanged": true,
+      "accountUsed": false,
+      "promptSubmitted": false
+    }
+  ]
+}
