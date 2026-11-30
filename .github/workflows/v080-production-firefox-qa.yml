@@ -1,0 +1,44 @@
+name: v0.1.80 production Firefox catalog QA
+
+on:
+  push:
+    branches: [codex/v080-production-firefox-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  public:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify the public package and install the official Firefox test browser
+        run: |
+          scratch="$RUNNER_TEMP/published-firefox-check"
+          mkdir -p "$scratch"
+          curl -fsSL --proto '=https' --max-time 40 https://github.com/lalalune/agent-deeplinks/releases/download/v0.1.80/agent-deeplinks.tgz -o "$scratch/agent-deeplinks.tgz"
+          printf '%s  %s\n' 48efd0848e91421c81348163cc7c4bd725870ccfc9fcff300601bcdd6dbdb3de "$scratch/agent-deeplinks.tgz" | sha256sum -c
+          npm install --prefix "$scratch" --ignore-scripts --no-audit --no-fund playwright@1.65.0 "$scratch/agent-deeplinks.tgz"
+          "$scratch/node_modules/.bin/playwright" install --with-deps firefox
+          cp .github/qa/catalog-browser.mjs "$scratch/catalog-browser.mjs"
+      - name: Test desktop, web, iOS, and Android shelves at 375px in Firefox
+        env:
+          MATRIX_FIREFOX_ONLY: '1'
+        run: |
+          scratch="$RUNNER_TEMP/published-firefox-check"
+          node "$scratch/catalog-browser.mjs" "$scratch/node_modules/agent-deeplinks/dist/index.js" "$scratch/firefox-proof.json" /assets/index-CrkhCQPM.js
+      - name: Save production Firefox evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: v080-production-firefox-proof
+          path: ${{ runner.temp }}/published-firefox-check/firefox-proof.json
+          if-no-files-found: warn
+          retention-days: 14
