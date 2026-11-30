@@ -20,7 +20,7 @@ const title = 'Agent Deeplinks QA Local Thread 9F17';
 for (const directory of [home, codexHome, work, profile]) mkdirSync(directory, { mode: 0o700 });
 assert.equal(process.env.GITHUB_ACTIONS, 'true');
 const providerRequests = [];
-const proof = { packageVersion: "0.1.47", accountUsed: false, taskCreateClicked: false, taskSaved: false, title, bundle, providerRequests, milestones: [] };
+const proof = { packageBuiltFromCandidateCheckout: true, installClicked: false, shareClicked: false, publishClicked: false, accountUsed: false, taskCreateClicked: false, taskSaved: false, title, bundle, providerRequests, milestones: [] };
 const workflowSummary = process.env.GITHUB_STEP_SUMMARY;
 let phase = 'prepare disposable home and bundled app-server';
 
@@ -145,6 +145,24 @@ base_url = "http://127.0.0.1:${provider.address().port}/v1"
 wire_api = "responses"
 requires_openai_auth = false
 `, { mode: 0o600 });
+
+const slug = 'deeplink-qa-metadata';
+const marketplace = 'deeplink-qa-marketplace';
+const label = 'Deeplink QA Metadata';
+const description = 'A disposable documentation-only plugin fixture.';
+const marketplacePath = join(home, '.agents/plugins/marketplace.json');
+const manifestPath = join(home, 'plugins', slug, '.codex-plugin');
+mkdirSync(join(home, '.agents/plugins'), { recursive: true });
+mkdirSync(manifestPath, { recursive: true });
+writeFileSync(join(manifestPath, 'plugin.json'), JSON.stringify({
+  name: slug, version: '1.0.0', description, interface: { displayName: label, shortDescription: description },
+}));
+writeFileSync(marketplacePath, JSON.stringify({
+  name: marketplace, interface: { displayName: 'Deeplink QA Marketplace' },
+  plugins: [{ name: slug, source: { source: 'local', path: './plugins/' + slug },
+    policy: { installation: 'AVAILABLE', authentication: 'ON_INSTALL' }, category: 'Productivity' }],
+}));
+proof.fixture = { slug, marketplace, marketplacePath, label, description };
 
 let signedPid;
 let audit;
@@ -299,44 +317,46 @@ try {
   witnessed('account-free local Codex baseline visible', windowState(baseline));
 
   proof.destinations = [];
-  const cases = [
-    { label: "settings", target: "", anchors: /^General$/iu },
-    { label: "browser-use", target: "browser-use", anchors: /Browsing data|Browser permissions|Clear.*history|^Browser$/iu },
-    { label: "google-chrome", target: "computer-use/google-chrome", anchors: /Google Chrome|Chrome extension/iu },
-    { label: "connections", target: "connections", anchors: /^Connections$/iu },
-    { label: "connection-computer", target: "connections/computer", anchors: /Control this|Set up this|This computer/iu },
-    { label: "connection-devices", target: "connections/devices", anchors: /Control other|Other devices|Device list/iu },
-    { label: "connection-ssh", target: "connections/ssh", anchors: /SSH connections from this|Connect to.*SSH/iu },
-  ];
-  for (const route of cases) {
-    checkpoint('warm stock LaunchServices ' + route.label);
-    const options = { action: 'settings', ...(route.target && { target: route.target }) };
+  const pluginUri = 'codex://plugins/' + slug + '?marketplacePath=' + encodeURIComponent(marketplacePath);
+  const normalize = screen => (screen.navigationText ?? [])
+    .filter(row => row.left >= 0.28).map(row => row.text).join(' ');
+  const detail = screen => {
+    const text = normalize(screen);
+    return text.includes(label) && /disposable documentation.{0,6}only plugin fixture/iu.test(text);
+  };
+  const share = screen => detail(screen) && (screen.navigationText ?? []).some(row =>
+    row.left >= 0.28 && /^(?:Share plugin|Publish plugin|Share this plugin|Share Deeplink QA Metadata)$/iu.test(row.text));
+  for (const [name, mode, expected] of [['detail', undefined, pluginUri], ['share', 'share', pluginUri + '&mode=share']]) {
+    checkpoint('warm stock LaunchServices ' + name);
+    const options = { action: 'local-plugin', target: slug, marketplacePath, mode };
     const native = getAgentLink('codex', 'desktop', options);
-    const expected = uri + (route.target ? '/' + route.target : '');
     assert.equal(getAgentLink('chatgpt', 'desktop', options), expected);
     assert.equal(native, expected);
     assert.equal(run(observer, ['resolve', native]), bundle);
     assert.equal(run(observer, ['running', bundle]), String(signedPid));
-    const item = { uri: native, exactStockDispatch: false };
+    const item = { name, uri: native, exactStockDispatch: false };
     proof.destinations.push(item);
     run('/usr/bin/open', [native]);
     item.exactStockDispatch = true;
-    await wait(3300);
-    const matchesRoute = next => next.navigationText?.some(row => row.left >= 0.31 && route.anchors.test(row.text));
-    const reached = await screenUntil(matchesRoute, Date.now() + 11500);
+    await wait(3000);
+    const reached = await screenUntil(name === 'detail' ? detail : share, Date.now() + 15000);
     const captured = reached ?? proof.window;
-    item.visibleRouteAnchor = Boolean(reached);
-    item.owner = captured ? { pid: captured.pid, windowId: captured.windowId, title: captured.title } : null;
+    item.pluginDetail = Boolean(captured && detail(captured));
+    item.shareControl = Boolean(captured && share(captured));
+    item.owner = captured ? { pid: captured.pid, windowId: captured.windowId } : null;
     item.ocr = captured?.navigationText ?? [];
     if (existsSync(candidate) && captured) {
-      item.screenshot = route.label + '.png';
+      item.screenshot = name + '.png';
       copyFileSync(candidate, join(evidence, item.screenshot));
     }
-    witnessed('stock dispatch observed', { uri: native, visibleRouteAnchor: item.visibleRouteAnchor,
-      title: item.owner?.title, texts: item.ocr.filter(row => row.left >= 0.31).map(row => row.text).slice(0, 35) });
+    witnessed('stock plugin dispatch observed', { uri: native, name, pluginDetail: item.pluginDetail,
+      shareControl: item.shareControl, texts: item.ocr.filter(row => row.left >= 0.28).map(row => row.text).slice(0, 35) });
   }
+  proof.pluginCacheWritten = existsSync(join(codexHome, 'plugins', 'cache', marketplace, slug));
+  assert.equal(proof.pluginCacheWritten, false);
   assert.ok(proof.destinations.every(item => item.exactStockDispatch));
-  proof.result = 'dispatch and observation completed';
+  assert.ok(proof.destinations[0].pluginDetail, 'Exact native plugin detail did not appear');
+  proof.result = proof.destinations[1].shareControl ? 'detail-and-share-observed' : 'detail-observed-share-dispatched';
 } catch (error) {
   proof.result = 'failed';
   proof.error = String(error.message).split('\n')[0].replaceAll(scratch, '<scratch>').slice(0, 240);
