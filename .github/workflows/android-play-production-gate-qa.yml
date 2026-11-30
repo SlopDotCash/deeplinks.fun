@@ -1,8 +1,8 @@
-name: Official Android Google Play production gate QA
+name: Grok and Grok Bot official Android Play Store QA
 
 on:
   push:
-    branches: [codex/android-play-production-gate-qa]
+    branches: [codex/grok-play-store-qa]
 
 permissions:
   contents: read
@@ -15,10 +15,6 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 24
-          package-manager-cache: false
       - name: Fetch the official Google Play system image for a disposable AVD
         shell: bash
         timeout-minutes: 4
@@ -35,9 +31,6 @@ jobs:
           sdkmanager --install emulator platform-tools "$image"
           emulator -accel-check | tee "$scratch/evidence/acceleration.txt"
           cp "$ANDROID_HOME/system-images/android-35/google_apis_playstore/x86_64/source.properties" "$scratch/evidence/image.properties"
-          npm install --ignore-scripts --no-audit --no-fund --prefix "$scratch" --save-exact agent-deeplinks@0.1.27
-          cp .github/qa/android-play-gate-links.mjs "$scratch/links.mjs"
-          node "$scratch/links.mjs" "$scratch/evidence"
       - name: Verify the native Play Store gate from the exact inert links
         shell: bash
         timeout-minutes: 3
@@ -46,7 +39,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: android-play-production-gate-evidence
+          name: grok-android-play-store-evidence
           path: ${{ runner.temp }}/play-production-gate/evidence
           if-no-files-found: warn
           retention-days: 14

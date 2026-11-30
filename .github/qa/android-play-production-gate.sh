@@ -40,7 +40,7 @@ adb devices -l | tee "$evidence/device.txt"
 adb_qa shell getprop ro.build.fingerprint | tee "$evidence/fingerprint.txt"
 adb_qa shell pm path com.android.vending | tee "$evidence/play-store-installed.txt"
 test -s "$evidence/play-store-installed.txt"
-for app in com.openai.chatgpt com.anthropic.claude; do
+for app in ai.x.grok ai.x.grok.bot; do
   installed=$(adb_qa shell pm path "$app" 2>/dev/null | tr -d '\r' || true)
   test -z "$installed"
   printf '%s absent in the fresh official image\n' "$app" | tee -a "$evidence/production-apps.txt"
@@ -49,6 +49,8 @@ adb_qa shell input keyevent KEYCODE_WAKEUP
 adb_qa shell wm dismiss-keyguard
 observe() {
   local label=$1 target=$2
+  printf '%s\n' "$target" >"$evidence/$label-url.txt"
+  adb_qa shell am force-stop com.android.vending
   adb_qa shell cmd package resolve-activity --brief -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "$target" \
     | tee "$evidence/$label-resolver.txt"
   adb_qa shell am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "$target" \
@@ -68,13 +70,8 @@ for node in ET.parse(sys.argv[1]).iter("node"):
 PY
   fi
 }
-claude=$(cat "$evidence/claude.url")
-observe claude "$claude"
-chatgpt=$(cat "$evidence/chatgpt.url")
-curl -sS --proto '=https' --max-time 14 \
-  -A 'Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Mobile Safari/537.36' \
-  -D - -o /dev/null "$chatgpt" | awk '/^(HTTP\/|[Ll]ocation:)/' >"$evidence/chatgpt-vendor-redirect.txt"
-destination=$(sed -nE 's/^[Ll]ocation:[[:space:]]*([^[:space:]]+).*/\1/p' "$evidence/chatgpt-vendor-redirect.txt" | head -1)
-if [[ "$destination" == 'https://play.google.com/store/apps/details?id=com.openai.chatgpt' ]]; then
-  observe chatgpt-vendor-fallback "$destination"
-fi
+observe grok 'https://play.google.com/store/apps/details?id=ai.x.grok'
+observe grok-bot 'https://play.google.com/store/apps/details?id=ai.x.grok.bot'
+for label in grok grok-bot; do
+  rg -q 'com\.android\.vending/' "$evidence/$label-top-activity.txt"
+done
