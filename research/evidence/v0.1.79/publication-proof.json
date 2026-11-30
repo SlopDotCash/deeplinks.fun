@@ -1,0 +1,90 @@
+{
+  "version": "0.1.79",
+  "tagCommit": "d3591365798fe796c12eff6014c0fa4c9ef69ed9",
+  "ci": "https://github.com/lalalune/agent-deeplinks/actions/runs/46333558160",
+  "releaseWorkflow": "https://github.com/lalalune/agent-deeplinks/actions/runs/46333558246",
+  "registryPublication": "https://github.com/lalalune/agent-deeplinks/actions/runs/46333558281",
+  "release": "https://github.com/lalalune/agent-deeplinks/releases/tag/v0.1.79",
+  "zip": "https://github.com/lalalune/agent-deeplinks/releases/download/v0.1.79/agent-deeplinks.zip",
+  "npm": "https://www.npmjs.com/package/agent-deeplinks/v/0.1.79",
+  "production": "https://deeplinks.fun/",
+  "productionDeployment": "https://0460a881.agent-deeplinks.pages.dev/",
+  "playgroundAliasDeployment": "https://e734e433.agent-deeplinks.pages.dev/",
+  "previewDeployment": "https://75ac6490.agent-deeplinks.pages.dev/",
+  "sitesMatchingZip": [
+    "https://0460a881.agent-deeplinks.pages.dev/",
+    "https://75ac6490.agent-deeplinks.pages.dev/",
+    "https://agent-deeplinks.pages.dev/",
+    "https://deeplinks.fun/",
+    "https://e734e433.agent-deeplinks.pages.dev/",
+    "https://playground.agent-deeplinks.pages.dev/"
+  ],
+  "registryGitHubAndZipTarballSha256": "5b529c72fd0c0ac5a258f2377cfcaa258dbbeed2f95c91b883557b8de325cc75",
+  "githubReleaseZipSha256": "cc27808c5e2b26d91084f3e928bbd83677d0770fa7fd59f83575520e753bcdb3",
+  "productionAndZipHtmlSha256": "dc12609d216990c82c8be71903e451fa1c9ceb1c96960228ca1d19e87ee6e36b",
+  "productionAndZipJavaScriptSha256": "98cc24ea014d878b473e07eb836dcefd25aeb28d5bbc719af7c3ddf5f56e31bc",
+  "productionAndZipCssSha256": "a7f9c3d3799edfcd276a86530e6d5cfe8dc7dc8f0ea4e94419a5b356f210bbcf",
+  "bundle": "/assets/index-CadMZ1mc.js",
+  "localPackageTestsPassed": 78,
+  "freshZipReactInstall": {
+    "version": "0.1.79",
+    "react": "18.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "agent": "codex",
+        "platform": "desktop",
+        "href": "codex://plugins/my-plugin?marketplacePath=%2Ftmp%2FAgent%20Deeplinks%20%2B%20%26%20caf%C3%A9%2F.agents%2Fplugins%2Fmarketplace.json"
+      },
+      {
+        "agent": "chatgpt",
+        "platform": "desktop",
+        "href": "codex://plugins/my-plugin?marketplacePath=%2Ftmp%2FAgent%20Deeplinks%20%2B%20%26%20caf%C3%A9%2F.agents%2Fplugins%2Fmarketplace.json&mode=share"
+      },
+      {
+        "agent": "grok",
+        "platform": "android",
+        "href": "https://play.google.com/store/apps/details?id=ai.x.grok"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "android",
+        "href": "https://play.google.com/store/apps/details?id=ai.x.grok.bot"
+      }
+    ]
+  },
+  "freshRegistryReactInstall": {
+    "version": "0.1.79",
+    "react": "19.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "agent": "codex",
+        "platform": "desktop",
+        "href": "codex://plugins/my-plugin?marketplacePath=%2Ftmp%2FAgent%20Deeplinks%20%2B%20%26%20caf%C3%A9%2F.agents%2Fplugins%2Fmarketplace.json"
+      },
+      {
+        "agent": "chatgpt",
+        "platform": "desktop",
+        "href": "codex://plugins/my-plugin?marketplacePath=%2Ftmp%2FAgent%20Deeplinks%20%2B%20%26%20caf%C3%A9%2F.agents%2Fplugins%2Fmarketplace.json&mode=share"
+      },
+      {
+        "agent": "grok",
+        "platform": "android",
+        "href": "https://play.google.com/store/apps/details?id=ai.x.grok"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "android",
+        "href": "https://play.google.com/store/apps/details?id=ai.x.grok.bot"
+      }
+    ],
+    "invalidSignatures": 0,
+    "missingSignatures": 0
+  },
+  "productionTrustedClicks": 12,
+  "previewTrustedClicks": 12,
+  "productionCatalogProfiles": 5
+}

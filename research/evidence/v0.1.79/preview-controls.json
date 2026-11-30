@@ -1,0 +1,131 @@
+{
+  "source": "https://75ac6490.agent-deeplinks.pages.dev/",
+  "bundle": "/assets/index-CadMZ1mc.js",
+  "bundleSha256": "98cc24ea014d878b473e07eb836dcefd25aeb28d5bbc719af7c3ddf5f56e31bc",
+  "profiles": [
+    {
+      "brand": "Desktop Chromium",
+      "platform": "web",
+      "browserVersion": "158.0.8127.18",
+      "cases": []
+    },
+    {
+      "brand": "Desktop Chromium",
+      "platform": "desktop",
+      "browserVersion": "158.0.8127.18",
+      "cases": [
+        {
+          "agent": "codex",
+          "mode": "detail",
+          "iconOnly": false,
+          "href": "codex://plugins/fixture-plugin?marketplacePath=%2Ftmp%2FCodex%20%2B%20%26%20caf%C3%A9%20%23%252F%2F.agents%2Fplugins%2Fmarketplace.json",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "codex",
+          "mode": "share",
+          "iconOnly": false,
+          "href": "codex://plugins/fixture-plugin?marketplacePath=%2Ftmp%2FCodex%20%2B%20%26%20caf%C3%A9%20%23%252F%2F.agents%2Fplugins%2Fmarketplace.json&mode=share",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "codex",
+          "mode": "detail",
+          "iconOnly": true,
+          "href": "codex://plugins/fixture-plugin?marketplacePath=%2Ftmp%2FCodex%20%2B%20%26%20caf%C3%A9%20%23%252F%2F.agents%2Fplugins%2Fmarketplace.json",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "codex",
+          "mode": "share",
+          "iconOnly": true,
+          "href": "codex://plugins/fixture-plugin?marketplacePath=%2Ftmp%2FCodex%20%2B%20%26%20caf%C3%A9%20%23%252F%2F.agents%2Fplugins%2Fmarketplace.json&mode=share",
+          "invalidRejected": true,
+          "trustedClick": true
+        }
+      ]
+    },
+    {
+      "brand": "Desktop WebKit",
+      "platform": "desktop",
+      "browserVersion": "27.2",
+      "cases": [
+        {
+          "agent": "codex",
+          "mode": "detail",
+          "iconOnly": false,
+          "href": "codex://plugins/fixture-plugin?marketplacePath=%2Ftmp%2FCodex%20%2B%20%26%20caf%C3%A9%20%23%252F%2F.agents%2Fplugins%2Fmarketplace.json",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "codex",
+          "mode": "share",
+          "iconOnly": false,
+          "href": "codex://plugins/fixture-plugin?marketplacePath=%2Ftmp%2FCodex%20%2B%20%26%20caf%C3%A9%20%23%252F%2F.agents%2Fplugins%2Fmarketplace.json&mode=share",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "codex",
+          "mode": "detail",
+          "iconOnly": true,
+          "href": "codex://plugins/fixture-plugin?marketplacePath=%2Ftmp%2FCodex%20%2B%20%26%20caf%C3%A9%20%23%252F%2F.agents%2Fplugins%2Fmarketplace.json",
+          "invalidRejected": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "codex",
+          "mode": "share",
+          "iconOnly": true,
+          "href": "codex://plugins/fixture-plugin?marketplacePath=%2Ftmp%2FCodex%20%2B%20%26%20caf%C3%A9%20%23%252F%2F.agents%2Fplugins%2Fmarketplace.json&mode=share",
+          "invalidRejected": true,
+          "trustedClick": true
+        }
+      ]
+    },
+    {
+      "brand": "Pixel Chromium",
+      "platform": "android",
+      "browserVersion": "158.0.8127.18",
+      "cases": [
+        {
+          "agent": "grok",
+          "iconOnly": false,
+          "href": "https://play.google.com/store/apps/details?id=ai.x.grok",
+          "trustedClick": true
+        },
+        {
+          "agent": "grok-bot",
+          "iconOnly": false,
+          "href": "https://play.google.com/store/apps/details?id=ai.x.grok.bot",
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "iconOnly": true,
+          "href": "https://play.google.com/store/apps/details?id=ai.x.grok",
+          "trustedClick": true
+        },
+        {
+          "agent": "grok-bot",
+          "iconOnly": true,
+          "href": "https://play.google.com/store/apps/details?id=ai.x.grok.bot",
+          "trustedClick": true
+        }
+      ]
+    },
+    {
+      "brand": "iPhone WebKit",
+      "platform": "ios",
+      "browserVersion": "27.2",
+      "cases": []
+    }
+  ],
+  "accountsUsed": false,
+  "nativeDispatch": false,
+  "passed": true
+}
