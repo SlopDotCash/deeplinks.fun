@@ -43,7 +43,7 @@ jobs:
           . /etc/os-release
           printf '%s\n' "$PRETTY_NAME" "$(uname -m)" > "$RUNNER_TEMP/opencode-qa-results/os.txt"
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends xvfb xauth dbus-x11 libglib2.0-bin desktop-file-utils xdotool xclip scrot tesseract-ocr "$package"
+          sudo apt-get install -y --no-install-recommends xvfb xauth dbus-x11 libglib2.0-bin desktop-file-utils xdotool xclip scrot tesseract-ocr python3-pil "$package"
           dpkg-query -W "$(dpkg-deb --field "$package" Package)"
           command -v xdg-open
           grep -E '^(Name|Exec|MimeType)=' /usr/share/applications/ai.opencode.desktop.desktop | tee "$RUNNER_TEMP/opencode-qa-results/desktop-entry.txt"

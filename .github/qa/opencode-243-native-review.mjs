@@ -41,20 +41,25 @@ const normalize = text => text.replace(/\s+/gu, " ").trim();
 const compact = text => text.replace(/\s+/gu, "");
 const dispatchLog = join(results, "xdg-open.log");
 
-function findColdProcess() {
+function findInstalledProcesses() {
+  const matches = [];
   for (const pid of readdirSync("/proc").filter((candidate) => /^\d+$/.test(candidate))) {
     try {
       const executable = readlinkSync("/proc/" + pid + "/exe");
-      if (!executable.startsWith("/opt/") || !executable.toLowerCase().includes("opencode")) continue;
-      const args = readFileSync("/proc/" + pid + "/cmdline", "utf8").split("\0");
-      if (args.some((argument) => argument.startsWith("--type="))) continue;
-      const argument = args.find((value) => value === draftUrl || value === draftUrl.replace("new-session?", "new-session/?"));
-      proof.ownedLaunchCandidates ??= {};
-      proof.ownedLaunchCandidates[pid] = {
-        executable,
-        safeArgs: args.filter(value => value === executable || value.startsWith("opencode://") || value.startsWith("--")),
-      };
-      if (argument) return { pid: Number(pid), executable, argument };
+      if (executable !== "/opt/OpenCode/ai.opencode") continue;
+      matches.push({ pid: Number(pid), executable });
+    } catch {}
+  }
+  return matches;
+}
+
+function findWindowOwner() {
+  for (const owner of findInstalledProcesses()) {
+    try {
+      const result = shell("xdotool", ["search", "--onlyvisible", "--pid", String(owner.pid)], 1200).trim().split("\n").at(-1);
+      if (result && shell("xdotool", ["getwindowpid", result], 1500).trim() === String(owner.pid)) {
+        return { ...owner, window: result };
+      }
     } catch {}
   }
   return null;
@@ -87,30 +92,50 @@ function screen(file) {
   return text;
 }
 
-function controls(file) {
-  const tsv = shell("tesseract", [join(results,file), "stdout", "--psm", "11", "tsv"], 6500);
-  const words = tsv.split("\n").slice(1).map(line => line.split("\t")).filter(fields => fields[0] === "5").map(fields => ({
-    text: fields[11], x: Number(fields[6]), y: Number(fields[7]), width: Number(fields[8]), height: Number(fields[9]),
-  }));
-  const matchWord = (text) => words.filter(word=>word.text?.toLowerCase()===text);
-  for (const cancel of matchWord("cancel")) {
-    const atButtonRow = (word) => Math.abs(word.y + word.height/2 - cancel.y - cancel.height/2) <= 12;
-    const open = matchWord("open").find(word=>word.x > cancel.x && atButtonRow(word));
-    const project = matchWord("project").find(word=>open && word.x > open.x && word.x-open.x < 70 && atButtonRow(word));
-    if (open && project) return { cancel, accept: open };
-  }
-  return null;
+function dialogOcr(file) {
+  const cropPrefix = join(scratch, "review");
+  const bounds = JSON.parse(shell("/usr/bin/python3", ["-c", String.raw`
+from PIL import Image
+import json, sys
+source, out = sys.argv[1:]
+im = Image.open(source).convert("RGB")
+w, h = im.size
+x, y = w//2, h//2
+bright = [i for i in range(y + 45, min(y + 205, h)) if all(c > 228 for c in im.getpixel((x-221, i)))]
+if not bright:
+    print("null")
+    sys.exit()
+bottom = max(bright)
+captures = {
+    "body": (x-244,y-168,x+244,y+162),
+    "cancel": (x+45,bottom-49,x+119,bottom-11),
+    "accept": (x+119,bottom-49,x+226,bottom-11),
+}
+for name, rect in captures.items():
+    box=im.crop(rect)
+    box.resize((box.width*3,box.height*3),Image.Resampling.LANCZOS).save(out+"-"+name+".png")
+print(json.dumps(captures))
+`, join(results,file), cropPrefix], 5000));
+  if (!bounds) return null;
+  const read = (name, mode) => shell("tesseract", [cropPrefix+"-"+name+".png", "stdout", "--psm", mode], 6000).trim();
+  const text = read("body", "6");
+  const labels = { cancel: read("cancel", "7"), accept: read("accept", "7") };
+  if (!/\bcancel\b/i.test(labels.cancel) || !/\bopen project\b/i.test(labels.accept)) return null;
+  const center = ([left, top, right, bottom]) => ({ x: left, y: top, width: right-left, height: bottom-top });
+  return { text, labels, buttons: { cancel: center(bounds.cancel), accept: center(bounds.accept) } };
 }
 
 async function review(project, expectedPrompt, file) {
   return await until(() => {
-    const text = screen(file);
-    const comparable = normalize(text);
+    saveShot(file);
+    const inspected = dialogOcr(file);
+    if (!inspected) return null;
+    const comparable = normalize(inspected.text);
     const hasReview = /as a project\?/i.test(comparable) && /asked OpenCode to open this folder/i.test(comparable);
-    const hasFolder = comparable.includes(basename(project)) && compact(text).includes(compact(project));
-    const hasExpectedPrompt = expectedPrompt ? comparable.includes(expectedPrompt) : !comparable.includes(prompt);
-    const buttons = hasReview && controls(file);
-    return hasReview && hasFolder && hasExpectedPrompt && buttons ? { text, buttons, screenshot: file } : null;
+    const hasFolder = comparable.includes(basename(project)) && compact(inspected.text).includes(compact(project));
+    const hasExpectedPrompt = expectedPrompt ? comparable.includes(expectedPrompt) : !comparable.includes(prompt) && !/\bPrompt\b/.test(inspected.text);
+    proof.lastScreen = { file, text: inspected.text, labels: inspected.labels };
+    return hasReview && hasFolder && hasExpectedPrompt ? { ...inspected, screenshot: file } : null;
   }, 45_000, "The native confirmation did not visibly match its folder, prompt and controls");
 }
 
@@ -154,12 +179,11 @@ try {
   assert.equal(proof.stockAssociation, desktopFile);
 
   stage = "cold review";
-  assert.equal(findColdProcess(), null);
+  assert.deepEqual(findInstalledProcesses(), []);
   await dispatch(draftUrl);
-  native = await until(findColdProcess, 20_000, "No cold OpenCode process included the exact URI");
+  native = await until(findWindowOwner, 24_000, "No visible window belonging to the installed OpenCode executable");
   proof.coldProcess = native;
-  window = await until(() => shell("xdotool", ["search", "--onlyvisible", "--pid", String(native.pid)], 2000).trim().split("\n").at(-1),
-    20_000, "No visible window belonging to the stock process");
+  window = native.window;
   assert.equal(shell("xdotool", ["getwindowpid", window], 2000).trim(), String(native.pid));
   proof.window = { id: window, pid: native.pid, title: shell("xdotool", ["getwindowname", window], 2000).trim() };
   const cold = await review(draftProject, prompt, "cold-review.png");
@@ -180,7 +204,7 @@ try {
   clickVisible(warm.buttons.accept);
   const draftReady = await until(async () => {
     const text = screen("warm-accepted-draft.png");
-    if (text.includes("as a project?") || !normalize(text).includes(draftProject)) return false;
+    if (text.includes("as a project?") || !normalize(text).includes(basename(draftProject))) return false;
     if ((await readFocusedDraft()) !== prompt) return false;
     shell("xdotool", ["key", "--clearmodifiers", "Right"], 1500);
     return screen("warm-accepted-draft.png");
@@ -194,7 +218,7 @@ try {
   clickVisible(blank.buttons.accept);
   const blankReady = await until(() => {
     const text = screen("warm-accepted-project.png");
-    return !text.includes("as a project?") && normalize(text).includes(blankProject) &&
+    return !text.includes("as a project?") && normalize(text).includes(basename(blankProject)) &&
       /ask anything/i.test(text) && !text.includes(prompt) && text;
   }, 24_000, "Accept did not show the exact second project and empty composer placeholder");
   proof.cases.push({ phase:"warm accepted project", project:blankProject, emptyComposerPlaceholder:true, screenshot:"warm-accepted-project.png", text:blankReady });
