@@ -181,10 +181,12 @@ Choose **Antigravity → IDE file or folder** under Desktop in the playground. E
 ```ts
 getAgentLink("antigravity", "desktop", {
   action: "ide-open",
-  target: "/Users/example/project/README.md",
+  target: "/home/example/project/README.md:12:8",
 })
-// antigravity-ide://file/Users/example/project/README.md
+// antigravity-ide://file/home/example/project/README.md%3A12%3A8
 ```
+
+Append `:line:column` to a file path to position the cursor. [Antigravity IDE runtime proof](research/evidence/antigravity-ide-local-file/linux-cursor-position.json)
 
 ### OpenClaw Gateway sessions
 
