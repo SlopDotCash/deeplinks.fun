@@ -1,0 +1,47 @@
+{
+  "candidateCommit": "a06247fbfb1e6ba7578d6695c73a6f15fa251dce",
+  "verifiedAtUtc": "2026-11-30T00:56:45Z",
+  "action": "install",
+  "platform": "android",
+  "listings": {
+    "grok": {
+      "publisherSource": "https://grok.com/download",
+      "officialListing": "https://play.google.com/store/apps/details?id=ai.x.grok",
+      "visiblePublicHeading": "Grok",
+      "nativeLaunchState": "COLD",
+      "nativeScreenshotSha256": "9b1589b25bc4a100e142c1cb4ff2e55382a84b6129854aa631e5bfbcadc11756"
+    },
+    "grok-bot": {
+      "publisherSource": "https://docs.x.ai/grok-bot/mobile#requirements",
+      "officialListing": "https://play.google.com/store/apps/details?id=ai.x.grok.bot",
+      "visiblePublicHeading": "Grok Bot",
+      "nativeLaunchState": "WARM",
+      "nativeScreenshotSha256": "45c24a5a1fd89c24e07afe1ce6b9c210325991e69bba3c6cf747edea0adedc5c",
+      "nativeScreenshot": "google-play-sign-in.png"
+    }
+  },
+  "playground": {
+    "browserProfile": "Pixel 9 Chromium 158.0.8127.18",
+    "localSiteBundleSha256": "dc21c23642ce4720662464e036417cc546bb957395ccb23d0e5a1cc35ebce9f5",
+    "builtActionsSha256": "3a91c942a9b393bb69a54c587f39c38e4dd5edd4c86406dcd7448425b12f1566",
+    "buttonStyles": ["Icons only", "Icons + names"],
+    "exactOfficialListingsOpened": 4,
+    "displayedInstall": 4,
+    "activatedInstall": false
+  },
+  "nativePlayStore": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/46331708288/job/141562825642",
+    "testCommit": "bbe94d5a39fe7e1c410576eaccf3bacc3df21a62",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46331708288/artifacts/15338326943",
+    "artifactSha256": "6c6eb84d7d5eabc43fb279a0a2e45f60df76a9f57ff2f1dde07a71645d4a84b1",
+    "systemImage": "system-images;android-35;google_apis_playstore;x86_64",
+    "systemImageRevision": 9,
+    "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+    "builtinStorePath": "/product/priv-app/Phonesky/Phonesky.apk",
+    "topResumedForBoth": "com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity",
+    "visibleForBoth": "Sign in",
+    "accountUsed": false,
+    "appInstalled": false,
+    "boundary": "The native Google Play account screen is verified for both links. Licensed installation and in-app content remain open."
+  }
+}
