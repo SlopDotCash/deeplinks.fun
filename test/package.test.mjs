@@ -1418,24 +1418,24 @@ test("opens Grok Imagine posts by ID or copied share link", () => {
   const id = "8d29841d-c4d9-4029-88e0-341a1c7dc019";
   const url = `https://grok.com/imagine/post/${id}`;
   const href = url + "?stay_in_browser=true";
-  for (const target of [id, url, url + "/?source=grok_copy_link&platform=ios#discard"]) {
-    assert.equal(getAgentLink("grok", "web", { action, target }), href);
+  for (const [platform, expected] of [["web", href], ["ios", url], ["android", url]]) {
+    for (const target of [id, url, href, url + "/?source=grok_copy_link&platform=ios#discard"]) {
+      assert.equal(getAgentLink("grok", platform, { action, target }), expected);
+    }
+    for (const target of [
+      "", "imagine", `https://grok.com/share/${id}`, `https://grok.com.example/imagine/post/${id}`,
+      `https://other.example@grok.com/imagine/post/${id}`, `http://grok.com/imagine/post/${id}`,
+      `https://grok.com:8443/imagine/post/${id}`, url + "%2F", url + "/image", url + "\n",
+    ]) {
+      assert.equal(getAgentLink("grok", platform, { action, target }), null, target);
+    }
+    assert.equal(getAgentLink("grok", platform, { action, target: id, prompt: special }), null);
+    for (const iconOnly of [true, false]) {
+      const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "grok", platform, options: { action, target: id }, iconOnly }));
+      assert.ok(markup.includes(`href="${expected}"`));
+    }
   }
-  for (const target of [
-    "", "imagine", `https://grok.com/share/${id}`, `https://grok.com.example/imagine/post/${id}`,
-    `https://other.example@grok.com/imagine/post/${id}`, `http://grok.com/imagine/post/${id}`,
-    `https://grok.com:8443/imagine/post/${id}`, url + "%2F", url + "/image", url + "\n",
-  ]) {
-    assert.equal(getAgentLink("grok", "web", { action, target }), null, target);
-  }
-  assert.equal(getAgentLink("grok", "web", { action, target: id, prompt: special }), null);
-  for (const platform of ["desktop", "ios", "android"]) {
-    assert.equal(getAgentLink("grok", platform, { action, target: id }), null);
-  }
-  for (const iconOnly of [true, false]) {
-    const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "grok", platform: "web", options: { action, target: id }, iconOnly }));
-    assert.ok(markup.includes(`href="${href}"`));
-  }
+  assert.equal(getAgentLink("grok", "desktop", { action, target: id }), null);
 });
 
 test("opens supported Grok Bot desktop settings IDs and copied links", () => {

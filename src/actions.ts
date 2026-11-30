@@ -843,23 +843,49 @@ const claudeAndroidInstall: ActionDefinition = {
   prepare: (_fields, url) => url,
 };
 const grokSharedChat = "https://grok.com/share/";
-const grokImaginePost: ActionDefinition = {
-  id: "imagine-post", label: "Open shared Grok Imagine post", url: "https://grok.com/imagine/post/",
-  behavior: "launch", evidence: "verified",
+function grokImaginePost(
+  route: Pick<ActionDefinition, "evidence" | "sources" | "note">,
+  browserSuffix = "",
+): ActionDefinition {
+  return {
+    ...route, id: "imagine-post", label: "Open shared Grok Imagine post", url: "https://grok.com/imagine/post/",
+    behavior: "launch", fields: { target: "" }, required: ["target"],
+    inputs: [input("target", "Grok Imagine post link or ID", "https://grok.com/imagine/post/…")],
+    prepare: ({ target }, url) => {
+      const id = readId(target, uuidShareFormat.id, url);
+      return id ? `${url}${id}${browserSuffix}` : null;
+    },
+  };
+}
+
+const grokImaginePostWeb = grokImaginePost({
+  evidence: "verified",
   sources: [
     "https://x.ai/grok",
     "https://grok.com/.well-known/apple-app-site-association",
     "https://grok.com/.well-known/assetlinks.json",
     "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/grok-imagine-post/proof.json",
   ],
-  fields: { target: "" }, required: ["target"],
-  inputs: [input("target", "Grok Imagine post link or ID", "https://grok.com/imagine/post/…")],
   note: "Opens the original public Imagine post. Grok may ask mobile browser visitors whether to open its app.",
-  prepare: ({ target }, url) => {
-    const id = readId(target, uuidShareFormat.id, url);
-    return id ? `${url}${id}?stay_in_browser=true` : null;
-  },
-};
+}, "?stay_in_browser=true");
+
+const grokImaginePostIos = grokImaginePost({
+  evidence: "source",
+  sources: [
+    "https://grok.com/.well-known/apple-app-site-association",
+    "https://github.com/lalalune/agent-deeplinks/actions/runs/46325912223/artifacts/15335713006",
+  ],
+  note: "The clean post URL matches Grok’s production Universal Link. Opening the post in the installed app still needs a device check.",
+});
+
+const grokImaginePostAndroid = grokImaginePost({
+  evidence: "source",
+  sources: [
+    "https://grok.com/.well-known/assetlinks.json",
+    "https://github.com/lalalune/agent-deeplinks/actions/runs/46325912223/artifacts/15336131333",
+  ],
+  note: "Android 15 opened signed Grok with this post URL and reached Google Play license verification. In-app post viewing still needs a licensed install.",
+});
 
 const grokPublishedApp: ActionDefinition = {
   id: "published-app", label: "Open published Grok app", url: "https://grok.me/",
@@ -1208,15 +1234,15 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     web: [sharedChat({
       url: grokSharedChat, evidence: "verified", sources: [grokShareDocs, grokShareChecks, grokShareAndroidChecks, grokShareAndroid14Checks],
       note: "The public conversation rendered in signed-out desktop and iPhone browsers. With Grok installed, the browser flag kept the link in the tested Android 15 browser. The tested Android 14 build still opened Grok.",
-    }, "?stay_in_browser=true", grokShareFormat), grokImaginePost, grokPublishedApp],
+    }, "?stay_in_browser=true", grokShareFormat), grokImaginePostWeb, grokPublishedApp],
     ios: [sharedChat({
       url: grokSharedChat, evidence: "source", sources: ["https://grok.com/.well-known/apple-app-site-association", "https://github.com/lalalune/agent-deeplinks/actions/runs/45693328012/artifacts/15057684811"],
       note: "The clean share link matches Grok’s production Universal Link. In-app conversation rendering still needs a device check.",
-    }, "", grokShareFormat), grokPublishedApp],
+    }, "", grokShareFormat), grokImaginePostIos, grokPublishedApp],
     android: [sharedChat({
       url: grokSharedChat, evidence: "source", sources: ["https://grok.com/.well-known/assetlinks.json", grokShareAndroidChecks, grokShareAndroid14Checks],
       note: "Stock Android 14 and 15 opened the signed Grok app with the clean share link. Both checks reached Google Play license verification. Opening the conversation requires a licensed install.",
-    }, "", grokShareFormat), grokPublishedApp],
+    }, "", grokShareFormat), grokImaginePostAndroid, grokPublishedApp],
   },
   "grok-bot": {
     web: [grokPlugin, grokTeamBot.web, grokBotTemplate.web, grokBotMarketplace, grokBotPage],

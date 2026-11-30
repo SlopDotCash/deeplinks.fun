@@ -1,0 +1,55 @@
+{
+  "verifiedAtUtc": "2026-11-29T23:56:52Z",
+  "testCommit": "30fb274ccb3bf5e9de97eb214396eb8b64704e39",
+  "publicPost": "https://grok.com/imagine/post/8d29841d-c4d9-4029-88e0-341a1c7dc019",
+  "candidatePlayground": {
+    "profiles": ["Chromium 158 desktop", "iPhone 15 WebKit 27.2", "Pixel 9 Chromium 158"],
+    "buttons": ["Icons only", "Icons + names"],
+    "configuredLinkMatch": true,
+    "offOriginInputRejected": true,
+    "navigationStatus": [200, 200, 200],
+    "canonicalMetadataMatched": true,
+    "serverTitle": "Make your own image with Grok Imagine",
+    "hydratedTitle": "Imagine - Grok",
+    "boundary": "Current browser checks establish navigation and post metadata. The earlier browser proof records decoded image rendering."
+  },
+  "browserLinkFromNpm": {
+    "version": "0.1.77",
+    "archiveSha256": "7d057daa1aec899ad2f7cdf00250eac39f3207dad9dbaa52014ec3eb72ff22ca",
+    "url": "https://grok.com/imagine/post/8d29841d-c4d9-4029-88e0-341a1c7dc019?stay_in_browser=true"
+  },
+  "android": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/46325912223/job/141544526620",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46325912223/artifacts/15336131333",
+    "artifactSha256": "df4ddc700877ea670917e0bfac079a6759f16d93909eddc235513aed04f0544d",
+    "sdk": 35,
+    "abi": "arm64-v8a",
+    "package": "ai.x.grok",
+    "version": "1.2.60-release.00",
+    "versionCode": 11260200,
+    "mirrorBundleSha256": "8314bf54209fe632fabc04373882d578e385930ac726cbc45481d20183da4629",
+    "fourSplitSignerSha256": "521bf5ce7c981faba4ebd86d23f778885537cad021bc107d8915d005e99f4a12",
+    "origin": "https://grok.com/.well-known/assetlinks.json",
+    "originSha256": "c75e075e4cec9ad9643e5c8ba1cf7bc7e94ebc615fbf4abdd8ca03627c8ad5e5",
+    "verifiedDomain": "grok.com",
+    "cleanLaunch": "ai.x.grok/.main.GrokActivity",
+    "cleanResumed": "ai.x.grok/com.pairip.licensecheck.LicenseActivity",
+    "cleanScreenshotSha256": "85e27784107aaa9bfcacf98356817b8a21e1badd2cf685a16330d09fc8d31d49",
+    "browserLaunchAndResumed": "org.chromium.webview_shell/.WebViewBrowserActivity",
+    "network": "Real origin verification used the stock statement service. Guest egress closed before app launches.",
+    "boundary": "The app displayed the Google Play requirement. The browser check covers OS dispatch. Rendering the native post requires a licensed install."
+  },
+  "ios": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/46325912223/job/141544526809",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46325912223/artifacts/15335713006",
+    "artifactSha256": "fbe685a3eef080d738d7f7586a9da5504841873772c87132eae7740056046410",
+    "matcher": "macOS 26.7.2 /usr/bin/swcutil verify",
+    "origin": "https://grok.com/.well-known/apple-app-site-association",
+    "appleCdn": "https://app-site-association.cdn-apple.com/a/v1/grok.com",
+    "matchingDocumentSha256": "7e5b44a79d96af59fc8bbb02b0b6466cfae5e03f3deba95de569cfa9df9d57f2",
+    "appId": "N66CZ3Y3BX.ai.x.GrokApp",
+    "clean": "matched",
+    "browserVariant": "blocked match",
+    "boundary": "Association check only. Installed-app launch and native image rendering still need a device check."
+  }
+}
