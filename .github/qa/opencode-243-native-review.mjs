@@ -79,6 +79,22 @@ async function until(read, timeout, label) {
   throw new Error(label + (latest ? " (" + latest + ")" : ""));
 }
 
+async function stopInstalledApp() {
+  for (const {pid} of findInstalledProcesses()) {
+    try { process.kill(pid, "SIGTERM"); } catch {}
+  }
+  await until(() => findInstalledProcesses().length===0, 14_000, "The previous test app did not exit");
+}
+
+async function coldOpen(url) {
+  assert.deepEqual(findInstalledProcesses(), []);
+  await dispatch(url);
+  native = await until(findWindowOwner, 24_000, "No visible window belonging to the installed OpenCode executable");
+  window = native.window;
+  assert.equal(shell("xdotool", ["getwindowpid", window], 2000).trim(), String(native.pid));
+  return { id:window, pid:native.pid, executable:native.executable, title:shell("xdotool", ["getwindowname", window], 2000).trim() };
+}
+
 function saveShot(file) {
   shell("scrot", ["--overwrite", "--window", window, join(results, file)], 4000);
 }
@@ -178,13 +194,7 @@ try {
   assert.equal(proof.stockAssociation, desktopFile);
 
   stage = "cold review";
-  assert.deepEqual(findInstalledProcesses(), []);
-  await dispatch(draftUrl);
-  native = await until(findWindowOwner, 24_000, "No visible window belonging to the installed OpenCode executable");
-  proof.coldProcess = native;
-  window = native.window;
-  assert.equal(shell("xdotool", ["getwindowpid", window], 2000).trim(), String(native.pid));
-  proof.window = { id: window, pid: native.pid, title: shell("xdotool", ["getwindowname", window], 2000).trim() };
+  proof.cancelWindow = await coldOpen(draftUrl);
   const cold = await review(draftProject, prompt, "cold-review.png");
   proof.cases.push({ phase:"cold preview", project:draftProject, exactPrompt:prompt, ...cold });
 
@@ -196,31 +206,35 @@ try {
   }, 20_000, "Cancel did not return to an unselected workbench");
   proof.cases.push({ phase:"cancel cold review", absentProject:true, absentDraft:true, screenshot:"cold-cancelled.png", text:cancelled });
 
-  stage = "warm draft review";
-  await dispatch(draftUrl);
-  const warm = await review(draftProject, prompt, "warm-draft-review.png");
-  proof.cases.push({ phase:"warm draft preview", project:draftProject, exactPrompt:prompt, ...warm });
-  clickVisible(warm.buttons.accept);
+  stage = "cold draft approval review";
+  await stopInstalledApp();
+  proof.draftApprovalWindow = await coldOpen(draftUrl);
+  assert.notEqual(proof.draftApprovalWindow.pid, proof.cancelWindow.pid);
+  const draftReview = await review(draftProject, prompt, "draft-approval-review.png");
+  proof.cases.push({ phase:"cold draft preview for approval", project:draftProject, exactPrompt:prompt, ...draftReview });
+  clickVisible(draftReview.buttons.accept);
   const draftReady = await until(async () => {
-    const text = screen("warm-accepted-draft.png");
+    const text = screen("accepted-draft.png");
     if (text.includes("as a project?") || !normalize(text).includes(basename(draftProject))) return false;
     if ((await readFocusedDraft()) !== prompt) return false;
     shell("xdotool", ["key", "--clearmodifiers", "Right"], 1500);
-    return screen("warm-accepted-draft.png");
+    return screen("accepted-draft.png");
   }, 24_000, "Accept did not show the exact named Unicode project and unsent editable draft");
-  proof.cases.push({ phase:"warm accepted draft", project:draftProject, exactFocusedComposer:prompt, screenshot:"warm-accepted-draft.png", text:draftReady });
+  proof.cases.push({ phase:"cold accepted draft", project:draftProject, exactFocusedComposer:prompt, screenshot:"accepted-draft.png", text:draftReady });
 
-  stage = "warm project-only review";
-  await dispatch(blankUrl);
-  const blank = await review(blankProject, null, "warm-project-review.png");
-  proof.cases.push({ phase:"warm project-only preview", project:blankProject, noPromptPreview:true, ...blank });
+  stage = "cold project-only approval review";
+  await stopInstalledApp();
+  proof.folderApprovalWindow = await coldOpen(blankUrl);
+  assert.notEqual(proof.folderApprovalWindow.pid, proof.draftApprovalWindow.pid);
+  const blank = await review(blankProject, null, "project-approval-review.png");
+  proof.cases.push({ phase:"cold project-only preview", project:blankProject, noPromptPreview:true, ...blank });
   clickVisible(blank.buttons.accept);
   const blankReady = await until(() => {
-    const text = screen("warm-accepted-project.png");
+    const text = screen("accepted-project.png");
     return !text.includes("as a project?") && normalize(text).includes(basename(blankProject)) &&
       /ask anything/i.test(text) && !text.includes(prompt) && text;
   }, 24_000, "Accept did not show the exact second project and empty composer placeholder");
-  proof.cases.push({ phase:"warm accepted project", project:blankProject, emptyComposerPlaceholder:true, screenshot:"warm-accepted-project.png", text:blankReady });
+  proof.cases.push({ phase:"cold accepted project", project:blankProject, emptyComposerPlaceholder:true, screenshot:"accepted-project.png", text:blankReady });
   for (const directory of [draftProject,blankProject]) {
     assert.equal(shell("git", ["-C", directory, "status", "--porcelain"]).trim(), "");
   }
