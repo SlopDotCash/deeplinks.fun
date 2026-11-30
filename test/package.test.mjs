@@ -879,6 +879,48 @@ test("opens existing desktop chats with the provider's session UUID route", () =
   assert.equal(getAgentLink("codex", "desktop", { prompt: "Existing new-chat behavior" }), "codex://new?prompt=Existing%20new-chat%20behavior");
 });
 
+test("opens saved Claude chats and projects without changing their destination", () => {
+  const id = "00000000-0000-4000-8000-000000000081";
+  for (const [action, path] of [["existing-chat", "chat"], ["project", "project"]]) {
+    const web = `https://claude.ai/${path}/${id}`;
+    const desktop = `claude://claude.ai/${path}/${id}`;
+    for (const platform of ["web", "desktop", "ios", "android"]) {
+      const expected = platform === "desktop" ? desktop : web + (platform === "web" && path === "chat" ? "#no_universal_links" : "");
+      for (const target of [id, web, desktop, web + "/", web + "#no_universal_links"]) {
+        assert.equal(getAgentLink("claude", platform, { action, target }), expected);
+      }
+      for (const iconOnly of [true, false]) {
+        const options = { action, target: web };
+        const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "claude", platform, options, iconOnly }));
+        assert.ok(markup.includes(`href="${expected}"`));
+      }
+      for (const target of [
+        "", "wrong-id", web.replace("https://", "http://"), web.replace("claude.ai", "claude.ai.example"),
+        web.replace("https://", "https://name@"), web.replace(`/${path}/`, `/extra/../${path}/`),
+        web + "?token=test", web + "#other", web + "/extra", `https://claude.ai/share/${id}`,
+      ]) assert.equal(getAgentLink("claude", platform, { action, target }), null, target);
+      assert.equal(getAgentLink("claude", platform, { action, target: id, prompt: special }), null);
+    }
+  }
+  assert.equal(getAgentLink("claude", "desktop", { session: id }), `claude://claude.ai/chat/${id}`);
+});
+
+test("keeps the Cowork session ID and preserves browser-only routing", () => {
+  const action = "cowork-session";
+  for (const id of ["session_agent_deeplinks_fixture_00000082", "cse_agent_deeplinks_fixture_00000083"]) {
+    const target = `https://claude.ai/cowork/${id}`;
+    for (const platform of ["web", "ios", "android"]) {
+      const href = target + (platform === "web" ? "#no_universal_links" : "");
+      assert.equal(getAgentLink("claude", platform, { action, target: id }), href);
+      assert.equal(getAgentLink("claude", platform, { action, target }), href);
+      for (const invalid of ["session_", "new", `https://claude.ai/code/${id}`, `claude://cowork/${id}`, target + "?q=send"]) {
+        assert.equal(getAgentLink("claude", platform, { action, target: invalid }), null);
+      }
+    }
+    assert.equal(getAgentLink("claude", "desktop", { action, target }), null);
+  }
+});
+
 test("preserves copied local and remote thread links on ChatGPT and Codex Desktop", () => {
   const session = "12345678-1234-4234-9234-123456789abc";
   const local = `codex://threads/${session}`;
@@ -1760,7 +1802,7 @@ test("opens a Claude Cowork draft with ordered local folder and file attachments
 test("discovers supported actions without replacing default routes and uses them through React", () => {
   assert.deepEqual(getAgentActions("chatgpt", "android").map(({ id }) => id), ["shared-chat"]);
   assert.equal(getAgentLink("chatgpt", "android"), "https://chatgpt.com/open-app");
-  assert.deepEqual(getAgentActions("claude", "android").map(({ id }) => id), ["install", "shared-chat"]);
+  assert.deepEqual(getAgentActions("claude", "android").map(({ id }) => id), ["install", "existing-chat", "project", "cowork-session", "shared-chat"]);
   assert.equal(getAgentLink("claude", "android"), "https://claude.ai/new");
   assert.equal(getAgentLink("claude", "android", { action: "install" }),
     "https://play.google.com/store/apps/details?id=com.anthropic.claude");

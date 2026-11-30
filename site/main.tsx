@@ -31,7 +31,7 @@ const TABS: readonly { id: TabId; label: string }[] = [
   { id: "mobile", label: "Mobile" },
 ];
 
-const DESKTOP_CHAT_AGENTS = ["chatgpt", "claude", "codex"] as const;
+const DESKTOP_CHAT_AGENTS = ["chatgpt", "codex"] as const;
 type DesktopChatAgent = (typeof DESKTOP_CHAT_AGENTS)[number];
 
 type DesktopToolField = "cwd" | "repo" | "session" | "workspace" | "path" | "originUrl" | "folders" | "files";
@@ -169,6 +169,12 @@ const DESTINATION_EXAMPLES: readonly DestinationExample[] = [
     note: "Use an alias from your SSH config. Codex adds it with automatic connection disabled." },
   { agent: "claude", label: "Shared chat", inputLabel: "Claude share link or ID",
     placeholder: "https://claude.ai/share/…", action: "shared-chat" },
+  { agent: "claude", label: "Existing chat", inputLabel: "Claude chat ID or URL",
+    placeholder: "https://claude.ai/chat/…", action: "existing-chat" },
+  { agent: "claude", label: "Project", inputLabel: "Claude project ID or URL",
+    placeholder: "https://claude.ai/project/…", action: "project" },
+  { agent: "claude", label: "Cowork session", inputLabel: "Cowork session ID or URL",
+    placeholder: "https://claude.ai/cowork/session_…", action: "cowork-session" },
   { agent: "claude-code", label: "Cloud session", inputLabel: "Cloud session ID",
     placeholder: "session_… or cse_…", field: "session" },
   { agent: "grok", label: "Shared chat", inputLabel: "Grok share link or ID",
@@ -764,19 +770,16 @@ function ExistingDesktopChatLink({ agent, iconOnly }: { agent: DesktopChatAgent;
   const session = value.trim();
   const href = session && getAgentLink(agent, "desktop", { session });
   const action = `Open existing ${name} chat`;
-  const claude = agent === "claude";
-
   return (
     <div role="region" aria-label={`${name} existing chat link`}>
       <p className="session-setup-note">
-        {claude ? "Use the UUID at the end of your Claude conversation URL."
-          : "Use Copy chat deep link in the desktop app. SSH chats need their original connection."}
+        Use Copy chat deep link in the desktop app. SSH chats need their original connection.
       </p>
       <div className="link-setup">
         <label>
-          {claude ? "Chat ID (UUID)" : "Chat ID or copied link"}
+          Chat ID or copied link
           <input value={value} onChange={(event) => setValue(event.target.value)}
-            placeholder={claude ? "12345678-1234-4234-9234-123456789abc" : "UUID or codex://threads/…"}
+            placeholder="UUID or codex://threads/…"
             aria-invalid={Boolean(session && !href)}
             autoComplete="off" autoCapitalize="off" spellCheck={false} />
         </label>
@@ -788,7 +791,7 @@ function ExistingDesktopChatLink({ agent, iconOnly }: { agent: DesktopChatAgent;
             </a>
           </Button>
         ) : session && <p role="status">
-          {claude ? "Enter a valid Claude chat UUID." : "Enter a chat UUID or paste a link copied from the desktop app."}
+          Enter a chat UUID or paste a link copied from the desktop app.
         </p>}
       </div>
     </div>

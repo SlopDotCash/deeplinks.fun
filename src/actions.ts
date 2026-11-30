@@ -5,7 +5,8 @@ export type AgentActionId =
   | "skill" | "skill-install" | "template-install" | "connector" | "mcp-install"
   | "custom-gpt" | "gem" | "project" | "shared-chat" | "team-bot" | "bot-template" | "bot-marketplace" | "bot-page" | "remote-session" | "server-pair"
   | "settings" | "add-ssh-host" | "skills" | "automations" | "command" | "rule" | "pull-request" | "marketplace" | "install" | "ide-open"
-  | "cowork" | "add-environment" | "local-web" | "shared-canvas" | "imagine-post" | "published-app" | "remote-computer" | "manage-shares";
+  | "cowork" | "add-environment" | "local-web" | "shared-canvas" | "imagine-post" | "published-app" | "remote-computer" | "manage-shares"
+  | "existing-chat" | "cowork-session";
 
 export type AgentActionField = "target" | "tool" | "appPath" | "marketplace" | "config" | "prompt" | "content" | "folders" | "files";
 
@@ -662,6 +663,50 @@ const claudePlugin: ActionDefinition = {
     /^[a-z0-9][\w.-]*\/[a-z0-9][\w.-]*$/iu.test(marketplace) ? url : null,
 };
 
+const claudeSavedDestinations = {
+  chat: {
+    id: "existing-chat", name: "Claude chat", inputLabel: "Claude chat ID or URL", pattern: uuidShareFormat.id,
+    docs: claudeDesktopLinkDocs, example: uuidShareFormat.example,
+  },
+  project: {
+    id: "project", name: "Claude project", inputLabel: "Claude project ID or URL", pattern: uuidShareFormat.id,
+    docs: "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects", example: uuidShareFormat.example,
+  },
+  cowork: {
+    id: "cowork-session", name: "Claude Cowork session", inputLabel: "Cowork session ID or URL",
+    pattern: /^(?:session|cse)_[A-Za-z0-9_-]+$/u,
+    docs: "https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile", example: "session_example",
+  },
+} as const;
+
+function claudeSavedDestination(path: keyof typeof claudeSavedDestinations, platform: "web" | "desktop" | "ios" | "android"): ActionDefinition {
+  const { id, name, inputLabel, pattern, docs, example } = claudeSavedDestinations[path];
+  const webUrl = `https://claude.ai/${path}/`;
+  const nativeUrl = path === "cowork" ? undefined : `claude://claude.ai/${path}/`;
+  const url = platform === "desktop" && nativeUrl ? nativeUrl : webUrl;
+  const iosHandoff = platform === "ios" && path !== "project";
+  const handoff = iosHandoff || platform === "android";
+  const fragment = platform === "web" && path !== "project" ? "#no_universal_links" : "";
+  return {
+    id, label: `Open ${name}`, url, behavior: handoff ? "handoff" : "launch",
+    evidence: path === "cowork" || iosHandoff ? "source" : "documented",
+    sources: [docs, ...(path === "project" ? [claudeDesktopLinkDocs] : []),
+      "https://app-site-association.cdn-apple.com/a/v1/claude.ai",
+      "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-existing-destinations/browser.json",
+      "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-existing-destinations/native.json"],
+    fields: { target: "" }, required: ["target"],
+    inputs: [input("target", inputLabel, webUrl + example)],
+    note: "Uses the account’s existing access to the saved destination.",
+    prepare: ({ target }) => {
+      const trimmed = target?.trim();
+      const copied = trimmed && parseUrl(trimmed);
+      if (copied && (copied.href !== trimmed || copied.search || (copied.hash && copied.hash !== "#no_universal_links"))) return null;
+      const value = readId(target, pattern, webUrl) ?? (nativeUrl && readId(target, pattern, nativeUrl));
+      return value ? `${url}${value}${fragment}` : null;
+    },
+  };
+}
+
 const claudeConnector = pathAction({
   id: "connector", label: "Open connector listing", url: "https://claude.ai/directory/",
   behavior: "launch", evidence: "source", sources: ["https://claude.com/marketplace/connectors-plugins?sort=popular"],
@@ -1218,17 +1263,19 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
   },
   claude: {
     web: [claudePluginDetails, claudeConnector, claudePlugin,
+      claudeSavedDestination("chat", "web"), claudeSavedDestination("project", "web"), claudeSavedDestination("cowork", "web"),
       sharedChat({
         url: claudeSharedChat, evidence: "verified", sources: [claudeShareDocs, sharedChatBrowserChecks],
         note: "The public snapshot rendered in iPhone WebKit. Desktop Chromium reached a security verification page. The web fragment excludes iOS handoff.",
       }, "#no_universal_links")],
-    desktop: [claudePlugin, claudeCowork],
-    ios: [sharedChat({
+    desktop: [claudePlugin, claudeCowork, claudeSavedDestination("chat", "desktop"), claudeSavedDestination("project", "desktop")],
+    ios: [claudeSavedDestination("chat", "ios"), claudeSavedDestination("project", "ios"), claudeSavedDestination("cowork", "ios"), sharedChat({
       url: claudeSharedChat, evidence: "source",
       sources: ["https://claude.ai/.well-known/apple-app-site-association", sharedChatAppleChecks],
       note: "Apple’s production association matches the clean share URL. Opening a shared snapshot in the installed iPhone app still needs a device check.",
     })],
-    android: [claudeAndroidInstall, sharedChat({
+    android: [claudeAndroidInstall, claudeSavedDestination("chat", "android"), claudeSavedDestination("project", "android"),
+      claudeSavedDestination("cowork", "android"), sharedChat({
       url: claudeSharedChat, evidence: "source",
       sources: [claudeShareDocs, "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-android-26112419/proof.json"],
       note: "The verified Claude App Link opened the signed Android app to sign-in. Viewing the shared snapshot in the app still needs a check.",

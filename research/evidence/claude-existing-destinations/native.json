@@ -1,0 +1,155 @@
+{
+  "providerDesktopDocs": "https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link",
+  "macos": {
+    "accountUsed": false,
+    "promptSubmitted": false,
+    "dispatch": "Stock LaunchServices /usr/bin/open",
+    "installedBundleId": "com.anthropic.claudefordesktop",
+    "installedVersion": "7.37095.0",
+    "cases": [
+      {
+        "name": "project",
+        "uri": "claude://claude.ai/project/00000000-0000-4000-8000-000000000080",
+        "appStoppedBeforeDispatch": true,
+        "matchingResolver": true,
+        "exactDispatch": true,
+        "pid": "1915",
+        "text": "Sign In\nG Continue with Google\nOR\nEnter your email\nContinue with email\nBy continuing, you acknowledge Anthropic's Privacy Policy and\nagree to get occasional promotional emails and notifications.\nUse your Claude API (Console) account >",
+        "window": "32",
+        "welcomeClicked": "Clicked the plain Claude for Mac Get started button at (512.9999998999999, 563.9999999846154)",
+        "signedOutWindowVisible": true,
+        "screenshot": {
+          "file": "macos-project.png",
+          "sha256": "029b841ce5be063d168544f6e9fc446eb3c250f1358a4755fae6f6205ad49dc2"
+        }
+      },
+      {
+        "name": "chat",
+        "uri": "claude://claude.ai/chat/00000000-0000-4000-8000-000000000081",
+        "appStoppedBeforeDispatch": true,
+        "matchingResolver": true,
+        "exactDispatch": true,
+        "pid": "2185",
+        "text": "Sign In\nG Continue with Google\nOR\nEnter your email\nContinue with email\nBy continuing, you acknowledge Anthropic's Privacy Policy and\nagree to get occasional promotional emails and notifications.\nUse your Claude API (Console) account >",
+        "window": "48",
+        "welcomeClicked": "Clicked the plain Claude for Mac Get started button at (512.9999998999999, 563.9999999846154)",
+        "signedOutWindowVisible": true,
+        "screenshot": {
+          "file": "macos-chat.png",
+          "sha256": "029b841ce5be063d168544f6e9fc446eb3c250f1358a4755fae6f6205ad49dc2"
+        }
+      }
+    ],
+    "result": "Both cold dispatches reached Claude sign-in",
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/46325895468",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46325895468/artifacts/15336066297",
+    "artifactSha256": "81d94d3bd5ee4e2823da7688d18b101fcf03408f2a8045780a392b0fa1aae98b"
+  },
+  "android": {
+    "version": "1.261124.19",
+    "os": "Android 15 native ARM64 in disposable container",
+    "domainVerified": true,
+    "signedSplits": "Every APK certificate matched Anthropic production Digital Asset Links",
+    "accountUsed": false,
+    "cases": [
+      {
+        "name": "project",
+        "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080",
+        "activity": "com.anthropic.claude/.mainactivity.MainActivity",
+        "launchState": "COLD",
+        "signInVisible": true,
+        "screenshot": {
+          "file": "android-project.png",
+          "sha256": "9d76fe6cb9d123e04f8617bf2d5ad5ba08e12412ff33f49c6e6edafe87987c09"
+        }
+      },
+      {
+        "name": "chat",
+        "href": "https://claude.ai/chat/00000000-0000-4000-8000-000000000081",
+        "activity": "com.anthropic.claude/.mainactivity.MainActivity",
+        "launchState": "COLD",
+        "signInVisible": true
+      },
+      {
+        "name": "cowork-session",
+        "href": "https://claude.ai/cowork/session_agent_deeplinks_fixture_00000082",
+        "activity": "com.anthropic.claude/.mainactivity.MainActivity",
+        "launchState": "COLD",
+        "signInVisible": true
+      },
+      {
+        "name": "cowork-cse",
+        "href": "https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083",
+        "activity": "com.anthropic.claude/.mainactivity.MainActivity",
+        "launchState": "COLD",
+        "signInVisible": true,
+        "screenshot": {
+          "file": "android-cowork-cse.png",
+          "sha256": "c1f15dbcdbbce80f0ba6564b86cb0b6cac91376d5acbf8f9e5fd0e9f28e13556"
+        }
+      }
+    ],
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/46325895380",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46325895380/artifacts/15335857821",
+    "artifactSha256": "9e4bb9a56cafb0ce153ae3ce45c580822756e54970cd05a12105d457ce2b13c9"
+  },
+  "iosAssociation": {
+    "cases": [
+      {
+        "label": "claude-project",
+        "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080",
+        "claudeAppLinkRecords": [],
+        "matchedBoth": false
+      },
+      {
+        "label": "claude-chat",
+        "href": "https://claude.ai/chat/00000000-0000-4000-8000-000000000081",
+        "claudeAppLinkRecords": [
+          "{ s = applinks, a = Q6L2SF6YDW.com.anthropic.dexter, d = claude.ai }: Pattern \"https://claude.ai/chat/00000000-0000-4000-8000-000000000081\" matched.",
+          "{ s = applinks, a = Q6L2SF6YDW.com.anthropic.claude, d = claude.ai }: Pattern \"https://claude.ai/chat/00000000-0000-4000-8000-000000000081\" matched."
+        ],
+        "matchedBoth": true
+      },
+      {
+        "label": "claude-cowork-session",
+        "href": "https://claude.ai/cowork/session_agent_deeplinks_fixture_00000082",
+        "claudeAppLinkRecords": [
+          "{ s = applinks, a = Q6L2SF6YDW.com.anthropic.dexter, d = claude.ai }: Pattern \"https://claude.ai/cowork/session_agent_deeplinks_fixture_00000082\" matched.",
+          "{ s = applinks, a = Q6L2SF6YDW.com.anthropic.claude, d = claude.ai }: Pattern \"https://claude.ai/cowork/session_agent_deeplinks_fixture_00000082\" matched."
+        ],
+        "matchedBoth": true
+      },
+      {
+        "label": "claude-cowork-cse",
+        "href": "https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083",
+        "claudeAppLinkRecords": [
+          "{ s = applinks, a = Q6L2SF6YDW.com.anthropic.dexter, d = claude.ai }: Pattern \"https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083\" matched.",
+          "{ s = applinks, a = Q6L2SF6YDW.com.anthropic.claude, d = claude.ai }: Pattern \"https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083\" matched."
+        ],
+        "matchedBoth": true
+      },
+      {
+        "label": "claude-chat-browser",
+        "href": "https://claude.ai/chat/00000000-0000-4000-8000-000000000081#no_universal_links",
+        "claudeAppLinkRecords": [
+          "{ s = applinks, a = Q6L2SF6YDW.com.anthropic.dexter, d = claude.ai }: Pattern \"https://claude.ai/chat/00000000-0000-4000-8000-000000000081#no_universal_links\" blocked match.",
+          "{ s = applinks, a = Q6L2SF6YDW.com.anthropic.claude, d = claude.ai }: Pattern \"https://claude.ai/chat/00000000-0000-4000-8000-000000000081#no_universal_links\" blocked match."
+        ],
+        "matchedBoth": false
+      },
+      {
+        "label": "claude-cowork-browser",
+        "href": "https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083#no_universal_links",
+        "claudeAppLinkRecords": [
+          "{ s = applinks, a = Q6L2SF6YDW.com.anthropic.dexter, d = claude.ai }: Pattern \"https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083#no_universal_links\" blocked match.",
+          "{ s = applinks, a = Q6L2SF6YDW.com.anthropic.claude, d = claude.ai }: Pattern \"https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083#no_universal_links\" blocked match."
+        ],
+        "matchedBoth": false
+      }
+    ],
+    "installedDeviceTested": false,
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/46326388451",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/46326388451/artifacts/15335444965",
+    "artifactSha256": "ffe3ba92b66716fd613ce314d093c1f239648ed07cda2d606a9a3f1b7d4df819"
+  }
+}

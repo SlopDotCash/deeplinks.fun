@@ -1,0 +1,246 @@
+{
+  "accountUsed": false,
+  "authSubmitted": false,
+  "cases": [
+    {
+      "profile": "Pixel Chromium",
+      "version": "158.0.8127.18",
+      "name": "project",
+      "url": "https://claude.ai/project/00000000-0000-4000-8000-000000000080",
+      "landed": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fproject%2F00000000-0000-4000-8000-000000000080%3F",
+      "returned": "/project/00000000-0000-4000-8000-000000000080?",
+      "httpStatus": 200,
+      "title": "Sign in or create an account | Claude.ai",
+      "text": [
+        "The AI for",
+        "problem solvers",
+        "Get the app",
+        "",
+        "Chat hands-free, connect to your apps, and kick off tasks on the go.",
+        "",
+        "Download",
+        "Continue with Google"
+      ]
+    },
+    {
+      "profile": "Desktop Chromium",
+      "version": "158.0.8127.18",
+      "name": "project",
+      "url": "https://claude.ai/project/00000000-0000-4000-8000-000000000080",
+      "landed": "https://claude.ai/project/00000000-0000-4000-8000-000000000080",
+      "returned": null,
+      "httpStatus": 403,
+      "title": "Just a moment...",
+      "text": [
+        "claude.ai",
+        "Performing security verification",
+        "",
+        "This website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.",
+        "",
+        "Ray ID redacted",
+        "Performance and Security by Cloudflare",
+        "Privacy"
+      ]
+    },
+    {
+      "profile": "iPhone WebKit",
+      "version": "27.2",
+      "name": "project",
+      "url": "https://claude.ai/project/00000000-0000-4000-8000-000000000080",
+      "landed": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fproject%2F00000000-0000-4000-8000-000000000080%3F",
+      "returned": "/project/00000000-0000-4000-8000-000000000080?",
+      "httpStatus": 200,
+      "title": "Sign in or create an account | Claude.ai",
+      "text": [
+        "Question what’s next",
+        "",
+        "Your thinking partner for big ambitions",
+        "",
+        "Continue with Google",
+        "",
+        "Continue with Apple",
+        ""
+      ]
+    },
+    {
+      "profile": "Pixel Chromium",
+      "version": "158.0.8127.18",
+      "name": "chat",
+      "url": "https://claude.ai/chat/00000000-0000-4000-8000-000000000081",
+      "landed": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fchat%2F00000000-0000-4000-8000-000000000081%3F",
+      "returned": "/chat/00000000-0000-4000-8000-000000000081?",
+      "httpStatus": 200,
+      "title": "Sign in or create an account | Claude.ai",
+      "text": [
+        "The AI for",
+        "problem solvers",
+        "Get the app",
+        "",
+        "Chat hands-free, connect to your apps, and kick off tasks on the go.",
+        "",
+        "Download",
+        "Continue with Google"
+      ]
+    },
+    {
+      "profile": "Desktop Chromium",
+      "version": "158.0.8127.18",
+      "name": "chat",
+      "url": "https://claude.ai/chat/00000000-0000-4000-8000-000000000081",
+      "landed": "https://claude.ai/chat/00000000-0000-4000-8000-000000000081",
+      "returned": null,
+      "httpStatus": 403,
+      "title": "Just a moment...",
+      "text": [
+        "claude.ai",
+        "Performing security verification",
+        "",
+        "This website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.",
+        "",
+        "Ray ID redacted",
+        "Performance and Security by Cloudflare",
+        "Privacy"
+      ]
+    },
+    {
+      "profile": "iPhone WebKit",
+      "version": "27.2",
+      "name": "chat",
+      "url": "https://claude.ai/chat/00000000-0000-4000-8000-000000000081",
+      "landed": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fchat%2F00000000-0000-4000-8000-000000000081%3F",
+      "returned": "/chat/00000000-0000-4000-8000-000000000081?",
+      "httpStatus": 200,
+      "title": "Sign in or create an account | Claude.ai",
+      "text": [
+        "Question what’s next",
+        "",
+        "Your thinking partner for big ambitions",
+        "",
+        "Continue with Google",
+        "",
+        "Continue with Apple",
+        ""
+      ]
+    },
+    {
+      "profile": "Desktop Chromium",
+      "version": "158.0.8127.18",
+      "name": "coworkSession",
+      "url": "https://claude.ai/cowork/session_agent_deeplinks_fixture_00000082",
+      "landed": "https://claude.ai/cowork/session_agent_deeplinks_fixture_00000082",
+      "returned": null,
+      "httpStatus": 403,
+      "title": "Just a moment...",
+      "text": [
+        "claude.ai",
+        "Performing security verification",
+        "",
+        "This website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.",
+        "",
+        "Ray ID redacted",
+        "Performance and Security by Cloudflare",
+        "Privacy"
+      ]
+    },
+    {
+      "profile": "Pixel Chromium",
+      "version": "158.0.8127.18",
+      "name": "coworkSession",
+      "url": "https://claude.ai/cowork/session_agent_deeplinks_fixture_00000082",
+      "landed": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcowork%2Fsession_agent_deeplinks_fixture_00000082%3F",
+      "returned": "/cowork/session_agent_deeplinks_fixture_00000082?",
+      "httpStatus": 200,
+      "title": "Sign in or create an account | Claude.ai",
+      "text": [
+        "The AI for",
+        "problem solvers",
+        "Get the app",
+        "",
+        "Chat hands-free, connect to your apps, and kick off tasks on the go.",
+        "",
+        "Download",
+        "Continue with Google"
+      ]
+    },
+    {
+      "profile": "Desktop Chromium",
+      "version": "158.0.8127.18",
+      "name": "coworkCse",
+      "url": "https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083",
+      "landed": "https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083",
+      "returned": null,
+      "httpStatus": 403,
+      "title": "Just a moment...",
+      "text": [
+        "claude.ai",
+        "Performing security verification",
+        "",
+        "This website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.",
+        "",
+        "Ray ID redacted",
+        "Performance and Security by Cloudflare",
+        "Privacy"
+      ]
+    },
+    {
+      "profile": "iPhone WebKit",
+      "version": "27.2",
+      "name": "coworkSession",
+      "url": "https://claude.ai/cowork/session_agent_deeplinks_fixture_00000082",
+      "landed": "https://claude.ai/logout?involuntary=1&returnTo=%2Flogin%3Ffrom%3Dlogout%26reauth%3D1%26returnTo%3D%252Fcowork%252Fsession_agent_deeplinks_fixture_00000082%253F",
+      "returned": "/login?from=logout&reauth=1&returnTo=%2Fcowork%2Fsession_agent_deeplinks_fixture_00000082%3F",
+      "httpStatus": 200,
+      "title": "Loading https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcowork%2Fsession_agent_deeplinks_fixture_00000082%3F",
+      "text": [
+        "Loading...",
+        "",
+        "Products",
+        "Claude",
+        "Claude Code",
+        "@Claude",
+        "Claude Science",
+        "Claude Security"
+      ]
+    },
+    {
+      "profile": "Pixel Chromium",
+      "version": "158.0.8127.18",
+      "name": "coworkCse",
+      "url": "https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083",
+      "landed": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcowork%2Fcse_agent_deeplinks_fixture_00000083%3F",
+      "returned": "/cowork/cse_agent_deeplinks_fixture_00000083?",
+      "httpStatus": 200,
+      "title": "Sign in or create an account | Claude.ai",
+      "text": [
+        "The AI for",
+        "problem solvers",
+        "Get the app",
+        "",
+        "Chat hands-free, connect to your apps, and kick off tasks on the go.",
+        "",
+        "Download",
+        "Continue with Google"
+      ]
+    },
+    {
+      "profile": "iPhone WebKit",
+      "version": "27.2",
+      "name": "coworkCse",
+      "url": "https://claude.ai/cowork/cse_agent_deeplinks_fixture_00000083",
+      "landed": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcowork%2Fcse_agent_deeplinks_fixture_00000083%3F",
+      "returned": "/cowork/cse_agent_deeplinks_fixture_00000083?",
+      "httpStatus": 200,
+      "title": "Sign in or create an account | Claude.ai",
+      "text": [
+        "Question what’s next",
+        "",
+        "Your thinking partner for big ambitions",
+        "",
+        "Continue with Google",
+        "",
+        "Continue with Apple",
+        ""
+      ]
+    }
+  ]
+}

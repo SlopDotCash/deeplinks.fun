@@ -79,6 +79,15 @@ getAgentLink("claude", "desktop", { session: chatId })
 getAgentLink("codex", "desktop", { session: `codex://threads/${chatId}` })
 ```
 
+### Saved Claude destinations
+
+Choose **Claude → Existing chat**, **Project**, or **Cowork session** in the playground. Paste the UUID or session ID, or a link copied from Claude. The recipient needs access to the destination. Claude Desktop has native chat and project links. Cowork saved-session links use the HTTPS viewer on web and mobile. [Claude Desktop links](https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link) · [Cowork across devices](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile)
+
+```ts
+getAgentLink("claude", "desktop", { action: "project", target: projectUrl })
+getAgentLink("claude", "ios", { action: "cowork-session", target: coworkUrl })
+```
+
 ### Open an existing cloud task or session
 
 Choose **Codex → Cloud task** or **Claude Code → Cloud session** on Web, iOS, or Android. Use the Codex task ID or URL, or the Claude Code session ID. Sign in to the account that can access the task or session. On Web, the playground requests that the link stay in the browser. [Codex cloud](https://chatgpt.com/codex) · [Claude mobile deep links](https://support.claude.com/en/articles/14898120-open-the-claude-mobile-app-with-a-link)
