@@ -1,0 +1,88 @@
+{
+  "checkedAtUtc": "2026-12-06T13:52:00Z",
+  "run": {
+    "commit": "7e089b14c67e3f3566c068764ce52fe29ce5bbcd",
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47657336704/job/146106689781",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47657336704/artifacts/15991067670",
+    "artifactSha256": "78f4fa5395b28b689588bfaa4a90dad0bc862a793d710016ec8822ce586a5fa1"
+  },
+  "library": {
+    "version": "0.1.92",
+    "npmTarball": "https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.92.tgz",
+    "tarballSha256": "89621152ba5f09d96e820c42c8e0144c8ab7dea4892b1a4276545811c93eae1e"
+  },
+  "app": {
+    "version": "2.4.5.0",
+    "os": "Microsoft Windows NT 10.0.26100.0",
+    "architecture": "X64",
+    "installedMachineId": "0x8664",
+    "installerUrl": "https://github.com/anomalyco/opencode/releases/download/v2.4.5/opencode-desktop-win-x64.exe",
+    "installerBytes": 277201944,
+    "installerSha256": "ed8be847b4338d86a4b46ae62528a59056e76e00dd49951c8a8c1cb0d6089fca",
+    "installerAuthenticode": "Valid",
+    "installedExeAuthenticode": "Valid",
+    "publisher": "Anomaly Innovations, Inc",
+    "stockRegistryHandler": "\"D:\\a\\_temp\\opencode-245-session-qa\\app\\OpenCode.exe\" \"%1\""
+  },
+  "fixture": {
+    "oneDisposableHostedRunner": true,
+    "builtInServiceRegistrationAbsentBeforeStartup": true,
+    "independentServer": {
+      "officialArchiveUrl": "https://github.com/anomalyco/opencode/releases/download/v2.4.5/opencode-windows-x64.zip",
+      "archiveSha256": "81c16317fe4edc8cdc550219b059cf57baa585bbf63c0233700add9eefe04c20",
+      "immutableReleaseAttestationVerified": true,
+      "authenticatedApiVersion": "2.4.5",
+      "processPid": 7308,
+      "endpoint": "http://127.0.0.1:53169",
+      "savedSettingsLabel": "Secondary Loopback Fixture",
+      "savedSettingsScreenshotInArtifact": {
+        "file": "secondary-saved.png",
+        "sha256": "ee6f407e6acc636daa4fc3e021a02ab62e5cfbd660aadc63f7251cc4f1791349"
+      }
+    },
+    "builtInControlSessionId": "ses_db460229affewLxm5CMjt1mpyt",
+    "bothTargetSessionsAbsentFromBuiltInAndPresentOnSecondaryBeforeAndAfterDispatch": true,
+    "messageCountsAfterBothLinks": {
+      "builtInControl": 0,
+      "secondaryWarm": 0,
+      "secondaryCold": 0
+    },
+    "externalSignIn": false,
+    "promptSubmitted": false
+  },
+  "cases": [
+    {
+      "phase": "warm",
+      "sdkInput": "ses_db4601f78ffesjoqRf0D19AKrt",
+      "exactHref": "opencode://session/ses_db4601f78ffesjoqRf0D19AKrt",
+      "expectedSessionTitle": "Warm Ash Remote Session",
+      "appPidsBeforeDispatch": [
+        3808,
+        6156,
+        6384,
+        6388,
+        9444
+      ],
+      "windowPid": 9444,
+      "windowHandle": 131470,
+      "requestedTitleVisibleInProjectBreadcrumbAndActiveTab": true,
+      "blankEditablePrompt": true,
+      "screenshot": "warm.png",
+      "screenshotSha256": "749b0ed0cf8ebc9f0c56b55bb4236e3a5c48a439426a8ca39a9ec81072f87b7d"
+    },
+    {
+      "phase": "cold",
+      "sdkInput": "opencode://session/ses_db4601e1effexqh1534OwZRoni",
+      "exactHref": "opencode://session/ses_db4601e1effexqh1534OwZRoni",
+      "expectedSessionTitle": "Cold Elm Remote Session",
+      "appPidsBeforeDispatch": [],
+      "windowPid": 2444,
+      "windowHandle": 262532,
+      "requestedTitleVisibleInProjectBreadcrumbAndActiveTab": true,
+      "blankEditablePrompt": true,
+      "screenshot": "cold.png",
+      "screenshotSha256": "eefef17934d188835284e447e2304843584468e2b1d934622e3bdfd9d75519e4",
+      "exactColdCommandLine": "\"D:\\a\\_temp\\opencode-245-session-qa\\app\\OpenCode.exe\" \"opencode://session/ses_db4601e1effexqh1534OwZRoni\""
+    }
+  ]
+}
