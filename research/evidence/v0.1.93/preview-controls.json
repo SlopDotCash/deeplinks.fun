@@ -1,0 +1,167 @@
+{
+  "site": "https://f406a9cc.agent-deeplinks.pages.dev/",
+  "profiles": [
+    {
+      "profile": "iPhone 15 WebKit",
+      "platform": "ios",
+      "engineVersion": "27.2",
+      "bundle": "/assets/index-BkQNAtXk.js",
+      "assetSha256": "4b073c7e50d2ce9c0c475c6da6298fccd904b8817c06a34549151ce43ca91c31",
+      "checks": [
+        {
+          "id": "grok-build",
+          "href": "https://apps.apple.com/us/app/grok-build/id6767085653",
+          "iconOnly": false,
+          "trustedClick": true,
+          "independentHttpStatus": 301,
+          "storeRedirect": "itms-appss://apps.apple.com/us/app/grok-build/id6767085653"
+        },
+        {
+          "id": "grok",
+          "href": "https://apps.apple.com/us/app/grok/id6670324846",
+          "iconOnly": false,
+          "trustedClick": true,
+          "independentHttpStatus": 301,
+          "storeRedirect": "itms-appss://apps.apple.com/us/app/grok/id6670324846"
+        },
+        {
+          "id": "grok-bot",
+          "href": "https://apps.apple.com/us/app/grok-bot/id6794501026",
+          "iconOnly": false,
+          "trustedClick": true,
+          "independentHttpStatus": 301,
+          "storeRedirect": "itms-appss://apps.apple.com/us/app/grok-bot/id6794501026"
+        },
+        {
+          "id": "meta-muse",
+          "href": "https://apps.apple.com/us/app/muse-from-meta/id6760173601",
+          "iconOnly": false,
+          "trustedClick": true,
+          "independentHttpStatus": 301,
+          "storeRedirect": "itms-appss://apps.apple.com/us/app/muse-from-meta/id6760173601"
+        },
+        {
+          "id": "kimi",
+          "href": "https://apps.apple.com/us/app/kimi-your-personal-ai-agent/id6474233312",
+          "iconOnly": false,
+          "trustedClick": true,
+          "independentHttpStatus": 301,
+          "storeRedirect": "itms-appss://apps.apple.com/us/app/kimi-your-personal-ai-agent/id6474233312"
+        },
+        {
+          "id": "grok-build",
+          "href": "https://apps.apple.com/us/app/grok-build/id6767085653",
+          "iconOnly": true,
+          "trustedClick": true,
+          "independentHttpStatus": 301,
+          "storeRedirect": "itms-appss://apps.apple.com/us/app/grok-build/id6767085653"
+        },
+        {
+          "id": "grok",
+          "href": "https://apps.apple.com/us/app/grok/id6670324846",
+          "iconOnly": true,
+          "trustedClick": true,
+          "independentHttpStatus": 301,
+          "storeRedirect": "itms-appss://apps.apple.com/us/app/grok/id6670324846"
+        },
+        {
+          "id": "grok-bot",
+          "href": "https://apps.apple.com/us/app/grok-bot/id6794501026",
+          "iconOnly": true,
+          "trustedClick": true,
+          "independentHttpStatus": 301,
+          "storeRedirect": "itms-appss://apps.apple.com/us/app/grok-bot/id6794501026"
+        },
+        {
+          "id": "meta-muse",
+          "href": "https://apps.apple.com/us/app/muse-from-meta/id6760173601",
+          "iconOnly": true,
+          "trustedClick": true,
+          "independentHttpStatus": 301,
+          "storeRedirect": "itms-appss://apps.apple.com/us/app/muse-from-meta/id6760173601"
+        },
+        {
+          "id": "kimi",
+          "href": "https://apps.apple.com/us/app/kimi-your-personal-ai-agent/id6474233312",
+          "iconOnly": true,
+          "trustedClick": true,
+          "independentHttpStatus": 301,
+          "storeRedirect": "itms-appss://apps.apple.com/us/app/kimi-your-personal-ai-agent/id6474233312"
+        }
+      ]
+    },
+    {
+      "profile": "Pixel 9 Chromium",
+      "platform": "android",
+      "engineVersion": "158.0.8127.18",
+      "bundle": "/assets/index-BkQNAtXk.js",
+      "assetSha256": "4b073c7e50d2ce9c0c475c6da6298fccd904b8817c06a34549151ce43ca91c31",
+      "checks": [
+        {
+          "id": "grok",
+          "href": "https://play.google.com/store/apps/details?id=ai.x.grok",
+          "iconOnly": false,
+          "trustedClick": true,
+          "heading": "Grok",
+          "installButton": true
+        },
+        {
+          "id": "grok-bot",
+          "href": "https://play.google.com/store/apps/details?id=ai.x.grok.bot",
+          "iconOnly": false,
+          "trustedClick": true,
+          "heading": "Grok Bot",
+          "installButton": true
+        },
+        {
+          "id": "meta-muse",
+          "href": "https://play.google.com/store/apps/details?id=com.facebook.aura",
+          "iconOnly": false,
+          "trustedClick": true,
+          "heading": "Muse from Meta",
+          "installButton": true
+        },
+        {
+          "id": "kimi",
+          "href": "https://play.google.com/store/apps/details?id=com.moonshot.kimichat",
+          "iconOnly": false,
+          "trustedClick": true,
+          "heading": "Kimi",
+          "installButton": true
+        },
+        {
+          "id": "grok",
+          "href": "https://play.google.com/store/apps/details?id=ai.x.grok",
+          "iconOnly": true,
+          "trustedClick": true,
+          "heading": "Grok",
+          "installButton": true
+        },
+        {
+          "id": "grok-bot",
+          "href": "https://play.google.com/store/apps/details?id=ai.x.grok.bot",
+          "iconOnly": true,
+          "trustedClick": true,
+          "heading": "Grok Bot",
+          "installButton": true
+        },
+        {
+          "id": "meta-muse",
+          "href": "https://play.google.com/store/apps/details?id=com.facebook.aura",
+          "iconOnly": true,
+          "trustedClick": true,
+          "heading": "Muse from Meta",
+          "installButton": true
+        },
+        {
+          "id": "kimi",
+          "href": "https://play.google.com/store/apps/details?id=com.moonshot.kimichat",
+          "iconOnly": true,
+          "trustedClick": true,
+          "heading": "Kimi",
+          "installButton": true
+        }
+      ]
+    }
+  ]
+}
