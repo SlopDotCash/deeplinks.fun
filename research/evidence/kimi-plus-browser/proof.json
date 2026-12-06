@@ -1,0 +1,536 @@
+{
+  "checkedAtUtc": "2026-12-06T09:42:31.925Z",
+  "fixturePublisher": "Moonshot AI",
+  "publisherGalleries": [
+    "https://www.kimi.com/kimiplus-square/zh",
+    "https://www.kimi.com/kimiplus-square/en"
+  ],
+  "method": "Fresh signed-out browser contexts with only GET, HEAD, OPTIONS and first-party Kimi Plus ListKimiPlus and GetKimiPlus reads allowed. Trusted browser gestures activated the actual gallery links. Mobile browser profiles were emulated.",
+  "usedAccount": false,
+  "submittedOrEnteredPrompt": false,
+  "cases": {
+    "china-help-tap": {
+      "entryUrl": "https://www.kimi.com/kimiplus-square/zh",
+      "finalUrl": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0",
+      "browserCases": [
+        {
+          "profile": "desktop-chromium",
+          "browserVersion": "158.0.8127.18",
+          "assistantName": "Kimi 001号小客服",
+          "title": "Kimi | Kimi 001号小客服",
+          "trustedClick": true,
+          "activeUserGesture": true,
+          "visibleEmptyComposer": true,
+          "publicReadResponses": [
+            {
+              "url": "https://www.kimi.com/apiv2/kimi.gateway.chat.v1.KimiPlusService/ListKimiPlus",
+              "status": 200
+            },
+            {
+              "url": "https://www.kimi.com/apiv2/kimi.gateway.chat.v1.KimiPlusService/GetKimiPlus",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "profile": "pixel-chromium",
+          "browserVersion": "158.0.8127.18",
+          "assistantName": "Kimi 001号小客服",
+          "title": "Kimi | Kimi 001号小客服",
+          "trustedClick": true,
+          "activeUserGesture": true,
+          "visibleEmptyComposer": true,
+          "publicReadResponses": [
+            {
+              "url": "https://www.kimi.com/apiv2/kimi.gateway.chat.v1.KimiPlusService/ListKimiPlus",
+              "status": 200
+            },
+            {
+              "url": "https://www.kimi.com/apiv2/kimi.gateway.chat.v1.KimiPlusService/GetKimiPlus",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "profile": "iphone-webkit",
+          "browserVersion": "27.2",
+          "assistantName": "Kimi 001号小客服",
+          "title": "Kimi | Kimi 001号小客服",
+          "trustedClick": true,
+          "activeUserGesture": true,
+          "visibleEmptyComposer": true,
+          "publicReadResponses": [
+            {
+              "url": "https://www.kimi.com/apiv2/kimi.gateway.chat.v1.KimiPlusService/ListKimiPlus",
+              "status": 200
+            },
+            {
+              "url": "https://www.kimi.com/apiv2/kimi.gateway.chat.v1.KimiPlusService/GetKimiPlus",
+              "status": 200
+            }
+          ]
+        }
+      ],
+      "desktopScreenshot": {
+        "file": "china-help-tap.png",
+        "sha256": "ffd27b486b7e9efa12a183ed693f155083cef96c16b450b2f43b9064b84f5f45"
+      }
+    },
+    "china-prompt-tap": {
+      "entryUrl": "https://www.kimi.com/kimiplus-square/zh",
+      "finalUrl": "https://www.kimi.com/kimiplus/conpg00t7lagbbsfqkq0",
+      "browserCases": [
+        {
+          "profile": "desktop-chromium",
+          "browserVersion": "158.0.8127.18",
+          "assistantName": "提示词专家",
+          "title": "Kimi | 提示词专家",
+          "trustedClick": true,
+          "activeUserGesture": true,
+          "visibleEmptyComposer": true,
+          "publicReadResponses": [
+            {
+              "url": "https://www.kimi.com/apiv2/kimi.gateway.chat.v1.KimiPlusService/ListKimiPlus",
+              "status": 200
+            },
+            {
+              "url": "https://www.kimi.com/apiv2/kimi.gateway.chat.v1.KimiPlusService/GetKimiPlus",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "profile": "pixel-chromium",
+          "browserVersion": "158.0.8127.18",
+          "assistantName": "提示词专家",
+          "title": "Kimi | 提示词专家",
+          "trustedClick": true,
+          "activeUserGesture": true,
+          "visibleEmptyComposer": true,
+          "publicReadResponses": [
+            {
+              "url": "https://www.kimi.com/apiv2/kimi.gateway.chat.v1.KimiPlusService/ListKimiPlus",
+              "status": 200
+            },
+            {
+              "url": "https://www.kimi.com/apiv2/kimi.gateway.chat.v1.KimiPlusService/GetKimiPlus",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "profile": "iphone-webkit",
+          "browserVersion": "27.2",
+          "assistantName": "提示词专家",
+          "title": "Kimi | 提示词专家",
+          "trustedClick": true,
+          "activeUserGesture": true,
+          "visibleEmptyComposer": true,
+          "publicReadResponses": [
+            {
+              "url": "https://www.kimi.com/apiv2/kimi.gateway.chat.v1.KimiPlusService/ListKimiPlus",
+              "status": 200
+            },
+            {
+              "url": "https://www.kimi.com/apiv2/kimi.gateway.chat.v1.KimiPlusService/GetKimiPlus",
+              "status": 200
+            }
+          ]
+        }
+      ],
+      "desktopScreenshot": {
+        "file": "china-prompt-tap.png",
+        "sha256": "71f8044f7e73f9961ed32292941527eee6c5b11872bad90b3ab3f294528fe892"
+      }
+    },
+    "english-gallery": {
+      "entryUrl": "https://www.kimi.com/kimiplus-square/en",
+      "finalUrl": "https://www.kimi.com/kimiplus-square/en",
+      "browserCases": [
+        {
+          "profile": "desktop-chromium",
+          "browserVersion": "158.0.8127.18",
+          "documentRequests": [
+            {
+              "url": "https://www.kimi.com/kimiplus-square/en",
+              "status": 200
+            }
+          ],
+          "heading": "Explore Kimi+",
+          "visibleAssistantLinkCards": 18,
+          "publicReadResponses": [
+            {
+              "url": "https://www.kimi.com/apiv2/kimi.gateway.chat.v1.KimiPlusService/ListKimiPlus",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "profile": "pixel-chromium",
+          "browserVersion": "158.0.8127.18",
+          "documentRequests": [
+            {
+              "url": "https://www.kimi.com/kimiplus-square/en",
+              "status": 200
+            }
+          ],
+          "heading": "Explore Kimi+",
+          "visibleAssistantLinkCards": 18,
+          "publicReadResponses": [
+            {
+              "url": "https://www.kimi.com/apiv2/kimi.gateway.chat.v1.KimiPlusService/ListKimiPlus",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "profile": "iphone-webkit",
+          "browserVersion": "27.2",
+          "documentRequests": [
+            {
+              "url": "https://www.kimi.com/kimiplus-square/en",
+              "status": 200
+            }
+          ],
+          "heading": "Explore Kimi+",
+          "visibleAssistantLinkCards": 18,
+          "publicReadResponses": [
+            {
+              "url": "https://www.kimi.com/apiv2/kimi.gateway.chat.v1.KimiPlusService/ListKimiPlus",
+              "status": 200
+            }
+          ]
+        }
+      ],
+      "desktopScreenshot": {
+        "file": "english-gallery.png",
+        "sha256": "d4e9a766449824fe684dd01178632b4fcc5f1de1251aceb3231dbaaeb7fe40ca"
+      }
+    },
+    "legacy-help": {
+      "entryUrl": "https://kimi.moonshot.cn/kimiplus/conphm0t7laghegf9jv0",
+      "finalUrl": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0",
+      "browserCases": [
+        {
+          "profile": "desktop-chromium",
+          "browserVersion": "158.0.8127.18",
+          "documentRequests": [
+            {
+              "url": "https://kimi.moonshot.cn/kimiplus/conphm0t7laghegf9jv0",
+              "status": 302
+            },
+            {
+              "url": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0",
+              "status": 200
+            }
+          ],
+          "assistantName": "Kimi 001号小客服",
+          "visibleEmptyComposer": true,
+          "publicReadResponses": [
+            {
+              "url": "https://www.kimi.com/apiv2/kimi.gateway.chat.v1.KimiPlusService/GetKimiPlus",
+              "status": 200
+            },
+            {
+              "url": "https://www.kimi.com/apiv2/kimi.gateway.chat.v1.KimiPlusService/ListKimiPlus",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "profile": "pixel-chromium",
+          "browserVersion": "158.0.8127.18",
+          "documentRequests": [
+            {
+              "url": "https://kimi.moonshot.cn/kimiplus/conphm0t7laghegf9jv0",
+              "status": 302
+            },
+            {
+              "url": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0",
+              "status": 200
+            }
+          ],
+          "assistantName": "Kimi 001号小客服",
+          "visibleEmptyComposer": true,
+          "publicReadResponses": [
+            {
+              "url": "https://www.kimi.com/apiv2/kimi.gateway.chat.v1.KimiPlusService/GetKimiPlus",
+              "status": 200
+            },
+            {
+              "url": "https://www.kimi.com/apiv2/kimi.gateway.chat.v1.KimiPlusService/ListKimiPlus",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "profile": "iphone-webkit",
+          "browserVersion": "27.2",
+          "documentRequests": [
+            {
+              "url": "https://kimi.moonshot.cn/kimiplus/conphm0t7laghegf9jv0",
+              "status": 302
+            },
+            {
+              "url": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0",
+              "status": 200
+            }
+          ],
+          "assistantName": "Kimi 001号小客服",
+          "visibleEmptyComposer": true,
+          "publicReadResponses": [
+            {
+              "url": "https://www.kimi.com/apiv2/kimi.gateway.chat.v1.KimiPlusService/GetKimiPlus",
+              "status": 200
+            },
+            {
+              "url": "https://www.kimi.com/apiv2/kimi.gateway.chat.v1.KimiPlusService/ListKimiPlus",
+              "status": 200
+            }
+          ]
+        }
+      ]
+    },
+    "china-gallery": {
+      "entryUrl": "https://www.kimi.com/kimiplus-square/zh",
+      "finalUrl": "https://www.kimi.com/kimiplus-square/zh",
+      "heading": "探索 Kimi+",
+      "publicAssistantCardLinks": [
+        "https://www.kimi.com/kimiplus/conpg00t7lagbbsfqkq0",
+        "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0"
+      ],
+      "successfulProfiles": [
+        "desktop-chromium",
+        "iphone-webkit",
+        "pixel-chromium"
+      ],
+      "desktopScreenshot": {
+        "file": "china-gallery.png",
+        "sha256": "c8e50ce954415a2a68c69ed771a35c7861ca51ce2840a7953d1ea885c36a4cf7"
+      }
+    },
+    "international-help": {
+      "entryUrl": "https://www.kimi.ai/kimiplus/conphm0t7laghegf9jv0",
+      "finalUrl": "https://www.kimi.ai/kimiplus/conphm0t7laghegf9jv0",
+      "assistantName": "Kimi 001号小客服",
+      "visibleEmptyComposer": true,
+      "successfulProfiles": [
+        "desktop-chromium",
+        "pixel-chromium"
+      ]
+    }
+  },
+  "mobileAssociations": {
+    "testedPathsMatchAppleComponents": false,
+    "validAndroidDeclarationsForTestedHosts": false,
+    "sourceChecks": [
+      {
+        "host": "www.kimi.com",
+        "kind": "apple-origin",
+        "endpoint": "https://www.kimi.com/.well-known/apple-app-site-association",
+        "finalUrl": "https://www.kimi.com/.well-known/apple-app-site-association",
+        "status": 200,
+        "contentType": "",
+        "sha256": "e2bf65053b14d5ad7bb178129b4d44d1404833dfe240e2027c0f453b21856fd1",
+        "applinks": {
+          "details": [
+            {
+              "appIDs": [
+                "2J9472RW75.com.moonshot.kimichat"
+              ],
+              "components": [
+                {
+                  "/": "/wxShare/*",
+                  "comment": "URL matches /wxShare/."
+                },
+                {
+                  "/": "/app/*",
+                  "comment": "URL matches /app/."
+                }
+              ]
+            }
+          ]
+        },
+        "validAndroidStatements": false
+      },
+      {
+        "host": "www.kimi.com",
+        "kind": "apple-cdn",
+        "endpoint": "https://app-site-association.cdn-apple.com/a/v1/www.kimi.com",
+        "finalUrl": "https://app-site-association.cdn-apple.com/a/v1/www.kimi.com",
+        "status": 200,
+        "contentType": "application/json",
+        "sha256": "e2bf65053b14d5ad7bb178129b4d44d1404833dfe240e2027c0f453b21856fd1",
+        "applinks": {
+          "details": [
+            {
+              "appIDs": [
+                "2J9472RW75.com.moonshot.kimichat"
+              ],
+              "components": [
+                {
+                  "/": "/wxShare/*",
+                  "comment": "URL matches /wxShare/."
+                },
+                {
+                  "/": "/app/*",
+                  "comment": "URL matches /app/."
+                }
+              ]
+            }
+          ]
+        },
+        "validAndroidStatements": false
+      },
+      {
+        "host": "www.kimi.com",
+        "kind": "android-origin",
+        "endpoint": "https://www.kimi.com/.well-known/assetlinks.json",
+        "finalUrl": "https://www.kimi.com/",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "sha256": "9ce0fda29e45f580efe637cffdb1b249c32b2d5569d336787e314fd78e61d75b",
+        "applinks": null,
+        "validAndroidStatements": false
+      },
+      {
+        "host": "www.kimi.ai",
+        "kind": "apple-origin",
+        "endpoint": "https://www.kimi.ai/.well-known/apple-app-site-association",
+        "finalUrl": "https://www.kimi.ai/.well-known/apple-app-site-association",
+        "status": 200,
+        "contentType": "",
+        "sha256": "e2bf65053b14d5ad7bb178129b4d44d1404833dfe240e2027c0f453b21856fd1",
+        "applinks": {
+          "details": [
+            {
+              "appIDs": [
+                "2J9472RW75.com.moonshot.kimichat"
+              ],
+              "components": [
+                {
+                  "/": "/wxShare/*",
+                  "comment": "URL matches /wxShare/."
+                },
+                {
+                  "/": "/app/*",
+                  "comment": "URL matches /app/."
+                }
+              ]
+            }
+          ]
+        },
+        "validAndroidStatements": false
+      },
+      {
+        "host": "www.kimi.ai",
+        "kind": "apple-cdn",
+        "endpoint": "https://app-site-association.cdn-apple.com/a/v1/www.kimi.ai",
+        "finalUrl": "https://app-site-association.cdn-apple.com/a/v1/www.kimi.ai",
+        "status": 200,
+        "contentType": "application/json",
+        "sha256": "e2bf65053b14d5ad7bb178129b4d44d1404833dfe240e2027c0f453b21856fd1",
+        "applinks": {
+          "details": [
+            {
+              "appIDs": [
+                "2J9472RW75.com.moonshot.kimichat"
+              ],
+              "components": [
+                {
+                  "/": "/wxShare/*",
+                  "comment": "URL matches /wxShare/."
+                },
+                {
+                  "/": "/app/*",
+                  "comment": "URL matches /app/."
+                }
+              ]
+            }
+          ]
+        },
+        "validAndroidStatements": false
+      },
+      {
+        "host": "www.kimi.ai",
+        "kind": "android-origin",
+        "endpoint": "https://www.kimi.ai/.well-known/assetlinks.json",
+        "finalUrl": "https://www.kimi.ai/",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "sha256": "f09d7e32229375230cf22466d7b01d519110da2c3422e1e186b796f5e8853ca9",
+        "applinks": null,
+        "validAndroidStatements": false
+      },
+      {
+        "host": "kimi.moonshot.cn",
+        "kind": "apple-origin",
+        "endpoint": "https://kimi.moonshot.cn/.well-known/apple-app-site-association",
+        "finalUrl": "https://www.kimi.com/.well-known/apple-app-site-association",
+        "status": 200,
+        "contentType": "text/plain; charset=utf-8",
+        "sha256": "e2bf65053b14d5ad7bb178129b4d44d1404833dfe240e2027c0f453b21856fd1",
+        "applinks": {
+          "details": [
+            {
+              "appIDs": [
+                "2J9472RW75.com.moonshot.kimichat"
+              ],
+              "components": [
+                {
+                  "/": "/wxShare/*",
+                  "comment": "URL matches /wxShare/."
+                },
+                {
+                  "/": "/app/*",
+                  "comment": "URL matches /app/."
+                }
+              ]
+            }
+          ]
+        },
+        "validAndroidStatements": false
+      },
+      {
+        "host": "kimi.moonshot.cn",
+        "kind": "apple-cdn",
+        "endpoint": "https://app-site-association.cdn-apple.com/a/v1/kimi.moonshot.cn",
+        "finalUrl": "https://app-site-association.cdn-apple.com/a/v1/kimi.moonshot.cn",
+        "status": 200,
+        "contentType": "application/json",
+        "sha256": "e2bf65053b14d5ad7bb178129b4d44d1404833dfe240e2027c0f453b21856fd1",
+        "applinks": {
+          "details": [
+            {
+              "appIDs": [
+                "2J9472RW75.com.moonshot.kimichat"
+              ],
+              "components": [
+                {
+                  "/": "/wxShare/*",
+                  "comment": "URL matches /wxShare/."
+                },
+                {
+                  "/": "/app/*",
+                  "comment": "URL matches /app/."
+                }
+              ]
+            }
+          ]
+        },
+        "validAndroidStatements": false
+      },
+      {
+        "host": "kimi.moonshot.cn",
+        "kind": "android-origin",
+        "endpoint": "https://kimi.moonshot.cn/.well-known/assetlinks.json",
+        "finalUrl": "https://www.kimi.com/",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "sha256": "9ce0fda29e45f580efe637cffdb1b249c32b2d5569d336787e314fd78e61d75b",
+        "applinks": null,
+        "validAndroidStatements": false
+      }
+    ]
+  }
+}
