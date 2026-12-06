@@ -1,0 +1,60 @@
+{
+  "checkedOn": "2026-12-06",
+  "device": {
+    "model": "iPhone 15 Pro",
+    "os": "iOS 27.2.1",
+    "build": "24B156"
+  },
+  "installedApps": {
+    "com.openai.chat": "1.2026.328",
+    "com.anthropic.claude": "1.261202.19"
+  },
+  "version": "0.1.92",
+  "tagCommit": "cf68a51650ca6caa05c0e90526f9d8d05f9a9e2f",
+  "site": "https://deeplinks.fun/",
+  "pinnedDeployment": "https://d25bf476.agent-deeplinks.pages.dev/",
+  "bundle": "/assets/index-CF0MpSJS.js",
+  "bundleSha256": "1fdffb90ca7fcb8653c38ad43ae268081de4ec705553349144b202dfd1ecdad1",
+  "registryAndZipTarballSha256": "89621152ba5f09d96e820c42c8e0144c8ab7dea4892b1a4276545811c93eae1e",
+  "method": "Observed native destinations with Apple iPhone Mirroring on the authorized physical iPhone. URLs were independently replayed through the clean install from the public release ZIP. The phone browser did not expose click instrumentation.",
+  "submitted": false,
+  "acknowledgedClaudesInformationNotice": false,
+  "cases": [
+    {
+      "agent": "codex",
+      "href": "https://chatgpt.com/app/codex",
+      "browserGesture": "Clicked Icons + names button on the Mobile tab in stock Safari",
+      "anchorAttributes": {
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      },
+      "observed": "The installed ChatGPT app opened the Codex page with an empty Ask Codex composer."
+    },
+    {
+      "agent": "claude-code",
+      "href": "claude://code/new?q=tell%20me%20about%20deeplinks.fun",
+      "browserGesture": "Clicked Icons + names button on the Mobile tab in stock Safari",
+      "observed": "Safari displayed Open in Claude? and its Open button handed off to the native Code tab. The exact draft was visible in the composer behind the Auto mode information notice."
+    },
+    {
+      "agent": "chatgpt",
+      "href": "https://chatgpt.com/#native",
+      "browserGesture": "Clicked Icons + names button on the Mobile tab in stock Safari",
+      "anchorAttributes": {
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      },
+      "observed": "The installed ChatGPT app opened its home view with an empty Ask anything composer."
+    },
+    {
+      "agent": "claude",
+      "href": "https://claude.ai/new",
+      "browserGesture": "Clicked Icons + names button on the Mobile tab in stock Safari",
+      "anchorAttributes": {
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      },
+      "observed": "The installed Claude app opened its Chat tab with an empty Chat with Claude composer."
+    }
+  ]
+}
