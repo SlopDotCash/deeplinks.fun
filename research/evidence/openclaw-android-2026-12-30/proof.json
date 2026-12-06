@@ -1,0 +1,239 @@
+{
+  "checkedUtc": "2026-12-06",
+  "googlePlay": {
+    "url": "https://play.google.com/store/apps/details?id=ai.openclaw.app&hl=en_US&gl=US",
+    "publisher": "OpenClaw Foundation",
+    "publicVersionMetadata": "2026.11.120",
+    "visibleUpdatedOn": "Nov 30, 2026"
+  },
+  "standaloneRelease": {
+    "latestPublisherApkTag": "v2026.8.2",
+    "latestGatewayTag": "v2026.12.3",
+    "currentGatewayReleaseHasAndroidApk": false
+  },
+  "internalUpload": {
+    "channel": "internal",
+    "gatewayCompatibilityPlan": "2026.12.3",
+    "sourceCommit": "637f72bbfb9def5c2f1173cd210c54fb8a518665",
+    "run": "https://github.com/openclaw/openclaw/actions/runs/47664483938",
+    "artifact": "https://github.com/openclaw/openclaw/actions/runs/47664483938/artifacts/15994143096",
+    "artifactZipSha256": "05201bc8da0086b288aef2cc1f044632d94acc03b6307f9ca172415d64411505",
+    "aabSha256": "8601443d9b3a237e1bf107b1abe3480f638e467cc4c2607c2af58607939cf353",
+    "publisherChecksumMatched": true,
+    "jarSignatureVerified": true,
+    "signer": "CN=OpenClaw Upload, O=OpenClaw, C=US",
+    "signerSha256": "80dbc62315ea216dd6e8a7060735a866ddc464a48ed50fef29ff0550468b9a63",
+    "manifest": {
+      "package": "ai.openclaw.app",
+      "version": "2026.12.30",
+      "build": "2026090614",
+      "minSdk": "31",
+      "targetSdk": "36",
+      "activityFilters": [
+        {
+          "activity": "ai.openclaw.app.MainActivity",
+          "exported": "true",
+          "actions": [
+            "android.intent.action.MAIN"
+          ],
+          "categories": [
+            "android.intent.category.LAUNCHER"
+          ],
+          "data": []
+        },
+        {
+          "activity": "ai.openclaw.app.MainActivity",
+          "exported": "true",
+          "actions": [
+            "android.intent.action.ASSIST"
+          ],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": []
+        },
+        {
+          "activity": "ai.openclaw.app.MainActivity",
+          "exported": "true",
+          "actions": [
+            "android.intent.action.SEND"
+          ],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": [
+            {
+              "mimeType": "text/*"
+            }
+          ]
+        },
+        {
+          "activity": "ai.openclaw.app.MainActivity",
+          "exported": "true",
+          "actions": [
+            "android.intent.action.SEND",
+            "android.intent.action.SEND_MULTIPLE"
+          ],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": [
+            {
+              "mimeType": "image/*"
+            }
+          ]
+        },
+        {
+          "activity": "ai.openclaw.app.MainActivity",
+          "exported": "true",
+          "actions": [
+            "android.intent.action.SEND",
+            "android.intent.action.SEND_MULTIPLE"
+          ],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": [
+            {
+              "mimeType": "audio/*"
+            }
+          ]
+        },
+        {
+          "activity": "ai.openclaw.app.MainActivity",
+          "exported": "true",
+          "actions": [
+            "android.intent.action.SEND",
+            "android.intent.action.SEND_MULTIPLE"
+          ],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": [
+            {
+              "mimeType": "video/*"
+            }
+          ]
+        },
+        {
+          "activity": "ai.openclaw.app.MainActivity",
+          "exported": "true",
+          "actions": [
+            "android.intent.action.SEND",
+            "android.intent.action.SEND_MULTIPLE"
+          ],
+          "categories": [
+            "android.intent.category.DEFAULT"
+          ],
+          "data": [
+            {
+              "mimeType": "application/pdf"
+            },
+            {
+              "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            },
+            {
+              "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            },
+            {
+              "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+            },
+            {
+              "mimeType": "text/csv"
+            },
+            {
+              "mimeType": "text/markdown"
+            }
+          ]
+        },
+        {
+          "activity": "androidx.media3.session.BluetoothValidationActivity",
+          "exported": "true",
+          "actions": [
+            "android.intent.action.VIEW"
+          ],
+          "categories": [],
+          "data": [
+            {
+              "scheme": "content"
+            },
+            {
+              "host": "media"
+            },
+            {
+              "pathPrefix": "/internal/audio/media/"
+            },
+            {
+              "mimeType": "audio/*"
+            }
+          ]
+        }
+      ]
+    },
+    "browsableActivities": []
+  },
+  "localLab": {
+    "emulatedAndroidRelease": 16,
+    "architecture": "arm64-v8a",
+    "network": "airplane mode, Wi-Fi and mobile data off",
+    "apkDerivedFromPublisherBundle": true,
+    "apkSigner": "CN=Disposable OpenClaw Lab",
+    "apkSignerSha256": "54a7c1e5e8138c3f18971b7c4a5313a46366db854f68f07e83edca505e009321",
+    "apkSha256": "f39c773a8817560c2283634ace6fca8b8fe362a232b5a9f46e2eafa465ccbf48",
+    "bundletoolVersion": "1.18.3",
+    "bundletoolSha256": "a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29",
+    "playInstallOrPlaySigningVerified": false,
+    "storefrontAccountUsed": false,
+    "physicalDeviceUsed": false,
+    "uriList": [
+      "openclaw://dashboard",
+      "openclaw://gateway?host=gateway.example.com&port=443&tls=1",
+      "openclaw://agent?message=December%20fixture"
+    ],
+    "publishedSdk": {
+      "version": "0.1.97",
+      "tarballSha256": "2ed7644c130453bb279ac896da352af517da090eb37e92af868b74fbb0a74058",
+      "androidFallbackExample": "https://gateway.example.com/"
+    },
+    "browserResolution": [
+      "No activity found",
+      "Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=openclaw://dashboard/... }",
+      "Error: Activity not started, unable to resolve Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=openclaw://dashboard/... flg=0x10000000 xflg=0x4 }",
+      "No activity found",
+      "Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=openclaw://gateway/... }",
+      "Error: Activity not started, unable to resolve Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=openclaw://gateway/... flg=0x10000000 xflg=0x4 }",
+      "No activity found",
+      "Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=openclaw://agent/... }",
+      "Error: Activity not started, unable to resolve Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=openclaw://agent/... flg=0x10000000 xflg=0x4 }"
+    ],
+    "launcherResolution": [
+      "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=ai.openclaw.app/.MainActivity }",
+      "Status: ok",
+      "LaunchState: COLD",
+      "Activity: ai.openclaw.app/.MainActivity",
+      "TotalTime: 320",
+      "WaitTime: 322",
+      "Complete"
+    ],
+    "shareResolver": [
+      "1 activities found:",
+      "  Activity #0:",
+      "    priority=0 preferredOrder=0 match=0x608000 specificIndex=-1 isDefault=true",
+      "    ai.openclaw.app/.MainActivity"
+    ],
+    "shareColdLaunch": [
+      "Starting: Intent { act=android.intent.action.SEND cat=[android.intent.category.DEFAULT] typ=text/plain pkg=ai.openclaw.app (has extras) }",
+      "Status: ok",
+      "LaunchState: COLD",
+      "Activity: ai.openclaw.app/.MainActivity",
+      "TotalTime: 172",
+      "WaitTime: 175",
+      "Complete"
+    ],
+    "firstVisibleShareDestination": "Welcome to OpenClaw",
+    "launcherScreenshot": {
+      "file": "launcher.png",
+      "sha256": "b3431e44ef97c898c16f4d234722547abc0f3f2421e860d5ad7f760ff8bac89b"
+    }
+  }
+}
