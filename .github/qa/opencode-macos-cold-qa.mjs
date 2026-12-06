@@ -6,7 +6,7 @@ import { setTimeout as wait } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 
 assert.equal(process.env.GITHUB_ACTIONS, "true");
-const scratch = realpathSync(join(process.env.RUNNER_TEMP, "opencode-macos-cold"));
+const scratch = realpathSync(join(process.env.RUNNER_TEMP, "oc245"));
 const consumer = join(scratch, "consumer", "node_modules", "agent-deeplinks");
 const packageVersion = JSON.parse(await (await import("node:fs/promises")).readFile(join(consumer,"package.json"),"utf8")).version;
 assert.equal(packageVersion, "0.1.96");
@@ -18,7 +18,7 @@ const run = (file, args, timeout = 10000) =>
   execFileSync(file, args, { encoding: "utf8", timeout }).trim();
 const binaryName = run("/usr/bin/plutil", ["-extract", "CFBundleExecutable", "raw", doc]);
 const binary = join(application, "Contents", "MacOS", binaryName);
-const project = join(scratch, "Review Project + & café");
+const project = join(scratch, "QA + & café");
 mkdirSync(project);
 run("/usr/bin/git", ["-C", project, "init", "-q"]);
 run("/usr/bin/git", [

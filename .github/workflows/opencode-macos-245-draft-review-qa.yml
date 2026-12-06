@@ -21,7 +21,7 @@ jobs:
           package-manager-cache: false
       - name: Install the public link generator
         run: |
-          scratch="$RUNNER_TEMP/opencode-macos-cold"
+          scratch="$RUNNER_TEMP/oc245"
           mkdir -p "$scratch/consumer"
           cd "$scratch/consumer"
           printf '%s\n' '{"name":"opencode-url-check","version":"1.0.0","private":true}' > package.json
@@ -32,7 +32,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          scratch="$RUNNER_TEMP/opencode-macos-cold"
+          scratch="$RUNNER_TEMP/oc245"
           evidence="$scratch/evidence"
           mkdir -p "$evidence" "$scratch/mount"
           sw_vers | tee "$evidence/system.txt"
@@ -68,6 +68,6 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: opencode-2.4.5-macos-draft-review
-          path: ${{ runner.temp }}/opencode-macos-cold/evidence
+          path: ${{ runner.temp }}/oc245/evidence
           if-no-files-found: error
           retention-days: 14
