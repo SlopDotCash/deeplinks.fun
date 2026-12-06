@@ -1,0 +1,72 @@
+{
+  "checkedAtUtc": "2026-12-06T07:13:10Z",
+  "run": {
+    "commit": "490526554d4f472d14fd3160f48ff2b696f62da1",
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47621659541/job/145993882280",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47621659541/artifacts/15975603164",
+    "artifactSha256": "5ca0e60a2d2655d21193a5585772bbf8e44469c5d52992142944ee33e3b521b9"
+  },
+  "library": {
+    "version": "0.1.84",
+    "githubReleaseTarballSha256": "2a996d093518120e728bb4945be9d352b41c227e1f640cdf436ff80178b468c6"
+  },
+  "app": {
+    "version": "2.4.5.0",
+    "os": "Microsoft Windows NT 10.0.26100.0",
+    "architecture": "X64",
+    "installedMachineId": "0x8664",
+    "installerUrl": "https://github.com/anomalyco/opencode/releases/download/v2.4.5/opencode-desktop-win-x64.exe",
+    "installerBytes": 277201944,
+    "installerSha256": "ed8be847b4338d86a4b46ae62528a59056e76e00dd49951c8a8c1cb0d6089fca",
+    "installerAuthenticode": "Valid",
+    "installedExeAuthenticode": "Valid",
+    "publisher": "Anomaly Innovations, Inc",
+    "stockRegistryHandler": "\"D:\\a\\_temp\\opencode-245-session-qa\\app\\OpenCode.exe\" \"%1\""
+  },
+  "fixture": {
+    "profile": "Disposable app profile and scratch Git project",
+    "serviceRegistration": ".local/state/opencode/service.json in the hosted runner home",
+    "registrationAbsentBeforeAppStartup": true,
+    "seedServicePid": 8616,
+    "finalServicePid": 8416,
+    "servicePathOwnedByScratchProfile": true,
+    "endpoint": "Authenticated loopback HTTP API",
+    "messageCountsAfterBothLinks": [
+      0,
+      0
+    ]
+  },
+  "cases": [
+    {
+      "phase": "warm",
+      "href": "opencode://session/ses_db5cd3a91ffeekNgs49sOPadAV",
+      "expectedSessionTitle": "Warm Cedar Session",
+      "beforeDispatchPids": [
+        2852,
+        2944,
+        6316,
+        6516,
+        8232
+      ],
+      "windowPid": 2944,
+      "windowHandle": 262472,
+      "sessionTitleVisibleInMainBreadcrumbAndActiveTab": true,
+      "blankEditableComposer": true,
+      "screenshot": "warm.png",
+      "screenshotSha256": "7f82b49fc10223b10d9f13a2e39e26fc81dbb447a3a3be0209c3059a90beb607"
+    },
+    {
+      "phase": "cold",
+      "href": "opencode://session/ses_db5cd39c2ffeMiqNO13hb0IC6j",
+      "expectedSessionTitle": "Cold Violet Session",
+      "beforeDispatchPids": [],
+      "windowPid": 8212,
+      "windowHandle": 197114,
+      "sessionTitleVisibleInMainBreadcrumbAndActiveTab": true,
+      "blankEditableComposer": true,
+      "screenshot": "cold.png",
+      "screenshotSha256": "fa88620222c47a548f4ff2ef58ba51ca1a537667515cc4629ba168de350b98e6",
+      "actualProcessCommandLine": "\"D:\\a\\_temp\\opencode-245-session-qa\\app\\OpenCode.exe\" \"opencode://session/ses_db5cd39c2ffeMiqNO13hb0IC6j\""
+    }
+  ]
+}
