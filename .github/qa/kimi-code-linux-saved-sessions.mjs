@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
-import { mkdirSync, readFileSync, readdirSync, readlinkSync, realpathSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, readdirSync, readlinkSync, realpathSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { createInterface } from "node:readline";
 import { setTimeout as wait } from "node:timers/promises";
@@ -133,6 +133,29 @@ function link(target) {
   return getAgentLink("kimi-code", "desktop", { action: "existing-chat", target });
 }
 
+function tapStockControl(frame, label) {
+  const lines = new Map();
+  const geometry = shell("tesseract", [frame.file, "stdout", "--psm", "11", "tsv"], 6500);
+  for (const row of geometry.split("\n").slice(1)) {
+    const cells = row.split("\t");
+    if (cells[0] !== "5" || !cells[11]?.trim()) continue;
+    const key = cells.slice(1, 5).join("/");
+    const line = lines.get(key) ?? [];
+    line.push({ word: cells[11], left: Number(cells[6]), top: Number(cells[7]),
+      width: Number(cells[8]), height: Number(cells[9]) });
+    lines.set(key, line);
+  }
+  const matches = [...lines.values()].filter(line => label.test(line.map(entry => entry.word).join(" ")));
+  if (matches.length !== 1) return false;
+  const word = matches[0].find(entry => /^[a-z]{3,}$/iu.test(entry.word));
+  if (!word) return false;
+  shell("xdotool", ["windowactivate", "--sync", frame.id], 6500);
+  assert.equal(shell("xdotool", ["getactivewindow"]), frame.id, "The verified package window is not foreground");
+  shell("xdotool", ["mousemove", "--window", frame.id, String(Math.round(word.left + word.width / 2)),
+    String(Math.round(word.top + word.height / 2)), "click", "1"]);
+  return true;
+}
+
 function watchWindow(pid, expected, other, label) {
   return poll("The native main pane did not render the requested session", () => {
     const frame = nativeScreenshot(pid, label + ".png");
@@ -141,6 +164,20 @@ function watchWindow(pid, expected, other, label) {
     shell("convert", [frame.file, "-gravity", "East", "-crop", "70%x100%+0+0", "+repage", crop], 6500);
     const mainPane = shell("tesseract", [crop, "stdout", "--psm", "11"], 6500);
     proof.observations[label + "LastCapture"] = { windowId: frame.id, windowTitle: frame.title, mainPane };
+    if (!proof.trustedEmptyFixture && /Trust this project/i.test(mainPane) && /Until trusted/i.test(mainPane) &&
+      /Reject/i.test(mainPane)) {
+      assert.deepEqual(readdirSync(workspace), []);
+      if (tapStockControl(frame, /^(?:[A-Z]\.\s+)?Trust project(?:\b.*)?$/iu)) {
+        proof.trustedEmptyFixture = true;
+        copyFileSync(frame.file, join(results, "trust-empty-fixture.png"));
+      }
+      return null;
+    }
+    if (!proof.skippedWelcome && /Welcome to Kimi Code/i.test(mainPane) && /Language/i.test(mainPane) &&
+      !/Trust this project/i.test(mainPane)) {
+      if (tapStockControl(frame, /^Skip$/iu)) proof.skippedWelcome = true;
+      return null;
+    }
     return mainPane.includes(expected) && !mainPane.includes(other)
       ? { windowId: frame.id, activeMainPane: expected, screenshot: basename(frame.file), mainPane } : null;
   }, 45000);
