@@ -1,0 +1,68 @@
+{
+  "checkedAtUtc": "2026-12-06",
+  "documentation": "https://docs.grok.com/build/agents-window/reference/deeplinks",
+  "sdkOld": {
+    "version": "0.1.80",
+    "agent": "cursor",
+    "tarballSha256": "48efd0848e91421c81348163cc7c4bd725870ccfc9fcff300601bcdd6dbdb3de"
+  },
+  "sdkNew": {
+    "version": "0.1.81",
+    "agent": "grok-build",
+    "tarball": "https://github.com/lalalune/agent-deeplinks/releases/download/v0.1.81/agent-deeplinks.tgz",
+    "tarballSha256": "0fa38c231245b2a4fb1b0ac723aaf00f4a27726f7e21c9c70e5543cecbf45101"
+  },
+  "sdkComparison": {
+    "old": "0.1.80 Cursor",
+    "current": "0.1.81 Grok Build",
+    "outputs": [
+      {
+        "platform": "desktop",
+        "exactUri": "cursor://anysphere.cursor-deeplink/prompt?text=Synthetic%2520prompt%2520%252B%2520%2526%2520sample%2520%25252F%250AExact%2520draft%2520review"
+      },
+      {
+        "platform": "web",
+        "exactUri": "https://cursor.com/link/prompt?text=Synthetic%20prompt%20%2B%20%26%20sample%20%252F%0AExact%20draft%20review"
+      }
+    ]
+  },
+  "hostedPromptPreview": [
+    {
+      "engine": "chromium",
+      "version": "158.0.8127.18",
+      "title": "Open in Cursor",
+      "status": 200,
+      "preview": [
+        "Synthetic prompt + & sample %2F\nExact draft review"
+      ],
+      "deepLinks": [
+        {
+          "href": "cursor://anysphere.cursor-deeplink/prompt?text=Synthetic+prompt+%2B+%26+sample+%252F%0AExact+draft+review",
+          "text": "Open in Cursor"
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "title": "Open in Cursor",
+      "status": 200,
+      "preview": [
+        "Synthetic prompt + & sample %2F\nExact draft review"
+      ],
+      "deepLinks": [
+        {
+          "href": "cursor://anysphere.cursor-deeplink/prompt?text=Synthetic+prompt+%2B+%26+sample+%252F%0AExact+draft+review",
+          "text": "Open in Cursor"
+        }
+      ]
+    }
+  ],
+  "screenshot": {
+    "file": "desktop-chromium-prompt-review.png",
+    "sha256": "116561d125f264da10ef1c3053dc2a898936187f247fa3ca007b498b00dccff5"
+  },
+  "openedNativeFromBrowser": false,
+  "submittedPrompt": false,
+  "usedAccount": false
+}
