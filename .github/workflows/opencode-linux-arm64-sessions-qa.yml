@@ -1,0 +1,87 @@
+name: OpenCode 2.4.5 Linux ARM64 saved sessions
+
+on:
+  push:
+    branches: [codex/opencode-245-linux-arm64-sessions-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 11
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify the exact v0.1.84 release tarball and signed vendor DEB
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/opencode-linux-session"
+          mkdir -p "$scratch/library" "$scratch/evidence"
+          sdk='https://github.com/lalalune/agent-deeplinks/releases/download/v0.1.84/agent-deeplinks.tgz'
+          curl -fsSL --proto '=https' --retry 1 --max-time 40 --max-filesize 400000 "$sdk" -o "$scratch/library.tgz"
+          printf '%s  %s\n' 2a996d093518120e728bb4945be9d352b41c227e1f640cdf436ff80178b468c6 "$scratch/library.tgz" | sha256sum -c
+          sha256sum "$scratch/library.tgz" > "$scratch/evidence/sdk-sha256.txt"
+          tar -xzf "$scratch/library.tgz" -C "$scratch/library" --strip-components 1
+          test "$(node -p 'require(process.argv[1]).version' "$scratch/library/package.json")" = 0.1.84
+          package="$scratch/opencode-desktop-linux-arm64.deb"
+          source='https://github.com/anomalyco/opencode/releases/download/v2.4.5/opencode-desktop-linux-arm64.deb'
+          curl -fsSL --proto '=https' --retry 1 --max-time 120 --max-filesize 270000000 "$source" -o "$package"
+          test "$(stat -c %s "$package")" = 250456984
+          printf '%s  %s\n' 86fb4ff8c161899e93b446dfdf5ac9d0c2788d0a6bc66adf03593a410b5eb561 "$package" | sha256sum -c
+          gh attestation verify "$package" --repo anomalyco/opencode --format json > "$scratch/evidence/vendor-attestation.json"
+          sha256sum "$package" > "$scratch/evidence/vendor-sha256.txt"
+          test "$(dpkg-deb --field "$package" Version)" = 2.4.5
+          test "$(dpkg-deb --field "$package" Architecture)" = arm64
+          test "$(uname -m)" = aarch64
+      - name: Install the vendor package and owned-window observers
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/opencode-linux-session"
+          package="$scratch/opencode-desktop-linux-arm64.deb"
+          sudo apt-get update -o Acquire::Retries=2
+          sudo apt-get install -y --no-install-recommends xvfb xauth dbus-x11 libglib2.0-bin desktop-file-utils xdotool x11-utils x11-apps at-spi2-core openbox imagemagick tesseract-ocr "$package"
+          dpkg-query -W "$(dpkg-deb --field "$package" Package)" | tee "$scratch/evidence/installed.txt"
+          lsb_release -d >"$scratch/evidence/os.txt"
+          uname -m >"$scratch/evidence/architecture.txt"
+          cp /usr/share/applications/ai.opencode.desktop.desktop "$scratch/evidence/"
+          grep -Fq 'x-scheme-handler/opencode;' "$scratch/evidence/ai.opencode.desktop.desktop"
+          grep -Eq '^Exec=.*%U' "$scratch/evidence/ai.opencode.desktop.desktop"
+      - name: Open both idle saved sessions through XDG and GIO
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/opencode-linux-session"
+          mkdir -m 700 "$scratch/home" "$scratch/config" "$scratch/data" "$scratch/cache" "$scratch/state" "$scratch/runtime" "$scratch/profile"
+          node_bin="$(command -v node)"
+          sudo unshare --net --fork bash -euc '
+            ip link set lo up
+            ip -j link show > "$2/evidence/links.json"
+            ip -j route show table main > "$2/evidence/routes.json"
+            exec runuser -u "$1" -- env -i \
+              PATH="/usr/bin:/bin" HOME="$2/home" XDG_CONFIG_HOME="$2/config" XDG_DATA_HOME="$2/data" \
+              XDG_CACHE_HOME="$2/cache" XDG_STATE_HOME="$2/state" XDG_RUNTIME_DIR="$2/runtime" \
+              XDG_CURRENT_DESKTOP=GNOME XDG_DATA_DIRS=/usr/local/share:/usr/share LANG=C.UTF-8 BROWSER=false \
+              OPENCODE_DESKTOP_TEST_ROOT="$2/profile" OPENCODE_DISABLE_AUTOUPDATE=1 OPENCODE_DISABLE_MODELS_FETCH=1 \
+              OPENCODE_DISABLE_FREE_MODELS=1 OPENCODE_DISABLE_DEFAULT_PLUGINS=1 \
+              xvfb-run -a --server-args="-screen 0 1366x900x24" dbus-run-session -- \
+              "$3" .github/qa/opencode-linux-arm64-sessions.mjs "$2"
+          ' qa "$(id -un)" "$scratch" "$node_bin"
+      - name: Save launch and native viewport evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: opencode-245-linux-arm64-saved-session
+          path: ${{ runner.temp }}/opencode-linux-session/evidence
+          if-no-files-found: error
+          retention-days: 14
