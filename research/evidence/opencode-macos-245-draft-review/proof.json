@@ -1,0 +1,50 @@
+{
+  "visualRun": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47671406019/job/146151142035",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47671406019/artifacts/15996472681",
+    "artifactSha256": "6514a4ea83940a13cf9d3fae6589b3ddb38a21ee52f64048369a534e7877602e",
+    "qaCommit": "15022d79f4e9dd3709c8317ab874f8228122a35f"
+  },
+  "desktop": {
+    "host": "macOS 15.8.2 (24H232) ARM64",
+    "appVersion": "2.4.5",
+    "bundleId": "ai.opencode.desktop",
+    "download": "https://github.com/anomalyco/opencode/releases/download/v2.4.5/opencode-desktop-mac-arm64.dmg",
+    "dmgBytes": 347158197,
+    "dmgSha256": "26bc952d6917311e5d6c80bd006781d0d7410c6027e54959aa70584ffe648c65",
+    "signer": "Developer ID Application: Anomaly Innovations, Inc. (5NZ4Q7NXJ4)",
+    "gatekeeper": "Notarized Developer ID"
+  },
+  "sdk": {
+    "version": "0.1.96",
+    "sha256": "95cad6d85cbb1e8918d15e02d11199a3b8b983ad8ae7fd8e6367555148bb8e5e"
+  },
+  "dispatch": {
+    "systemDefaultLaunchServices": true,
+    "startup": "cold",
+    "processId": 1911,
+    "url": "opencode://new-session?prompt=OpenCode%202.4.5%20review%20QA%20%2B%20%26%20caf%C3%A9%20literal%20%252F%0ASecond%20line%20stays%20unsent.&directory=%2FUsers%2Frunner%2Fwork%2F_temp%2Foc245%2FQA%20%2B%20%26%20caf%C3%A9",
+    "selectedProject": "/Users/runner/work/_temp/oc245/QA + & café"
+  },
+  "review": {
+    "visibleFullProjectPath": "/Users/runner/work/_temp/oc245/QA + & café",
+    "visibleDraft": "OpenCode 2.4.5 review QA + & café literal %2F\nSecond line stays unsent.",
+    "approvedControl": "Open project",
+    "screenshot": {
+      "file": "native-review.png",
+      "sha256": "c598003151bbd1e5777a2c6caf0daff2208cc970a2f6ca3a9924f81755d02808"
+    }
+  },
+  "editor": {
+    "nativeWindowId": 28,
+    "selectedProject": "/Users/runner/work/_temp/oc245/QA + & café",
+    "visibleUnsentDraft": "OpenCode 2.4.5 review QA + & café literal %2F\nSecond line stays unsent.",
+    "screenshot": {
+      "file": "native-editor.png",
+      "sha256": "2484c2648f25fb4074be20fe88b2fe6c2b81251261bb36f6ba0b725040c11926"
+    },
+    "visualRunClipboardNote": "The visual comparison passed. The clipboard shortcut was not dispatched on this run after OCR included the insertion caret in its focus-target text."
+  },
+  "accountUsed": false,
+  "promptSubmitted": false
+}
