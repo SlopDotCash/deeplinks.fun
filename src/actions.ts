@@ -8,7 +8,7 @@ export type AgentActionId =
   | "cowork" | "add-environment" | "local-web" | "shared-canvas" | "imagine-post" | "published-app" | "remote-computer" | "manage-shares"
   | "existing-chat" | "cowork-session" | "local-plugin" | "pet-install" | "agent-mode" | "agent-swarm" | "website-builder"
   | "slides" | "docs" | "sheets" | "design" | "deep-research" | "3d-make" | "launch-macos"
-  | "scheduled-tasks" | "scheduled-task" | "shared-task" | "artifact" | "session-preview"
+  | "projects" | "scheduled-tasks" | "scheduled-task" | "shared-task" | "artifact" | "session-preview"
   | "assistant-gallery" | "assistant" | "explore";
 
 export type AgentActionField =
@@ -983,6 +983,29 @@ function claudeArtifact(kind: "claude" | "claude-code", platform: "web" | "ios" 
       return link.href;
     },
   };
+}
+
+function claudeCodeLists(platform: "web" | "ios" | "android"): readonly ActionDefinition[] {
+  const projects = {
+    id: "projects", label: "Open Claude Code Projects", url: "https://claude.ai/code/projects/browse",
+    docs: "https://code.claude.com/docs/en/claude-projects",
+    note: "Opens the Projects list. Access depends on your Claude plan and organization settings.",
+  } as const;
+  const scheduled = {
+    id: "scheduled-tasks", label: "Open Claude Code Scheduled", url: "https://claude.ai/code/routines",
+    docs: "https://code.claude.com/docs/en/routines",
+    note: "Opens the cloud Scheduled list. Access depends on your Claude plan and organization settings.",
+  } as const;
+  const browserFragment = platform === "web" ? "#no_universal_links" : "";
+  return [projects, scheduled].map(({ docs, ...action }) => ({
+    ...action,
+    behavior: platform === "ios" || (platform === "android" && action.id === "scheduled-tasks") ? "handoff" : "launch",
+    evidence: platform === "ios" ? "source" : platform === "android" ? "verified" : "documented",
+    sources: [docs, claudeAppleAssociation,
+      "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-code-cloud-lists/proof.json"],
+    fields: {}, required: [], inputs: [],
+    prepare: (_fields, url) => url + browserFragment,
+  }));
 }
 
 const claudeConnector = pathAction({
@@ -2019,9 +2042,9 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     })],
   },
   "claude-code": {
-    web: [claudeArtifact("claude-code", "web")],
-    ios: [claudeArtifact("claude-code", "ios")],
-    android: [claudeArtifact("claude-code", "android")],
+    web: [...claudeCodeLists("web"), claudeArtifact("claude-code", "web")],
+    ios: [...claudeCodeLists("ios"), claudeArtifact("claude-code", "ios")],
+    android: [...claudeCodeLists("android"), claudeArtifact("claude-code", "android")],
   },
   zcode: {
     web: [zcodeSharedChat, zcodeManageShares, zcodeLocalWeb, zcodeRemoteComputer],

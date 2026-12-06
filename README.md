@@ -109,6 +109,8 @@ getAgentLink("grok", "web", { action: "explore", target: "apps" })
 
 Choose **Codex → Cloud task** or **Claude Code → Cloud session** on Web, iOS, or Android. Use the Codex task ID or URL, or the Claude Code session ID. Sign in to the account that can access the task or session. On Web, the playground requests that the link stay in the browser. [Codex cloud](https://chatgpt.com/codex) · [Claude mobile deep links](https://support.claude.com/en/articles/14898120-open-the-claude-mobile-app-with-a-link)
 
+Choose **Claude Code → Projects** or **Claude Code → Scheduled** on Web, iOS, or Android. Use `getAgentLink("claude-code", platform, { action: "projects" })` for the cloud Projects list and `action: "scheduled-tasks"` for the cloud Scheduled list. Both depend on your Claude plan and organization settings. [Claude Code Projects](https://code.claude.com/docs/en/claude-projects) · [Claude Code Scheduled](https://code.claude.com/docs/en/routines)
+
 ```ts
 getAgentLink("codex", "web", { task: "task_example", browserOnly: true })
 getAgentLink("claude-code", "ios", { session: "cse_example" })

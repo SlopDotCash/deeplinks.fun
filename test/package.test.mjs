@@ -103,6 +103,29 @@ test("opens the Claude Scheduled list and exact saved tasks and projects", () =>
   assert.equal(getAgentLink("claude", "desktop", { action: "scheduled-task", target: id }), null);
 });
 
+test("opens the Claude Code Projects and Scheduled lists on their supported surfaces", () => {
+  const destinations = {
+    projects: "https://claude.ai/code/projects/browse",
+    "scheduled-tasks": "https://claude.ai/code/routines",
+  };
+  for (const [action, url] of Object.entries(destinations)) {
+    const options = { action };
+    assert.equal(getAgentLink("claude-code", "desktop", options), null);
+    for (const platform of ["web", "ios", "android"]) {
+      const href = platform === "web" ? url + "#no_universal_links" : url;
+      assert.equal(getAgentLink("claude-code", platform, options), href);
+      assert.equal(getAgentLink("claude-code", platform, { ...options, prompt: "Leave this unsent" }), null);
+      assert.equal(getAgentLink("claude-code", platform, { ...options, target: "trig_example" }), null);
+      for (const iconOnly of [true, false]) {
+        const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "claude-code", platform, options, iconOnly }));
+        assert.ok(markup.includes(`href="${href}"`));
+      }
+    }
+  }
+  assert.equal(getAgentLink("claude", "web", { action: "scheduled-tasks" }),
+    "https://claude.ai/scheduled-task#no_universal_links");
+});
+
 test("opens Claude artifacts with their copied view and access parameters", () => {
   const legacy = "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611";
   const live = "https://claude.ai/artifact/3TUgMcyvcf37jSPXLGq2UY";

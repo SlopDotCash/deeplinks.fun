@@ -388,6 +388,10 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
       options: () => ({ target: "slack", marketplace: "anthropics/knowledge-work-plugins" }),
     },
   },
+  "claude-code": {
+    projects: { label: "Projects", options: () => ({}) },
+    "scheduled-tasks": { label: "Scheduled", options: () => ({}) },
+  },
   "grok-build": {
     install: { label: "Install", options: () => ({}) },
     plugin: {
