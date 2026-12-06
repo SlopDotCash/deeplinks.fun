@@ -4,6 +4,7 @@ The SVGs identify their respective clients in the link buttons. Names and marks 
 
 Each report records the origin of the assets it covers:
 
+- [Current audit of all 21 SVGs and the Grok Bot Pages icon](../research/evidence/grok-bot-svg-current/proof.json)
 - [ChatGPT, Codex, Claude, and Claude Code](../research/openai-anthropic.md)
 - [Cursor, Antigravity, T3 Code, OpenCode, and ZCode](../research/coding-agents.md)
 - [Grok, Grok Bot, Meta Muse, Kimi, Hermes Agent, and OpenClaw](../research/other-agents.md)

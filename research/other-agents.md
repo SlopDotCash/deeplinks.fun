@@ -531,7 +531,7 @@ On Ubuntu 24.04.5 ARM64, the checksum-verified December 4 diagnostic AppImage lo
 | File | Source |
 | --- | --- |
 | `grok.svg` | [Grok's site favicon](https://grok.com/images/favicon.svg), with its HTML backdrop-blur container removed for SVG embedding. Branding paths, fills and masks are preserved. |
-| `grok-bot.svg` | Earlier `grok-bot-mark` hero export from the [Grok Bot product page](https://x.ai/bot), with standalone monochrome fills. The current redirect leads to a page with multiple animated hero vectors. |
+| `grok-bot.svg` | Exact [Grok Bot Pages icon SVG](https://bot-team-kanban-example-2ncd.pages.grok.bot/favicon.svg). The current Grok Bot App Store artwork uses the same flat mark. |
 | `meta-muse.svg` | [Official Muse app icon](https://muse.ai/images/landing/brand/muse-app-icon.svg). |
 | `meta-ai.svg` | [Official Meta AI orbital logo](https://meta.ai/images/meta-ai-orbit-logo-gradient-3d_light.svg). |
 | `kimi.svg` | The small Kimi product mark from the header of the [Kimi Help Center](https://www.kimi.ai/help/getting-started/overview). |
@@ -539,3 +539,5 @@ On Ubuntu 24.04.5 ARM64, the checksum-verified December 4 diagnostic AppImage lo
 | `openclaw.svg` | [Official OpenClaw mascot SVG](https://openclaw.ai/brand/openclaw-mascot.svg). |
 
 The December 6 follow-up matched 16 packaged icons to publisher SVG bytes or drawing geometry, then checked their hashes against the public npm v0.1.91 tarball. The Hermes export preserves the publisher’s path, transform, fill, and viewBox. [Publisher asset checks](evidence/icon-sources-2026-12-06/proof.json)
+
+The v0.1.103 GitHub tarball still contained the earlier monochrome Grok Bot hero export. The current Pages icon matches the X Corp. App Store mark for Grok Bot 1.30.0. The SDK and Playground use the exact publisher vector, and the README badge embeds that artwork in its button. Fresh Chrome decoded the icon on all four Playground platforms in both button styles. The audit records the source and any normalization for all 21 icons. [Grok Bot changelog](https://grok.com/product/bot/changelog?updated=2026-11-19) · [App Store listing](https://apps.apple.com/us/app/grok-bot/id6794501026) · [Current icon evidence](evidence/grok-bot-svg-current/proof.json)

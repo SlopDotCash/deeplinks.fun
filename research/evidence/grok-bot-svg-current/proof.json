@@ -1,0 +1,265 @@
+{
+  "assets": {
+    "antigravity": {
+      "match": "Exact publisher SVG bytes",
+      "source": "https://antigravity.google/assets/image/brand/antigravity-icon__full-color.svg",
+      "sourceSha256": "d775965ea1f8060538c15f758a3e22487317211fcb6051333b5e023f35aa726f",
+      "svgSha256": "d775965ea1f8060538c15f758a3e22487317211fcb6051333b5e023f35aa726f"
+    },
+    "chatgpt": {
+      "archiveMember": "OpenAI-logos/SVGs/OAI_OpenAI-Blossom_Black.svg",
+      "match": "Exact publisher SVG bytes",
+      "source": "https://cdn.openai.com/brand/openai-logos.zip",
+      "sourceSha256": "75c1e9fffa5e8c437bec1d67197a73992bca45d166c6ff23215185dea8fae92a",
+      "svgSha256": "75c1e9fffa5e8c437bec1d67197a73992bca45d166c6ff23215185dea8fae92a"
+    },
+    "claude": {
+      "match": "Same drawing paths, fill and viewBox as the publisher’s inline claude-logo.svg sample",
+      "source": "https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-button#logo-file",
+      "sourceSha256": "f7542de8da65de27abb970e95f82de1e403400113be73a9af33934b562abf9e6",
+      "svgSha256": "29922da24828238991d3c786d67dbe7264fb0a5840d3027d58414e7b83984a8a"
+    },
+    "claude-code": {
+      "artifactProvenance": "../../openai-anthropic.md#icon-provenance",
+      "match": "Published docs use a separate lockup. The packaged Clawd is the previously traced vendor sprite grid and palette.",
+      "source": "https://code.claude.com/docs/en/overview",
+      "svgSha256": "15f659b99d8040c91fa552a95487da51c52abc8117a676e99f43768eab91a9e7"
+    },
+    "codex": {
+      "artifactProvenance": "../../openai-anthropic.md#icon-provenance",
+      "match": "Current product page advertises the Codex cloud-and-terminal mark. The packaged monochrome SVG is the previously traced shipped desktop glyph.",
+      "source": "https://openai.com/codex/",
+      "svgSha256": "6ef27b94718e58b9949c60ce6e92614fed4509608b2e8359cc1d07932540014c"
+    },
+    "cursor": {
+      "archiveMember": "General Logos/Cube/SVG/CUBE_2D_LIGHT.svg",
+      "match": "Exact publisher SVG bytes",
+      "source": "https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/brand/cursor-brand-assets.zip",
+      "sourceSha256": "c483c02f78eb2619778fdd959e72a9adfac4844854472cd2653d4cbfd60e4d71",
+      "svgSha256": "c483c02f78eb2619778fdd959e72a9adfac4844854472cd2653d4cbfd60e4d71"
+    },
+    "gemini": {
+      "match": "Current footer vector XML with the site CSS class removed",
+      "source": "https://gemini.google/desktop/",
+      "sourceSha256": "cd776e69fa58813f3a742b14aa15e084051dd2a21cf49c86ec46635d5c8da659",
+      "svgSha256": "ecd65cbb5b85325df49844aaaa1182eb3e298032fe3af499d9cd39fc2fbfa3de"
+    },
+    "github-copilot": {
+      "match": "Exact publisher SVG bytes",
+      "source": "https://raw.githubusercontent.com/primer/octicons/ab786838f7ec93523b82c2905e37b9e0c8639e43/icons/copilot-24.svg",
+      "sourceSha256": "eeafb3c2f333e04ccf7d031ae215f7adafaed4c6352556b0bf79496e048bcdd7",
+      "svgSha256": "eeafb3c2f333e04ccf7d031ae215f7adafaed4c6352556b0bf79496e048bcdd7",
+      "upstreamMitLicenseBytesMatch": true
+    },
+    "grok": {
+      "match": "Vector XML matches after removing the HTML backdrop-blur container",
+      "source": "https://grok.com/images/favicon.svg",
+      "sourceSha256": "c3db0dfaf760b702b8490c6cbefe07fd8bfe00db43cae6a0acccf768f44d6179",
+      "svgSha256": "1cba91592be1921bde6c1fd5984e789a6077def2bd23ed5d7b595d15e70f2137"
+    },
+    "grok-bot": {
+      "match": "Exact publisher SVG bytes",
+      "source": "https://bot-team-kanban-example-2ncd.pages.grok.bot/favicon.svg",
+      "sourceSha256": "e0dd4ed51ee95a746ff376c3bce0c2b4e60c12404736f3e95f04b5fb26e04169",
+      "svgSha256": "e0dd4ed51ee95a746ff376c3bce0c2b4e60c12404736f3e95f04b5fb26e04169"
+    },
+    "grok-build": {
+      "archiveMember": "General Logos/Cube/SVG/CUBE_2D_LIGHT.svg",
+      "currentMarkCorroboration": "https://grok.com/news/cursor-is-now-grok-build",
+      "match": "Exact publisher SVG bytes",
+      "source": "https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/brand/cursor-brand-assets.zip",
+      "sourceSha256": "c483c02f78eb2619778fdd959e72a9adfac4844854472cd2653d4cbfd60e4d71",
+      "svgSha256": "c483c02f78eb2619778fdd959e72a9adfac4844854472cd2653d4cbfd60e4d71"
+    },
+    "hermes": {
+      "match": "Same path, transform, fill, and viewBox after removing editor metadata",
+      "source": "https://raw.githubusercontent.com/NousResearch/hermes-agent/v0.23.6/assets/nous-girl-black.svg",
+      "sourceSha256": "d105c5357560610b0d5357b0311e89f814ea7b5e86203d922a3386572c8e66ef",
+      "svgSha256": "9a04db481015d34f2b135ff81f0cab673e613c679cee61e8e8499c7bd8dc814e"
+    },
+    "kimi": {
+      "match": "Drawing paths match the current publisher inline header vector",
+      "pathCount": 1,
+      "source": "https://www.kimi.ai/help/getting-started/overview",
+      "sourceSha256": "ec3b0c8c6b85f54fb327dfeec05bb38c91814ec6d643e0cddcfdee6f35fae250",
+      "svgSha256": "96e67a4ce82cbccf08e999212fcdc85d7072ce550cf329183aa25b80f1f18cdc"
+    },
+    "kimi-code": {
+      "match": "Exact publisher SVG bytes",
+      "source": "https://raw.githubusercontent.com/MoonshotAI/kimi-code/kimi-code-desktop%401.6.0/KIMI%20CODE%20LOGO/Original%20Logo.svg",
+      "sourceSha256": "065fcf81c1920fe9c20edc847392d6b6bb419804975e97076d0e3524fe72930c",
+      "svgSha256": "065fcf81c1920fe9c20edc847392d6b6bb419804975e97076d0e3524fe72930c"
+    },
+    "meta-ai": {
+      "match": "Exact publisher SVG bytes",
+      "source": "https://meta.ai/images/meta-ai-orbit-logo-gradient-3d_light.svg",
+      "sourceSha256": "80612133d7ccfd51cbdcd4e1625a7f0df642a5b1465deddfa8ec7c2969dcf6e8",
+      "svgSha256": "80612133d7ccfd51cbdcd4e1625a7f0df642a5b1465deddfa8ec7c2969dcf6e8"
+    },
+    "meta-muse": {
+      "match": "Exact publisher SVG bytes",
+      "source": "https://muse.ai/images/landing/brand/muse-app-icon.svg",
+      "sourceSha256": "ec2614991da567f9149bde336472e5fefacb4d06842574584537649f4ac61fab",
+      "svgSha256": "ec2614991da567f9149bde336472e5fefacb4d06842574584537649f4ac61fab"
+    },
+    "openclaw": {
+      "match": "Vector XML is identical after removing indentation and attribute-order differences",
+      "source": "https://openclaw.ai/brand/openclaw-mascot.svg",
+      "sourceSha256": "87d87ee7bb4e6fb868bf5ac1a873fb3669dc5c14cdf71ec8ded97f1869a12ce3",
+      "svgSha256": "77279b75e2fc1c88ff6f96570134cf3298a6a8d4398641ffe9832d2ac16f7583"
+    },
+    "opencode": {
+      "match": "Exact publisher SVG bytes",
+      "source": "https://opencode.ai/brand/files/opencode-logo-light.svg",
+      "sourceSha256": "0192e1384d474d2d2d4fef81c02bf6aa0d75d2d47b28a529e86c01a1664c842a",
+      "svgSha256": "0192e1384d474d2d2d4fef81c02bf6aa0d75d2d47b28a529e86c01a1664c842a"
+    },
+    "perplexity": {
+      "currentPublisherListing": "https://apps.apple.com/us/app/perplexity-ask-anything/id1668000334",
+      "match": "Exact community-source SVG bytes. Current publisher App Store artwork was checked separately.",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/perplexity.svg",
+      "sourceSha256": "57220c29378ce5e615e7244d2fdfcf5a44fad40dad81a99f2e0e4260c726ca74",
+      "svgSha256": "57220c29378ce5e615e7244d2fdfcf5a44fad40dad81a99f2e0e4260c726ca74"
+    },
+    "t3-code": {
+      "match": "Exact publisher SVG bytes",
+      "source": "https://raw.githubusercontent.com/pingdotgg/t3code/v0.1.14/assets/prod/logo.svg",
+      "sourceSha256": "fbceddbceeb75136fb8e2c702cf0fe459d153b629abbda6262a63d7c4c65e673",
+      "svgSha256": "fbceddbceeb75136fb8e2c702cf0fe459d153b629abbda6262a63d7c4c65e673"
+    },
+    "zcode": {
+      "match": "Drawing paths match the current publisher inline header vector",
+      "pathCount": 3,
+      "source": "https://zcode.z.ai/en",
+      "sourceSha256": "2b9d3871496471ced5a758b9ea3b6051819a108d68cb6bed503fe55a28ba8c0c",
+      "svgSha256": "44bb3b6780e40fe23b6f7f1aeaa5a87aad9964851b69b10211533e35ea459e10"
+    }
+  },
+  "checkedOnUtc": "2026-12-06",
+  "grokBotReplacement": {
+    "appStoreListing": "https://apps.apple.com/us/app/grok-bot/id6794501026",
+    "artComparison": {
+      "currentVectorForegroundMaskIntersection": 110722,
+      "currentVectorForegroundMaskIoU": 0.99686,
+      "currentVectorForegroundMaskUnion": 111071,
+      "method": "Threshold grayscale at 50% after rasterizing the SVG to 512×512, comparing the centered 384×384 crop with the current X Corp. App Store raster.",
+      "retiredHeroForegroundMaskIoU": 0.06608
+    },
+    "candidatePackContainsExactPublisherBytes": true,
+    "contentType": "image/svg+xml",
+    "currentStoreArt": {
+      "artistName": "X Corp.",
+      "artworkUrl512": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/26/15/f1/2615f1a2-20ef-7f98-cb95-ef3a237e1f1a/app-0-0-1x_U007epad-0-0-0-1-0-0-0-85-220.png/512x512bb.jpg",
+      "bundleId": "co.anysphere.sand",
+      "trackName": "Grok Bot",
+      "version": "1.30.0"
+    },
+    "currentStoreArtSha256": "18106b0200cf62d4b3456821cc67accb5e52fef496a5e4f118f77eaaad4789b1",
+    "exactPublisherSha256": "e0dd4ed51ee95a746ff376c3bce0c2b4e60c12404736f3e95f04b5fb26e04169",
+    "faviconBytes": 2095,
+    "faviconHttpStatus": 200,
+    "playground": {
+      "browser": "Chrome/158.0.8127.108",
+      "results": [
+        {
+          "height": 20,
+          "href": "https://cursor.com/grok-bot/link/v1/prompt?text=tell%20me%20about%20deeplinks.fun",
+          "iconOnly": false,
+          "opaqueBlack": 84,
+          "opaqueWhite": 219,
+          "platform": "Web",
+          "text": "Grok Bot",
+          "width": 20
+        },
+        {
+          "height": 20,
+          "href": "https://cursor.com/grok-bot/link/v1/prompt?text=tell%20me%20about%20deeplinks.fun",
+          "iconOnly": true,
+          "opaqueBlack": 84,
+          "opaqueWhite": 219,
+          "platform": "Web",
+          "text": "",
+          "width": 20
+        },
+        {
+          "height": 20,
+          "href": "grokbot://app/v1/prompt?text=tell%20me%20about%20deeplinks.fun",
+          "iconOnly": false,
+          "opaqueBlack": 84,
+          "opaqueWhite": 219,
+          "platform": "Desktop",
+          "text": "Grok Bot",
+          "width": 20
+        },
+        {
+          "height": 20,
+          "href": "grokbot://app/v1/prompt?text=tell%20me%20about%20deeplinks.fun",
+          "iconOnly": true,
+          "opaqueBlack": 84,
+          "opaqueWhite": 219,
+          "platform": "Desktop",
+          "text": "",
+          "width": 20
+        },
+        {
+          "height": 20,
+          "href": "grokbot://app/v1/prompt?text=tell%20me%20about%20deeplinks.fun",
+          "iconOnly": false,
+          "opaqueBlack": 84,
+          "opaqueWhite": 219,
+          "platform": "iOS",
+          "text": "Grok Bot",
+          "width": 20
+        },
+        {
+          "height": 20,
+          "href": "grokbot://app/v1/prompt?text=tell%20me%20about%20deeplinks.fun",
+          "iconOnly": true,
+          "opaqueBlack": 84,
+          "opaqueWhite": 219,
+          "platform": "iOS",
+          "text": "",
+          "width": 20
+        },
+        {
+          "height": 20,
+          "href": "grokbot://app/v1/prompt?text=tell%20me%20about%20deeplinks.fun",
+          "iconOnly": false,
+          "opaqueBlack": 84,
+          "opaqueWhite": 219,
+          "platform": "Android",
+          "text": "Grok Bot",
+          "width": 20
+        },
+        {
+          "height": 20,
+          "href": "grokbot://app/v1/prompt?text=tell%20me%20about%20deeplinks.fun",
+          "iconOnly": true,
+          "opaqueBlack": 84,
+          "opaqueWhite": 219,
+          "platform": "Android",
+          "text": "",
+          "width": 20
+        }
+      ]
+    },
+    "publishedBeforeSha256": "ac0b3ed93c9622cee8c49367a32ee2d51f9933d88d5ed8c5c63323695ccc5a96",
+    "publisherChangelog": "https://grok.com/product/bot/changelog?updated=2026-11-19",
+    "publisherPage": "https://bot-team-kanban-example-2ncd.pages.grok.bot/",
+    "publisherRole": "The public Bot Page declares this SVG as its icon. The Grok Bot changelog attributes the browser-tab icon on Pages to Grok Bot.",
+    "readmeBadgeSha256": "31c38bc5908c277dbca1e71ed90f9620728763f8dcd93fc28785097483d4f15f"
+  },
+  "publishedBaseline": {
+    "remaining20IconsStillMatchPublishedBytes": true,
+    "sha256": "ed663216ecd5c313914caad165fa2962388a03e481d64c35010bc896428c8b01",
+    "url": "https://github.com/SlopDotCash/deeplinks.fun/releases/download/v0.1.103/agent-deeplinks.tgz"
+  },
+  "validation": {
+    "freshCandidateGrokBotReactButtonRenders": 8,
+    "freshCandidateReactIconExports": 21,
+    "packageTestsPassed": 106,
+    "productionSiteBuilt": true,
+    "typesChecked": true,
+    "xmlParsedSvgFiles": 21
+  }
+}
