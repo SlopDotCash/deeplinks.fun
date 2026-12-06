@@ -1,0 +1,117 @@
+{
+  "source": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47612887786/job/145966334791",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47612887786/artifacts/15972341455",
+    "artifactSha256": "c1221bf3fa7437d48ee8a2f7f2d396928d9d66259c7cfa44468aa821a92b7818",
+    "qaCommit": "59e357014869e95f34e82a183975ceaa38a622c6"
+  },
+  "distribution": "distribution-proof.json",
+  "platform": "Stock Android 16 API 36 x86_64 emulator with hardware acceleration",
+  "network": {
+    "hostNamespaceInterfaces": [
+      "lo"
+    ],
+    "guestServerAddressAlias": "10.0.2.2",
+    "defaultRoute": false
+  },
+  "publisherApk": "Anomaly OpenCode 0.8.25 build 1070 official GitHub APK with unchanged publisher sideload signature",
+  "publisherApkSignerSha256": "20f14410393ac82a006493a4d3f2deaf4b348d391ab174b240c1ab1efec29441",
+  "packageVersion": "0.1.80",
+  "packageTarballSha256": "48efd0848e91421c81348163cc7c4bd725870ccfc9fcff300601bcdd6dbdb3de",
+  "fixtureServers": "Two isolated OpenCode 2.4.5 servers",
+  "stockDispatch": {
+    "entryPoint": "ai.opencode.mobilecode/ai.opencode.app.MainActivity",
+    "resolver": "Untargeted ACTION_VIEW with BROWSABLE category",
+    "pairing": {
+      "A": {
+        "endpoint": "10.0.2.2:39935",
+        "confirmed": true,
+        "uri": "opencode://pair?code=[redacted]&url=http%3A%2F%2F10.0.2.2%3A39935",
+        "defaultsToOpenCode": true,
+        "source": "issued URL"
+      },
+      "B": {
+        "endpoint": "10.0.2.2:39181",
+        "confirmed": true,
+        "uri": "opencode://pair?code=[redacted]&url=http%3A%2F%2F10.0.2.2%3A39181",
+        "defaultsToOpenCode": true,
+        "source": "Copy/Share form"
+      }
+    },
+    "beforeScopedRoute": "OpenCode B Default idle session",
+    "routes": {
+      "scoped-A": {
+        "url": "opencode://session/ses_db63026faffeS7reifXbO6YERw?server=2ad7b6b15390",
+        "destinationVisible": true,
+        "processAbsentBeforeDispatch": true,
+        "cold": true
+      },
+      "project-draft-A": {
+        "url": "opencode://new-session?project=41f442d605b2d4aa45d1d0f5551ff6bb0124be91",
+        "destinationVisible": true
+      }
+    },
+    "draftDeliveredToRunningActivity": true,
+    "emptyEnabledNativeEditors": [
+      "scoped-A",
+      "project-draft-A"
+    ],
+    "visibleLabels": {
+      "existing-B": [
+        "Add attachment",
+        "Dictate message",
+        "Message",
+        "More",
+        "No messages yet",
+        "Open sessions",
+        "OpenCode B Default idle session, OpenCode B Default",
+        "Send message",
+        "Start the session below"
+      ],
+      "scoped-A": [
+        "Add attachment",
+        "Dictate message",
+        "Message",
+        "More",
+        "No messages yet",
+        "Open sessions",
+        "OpenCode A Default idle session, OpenCode A Default",
+        "Send message",
+        "Start the session below"
+      ],
+      "project-draft-A": [
+        "Add attachment",
+        "All Projects",
+        "Choose agent",
+        "Choose model",
+        "Dictate message",
+        "Message",
+        "New Session, OpenCode A Target",
+        "Open sessions",
+        "OpenCode A Default",
+        "OpenCode A Target",
+        "Send message"
+      ]
+    }
+  },
+  "database": {
+    "A": {
+      "session_v2": 2,
+      "session_message": 0,
+      "account": 0
+    },
+    "B": {
+      "session_v2": 1,
+      "session_message": 0,
+      "account": 0
+    }
+  },
+  "messagesSent": 0,
+  "accountUsed": false,
+  "screenshots": {
+    "cli-pairing-review.png": "01aca8932a343d2a0f6531297b933375cf5dea691d90236962f47257601e5e2a",
+    "copy-share-pairing-review.png": "3afb95a3f7fd65191b03297b64c6bd206e2dda365539a410223331bb7b52ab75",
+    "saved-server-session.png": "239de780f545a59898af4e40ddad0e18b3e649dccbbff3969dbfad9994b6acb6",
+    "project-draft.png": "0b9ec6a8cd12bf67744e361e53dab8acd620abbae74b7a1cc354162846e4633c"
+  }
+}
