@@ -1,0 +1,44 @@
+{
+  "platform": "macOS 26.7.2 (25G332), Apple Silicon",
+  "appVersion": "26.1201.41126",
+  "bundleIdentifier": "com.openai.codex",
+  "developerTeam": "2DC432GLL2",
+  "gatekeeper": "Accepted, Notarized Developer ID",
+  "download": "https://persistent.oaistatic.com/codex-app-prod/Codex.dmg",
+  "dmgSha256": "38b06e83cbe7e4bd918c7127ebe20fb2fce9bd6de4a103727769544bfb6fe9d4",
+  "packageVersion": "0.1.86",
+  "packageSha256": "803e832b6144395caddc3aa9a107aec26b40388369add511b1726ea2238385d0",
+  "equivalentPackageVersion": "0.1.87",
+  "equivalentPackageSha256": "162f605cc9e097f4c65b27cf71b7aeef4c043890db2427c0da0ae7a7ed9a3a30",
+  "officialSpriteSha256": "a53372a73467c5583fe512ed18443d1a8107cfb43060e4398ba1b7c679358ed0",
+  "profile": "Disposable local Codex workspace with personalized suggestions disabled",
+  "dispatch": {
+    "uri": "codex://pets/install?name=Dewey%20Zebra%20Review&imageUrl=https%3A%2F%2Fpersistent.oaistatic.com%2Fcodex%2Fpets%2Fv1%2Fdewey-spritesheet-v4.webp&description=Official%20sprite%20for%20an%20isolated%20review.&spriteVersionNumber=1",
+    "stockLaunchServices": true,
+    "sameProcessId": 17166,
+    "sameWindowId": 33
+  },
+  "afterPetLink": {
+    "visibleDestination": "Codex Home with an empty composer",
+    "visibleReview": false,
+    "screenshot": "codex-home-after-link.png",
+    "beforeAndAfterScreenshotSha256": "03cf4f6b6dd9f7c0d4890bceeee0da1eb54861c9f5f0f00d7addf2e6db870221"
+  },
+  "afterSettingsLink": {
+    "uri": "codex://settings",
+    "visibleDestination": "General settings with Mini & Pets in the sidebar",
+    "originalScreenshotSha256": "6865dba3e6b8400fef6384608329b48bf5bb408ac5894b07a663835287f4c44a",
+    "navigationCrop": "mini-pets-navigation.png",
+    "navigationCropSha256": "50c090d1e7fe1d37ee6ca4a2b85d003748a1a9644bb48fdd8cc22e08eeb344c5"
+  },
+  "accountUsed": false,
+  "installClicked": false,
+  "localPetsUnchanged": true,
+  "promptSubmitted": false,
+  "providerRequests": [],
+  "localThreadTurns": 0,
+  "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47629247980/job/146017712981",
+  "qaCommit": "18631749e870d512fb493b770b425703e90a331f",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47629247980/artifacts/15978642981",
+  "artifactSha256": "f3027e8ddcee169f185a58827bdf9322a6004f724cec6f068ac7cc8b92d627ee"
+}
