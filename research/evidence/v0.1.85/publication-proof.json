@@ -1,0 +1,191 @@
+{
+  "version": "0.1.85",
+  "tagCommit": "81aec96d491ef1604e6f684406bedc798a93cfaf",
+  "ci": "https://github.com/lalalune/agent-deeplinks/actions/runs/47625126775",
+  "releaseWorkflow": "https://github.com/lalalune/agent-deeplinks/actions/runs/47625126107",
+  "registryPublication": "https://github.com/lalalune/agent-deeplinks/actions/runs/47625126105",
+  "release": "https://github.com/lalalune/agent-deeplinks/releases/tag/v0.1.85",
+  "zip": "https://github.com/lalalune/agent-deeplinks/releases/download/v0.1.85/agent-deeplinks.zip",
+  "npm": "https://www.npmjs.com/package/agent-deeplinks/v/0.1.85",
+  "production": "https://deeplinks.fun/",
+  "productionDeployment": "https://b56b2ab0.agent-deeplinks.pages.dev/",
+  "playgroundAliasDeployment": "https://23d4690a.agent-deeplinks.pages.dev/",
+  "previewDeployment": "https://821555f3.agent-deeplinks.pages.dev/",
+  "sitesMatchingZip": [
+    "https://deeplinks.fun/",
+    "https://agent-deeplinks.pages.dev/",
+    "https://playground.agent-deeplinks.pages.dev/",
+    "https://b56b2ab0.agent-deeplinks.pages.dev/",
+    "https://23d4690a.agent-deeplinks.pages.dev/",
+    "https://821555f3.agent-deeplinks.pages.dev/"
+  ],
+  "productionAndZipAssetSha256": {
+    "index.html": "2a00bc5f620c12575f28a18899d0f3e8c553406910b81dac66e730c5a6af4659",
+    "assets/index-DTj0kaw-.js": "b5aec5212a12e440b21bac94dd56a542f8dc43cd96937919a6c3411c86d247c2",
+    "assets/index-BZLJ_uRx.css": "a7f9c3d3799edfcd276a86530e6d5cfe8dc7dc8f0ea4e94419a5b356f210bbcf"
+  },
+  "registryGitHubAndZipTarballSha256": "e8e31caca3a14c3dd17b543d5ad27bbc69783bdd981e07459313771639704204",
+  "githubReleaseZipSha256": "2aebaa70bb78cc7d064327ed0cbb8aabb6797c8c9a1ee6e7090d521c52f4e72a",
+  "packageTestsPassed": 85,
+  "productionCatalogProfiles": 5,
+  "productionTargetedProfiles": 5,
+  "productionTrustedClicks": 102,
+  "previewTrustedClicks": 102,
+  "previewKimiVendorNavigations": 24,
+  "freshZipReactInstall": {
+    "version": "0.1.85",
+    "react": "18.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "slides",
+        "href": "https://www.kimi.ai/slides"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "docs",
+        "href": "https://www.kimi.ai/docs"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "sheets",
+        "href": "https://www.kimi.ai/sheets"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "design",
+        "href": "https://www.kimi.ai/design"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "deep-research",
+        "href": "https://www.kimi.ai/deep-research"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "3d-make",
+        "href": "https://www.kimi.ai/en/make3d"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "web",
+        "action": "server-pair",
+        "href": "https://t3.example.invalid/pair#token=fixture-only"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "desktop",
+        "action": "server-pair",
+        "href": "t3code://pair?pairingUrl=https%3A%2F%2Ft3.example.invalid%2Fpair%23token%3Dfixture-only"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "web",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "android",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "ios",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      }
+    ]
+  },
+  "freshRegistryReactInstall": {
+    "version": "0.1.85",
+    "react": "19.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "slides",
+        "href": "https://www.kimi.ai/slides"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "docs",
+        "href": "https://www.kimi.ai/docs"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "sheets",
+        "href": "https://www.kimi.ai/sheets"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "design",
+        "href": "https://www.kimi.ai/design"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "deep-research",
+        "href": "https://www.kimi.ai/deep-research"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "3d-make",
+        "href": "https://www.kimi.ai/en/make3d"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "web",
+        "action": "server-pair",
+        "href": "https://t3.example.invalid/pair#token=fixture-only"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "desktop",
+        "action": "server-pair",
+        "href": "t3code://pair?pairingUrl=https%3A%2F%2Ft3.example.invalid%2Fpair%23token%3Dfixture-only"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "web",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "android",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "ios",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      }
+    ],
+    "invalidSignatures": 0,
+    "missingSignatures": 0
+  },
+  "providerProof": {
+    "t3CodePairing": "../t3-pairing-links/proof.json",
+    "openClawPublicTranscript": "../openclaw-public-transcript/proof.json",
+    "kimiWebTools": "../kimi-web-tools/proof.json"
+  },
+  "cloudflareMethod": "Authenticated Wrangler Pages deployment"
+}

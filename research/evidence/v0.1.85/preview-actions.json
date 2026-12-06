@@ -1,0 +1,798 @@
+{
+  "site": "https://release-v085-validation.agent-deeplinks.pages.dev/",
+  "counts": {
+    "kimi": 60,
+    "t3-code": 16,
+    "openclaw": 26
+  },
+  "checks": [
+    {
+      "profile": "desktop Chromium",
+      "browser": "158.0.8127.18",
+      "bundle": "/assets/index-DTj0kaw-.js",
+      "digest": "b5aec5212a12e440b21bac94dd56a542f8dc43cd96937919a6c3411c86d247c2",
+      "cases": [
+        {
+          "platform": "desktop",
+          "style": "Icons + names",
+          "agent": "t3-code",
+          "action": "server-pair",
+          "masked": true,
+          "referrerPolicy": "no-referrer",
+          "fixtureOnly": true
+        },
+        {
+          "platform": "desktop",
+          "style": "Icons only",
+          "agent": "t3-code",
+          "action": "server-pair",
+          "masked": true,
+          "referrerPolicy": "no-referrer",
+          "fixtureOnly": true
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "slides",
+          "href": "https://www.kimi.ai/slides"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "docs",
+          "href": "https://www.kimi.ai/docs"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "sheets",
+          "href": "https://www.kimi.ai/sheets"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "design",
+          "href": "https://www.kimi.ai/design"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "deep-research",
+          "href": "https://www.kimi.ai/deep-research"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "3d-make",
+          "href": "https://www.kimi.ai/en/make3d"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "t3-code",
+          "action": "server-pair",
+          "masked": true,
+          "referrerPolicy": "no-referrer",
+          "fixtureOnly": true
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "slides",
+          "href": "https://www.kimi.ai/slides"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "docs",
+          "href": "https://www.kimi.ai/docs"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "sheets",
+          "href": "https://www.kimi.ai/sheets"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "design",
+          "href": "https://www.kimi.ai/design"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "deep-research",
+          "href": "https://www.kimi.ai/deep-research"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "3d-make",
+          "href": "https://www.kimi.ai/en/make3d"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "t3-code",
+          "action": "server-pair",
+          "masked": true,
+          "referrerPolicy": "no-referrer",
+          "fixtureOnly": true
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        },
+        {
+          "platform": "android",
+          "style": "Icons + names",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        },
+        {
+          "platform": "android",
+          "style": "Icons only",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        },
+        {
+          "platform": "ios",
+          "style": "Icons + names",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        },
+        {
+          "platform": "ios",
+          "style": "Icons only",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        }
+      ]
+    },
+    {
+      "profile": "375px Firefox",
+      "browser": "159.0",
+      "bundle": "/assets/index-DTj0kaw-.js",
+      "digest": "b5aec5212a12e440b21bac94dd56a542f8dc43cd96937919a6c3411c86d247c2",
+      "cases": [
+        {
+          "platform": "desktop",
+          "style": "Icons + names",
+          "agent": "t3-code",
+          "action": "server-pair",
+          "masked": true,
+          "referrerPolicy": "no-referrer",
+          "fixtureOnly": true
+        },
+        {
+          "platform": "desktop",
+          "style": "Icons only",
+          "agent": "t3-code",
+          "action": "server-pair",
+          "masked": true,
+          "referrerPolicy": "no-referrer",
+          "fixtureOnly": true
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "slides",
+          "href": "https://www.kimi.ai/slides"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "docs",
+          "href": "https://www.kimi.ai/docs"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "sheets",
+          "href": "https://www.kimi.ai/sheets"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "design",
+          "href": "https://www.kimi.ai/design"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "deep-research",
+          "href": "https://www.kimi.ai/deep-research"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "3d-make",
+          "href": "https://www.kimi.ai/en/make3d"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "t3-code",
+          "action": "server-pair",
+          "masked": true,
+          "referrerPolicy": "no-referrer",
+          "fixtureOnly": true
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "slides",
+          "href": "https://www.kimi.ai/slides"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "docs",
+          "href": "https://www.kimi.ai/docs"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "sheets",
+          "href": "https://www.kimi.ai/sheets"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "design",
+          "href": "https://www.kimi.ai/design"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "deep-research",
+          "href": "https://www.kimi.ai/deep-research"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "3d-make",
+          "href": "https://www.kimi.ai/en/make3d"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "t3-code",
+          "action": "server-pair",
+          "masked": true,
+          "referrerPolicy": "no-referrer",
+          "fixtureOnly": true
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        },
+        {
+          "platform": "android",
+          "style": "Icons + names",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        },
+        {
+          "platform": "android",
+          "style": "Icons only",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        },
+        {
+          "platform": "ios",
+          "style": "Icons + names",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        },
+        {
+          "platform": "ios",
+          "style": "Icons only",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        }
+      ]
+    },
+    {
+      "profile": "desktop WebKit",
+      "browser": "27.2",
+      "bundle": "/assets/index-DTj0kaw-.js",
+      "digest": "b5aec5212a12e440b21bac94dd56a542f8dc43cd96937919a6c3411c86d247c2",
+      "cases": [
+        {
+          "platform": "desktop",
+          "style": "Icons + names",
+          "agent": "t3-code",
+          "action": "server-pair",
+          "masked": true,
+          "referrerPolicy": "no-referrer",
+          "fixtureOnly": true
+        },
+        {
+          "platform": "desktop",
+          "style": "Icons only",
+          "agent": "t3-code",
+          "action": "server-pair",
+          "masked": true,
+          "referrerPolicy": "no-referrer",
+          "fixtureOnly": true
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "slides",
+          "href": "https://www.kimi.ai/slides"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "docs",
+          "href": "https://www.kimi.ai/docs"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "sheets",
+          "href": "https://www.kimi.ai/sheets"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "design",
+          "href": "https://www.kimi.ai/design"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "deep-research",
+          "href": "https://www.kimi.ai/deep-research"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "3d-make",
+          "href": "https://www.kimi.ai/en/make3d"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "t3-code",
+          "action": "server-pair",
+          "masked": true,
+          "referrerPolicy": "no-referrer",
+          "fixtureOnly": true
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "slides",
+          "href": "https://www.kimi.ai/slides"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "docs",
+          "href": "https://www.kimi.ai/docs"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "sheets",
+          "href": "https://www.kimi.ai/sheets"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "design",
+          "href": "https://www.kimi.ai/design"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "deep-research",
+          "href": "https://www.kimi.ai/deep-research"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "3d-make",
+          "href": "https://www.kimi.ai/en/make3d"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "t3-code",
+          "action": "server-pair",
+          "masked": true,
+          "referrerPolicy": "no-referrer",
+          "fixtureOnly": true
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        },
+        {
+          "platform": "android",
+          "style": "Icons + names",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        },
+        {
+          "platform": "android",
+          "style": "Icons only",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        },
+        {
+          "platform": "ios",
+          "style": "Icons + names",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        },
+        {
+          "platform": "ios",
+          "style": "Icons only",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        }
+      ]
+    },
+    {
+      "profile": "Pixel Chromium",
+      "browser": "158.0.8127.18",
+      "bundle": "/assets/index-DTj0kaw-.js",
+      "digest": "b5aec5212a12e440b21bac94dd56a542f8dc43cd96937919a6c3411c86d247c2",
+      "cases": [
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "slides",
+          "href": "https://www.kimi.ai/slides"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "docs",
+          "href": "https://www.kimi.ai/docs"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "sheets",
+          "href": "https://www.kimi.ai/sheets"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "design",
+          "href": "https://www.kimi.ai/design"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "deep-research",
+          "href": "https://www.kimi.ai/deep-research"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "3d-make",
+          "href": "https://www.kimi.ai/en/make3d"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "t3-code",
+          "action": "server-pair",
+          "masked": true,
+          "referrerPolicy": "no-referrer",
+          "fixtureOnly": true
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "slides",
+          "href": "https://www.kimi.ai/slides"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "docs",
+          "href": "https://www.kimi.ai/docs"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "sheets",
+          "href": "https://www.kimi.ai/sheets"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "design",
+          "href": "https://www.kimi.ai/design"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "deep-research",
+          "href": "https://www.kimi.ai/deep-research"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "3d-make",
+          "href": "https://www.kimi.ai/en/make3d"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "t3-code",
+          "action": "server-pair",
+          "masked": true,
+          "referrerPolicy": "no-referrer",
+          "fixtureOnly": true
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        },
+        {
+          "platform": "android",
+          "style": "Icons + names",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        },
+        {
+          "platform": "android",
+          "style": "Icons only",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        }
+      ]
+    },
+    {
+      "profile": "iPhone WebKit",
+      "browser": "27.2",
+      "bundle": "/assets/index-DTj0kaw-.js",
+      "digest": "b5aec5212a12e440b21bac94dd56a542f8dc43cd96937919a6c3411c86d247c2",
+      "cases": [
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "slides",
+          "href": "https://www.kimi.ai/slides"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "docs",
+          "href": "https://www.kimi.ai/docs"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "sheets",
+          "href": "https://www.kimi.ai/sheets"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "design",
+          "href": "https://www.kimi.ai/design"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "deep-research",
+          "href": "https://www.kimi.ai/deep-research"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "kimi",
+          "action": "3d-make",
+          "href": "https://www.kimi.ai/en/make3d"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "t3-code",
+          "action": "server-pair",
+          "masked": true,
+          "referrerPolicy": "no-referrer",
+          "fixtureOnly": true
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "slides",
+          "href": "https://www.kimi.ai/slides"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "docs",
+          "href": "https://www.kimi.ai/docs"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "sheets",
+          "href": "https://www.kimi.ai/sheets"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "design",
+          "href": "https://www.kimi.ai/design"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "deep-research",
+          "href": "https://www.kimi.ai/deep-research"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "kimi",
+          "action": "3d-make",
+          "href": "https://www.kimi.ai/en/make3d"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "t3-code",
+          "action": "server-pair",
+          "masked": true,
+          "referrerPolicy": "no-referrer",
+          "fixtureOnly": true
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        },
+        {
+          "platform": "ios",
+          "style": "Icons + names",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        },
+        {
+          "platform": "ios",
+          "style": "Icons only",
+          "agent": "openclaw",
+          "action": "shared-chat",
+          "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+        }
+      ]
+    }
+  ],
+  "providerDispatch": false,
+  "passed": true
+}
