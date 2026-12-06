@@ -1,0 +1,64 @@
+{
+  "checkedAtUtc": "2026-12-06",
+  "platform": {
+    "os": "macOS 26.6.1",
+    "build": "25G76",
+    "architecture": "x86_64",
+    "environment": "GitHub-hosted"
+  },
+  "workflow": {
+    "runId": 47639619059,
+    "jobId": 146050772387,
+    "head": "da4141cd21b8ee0443cebb79a345475e6310ee9d",
+    "originalRuntimeProofSha256": "1d574802b58e5d9152a30ab1c03b6e1a6327ebd82e8b8c80539853dc2631db18"
+  },
+  "desktop": {
+    "publisherRelease": "https://www.kimi.com/en/help/kimi-work/release-notes#3231-2026-12-04",
+    "publisherDownloadPage": "https://www.kimi.com/en/products/kimi-work",
+    "publishedVersion": "3.2.31",
+    "installedBuild": "3.2.31.39",
+    "publisherIntelEndpoint": "https://appsupport.moonshot.cn/api/app/pkg/latest/macos_x64/download",
+    "dmgUrl": "https://kimi-img.moonshot.cn/app/download/macos_x64/kimi_3.2.31.dmg",
+    "dmgBytes": 411367471,
+    "dmgSha256": "8d01dc8bb6f371b1f2ce2241620b8aa70e88287f73318253ff3f9f5f29ff9153",
+    "bundleId": "com.moonshot.kimichat",
+    "signingAuthority": "Beijing Moonshot Technology Co., Ltd (2J9472RW75)",
+    "strictWrapperAndAppSignatureVerified": true,
+    "gatekeeperSource": "Notarized Developer ID",
+    "stockClientInstalledUnattended": true,
+    "defaultLaunchServicesHandler": "/Applications/Kimi.app"
+  },
+  "sdk": {
+    "version": "0.1.91",
+    "tarball": "https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.91.tgz",
+    "tarballSha256": "3e6ce412cfaccf12d6db044cfb6054af8d4c7eb9aab9270e228b9697e19b7e61",
+    "agent": "kimi",
+    "platform": "desktop",
+    "exactUrl": "kimi-work://home"
+  },
+  "cold": {
+    "processAbsentBeforeDispatch": true,
+    "stockOpenAccepted": true,
+    "pid": 9568,
+    "windowId": 134,
+    "ui": {
+      "workSurfaceVisible": true,
+      "nativeSignInVisible": true,
+      "agreementVisiblyUnchecked": true
+    },
+    "screenshot": "cold.png",
+    "screenshotSha256": "26727debc46a3f3eb6739a4705692595ab5e33bbc2fb9fb6328aae6624d40ea0"
+  },
+  "warm": {
+    "originalPid": 9568,
+    "originalWindowId": 134,
+    "minimizeAction": "Issued native Command-M",
+    "originalWindowGoneFromOnscreenList": false,
+    "originalProcessStillRunning": true
+  },
+  "accountUsed": false,
+  "agreementAccepted": false,
+  "promptSubmitted": false,
+  "stage": "minimize the same foreground native window",
+  "harnessBoundary": "The foreground window did not disappear after native Command-M"
+}
