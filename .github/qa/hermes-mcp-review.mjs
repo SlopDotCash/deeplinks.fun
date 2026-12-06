@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
-import { execFile } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
+import { createServer as createTcpServer } from 'node:net';
 import { join } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
 import { promisify } from 'node:util';
 import { getAgentLink } from '../../dist/index.js';
 
@@ -16,6 +19,8 @@ const home = join(scratch, 'no-account-home');
 const hermesHome = join(scratch, 'hermes-home');
 const userData = join(scratch, 'electron-data');
 const marker = join(scratch, 'stdio-was-launched');
+const payload = join(appPath, 'Contents', 'Resources', 'agent-payload');
+const sessionToken = randomBytes(40).toString('base64url');
 const isolation = {
   HOME: home,
   HERMES_HOME: hermesHome,
@@ -26,14 +31,36 @@ const isolation = {
   HERMES_DESKTOP_SKIP_QUIT_CONFIRM: '1',
   HERMES_DESKTOP_CWD: home,
   HERMES_DESKTOP_CDP_PORT: 'off',
+  PYTHONPATH: join(payload, 'hermes-agent'),
+  PYTHONNOUSERSITE: '1',
+  PYTHONDONTWRITEBYTECODE: '1',
 };
 const systemKeys = ['PATH', 'TMPDIR', 'LANG', 'LC_ALL', 'USER', 'LOGNAME', 'SHELL', '__CF_USER_TEXT_ENCODING'];
 const env = Object.fromEntries(systemKeys.flatMap(key => process.env[key] ? [[key, process.env[key]]] : []));
 await Promise.all([home, hermesHome, userData].map(path => mkdir(path, { recursive: true, mode: 0o700 })));
 
 let httpRequests = 0;
-const listener = createServer((request, response) => { httpRequests += 1; response.writeHead(404).end(); });
+let modelCalls = 0;
+const listener = createServer((request, response) => {
+  if (request.method === 'GET' && request.url === '/v1/models') {
+    response.writeHead(200, { 'content-type': 'application/json' });
+    response.end(JSON.stringify({ object: 'list', data: [{ id: 'hermes-link-fixture', object: 'model' }] }));
+    return;
+  }
+  if (request.url?.startsWith('/v1/')) modelCalls += 1;
+  else httpRequests += 1;
+  response.writeHead(404).end();
+});
 await new Promise((resolve, reject) => listener.listen(0, '127.0.0.1', resolve).once('error', reject));
+const freeGatewayPort = createTcpServer();
+await new Promise((resolve, reject) => freeGatewayPort.listen(0, '127.0.0.1', resolve).once('error', reject));
+const gatewayPort = freeGatewayPort.address().port;
+await new Promise(resolve => freeGatewayPort.close(resolve));
+const gatewayOrigin = 'http://127.0.0.1:' + gatewayPort;
+const modelOrigin = 'http://127.0.0.1:' + listener.address().port;
+await writeFile(join(hermesHome, 'config.yaml'), [
+  'model:', '  provider: custom', '  default: hermes-link-fixture', '  base_url: ' + modelOrigin + '/v1', '  context_length: 4096', '',
+].join('\n'), { mode: 0o600 });
 const cases = [
   {
     name: 'fixture.http',
@@ -49,23 +76,61 @@ const cases = [
 
 let app;
 let page;
+let gateway;
 const proof = { cases: [], submitClicked: false };
 try {
+  const sandbox = '(version 1) (allow default) (deny network*) (allow network-bind (local ip "localhost:*")) (allow network-inbound (local ip "localhost:*")) (allow network-outbound (remote ip "localhost:*")) (allow network* (local unix-socket))';
+  gateway = spawn('/usr/bin/sandbox-exec', ['-p', sandbox, join(payload, 'bin', 'hermes'), 'serve', '--host', '127.0.0.1', '--port', String(gatewayPort)], {
+    cwd: home,
+    env: { ...env, ...isolation, HERMES_DESKTOP: '1', HERMES_DASHBOARD_SESSION_TOKEN: sessionToken },
+    detached: true,
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  let startupLog = '';
+  for (const stream of [gateway.stdout, gateway.stderr]) {
+    stream.on('data', chunk => { startupLog = (startupLog + chunk).slice(-5000); });
+  }
+  const gatewayReady = Date.now() + 150_000;
+  while (!proof.gatewayAuth && Date.now() < gatewayReady && gateway.exitCode === null) {
+    const url = gatewayOrigin + '/api/profiles';
+    const headers = { 'X-Hermes-Session-Token': sessionToken };
+    const authorized = await fetch(url, { headers, signal: AbortSignal.timeout(2000) }).catch(() => null);
+    if (authorized?.ok) {
+      await authorized.body?.cancel();
+      const anonymous = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(2000) });
+      await anonymous.body?.cancel();
+      assert.equal(anonymous.status, 401);
+      proof.gatewayAuth = { authorized: authorized.status, anonymous: anonymous.status };
+      break;
+    }
+    await authorized?.body?.cancel();
+    await delay(500);
+  }
+  assert.ok(proof.gatewayAuth, startupLog.replaceAll(sessionToken, '[redacted]').slice(-1600));
+
   app = await _electron.launch({
     executablePath: join(appPath, 'Contents', 'MacOS', 'Hermes Agent Canary'),
     args: ['--disable-gpu', '--lang=en-US', '--user-data-dir=' + userData],
     cwd: home,
-    env: { ...env, ...isolation },
+    env: { ...env, ...isolation, HERMES_DESKTOP_REMOTE_URL: gatewayOrigin, HERMES_DESKTOP_REMOTE_TOKEN: sessionToken },
     timeout: 70_000,
   });
   page = await app.firstWindow({ timeout: 35_000 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const mainEditor = '[data-slot="composer-root"] [contenteditable="true"]';
-  try {
-    await page.locator(mainEditor).first().waitFor({ state: 'visible', timeout: 110_000 });
-  } catch {
-    console.log('Workspace editor still starting before the exact URL was sent.');
+  const noStartupOverlay = () => page.waitForFunction(() => ![...document.querySelectorAll('div,span')].some(node => {
+    if (node.children.length || !/^connecting(?:…|\.{3})?$/i.test(node.textContent?.trim() ?? '')) return false;
+    const box = node.getBoundingClientRect();
+    const style = getComputedStyle(node);
+    return box.width > 0 && box.height > 0 && style.visibility === 'visible' && style.opacity !== '0';
+  }), null, { timeout: 60_000 });
+  await noStartupOverlay();
+  const skip = page.getByRole('button', { name: "I'll choose a provider later", exact: true }).first();
+  if (await skip.isVisible()) {
+    await skip.click();
+    proof.dismissedOptionalProviderSetup = true;
   }
+  await page.locator(mainEditor).first().waitFor({ state: 'visible', timeout: 40_000 });
   const appPid = app.process().pid;
   for (const fixture of cases) {
     const href = getAgentLink('hermes', 'desktop', {
@@ -79,6 +144,7 @@ try {
     assert.equal(await nameInput.inputValue(), fixture.name);
     const actual = JSON.parse((await review.locator('pre').innerText()).trim());
     assert.deepEqual(actual, fixture.config);
+    await noStartupOverlay();
     const text = await review.innerText();
     const cancel = review.getByRole('button', { name: 'Cancel', exact: true });
     const confirm = review.getByRole('button', { name: /^(Add|Install|Save)(?: (?:MCP )?server)?$/i });
@@ -98,12 +164,13 @@ try {
     await review.waitFor({ state: 'hidden', timeout: 18_000 });
   }
   assert.equal(httpRequests, 0);
+  assert.equal(modelCalls, 0);
   assert.equal(existsSync(marker), false);
   const config = await readFile(join(hermesHome, 'config.yaml'), 'utf8').catch(() => '');
   assert.ok(cases.every(fixture => !config.includes(fixture.name)));
-  Object.assign(proof, { cancelledBoth: true, httpRequests, markerCreated: false, configurationWritten: false });
+  Object.assign(proof, { cancelledBoth: true, httpRequests, modelCalls, markerCreated: false, configurationWritten: false });
 } catch (error) {
-  proof.error = String(error.message).split('\n')[0];
+  proof.error = String(error.message).replaceAll(sessionToken, '[redacted]').split('\n')[0];
   if (page) {
     const snippet = (await page.locator('body').innerText().catch(() => '')).trim().split('\n').slice(0, 28).join('\n');
     await writeFile(join(output, 'first-visible-lines.txt'), snippet + '\n');
@@ -118,6 +185,9 @@ try {
       timeout.unref();
     })]);
     if (!closed) app.process().kill();
+  }
+  if (gateway && gateway.exitCode === null && gateway.signalCode === null) {
+    try { process.kill(-gateway.pid, 'SIGTERM'); } catch {}
   }
   listener.close();
   const desktopLog = await readFile(join(hermesHome, 'logs', 'desktop.log'), 'utf8').catch(() => '');
