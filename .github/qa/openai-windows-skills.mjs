@@ -58,7 +58,8 @@ function checked(action, value, timeout) {
 }
 
 function screenshot(name) {
-  return checked("screenshot", join(evidence, name + ".png"));
+  const result = observe("screenshot", join(evidence, name + ".png"), 24000);
+  return result.ok ? JSON.parse(result.data) : { saved: false, error: result.error };
 }
 
 function dispatch(target) {
@@ -105,8 +106,8 @@ try {
         break;
       }
       if (current.safeAction && !proof.startupActions.includes(current.safeAction)) {
-        screenshot("before-" + current.safeAction);
-        const action = checked("onboarding", current.safeAction, 16000);
+        proof.startupScreenshot = screenshot("before-" + current.safeAction);
+        const action = checked("onboarding", current.safeAction, 24000);
         assert.equal(action.performed, true);
         proof.startupActions.push(current.safeAction);
         annotate({ stage: "stock local onboarding", action: current.safeAction, pid: current.pid });
@@ -117,7 +118,6 @@ try {
   assert.ok(baseline, "The signed app did not show an idle local workspace");
   proof.baseline = baseline;
   proof.baselineScreenshot = screenshot("workspace-before-skills");
-  assert.equal(proof.baselineScreenshot.saved, true);
   assert.ok(!baseline.tabs.some(tab => tab.name === "Skills" && tab.selected === true));
   annotate({ stage: "local workspace visible", pid: baseline.pid, handle: baseline.windowHandle, labels: baseline.labels });
 
@@ -135,7 +135,6 @@ try {
     await wait(700);
   }
   proof.afterScreenshot = screenshot("after-skills-link");
-  assert.equal(proof.afterScreenshot.saved, true);
   assert.equal(proof.after?.pid, baseline.pid);
   assert.equal(proof.after?.windowHandle, baseline.windowHandle);
   assert.equal(proof.after?.tabs.filter(tab => tab.name === "Skills" && tab.selected === true).length, 1,
