@@ -1,0 +1,345 @@
+{
+  "release": {
+    "version": "0.1.106",
+    "commit": "e8beb1369527755c53eadd6afde1f156b43170c1",
+    "github": "https://github.com/SlopDotCash/deeplinks.fun/releases/tag/v0.1.106",
+    "githubReleaseWorkflow": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47717625271",
+    "exactCommitCi": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47717624384",
+    "releaseFiles": {
+      "zip": {
+        "bytes": 52368124,
+        "sha256": "b97bd9beae983fa1bb6b526b12c6416160af4ba6e64007b9bf8495469a4e708f"
+      },
+      "tgz": {
+        "bytes": 224283,
+        "sha256": "c7b32be7ff9400b22ae1da16ca536318282159adc055d5bfd2b02d9505b41384"
+      }
+    },
+    "downloadedFromLatestRelease": true,
+    "zipIntegrityCheckPassed": true,
+    "embeddedAndStandaloneTarballsMatch": true
+  },
+  "installs": {
+    "latestNpmRegistryVersion": "0.1.97",
+    "publishRun": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47717625241",
+    "publishResponse": "Tagged publish queued at the time of verification. The registry serves v0.1.97.",
+    "githubReleaseReact": [
+      {
+        "react": "18.3.1",
+        "installedVersion": "0.1.106",
+        "testsPassed": 108,
+        "verifiedSvgExports": 22
+      },
+      {
+        "react": "19.2.7",
+        "installedVersion": "0.1.106",
+        "testsPassed": 108,
+        "verifiedSvgExports": 22
+      }
+    ]
+  },
+  "production": {
+    "site": "https://deeplinks.fun/",
+    "bundle": "/assets/index-D7iJj1mW.js",
+    "browserMatrix": [
+      {
+        "person": "Desktop Chromium",
+        "version": "158.0.8127.18",
+        "actualModule": "/assets/index-D7iJj1mW.js",
+        "blockedRequests": 2,
+        "results": [
+          {
+            "platform": "desktop",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 16,
+                "configured": 2,
+                "staticActions": 38
+              },
+              {
+                "iconOnly": true,
+                "primary": 16,
+                "configured": 2,
+                "staticActions": 38
+              }
+            ]
+          },
+          {
+            "platform": "web",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 21,
+                "configured": 2,
+                "staticActions": 58
+              },
+              {
+                "iconOnly": true,
+                "primary": 21,
+                "configured": 2,
+                "staticActions": 58
+              }
+            ]
+          },
+          {
+            "platform": "ios",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 19,
+                "configured": 2,
+                "staticActions": 37
+              },
+              {
+                "iconOnly": true,
+                "primary": 19,
+                "configured": 2,
+                "staticActions": 37
+              }
+            ]
+          },
+          {
+            "platform": "android",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 18,
+                "configured": 2,
+                "staticActions": 33
+              },
+              {
+                "iconOnly": true,
+                "primary": 18,
+                "configured": 2,
+                "staticActions": 33
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "person": "Pixel Chromium",
+        "version": "158.0.8127.18",
+        "actualModule": "/assets/index-D7iJj1mW.js",
+        "blockedRequests": 2,
+        "results": [
+          {
+            "platform": "android",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 18,
+                "configured": 2,
+                "staticActions": 33
+              },
+              {
+                "iconOnly": true,
+                "primary": 18,
+                "configured": 2,
+                "staticActions": 33
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "person": "Firefox at 375px",
+        "version": "159.0",
+        "actualModule": "/assets/index-D7iJj1mW.js",
+        "blockedRequests": 2,
+        "results": [
+          {
+            "platform": "desktop",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 16,
+                "configured": 2,
+                "staticActions": 38
+              },
+              {
+                "iconOnly": true,
+                "primary": 16,
+                "configured": 2,
+                "staticActions": 38
+              }
+            ]
+          },
+          {
+            "platform": "web",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 21,
+                "configured": 2,
+                "staticActions": 58
+              },
+              {
+                "iconOnly": true,
+                "primary": 21,
+                "configured": 2,
+                "staticActions": 58
+              }
+            ]
+          },
+          {
+            "platform": "ios",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 19,
+                "configured": 2,
+                "staticActions": 37
+              },
+              {
+                "iconOnly": true,
+                "primary": 19,
+                "configured": 2,
+                "staticActions": 37
+              }
+            ]
+          },
+          {
+            "platform": "android",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 18,
+                "configured": 2,
+                "staticActions": 33
+              },
+              {
+                "iconOnly": true,
+                "primary": 18,
+                "configured": 2,
+                "staticActions": 33
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "person": "Desktop WebKit",
+        "version": "27.2",
+        "actualModule": "/assets/index-D7iJj1mW.js",
+        "blockedRequests": 2,
+        "results": [
+          {
+            "platform": "desktop",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 16,
+                "configured": 2,
+                "staticActions": 38
+              },
+              {
+                "iconOnly": true,
+                "primary": 16,
+                "configured": 2,
+                "staticActions": 38
+              }
+            ]
+          },
+          {
+            "platform": "web",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 21,
+                "configured": 2,
+                "staticActions": 58
+              },
+              {
+                "iconOnly": true,
+                "primary": 21,
+                "configured": 2,
+                "staticActions": 58
+              }
+            ]
+          },
+          {
+            "platform": "ios",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 19,
+                "configured": 2,
+                "staticActions": 37
+              },
+              {
+                "iconOnly": true,
+                "primary": 19,
+                "configured": 2,
+                "staticActions": 37
+              }
+            ]
+          },
+          {
+            "platform": "android",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 18,
+                "configured": 2,
+                "staticActions": 33
+              },
+              {
+                "iconOnly": true,
+                "primary": 18,
+                "configured": 2,
+                "staticActions": 33
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "person": "iPhone WebKit",
+        "version": "27.2",
+        "actualModule": "/assets/index-D7iJj1mW.js",
+        "blockedRequests": 2,
+        "results": [
+          {
+            "platform": "ios",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 19,
+                "configured": 2,
+                "staticActions": 37
+              },
+              {
+                "iconOnly": true,
+                "primary": 19,
+                "configured": 2,
+                "staticActions": 37
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "duetButtonChecks": "production-duet-buttons.json",
+    "exactTrustedButtonClicks": 16,
+    "browserOpenedTab": 14,
+    "checksRequiringSeparatePublisherNavigation": 2,
+    "assetsMatchingTheGitHubZip": {
+      "sites": [
+        "https://deeplinks.fun/",
+        "https://www.deeplinks.fun/",
+        "https://agent-deeplinks.pages.dev/",
+        "https://playground.agent-deeplinks.pages.dev/",
+        "https://371fea9b.agent-deeplinks.pages.dev/",
+        "https://88e0e008.agent-deeplinks.pages.dev/",
+        "https://7e8052af.agent-deeplinks.pages.dev/"
+      ],
+      "matchingAssets": {
+        "index.html": "0e45a44da915578942e905fb071a1ffb0527a3c20da3be52af3ab7bbf9bbbfe2",
+        "assets/index-D7iJj1mW.js": "ebf4f663475c4bd7c9548aab551a6aa51572b431bde03bda263576b4cb857596",
+        "assets/index-ChiZO8fU.css": "d57dbb1bf51323a9cb70f24702a1e1ee87401fc07617e124e1fe0858483667ba"
+      }
+    }
+  }
+}
