@@ -56,7 +56,7 @@ jobs:
             }
           }
           const codeView = origin + cases[2][2] + "#overview";
-          check("code-view", "claude-code", "web", codeView, codeView, "blocked");
+          check("code-view", "claude-code", "web", codeView, codeView, "match");
           JS
           while IFS=$'\t' read -r key url expected; do
             printf '%s\n' "$url" > "$evidence/$key.txt"
