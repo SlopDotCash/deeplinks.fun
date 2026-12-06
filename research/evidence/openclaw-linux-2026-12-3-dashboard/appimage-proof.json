@@ -1,0 +1,179 @@
+{
+  "version": "2026.12.3",
+  "appImageVersion": "2026.12.3",
+  "libraryVersion": "0.1.96",
+  "uri": "openclaw://dashboard",
+  "modelRequests": 0,
+  "secretServiceExit": 0,
+  "gatewayReady": {
+    "http": 200,
+    "ready": true
+  },
+  "bundledControlUi": {
+    "status": 200,
+    "sourceBuildOverride": false,
+    "indexSha256": "6dc157ab3a13d36354569324d2c4a48d83f08ee30aed853c1556634d906d3ac4"
+  },
+  "app": {
+    "pid": 4670,
+    "argv": [
+      "openclaw-desktop"
+    ]
+  },
+  "initial": {
+    "label": "initial-dashboard",
+    "window": "4194307",
+    "properties": "_NET_WM_PID(CARDINAL) = 4670\n_NET_WM_NAME(UTF8_STRING) = \"OpenClaw\"\nWM_CLASS(STRING) = \"openclaw-desktop\", \"Openclaw-desktop\"\n",
+    "ocr": "20\n\nx\n\n25\n\nSessions\n\nMain session\n\nao\n\nNe\n\noe\n\njes yet\n\na\n\nMessage\n\nesk\n\nap pr\n\nO Full\n\n4 Qwen3 068\n\nal fixture ¥\n\nYY\n",
+    "gatewayAdmissions": [
+      {
+        "client": "openclaw-linux",
+        "mode": "ui",
+        "role": "operator",
+        "auth": "token"
+      },
+      {
+        "client": "openclaw-linux",
+        "mode": "ui",
+        "role": "operator",
+        "auth": "token"
+      }
+    ]
+  },
+  "preColdOwnedApp": null,
+  "preColdGatewayAdmissions": [
+    {
+      "client": "openclaw-linux",
+      "mode": "ui",
+      "role": "operator",
+      "auth": "token"
+    },
+    {
+      "client": "openclaw-linux",
+      "mode": "ui",
+      "role": "operator",
+      "auth": "token"
+    }
+  ],
+  "gioOutput": "",
+  "coldApp": {
+    "pid": 5243,
+    "argv": [
+      "openclaw-desktop",
+      "openclaw://dashboard"
+    ]
+  },
+  "coldDashboard": {
+    "label": "cold-dashboard",
+    "window": "4194307",
+    "properties": "_NET_WM_PID(CARDINAL) = 5243\n_NET_WM_NAME(UTF8_STRING) = \"OpenClaw\"\nWM_CLASS(STRING) = \"openclaw-desktop\", \"Openclaw-desktop\"\n",
+    "ocr": "2\n\nSessions\n\nMain session\n\nao\n\nx\n\nNe\n\n¥\n\nBK,\n\ndy\n\nPull up a chair.\n\nT\n\nin\n\ni\n\nur\n\nc\n\nit\n\nR\n\nM\n\naD\n\nf\n\n©.0!n\n\nJoin\n\nX Follow\n\na\n\n3 068\n\nal fixture ¥\n\nOff ¥\n\n@\n",
+    "gatewayAdmissions": [
+      {
+        "client": "openclaw-linux",
+        "mode": "ui",
+        "role": "operator",
+        "auth": "token"
+      },
+      {
+        "client": "openclaw-linux",
+        "mode": "ui",
+        "role": "operator",
+        "auth": "token"
+      },
+      {
+        "client": "openclaw-linux",
+        "mode": "ui",
+        "role": "operator",
+        "auth": "device-token"
+      },
+      {
+        "client": "openclaw-linux",
+        "mode": "ui",
+        "role": "operator",
+        "auth": "device-token"
+      }
+    ]
+  },
+  "gatewayAdmissions": [
+    {
+      "client": "openclaw-linux",
+      "mode": "ui",
+      "role": "operator",
+      "auth": "token"
+    },
+    {
+      "client": "openclaw-linux",
+      "mode": "ui",
+      "role": "operator",
+      "auth": "token"
+    },
+    {
+      "client": "openclaw-linux",
+      "mode": "ui",
+      "role": "operator",
+      "auth": "device-token"
+    },
+    {
+      "client": "openclaw-linux",
+      "mode": "ui",
+      "role": "operator",
+      "auth": "device-token"
+    }
+  ],
+  "environment": "Ubuntu 24.04.5 LTS x64, disposable Xvfb desktop, GIO and XDG; only loopback",
+  "sdkTarballSha256": "95cad6d85cbb1e8918d15e02d11199a3b8b983ad8ae7fd8e6367555148bb8e5e",
+  "vendorAssetSha256": "c2543809c6e47d31e8989b7a1102c5ee07ae7d1945f4528340a5b62b3d252c3a",
+  "vendorUpdaterManifestSha256": "cb11f7fbd12f76d0e5a9a7ff1a2f6745e5854e8336e47f9c624d9dd6143727b7",
+  "vendorMinisignResult": [
+    "Signature and comment signature verified",
+    "Trusted comment: timestamp:1796441730\tfile:OpenClaw-2026.12.3-amd64.AppImage",
+    "verified"
+  ],
+  "gatewayPackage": {
+    "url": "https://registry.npmjs.org/openclaw/-/openclaw-2026.12.3.tgz",
+    "integrity": "sha512-ZEgIm5BgB2z74hJq8xYgOIGgSZLf3mn6nN1rcnNC4nu9nfxQKkO6njgT/zFBiLJ0Ancww/bB/rumvY7nN3DTgA=="
+  },
+  "desktopEntry": [
+    "Name=OpenClaw",
+    "Exec=\"/home/runner/work/_temp/openclaw-linux-123/OpenClaw-2026.12.3-amd64.AppImage\" %u",
+    "MimeType=x-scheme-handler/openclaw"
+  ],
+  "networkInterfaces": [
+    "lo"
+  ],
+  "newGatewayAdmissions": [
+    {
+      "client": "openclaw-linux",
+      "mode": "ui",
+      "role": "operator",
+      "auth": "device-token"
+    },
+    {
+      "client": "openclaw-linux",
+      "mode": "ui",
+      "role": "operator",
+      "auth": "device-token"
+    }
+  ],
+  "screenshot": {
+    "file": "cold-dashboard.png",
+    "sha256": "2162f8b32edbe461cd5ae34ad8955b763d230c61534dc1f2d6f58c41c2820cdd",
+    "visible": [
+      "Sessions",
+      "Main session",
+      "No messages yet",
+      "Message Desktop proof"
+    ]
+  },
+  "evidence": {
+    "job": 146158372127,
+    "artifact": 15998066256,
+    "artifactSha256": "efc7158296411a792239b575e2ae9e8a0e54cbcd7c998200cfa32413ba6d1e27"
+  },
+  "firstRun": {
+    "job": 146157039229,
+    "artifact": 15997797920,
+    "result": "The exact URI reached a new process and the owned window showed the Dashboard; the test accepted only the initial token mode and timed out on two newly admitted native operator device-token connections."
+  }
+}
