@@ -1,0 +1,217 @@
+{
+  "version": "0.1.86",
+  "tagCommit": "8618fe915427dfe5aabe00fa50593e4710efdaad",
+  "ci": "https://github.com/lalalune/agent-deeplinks/actions/runs/47626549143",
+  "releaseWorkflow": "https://github.com/lalalune/agent-deeplinks/actions/runs/47626549372",
+  "registryPublication": "https://github.com/lalalune/agent-deeplinks/actions/runs/47626549423",
+  "release": "https://github.com/lalalune/agent-deeplinks/releases/tag/v0.1.86",
+  "zip": "https://github.com/lalalune/agent-deeplinks/releases/download/v0.1.86/agent-deeplinks.zip",
+  "npm": "https://www.npmjs.com/package/agent-deeplinks/v/0.1.86",
+  "production": "https://deeplinks.fun/",
+  "productionDeployment": "https://c4e97d88.agent-deeplinks.pages.dev/",
+  "playgroundAliasDeployment": "https://b57a627a.agent-deeplinks.pages.dev/",
+  "previewDeployment": "https://59e4bb19.agent-deeplinks.pages.dev/",
+  "sitesMatchingZip": [
+    "https://deeplinks.fun/",
+    "https://agent-deeplinks.pages.dev/",
+    "https://c4e97d88.agent-deeplinks.pages.dev/",
+    "https://playground.agent-deeplinks.pages.dev/",
+    "https://b57a627a.agent-deeplinks.pages.dev/",
+    "https://59e4bb19.agent-deeplinks.pages.dev/",
+    "https://release-v086-validation.agent-deeplinks.pages.dev/"
+  ],
+  "productionAndZipAssetSha256": {
+    "index.html": "15d8521f3fe4fa2af95d79f659835de50cd34e1548dfdbb2b5fe9d92d6d1f2e5",
+    "assets/index-lpW6pz8E.js": "2d0c217d5b8f7430665c146833b6eda52f2a937954dd6936649ae68422c36ebc",
+    "assets/index-BZLJ_uRx.css": "a7f9c3d3799edfcd276a86530e6d5cfe8dc7dc8f0ea4e94419a5b356f210bbcf"
+  },
+  "registryGitHubAndZipTarballSha256": "803e832b6144395caddc3aa9a107aec26b40388369add511b1726ea2238385d0",
+  "githubReleaseZipSha256": "6057831d3381139a066caeeff0dbabc394035700034400faf890663a13346cae",
+  "packageTestsPassed": 87,
+  "productionCatalogProfiles": 5,
+  "productionTargetedProfiles": 5,
+  "productionTrustedClicks": 118,
+  "previewTrustedClicks": 118,
+  "productionHostedT3ConfirmationNavigations": 10,
+  "freshZipReactInstall": {
+    "version": "0.1.86",
+    "react": "18.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "slides",
+        "href": "https://www.kimi.ai/slides"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "docs",
+        "href": "https://www.kimi.ai/docs"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "sheets",
+        "href": "https://www.kimi.ai/sheets"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "design",
+        "href": "https://www.kimi.ai/design"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "deep-research",
+        "href": "https://www.kimi.ai/deep-research"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "3d-make",
+        "href": "https://www.kimi.ai/en/make3d"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "web",
+        "action": "server-pair",
+        "href": "https://t3.example.invalid/pair#token=fixture-only"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "desktop",
+        "action": "server-pair",
+        "href": "t3code://pair?pairingUrl=https%3A%2F%2Ft3.example.invalid%2Fpair%23token%3Dfixture-only"
+      },
+      {
+        "agent": "gemini",
+        "platform": "desktop",
+        "action": "launch-macos",
+        "href": "googlegemini://"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "web",
+        "action": "hosted-server-pair",
+        "href": "https://app.t3.codes/pair?host=https%3A%2F%2Ft3.example.invalid#token=fixture-only"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "web",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "android",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "ios",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      }
+    ]
+  },
+  "freshRegistryReactInstall": {
+    "version": "0.1.86",
+    "react": "19.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "slides",
+        "href": "https://www.kimi.ai/slides"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "docs",
+        "href": "https://www.kimi.ai/docs"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "sheets",
+        "href": "https://www.kimi.ai/sheets"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "design",
+        "href": "https://www.kimi.ai/design"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "deep-research",
+        "href": "https://www.kimi.ai/deep-research"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "3d-make",
+        "href": "https://www.kimi.ai/en/make3d"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "web",
+        "action": "server-pair",
+        "href": "https://t3.example.invalid/pair#token=fixture-only"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "desktop",
+        "action": "server-pair",
+        "href": "t3code://pair?pairingUrl=https%3A%2F%2Ft3.example.invalid%2Fpair%23token%3Dfixture-only"
+      },
+      {
+        "agent": "gemini",
+        "platform": "desktop",
+        "action": "launch-macos",
+        "href": "googlegemini://"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "web",
+        "action": "hosted-server-pair",
+        "href": "https://app.t3.codes/pair?host=https%3A%2F%2Ft3.example.invalid#token=fixture-only"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "web",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "android",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "ios",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      }
+    ],
+    "invalidSignatures": 0,
+    "missingSignatures": 0
+  },
+  "providerProof": {
+    "t3CodeHostedPairing": "../t3-hosted-pairing-review/proof.json",
+    "geminiMacLaunch": "../gemini-macos-native-open/proof.json",
+    "zcodeMacEditor": "../zcode-macos-26-workspace-editor/proof.json",
+    "hermesArm64Cold": "../hermes-native-saved-session/linux-arm64-0236-canary.json"
+  },
+  "cloudflareMethod": "Authenticated Wrangler Pages deployment"
+}

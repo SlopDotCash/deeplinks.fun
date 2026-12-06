@@ -1,0 +1,158 @@
+{
+  "site": "https://deeplinks.fun/",
+  "origin": "https://deeplinks.fun",
+  "testedLinks": 10,
+  "syntheticFixture": true,
+  "results": [
+    {
+      "profile": "desktop Chromium",
+      "browser": "158.0.8127.18",
+      "bundle": "/assets/index-lpW6pz8E.js",
+      "bundleSha256": "2d0c217d5b8f7430665c146833b6eda52f2a937954dd6936649ae68422c36ebc",
+      "backendRequests": 0,
+      "tokenInRequest": false,
+      "checks": [
+        {
+          "style": "Icons + names",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true
+          },
+          "confirmation": "Add this backend?",
+          "exactOriginVisible": true,
+          "canceled": true
+        },
+        {
+          "style": "Icons only",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true
+          },
+          "confirmation": "Add this backend?",
+          "exactOriginVisible": true,
+          "canceled": true
+        }
+      ]
+    },
+    {
+      "profile": "375px Firefox",
+      "browser": "159.0",
+      "bundle": "/assets/index-lpW6pz8E.js",
+      "bundleSha256": "2d0c217d5b8f7430665c146833b6eda52f2a937954dd6936649ae68422c36ebc",
+      "backendRequests": 0,
+      "tokenInRequest": false,
+      "checks": [
+        {
+          "style": "Icons + names",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true
+          },
+          "confirmation": "Add this backend?",
+          "exactOriginVisible": true,
+          "canceled": true
+        },
+        {
+          "style": "Icons only",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true
+          },
+          "confirmation": "Add this backend?",
+          "exactOriginVisible": true,
+          "canceled": true
+        }
+      ]
+    },
+    {
+      "profile": "desktop WebKit",
+      "browser": "27.2",
+      "bundle": "/assets/index-lpW6pz8E.js",
+      "bundleSha256": "2d0c217d5b8f7430665c146833b6eda52f2a937954dd6936649ae68422c36ebc",
+      "backendRequests": 0,
+      "tokenInRequest": false,
+      "checks": [
+        {
+          "style": "Icons + names",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true
+          },
+          "confirmation": "Add this backend?",
+          "exactOriginVisible": true,
+          "canceled": true
+        },
+        {
+          "style": "Icons only",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true
+          },
+          "confirmation": "Add this backend?",
+          "exactOriginVisible": true,
+          "canceled": true
+        }
+      ]
+    },
+    {
+      "profile": "Pixel Chromium",
+      "browser": "158.0.8127.18",
+      "bundle": "/assets/index-lpW6pz8E.js",
+      "bundleSha256": "2d0c217d5b8f7430665c146833b6eda52f2a937954dd6936649ae68422c36ebc",
+      "backendRequests": 0,
+      "tokenInRequest": false,
+      "checks": [
+        {
+          "style": "Icons + names",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true
+          },
+          "confirmation": "Add this backend?",
+          "exactOriginVisible": true,
+          "canceled": true
+        },
+        {
+          "style": "Icons only",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true
+          },
+          "confirmation": "Add this backend?",
+          "exactOriginVisible": true,
+          "canceled": true
+        }
+      ]
+    },
+    {
+      "profile": "iPhone WebKit",
+      "browser": "27.2",
+      "bundle": "/assets/index-lpW6pz8E.js",
+      "bundleSha256": "2d0c217d5b8f7430665c146833b6eda52f2a937954dd6936649ae68422c36ebc",
+      "backendRequests": 0,
+      "tokenInRequest": false,
+      "checks": [
+        {
+          "style": "Icons + names",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true
+          },
+          "confirmation": "Add this backend?",
+          "exactOriginVisible": true,
+          "canceled": true
+        },
+        {
+          "style": "Icons only",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true
+          },
+          "confirmation": "Add this backend?",
+          "exactOriginVisible": true,
+          "canceled": true
+        }
+      ]
+    }
+  ]
+}
