@@ -1,0 +1,112 @@
+{
+  "checkedOnUtc": "2026-12-06",
+  "publishedNpmVersion": "0.1.97",
+  "browser": "Chrome/158.0.8127.108",
+  "activatedAdd": false,
+  "signIn": false,
+  "npmTarballSha256": "2ed7644c130453bb279ac896da352af517da090eb37e92af868b74fbb0a74058",
+  "providerDocs": "https://docs.grok.com/grok-bot/bots#share-a-bot",
+  "browserMethod": "Fresh unauthenticated Chromium contexts. Native handoff link and any install controls remained untouched. Desktop, iPhone viewport/user agent, and Android Pixel viewport/user agent.",
+  "previewTermsVisible": true,
+  "results": [
+    {
+      "profile": "Desktop Chromium",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "sdk": {
+        "market": "https://grok.com/marketplace/bots/projects-manager?stay_in_browser=true",
+        "template": "https://x.ai/bot/AZKaQOsjrAa51Nb4xvTur"
+      },
+      "marketplaceHeading": "Projects Manager",
+      "marketplaceVisibleAnchor": {
+        "href": "https://x.ai/bot/AZKaQOsjrAa51Nb4xvTur",
+        "label": "Add to Grok Bot"
+      },
+      "previewHeading": "Projects Manager",
+      "previewVisibleAnchor": {
+        "href": "grokbot://app/v1/bot-template?id=AZKaQOsjrAa51Nb4xvTur",
+        "label": "Add to Grok Bot"
+      },
+      "http": [
+        {
+          "url": "https://grok.com/marketplace/bots/projects-manager?stay_in_browser=true",
+          "status": 200
+        },
+        {
+          "url": "https://x.ai/bot/AZKaQOsjrAa51Nb4xvTur",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "profile": "iPhone emulated Chromium",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sdk": {
+        "market": "https://grok.com/marketplace/bots/projects-manager?stay_in_browser=true",
+        "template": "https://x.ai/bot/AZKaQOsjrAa51Nb4xvTur"
+      },
+      "marketplaceHeading": "Projects Manager",
+      "marketplaceVisibleAnchor": {
+        "href": "https://x.ai/bot/AZKaQOsjrAa51Nb4xvTur",
+        "label": "Add to Grok Bot"
+      },
+      "previewHeading": "Projects Manager",
+      "previewVisibleAnchor": {
+        "href": "grokbot://app/v1/bot-template?id=AZKaQOsjrAa51Nb4xvTur",
+        "label": "Add to Grok Bot"
+      },
+      "http": [
+        {
+          "url": "https://grok.com/marketplace/bots/projects-manager?stay_in_browser=true",
+          "status": 200
+        },
+        {
+          "url": "https://x.ai/bot/AZKaQOsjrAa51Nb4xvTur",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "profile": "Pixel emulated Chromium",
+      "viewport": {
+        "width": 412,
+        "height": 915
+      },
+      "sdk": {
+        "market": "https://grok.com/marketplace/bots/projects-manager?stay_in_browser=true",
+        "template": "https://x.ai/bot/AZKaQOsjrAa51Nb4xvTur"
+      },
+      "marketplaceHeading": "Projects Manager",
+      "marketplaceVisibleAnchor": {
+        "href": "https://x.ai/bot/AZKaQOsjrAa51Nb4xvTur",
+        "label": "Add to Grok Bot"
+      },
+      "previewHeading": "Projects Manager",
+      "previewVisibleAnchor": {
+        "href": "grokbot://app/v1/bot-template?id=AZKaQOsjrAa51Nb4xvTur",
+        "label": "Add to Grok Bot"
+      },
+      "http": [
+        {
+          "url": "https://grok.com/marketplace/bots/projects-manager?stay_in_browser=true",
+          "status": 200
+        },
+        {
+          "url": "https://x.ai/bot/AZKaQOsjrAa51Nb4xvTur",
+          "status": 200
+        }
+      ]
+    }
+  ],
+  "screenshot": {
+    "file": "mobile-preview.png",
+    "profile": "iPhone emulated Chromium",
+    "sha256": "690674ec94c4b573b49658ef5c91989e3fecc7f73fd0d03a4c1e395440d25884"
+  },
+  "nativeAppOpened": false
+}
