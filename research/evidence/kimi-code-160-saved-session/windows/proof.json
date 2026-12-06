@@ -1,0 +1,82 @@
+{
+  "checkedAtUtc": "2026-12-06",
+  "host": {
+    "os": "Windows Server 2025 Datacenter",
+    "architecture": "x64",
+    "environment": "GitHub-hosted"
+  },
+  "workflow": {
+    "runId": 47632433009,
+    "jobId": 146027816325,
+    "commit": "b57c6bbe256dc8bdb310638c30347a59a13c07e7",
+    "artifactId": 15979904251,
+    "artifactSha256": "a8e86929a8ffbaf110d02f9613213ffd8824190ed9b02bbf73c4e0493128bea6",
+    "originalRuntimeJsonSha256": "317dd8a8589e9e4ddef6ab34c87de378cb45e582f19f5efa53aecbc4e3e5db6c"
+  },
+  "desktop": {
+    "version": "1.6.0",
+    "installedProductVersion": "1.6.0.0",
+    "release": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.0",
+    "installerSha256": "2f7e4002cee16f00c285fba0f1f8b4433bbc425779cf5a80c0dcc76e42f63e07",
+    "installerAuthenticode": "Valid",
+    "installedAuthenticode": "Valid",
+    "publisher": "CN=NOVASCENT PRIVATE LIMITED, O=NOVASCENT PRIVATE LIMITED, L=Singapore, C=SG",
+    "windowsShellHandler": "\"C:\\Users\\runneradmin\\AppData\\Local\\Programs\\Kimi Code\\Kimi Code.exe\" \"%1\""
+  },
+  "cli": {
+    "version": "2.9.0",
+    "release": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.9.0",
+    "archiveSha256": "dd573eebb75fb0c1bb0f800db0b82d836f1a3d9b79257a2fb9b82f08d9d798c8",
+    "authenticode": "Valid",
+    "publisher": "CN=NOVASCENT PRIVATE LIMITED, O=NOVASCENT PRIVATE LIMITED, L=Singapore, C=SG",
+    "idleSessionsSeededAndAuditedViaOfficialLoopbackApi": true
+  },
+  "sdk": {
+    "version": "0.1.88",
+    "tarball": "https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.88.tgz",
+    "tarballSha256": "ee71e48dad011d9da03e5290db68d942681bc7362c5724f2919aa407202a4203",
+    "agent": "kimi-code",
+    "platform": "desktop",
+    "action": "existing-chat"
+  },
+  "setup": {
+    "explicitWorkspaceLink": "kimi-code://open?root=D%3A%5Ca%5C_temp%5Ckimi-code-windows-qa%5CEmpty%20Kimi%20QA%20Project&new=1",
+    "onlyTrustedProject": "D:/a/_temp/kimi-code-windows-qa/Empty Kimi QA Project",
+    "initialAppearanceSetupSkipped": true,
+    "appStoppedBeforeColdDispatch": true,
+    "projectStayedEmpty": true
+  },
+  "nativeChecks": {
+    "cold": {
+      "sdkInput": "bare local session ID",
+      "shellDispatchedUrl": "kimi-code://sessions/session_48533ee7-3a4d-4287-8fc2-640dab31c384",
+      "pid": 8068,
+      "windowHandle": 131608,
+      "selectedSidebarRow": "North Loom Session",
+      "selectionConfirmedByVisualInspection": true,
+      "visibleBlankComposer": true,
+      "visibleAccountState": "Not signed in",
+      "turnsBefore": 0,
+      "turnsAfter": 0,
+      "screenshot": "cold-session.png",
+      "screenshotSha256": "82f907f4a7020cc5c36748c1b1a23af3e149e91ea056c4a2a70563219da7327d",
+      "exactCommandLineUri": true
+    },
+    "warm": {
+      "sdkInput": "copied-format application URI",
+      "shellDispatchedUrl": "kimi-code://sessions/session_c6acbc75-3c4b-4694-83aa-6f3451166385",
+      "pid": 8068,
+      "windowHandle": 131608,
+      "selectedSidebarRow": "Quartz Hill Session",
+      "selectionConfirmedByVisualInspection": true,
+      "visibleBlankComposer": true,
+      "visibleAccountState": "Not signed in",
+      "turnsBefore": 0,
+      "turnsAfter": 0,
+      "screenshot": "warm-session.png",
+      "screenshotSha256": "0d5b1a3fc0054e0929aa1af48e6079eba201ea714b89107518af64f33b6f5260"
+    }
+  },
+  "accountUsed": false,
+  "promptSubmitted": false
+}
