@@ -1,0 +1,37 @@
+{
+  "checkedAtUtc": "2026-12-06T23:51:02Z",
+  "run": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47717829944",
+  "job": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47717829944/job/146298194363",
+  "artifact": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47717829944/artifacts/16015758362",
+  "workflowCommit": "6ad574b4fa4e7441d9299033b10ad9d9e9b0ef75",
+  "sourceCommit": "276d1ee5fa90b8f0d46ef42049aca2ce6325aa91",
+  "device": "iPhone 17",
+  "runtime": "iOS 27.0",
+  "sdk": "Xcode 27.1 (27A9275)",
+  "bootStatusExit": 0,
+  "bootTerminalMessage": "Finished",
+  "screenshotCommandExits": [124, 0],
+  "screenshot": {
+    "artifactPath": "pre-install-2.png",
+    "dimensions": [1206, 2622],
+    "completePngDecodedIndependently": true,
+    "homeScreenObservedIndependently": true,
+    "cpuOcrLabels": ["Calendar", "Photos", "Maps", "Search"]
+  },
+  "hostedOcrError": "Trace/BPT trap 5: Foundation._GenericObjCError.nilError",
+  "hostedPhase": "simulator-readiness",
+  "jobConclusion": "failure",
+  "t3CodeBuiltInstalledOrDispatched": false,
+  "followUp": {
+    "run": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47719053062",
+    "workflowCommit": "7c16acae05e87722d6c68ce376efa6437f6b8e60",
+    "changes": "Build before boot. Decode the full PNG and recognize text with Tesseract. The exact failed-run frame passed both replacement checks locally."
+  },
+  "artifactFileSha256": {
+    "boot.log": "141f89cfe099124967f18ec36bc4d49cb69557f3e2190cff00c65e13c13f0be8",
+    "checkpoints.log": "9b0bc9aef8642949942b8185ada8630409eab69f03edbf1a3d95a5c60808fb59",
+    "pre-install-2.png": "8be9370f2ce9a3fd5c515ad4830cf90256d93c7914ab8d7b85a06879d906bb08",
+    "pre-install-2-ocr.log": "2ade4be3a8aaf949ff260c948dd90e77c1c068866e9333469265ca35350f3c17",
+    "proof.json": "ef8e9d976e3817cf8b13ef23ac0277a14d2491faa51423df69473979d9c62f2d"
+  }
+}
