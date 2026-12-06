@@ -1,0 +1,561 @@
+{
+  "site": "https://a73c121d.agent-deeplinks.pages.dev/",
+  "scope": "Trusted clicks intercepted before leaving the Playground. Provider navigation was checked separately.",
+  "profiles": [
+    {
+      "profile": "Desktop Chromium",
+      "platform": "web",
+      "engineVersion": "158.0.8127.18",
+      "module": "/assets/index-DrMPVCeJ.js",
+      "sha256": "0521e7cc471bc996efc08101885c92a2e955e2cc59831d059f43ab6629408ae1",
+      "controls": [
+        {
+          "agent": "chatgpt",
+          "action": "project",
+          "target": "g-p-00000000000000000000000000000000",
+          "expected": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project?no_universal_links=1",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "chatgpt",
+          "action": "project",
+          "target": "https://chatgpt.com/g/g-p-00000000-0000-0000-0000-000000000000-synthetic/project",
+          "expected": "https://chatgpt.com/g/g-p-00000000-0000-0000-0000-000000000000-synthetic/project?no_universal_links=1",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "",
+          "expected": "https://grok.com/explore?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "imagine",
+          "expected": "https://grok.com/explore/imagine?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "apps",
+          "expected": "https://grok.com/explore/apps?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "docs",
+          "expected": "https://grok.com/explore/docs?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "slides",
+          "expected": "https://grok.com/explore/slides?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "sheets",
+          "expected": "https://grok.com/explore/sheets?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "pdf",
+          "expected": "https://grok.com/explore/pdf?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "bots",
+          "expected": "https://grok.com/explore/bots?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "plugins",
+          "expected": "https://grok.com/explore/plugins?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "chatgpt",
+          "action": "project",
+          "target": "g-p-00000000000000000000000000000000",
+          "expected": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project?no_universal_links=1",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "chatgpt",
+          "action": "project",
+          "target": "https://chatgpt.com/g/g-p-00000000-0000-0000-0000-000000000000-synthetic/project",
+          "expected": "https://chatgpt.com/g/g-p-00000000-0000-0000-0000-000000000000-synthetic/project?no_universal_links=1",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "",
+          "expected": "https://grok.com/explore?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "imagine",
+          "expected": "https://grok.com/explore/imagine?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "apps",
+          "expected": "https://grok.com/explore/apps?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "docs",
+          "expected": "https://grok.com/explore/docs?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "slides",
+          "expected": "https://grok.com/explore/slides?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "sheets",
+          "expected": "https://grok.com/explore/sheets?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "pdf",
+          "expected": "https://grok.com/explore/pdf?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "bots",
+          "expected": "https://grok.com/explore/bots?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "plugins",
+          "expected": "https://grok.com/explore/plugins?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        }
+      ]
+    },
+    {
+      "profile": "iPhone WebKit",
+      "platform": "ios",
+      "engineVersion": "27.2",
+      "module": "/assets/index-DrMPVCeJ.js",
+      "sha256": "0521e7cc471bc996efc08101885c92a2e955e2cc59831d059f43ab6629408ae1",
+      "controls": [
+        {
+          "agent": "chatgpt",
+          "action": "project",
+          "target": "g-p-00000000000000000000000000000000",
+          "expected": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "chatgpt",
+          "action": "project",
+          "target": "https://chatgpt.com/g/g-p-00000000-0000-0000-0000-000000000000-synthetic/project",
+          "expected": "https://chatgpt.com/g/g-p-00000000-0000-0000-0000-000000000000-synthetic/project",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "",
+          "expected": "https://grok.com/explore?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "imagine",
+          "expected": "https://grok.com/explore/imagine?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "apps",
+          "expected": "https://grok.com/explore/apps?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "docs",
+          "expected": "https://grok.com/explore/docs?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "slides",
+          "expected": "https://grok.com/explore/slides?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "sheets",
+          "expected": "https://grok.com/explore/sheets?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "pdf",
+          "expected": "https://grok.com/explore/pdf?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "bots",
+          "expected": "https://grok.com/explore/bots?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "plugins",
+          "expected": "https://grok.com/explore/plugins?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "chatgpt",
+          "action": "project",
+          "target": "g-p-00000000000000000000000000000000",
+          "expected": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "chatgpt",
+          "action": "project",
+          "target": "https://chatgpt.com/g/g-p-00000000-0000-0000-0000-000000000000-synthetic/project",
+          "expected": "https://chatgpt.com/g/g-p-00000000-0000-0000-0000-000000000000-synthetic/project",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "",
+          "expected": "https://grok.com/explore?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "imagine",
+          "expected": "https://grok.com/explore/imagine?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "apps",
+          "expected": "https://grok.com/explore/apps?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "docs",
+          "expected": "https://grok.com/explore/docs?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "slides",
+          "expected": "https://grok.com/explore/slides?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "sheets",
+          "expected": "https://grok.com/explore/sheets?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "pdf",
+          "expected": "https://grok.com/explore/pdf?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "bots",
+          "expected": "https://grok.com/explore/bots?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "plugins",
+          "expected": "https://grok.com/explore/plugins?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        }
+      ]
+    },
+    {
+      "profile": "Pixel Chromium",
+      "platform": "android",
+      "engineVersion": "158.0.8127.18",
+      "module": "/assets/index-DrMPVCeJ.js",
+      "sha256": "0521e7cc471bc996efc08101885c92a2e955e2cc59831d059f43ab6629408ae1",
+      "controls": [
+        {
+          "agent": "chatgpt",
+          "action": "project",
+          "target": "g-p-00000000000000000000000000000000",
+          "expected": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "chatgpt",
+          "action": "project",
+          "target": "https://chatgpt.com/g/g-p-00000000-0000-0000-0000-000000000000-synthetic/project",
+          "expected": "https://chatgpt.com/g/g-p-00000000-0000-0000-0000-000000000000-synthetic/project",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "",
+          "expected": "https://grok.com/explore?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "imagine",
+          "expected": "https://grok.com/explore/imagine?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "apps",
+          "expected": "https://grok.com/explore/apps?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "docs",
+          "expected": "https://grok.com/explore/docs?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "slides",
+          "expected": "https://grok.com/explore/slides?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "sheets",
+          "expected": "https://grok.com/explore/sheets?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "pdf",
+          "expected": "https://grok.com/explore/pdf?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "bots",
+          "expected": "https://grok.com/explore/bots?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "plugins",
+          "expected": "https://grok.com/explore/plugins?stay_in_browser=true",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "chatgpt",
+          "action": "project",
+          "target": "g-p-00000000000000000000000000000000",
+          "expected": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "chatgpt",
+          "action": "project",
+          "target": "https://chatgpt.com/g/g-p-00000000-0000-0000-0000-000000000000-synthetic/project",
+          "expected": "https://chatgpt.com/g/g-p-00000000-0000-0000-0000-000000000000-synthetic/project",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "",
+          "expected": "https://grok.com/explore?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "imagine",
+          "expected": "https://grok.com/explore/imagine?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "apps",
+          "expected": "https://grok.com/explore/apps?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "docs",
+          "expected": "https://grok.com/explore/docs?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "slides",
+          "expected": "https://grok.com/explore/slides?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "sheets",
+          "expected": "https://grok.com/explore/sheets?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "pdf",
+          "expected": "https://grok.com/explore/pdf?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "bots",
+          "expected": "https://grok.com/explore/bots?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "grok",
+          "action": "explore",
+          "target": "plugins",
+          "expected": "https://grok.com/explore/plugins?stay_in_browser=true",
+          "iconOnly": true,
+          "trustedClick": true
+        }
+      ]
+    }
+  ]
+}
