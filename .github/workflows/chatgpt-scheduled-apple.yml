@@ -1,0 +1,66 @@
+name: ChatGPT scheduled task links in Apple's production matcher
+
+on:
+  push:
+    branches: [codex/chatgpt-scheduled-apple-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  apple-association:
+    runs-on: macos-26
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Build the exact link library
+        run: |
+          npm ci
+          npm run build:package
+      - name: Check Apple app and browser matches
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/chatgpt-scheduled-matcher"
+          mkdir -p "$evidence"
+          sw_vers > "$evidence/macos.txt"
+          curl -fsSL --proto '=https' --max-time 20 --max-filesize 200000 https://chatgpt.com/.well-known/apple-app-site-association -o "$evidence/origin.json"
+          curl -fsSL --proto '=https' --max-time 20 --max-filesize 200000 https://app-site-association.cdn-apple.com/a/v1/chatgpt.com -o "$evidence/apple.json"
+          cmp "$evidence/origin.json" "$evidence/apple.json"
+          node --input-type=module > "$evidence/links.tsv" <<'JS'
+          import assert from 'node:assert/strict';
+          import { getAgentLink } from './dist/index.js';
+          const id = '00112233445566778899aabbccddeeff';
+          for (const platform of ['ios', 'web']) {
+            for (const [name, options, path] of [
+              ['scheduled', {action:'scheduled-tasks'}, '/scheduled'],
+              ['shared', {action:'shared-task',target:'task_'+id}, '/s/task_'+id],
+              ['legacy-shared', {action:'shared-task',target:'shareauto_'+id}, '/s/shareauto_'+id],
+            ]) {
+              const href = getAgentLink('chatgpt', platform, options);
+              assert.equal(href, 'https://chatgpt.com'+path+(platform==='web'?'?no_universal_links=1':''));
+              console.log([platform+'-'+name,href].join('\t'));
+            }
+          }
+          JS
+          while IFS=$'\t' read -r key url; do
+            printf '%s\n' "$url" > "$evidence/$key.txt"
+            sudo -n /usr/bin/swcutil verify -d chatgpt.com -j "$evidence/apple.json" -u "$url" >> "$evidence/$key.txt" 2>&1
+            cat "$evidence/$key.txt"
+            if [[ "$key" = ios-* ]]; then
+              grep -E 'matched.*2DC432GLL2\.com\.openai\.chat$|matches.*2DC432GLL2\.com\.openai\.chat$' "$evidence/$key.txt"
+            else
+              grep -Ei 'blocked|exclude' "$evidence/$key.txt"
+            fi
+          done < "$evidence/links.tsv"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: chatgpt-scheduled-task-ios-routes
+          path: ${{ runner.temp }}/chatgpt-scheduled-matcher
+          if-no-files-found: error
