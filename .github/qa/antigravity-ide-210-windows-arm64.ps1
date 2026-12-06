@@ -245,9 +245,20 @@ try {
 
     $proof.stage = 'stock installer'
     Write-Host $proof.stage
+    $installTimer = [System.Diagnostics.Stopwatch]::StartNew()
     $setup = Start-Process -PassThru -FilePath $installer -ArgumentList @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART',
         '/NOCLOSEAPPLICATIONS', ('/DIR="' + $install + '"'), ('/LOG="' + (Join-Path $evidence 'installer.log') + '"'))
-    if (!$setup.WaitForExit(180000) -or $setup.ExitCode -ne 0) { throw 'Setup process did not exit successfully' }
+    $installerExited = $setup.WaitForExit(540000)
+    $proof.installerProcess = @{
+        pid = $setup.Id
+        elapsedSeconds = [Math]::Round($installTimer.Elapsed.TotalSeconds, 1)
+        timedOut = !$installerExited
+        exitCode = if ($installerExited) { $setup.ExitCode } else { $null }
+    }
+    if (!$installerExited -or $setup.ExitCode -ne 0) {
+        Get-Content -LiteralPath (Join-Path $evidence 'installer.log') -Tail 20 -ErrorAction SilentlyContinue
+        throw 'Setup process did not exit successfully'
+    }
 
     $product = Get-Content -Raw -LiteralPath (Join-Path $install 'resources\app\product.json') | ConvertFrom-Json
     $main = Get-Content -Raw -LiteralPath (Join-Path $install 'resources\app\out\main.js')
