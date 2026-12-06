@@ -170,5 +170,37 @@
         }
       ]
     }
-  ]
+  ],
+  "appleMatcher": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47632419782/job/146027771593",
+    "checkedSource": "0cc4394",
+    "tool": "/usr/bin/swcutil verify",
+    "physicalDeviceDispatched": false,
+    "cases": {
+      "ios-project": {
+        "url": "https://claude.ai/project/00000000-0000-4000-8000-000000000080",
+        "associationResult": "matched"
+      },
+      "ios-task-detail": {
+        "url": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083",
+        "associationResult": "matched"
+      },
+      "web-project": {
+        "url": "https://claude.ai/project/00000000-0000-4000-8000-000000000080#no_universal_links",
+        "associationResult": "blocked match"
+      },
+      "web-task-detail": {
+        "url": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083#no_universal_links",
+        "associationResult": "blocked match"
+      },
+      "web-scheduled": {
+        "url": "https://claude.ai/scheduled-task#no_universal_links",
+        "associationResult": "blocked match"
+      },
+      "ios-scheduled": {
+        "url": "https://claude.ai/scheduled-task#no_universal_links",
+        "associationResult": "blocked match"
+      }
+    }
+  }
 }
