@@ -1,0 +1,81 @@
+name: Stock Linux Codex pet install review QA
+
+on:
+  push:
+    branches: [codex/codex-pet-review-current-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  stock-uri:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify and install the signed-repository preview
+        run: |
+          scratch="$RUNNER_TEMP/chatgpt-linux-qa"
+          evidence="$scratch/evidence"
+          deb="$scratch/chatgpt_26.1201.41126_amd64.deb"
+          mkdir -p "$evidence"
+          base='https://persistent.oaistatic.com/codex-app-prod/linux/deb'
+          ua='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36'
+          curl --fail --location --retry 1 --max-time 135 --max-filesize 503000000 --user-agent "$ua" --output "$deb" "$base/pool/main/c/chatgpt/chatgpt_26.1201.41126_amd64.deb"
+          printf '%s  %s\n' d36ae731696996058332c2b03961c19e752e5c33015d425b8068c25f87695aa6 "$deb" | sha256sum --check
+          test "$(stat -c '%s' "$deb")" = 492303866
+          test "$(dpkg-deb --field "$deb" Version)" = 26.1201.41126
+          curl --fail --max-time 18 --max-filesize 100000 --user-agent "$ua" --output "$evidence/InRelease" "$base/dists/stable/InRelease"
+          curl --fail --max-time 18 --max-filesize 100000 --user-agent "$ua" --output "$evidence/Packages" "$base/dists/stable/main/binary-amd64/Packages"
+          dpkg-deb --control "$deb" "$scratch/control"
+          sed -n "s/^SIGNING_KEY_BASE64='\([^']*\)'/\1/p" "$scratch/control/postinst" | base64 -d > "$evidence/vendor-keyring.gpg"
+          gpgv --status-fd 1 --keyring "$evidence/vendor-keyring.gpg" "$evidence/InRelease" | tee "$evidence/signature.txt"
+          grep -q 'VALIDSIG 3BFA0E4AE8B8CC16A2D9BA684A3B4A566C4660E4 ' "$evidence/signature.txt"
+          packages_digest=$(sha256sum "$evidence/Packages" | cut -d " " -f 1)
+          grep -Eq " $packages_digest +[0-9]+ main/binary-amd64/Packages$" "$evidence/InRelease"
+          grep -Fxq 'SHA256: d36ae731696996058332c2b03961c19e752e5c33015d425b8068c25f87695aa6' "$evidence/Packages"
+          sudo apt-get update -o Acquire::Retries=2
+          sudo apt-get install -y --no-install-recommends xvfb xauth dbus-x11 openbox wmctrl imagemagick desktop-file-utils scrot xdotool tesseract-ocr "$deb"
+          dpkg-query -W chatgpt | tee "$evidence/installed-version.txt"
+          grep -E '^(Exec|MimeType)=' /usr/share/applications/chatgpt.desktop | tee "$evidence/desktop-entry.txt"
+          grep -Fxq 'Exec=chatgpt %U' /usr/share/applications/chatgpt.desktop
+          grep -Fq 'x-scheme-handler/codex;' /usr/share/applications/chatgpt.desktop
+          npm ci --no-audit --no-fund
+          npm run build:package
+          package_name="$(npm pack --ignore-scripts --pack-destination "$scratch" --silent)"
+          asset="$scratch/$package_name"
+          sha256sum "$asset" | tee "$evidence/sdk-tarball-sha256.txt"
+          git rev-parse HEAD | tee "$evidence/sdk-qa-head.txt"
+          npm install --ignore-scripts --no-audit --no-fund --prefix "$scratch" "$asset"
+          cp .github/qa/codex-linux-pet-review.mjs "$scratch/probe.mjs"
+          curl --fail --proto '=https' --max-time 20 --max-filesize 1000000 --output "$scratch/official-dewey.webp" https://persistent.oaistatic.com/codex/pets/v1/dewey-spritesheet-v4.webp
+          printf '%s  %s\n' a53372a73467c5583fe512ed18443d1a8107cfb43060e4398ba1b7c679358ed0 "$scratch/official-dewey.webp" | sha256sum --check | tee "$evidence/fixture-hash.txt"
+          identify -format '%wx%h\n' "$scratch/official-dewey.webp" | tee "$evidence/fixture-dimensions.txt"
+          grep -Fxq 1536x1872 "$evidence/fixture-dimensions.txt"
+      - name: Observe the exact pet review with the stock XDG handler
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/chatgpt-linux-qa"
+          base="$scratch/profile"
+          mkdir -p "$base/home" "$base/config" "$base/data" "$base/cache" "$base/runtime" "$base/state" "$base/codex"
+          chmod 700 "$base/runtime"
+          node_bin="$(command -v node)"
+          env -i PATH="/usr/bin:/bin" LANG=C.UTF-8 HOME="$base/home" XDG_CONFIG_HOME="$base/config" \
+            XDG_DATA_HOME="$base/data" XDG_CACHE_HOME="$base/cache" XDG_STATE_HOME="$base/state" \
+            XDG_RUNTIME_DIR="$base/runtime" XDG_CURRENT_DESKTOP=GNOME CODEX_HOME="$base/codex" \
+            timeout --kill-after=8s 145s xvfb-run -a --server-args="-screen 0 1440x1000x24" dbus-run-session -- "$node_bin" "$scratch/probe.mjs" "$scratch"
+      - name: Save native evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: openai-linux-pet-review-evidence
+          path: ${{ runner.temp }}/chatgpt-linux-qa/evidence
+          if-no-files-found: warn
+          retention-days: 30
