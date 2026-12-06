@@ -1,0 +1,113 @@
+{
+  "version": "0.1.95",
+  "tagCommit": "0a60e3ed11ca3728f44d623741407778ec25937f",
+  "githubWorkflows": {
+    "ci": "https://github.com/lalalune/agent-deeplinks/actions/runs/47662459093",
+    "npm": "https://github.com/lalalune/agent-deeplinks/actions/runs/47662458601",
+    "release": "https://github.com/lalalune/agent-deeplinks/actions/runs/47662458603"
+  },
+  "npm": "https://www.npmjs.com/package/agent-deeplinks/v/0.1.95",
+  "github": "https://github.com/lalalune/agent-deeplinks/releases/tag/v0.1.95",
+  "githubZipSha256": "9f0543017dc7e210db8349e3c10a1f932566dc20385d08c7fcb3d3ffc99b3029",
+  "registryGitHubAndZipTarballSha256": "744b8c93f4dc174523be28b237449200f7657b1719aaa94b7b025bd1627db13d",
+  "packageTestsPassed": 98,
+  "browserCatalogProfilesPerBuild": 5,
+  "desktopReviewClicksPerBuild": 8,
+  "cloudflareMethod": "Authenticated Wrangler Pages direct deployment",
+  "sitesMatchingZip": [
+    "https://deeplinks.fun/",
+    "https://agent-deeplinks.pages.dev/",
+    "https://c0a82ac9.agent-deeplinks.pages.dev/",
+    "https://playground.agent-deeplinks.pages.dev/",
+    "https://a569a2f7.agent-deeplinks.pages.dev/",
+    "https://52bf38f1.agent-deeplinks.pages.dev/",
+    "https://release-v095-validation.agent-deeplinks.pages.dev/"
+  ],
+  "assetSha256": {
+    "index.html": "a09e23b740c6c92b1e45b64df257b7373c1f969afb5222c0222ba4b74d3b186c",
+    "assets/index-Ca_B3v28.js": "624a62cfc0a7b07da9ea48a85b0b332e446a5a1de5fe072d507456b0be766e61",
+    "assets/index-BZLJ_uRx.css": "a7f9c3d3799edfcd276a86530e6d5cfe8dc7dc8f0ea4e94419a5b356f210bbcf"
+  },
+  "previewControls": "preview-controls.json",
+  "productionControls": "production-controls.json",
+  "registryReactInstall": {
+    "version": "0.1.95",
+    "react": "19.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinationsChecked": 100,
+    "invalidSignatures": 0,
+    "missingSignatures": 0
+  },
+  "zipReactInstall": {
+    "version": "0.1.95",
+    "react": "18.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinationsChecked": 100
+  },
+  "releaseAndNativeSampleHrefs": [
+    {
+      "agent": "hermes",
+      "platform": "desktop",
+      "action": "mcp-install",
+      "href": "hermes://mcp/install?name=example&config=eyJ1cmwiOiJodHRwczovL2V4YW1wbGUuY29tL21jcCJ9"
+    },
+    {
+      "agent": "hermes",
+      "platform": "desktop",
+      "action": "mcp-install",
+      "href": "hermes://mcp/install?name=fixture.http&config=eyJ1cmwiOiJodHRwOi8vMTI3LjAuMC4xOjQ5MTgxL21jcCIsImhlYWRlcnMiOnsiWC1GaXh0dXJlIjoiQ2Fmw6kgKyDwn46JIn19"
+    },
+    {
+      "agent": "hermes",
+      "platform": "desktop",
+      "action": "mcp-install",
+      "href": "hermes://mcp/install?name=fixture.stdio&config=eyJjb21tYW5kIjoiL3Vzci9iaW4vdG91Y2giLCJhcmdzIjpbIi9Vc2Vycy9ydW5uZXIvd29yay9fdGVtcC9oZXJtZXMtbWNwLXFhL3N0ZGlvLXdhcy1sYXVuY2hlZCJdLCJlbnYiOnsiTEFCRUwiOiJDYWbDqSArIPCfjokifX0"
+    },
+    {
+      "agent": "openclaw",
+      "platform": "desktop",
+      "action": "template-install",
+      "href": "openclaw://templates/install?name=%40jjjhenriksen%2Ftravel-copilot"
+    },
+    {
+      "agent": "kimi",
+      "platform": "android",
+      "action": "shared-chat",
+      "href": "https://www.kimi.ai/share/d1qvs6d96bk3t9j9ble0"
+    },
+    {
+      "agent": "kimi",
+      "platform": "android",
+      "action": "shared-chat",
+      "href": "https://www.kimi.ai/share/en/d1qvs6d96bk3t9j9ble0"
+    },
+    {
+      "agent": "kimi",
+      "platform": "android",
+      "action": "shared-chat",
+      "href": "https://www.kimi.com/share/d1qvs6d96bk3t9j9ble0"
+    },
+    {
+      "agent": "kimi",
+      "platform": "android",
+      "action": "shared-chat",
+      "href": "https://www.kimi.com/share/en/d1qvs6d96bk3t9j9ble0"
+    },
+    {
+      "agent": "zcode",
+      "platform": "desktop",
+      "href": "zcode://workspace/open?path=D%3A%5Ca%5C_temp%5CZCodeFirst412"
+    }
+  ],
+  "evidence": {
+    "hermesMacMcpReview": "../hermes-mcp-review-macos/proof.json",
+    "openClawMacTemplateReview": "../openclaw-macos-travel-template-2026-12-3/proof.json",
+    "zcodeWindowsArm64WorkspaceReview": "../zcode-windows-arm64-412-workspace-review/proof.json",
+    "kimiAndroidBrowserShare": "../kimi-android-320-public-links/proof.json",
+    "kimiAndroidNativeBannerHandoff": "../kimi-android-320-public-links/open-app-banner.json"
+  },
+  "previewCatalogMatrix": "preview-matrix.json",
+  "productionCatalogMatrix": "production-matrix.json"
+}
