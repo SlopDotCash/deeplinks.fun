@@ -1,0 +1,54 @@
+{
+  "checkedOn": "2026-12-06",
+  "device": "iPhone 15 Pro",
+  "browser": "Stock Safari, observed through Apple iPhone Mirroring",
+  "playground": {
+    "url": "https://deeplinks.fun/",
+    "version": "0.1.100",
+    "asset": "/assets/index-B1B1E8lx.js",
+    "tab": "Mobile",
+    "style": "Icons + names"
+  },
+  "cases": [
+    {
+      "agent": "meta-muse",
+      "href": "https://applink.muse.ai/",
+      "observedAppDispatch": true,
+      "nativeView": "Sign up with your Meta Account",
+      "chatVerified": false
+    },
+    {
+      "agent": "grok-bot",
+      "action": "plugin",
+      "href": "https://x.ai/bot/plugin/674",
+      "observedAppDispatch": true,
+      "nativeView": "Grok Bot account entry with Google, Apple and email options",
+      "pluginReviewVerified": false
+    },
+    {
+      "agent": "grok",
+      "href": "https://grok.com/",
+      "browserView": "Grok web composer and Open Grok banner",
+      "followUpButton": "Open Grok",
+      "observedAppDispatch": false,
+      "nativeStore": {
+        "title": "Grok",
+        "publisher": "X Corp.",
+        "listing": "https://apps.apple.com/us/app/grok/id6670324846",
+        "storeButton": "Get"
+      }
+    },
+    {
+      "agent": "kimi",
+      "href": "https://kimi.onelink.me/BZg1/",
+      "observedAppDispatch": false,
+      "nativeStore": {
+        "title": "Kimi - Your Personal AI Agent",
+        "publisher": "Moonshot AI",
+        "listing": "https://apps.apple.com/us/app/kimi-your-personal-ai-agent/id6474233312",
+        "storeButton": "Get"
+      }
+    }
+  ],
+  "scope": "Stopped at account entry or the App Store listing. No sign-up, sign-in, install, plugin authorization, or prompt submission was performed. No device screenshots were published."
+}

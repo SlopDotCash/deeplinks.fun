@@ -54,6 +54,7 @@ const appSpec = "https://github.com/openai/mcp-extensions/blob/main/docs/spec.md
 const desktopPlugins = "https://learn.chatgpt.com/docs/reference/commands";
 const grokPlugins = "https://docs.x.ai/grok-bot/deep-links#add-a-plugin";
 const grokAndroidPluginCheck = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/grok-bot-android-plugin/proof.json";
+const grokIosPluginCheck = "https://github.com/SlopDotCash/deeplinks.fun/blob/main/research/evidence/ios-muse-grok-kimi-launches/proof.json";
 const grokMobileAssociation = "https://app-site-association.cdn-apple.com/a/v1/x.ai";
 const grokMarketplaceLegacy = "https://x.ai/bot/marketplace";
 const grokMarketplaceProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/grok-bot-marketplace-cutover/proof.json";
@@ -1807,7 +1808,15 @@ const t3AddEnvironment: ActionDefinition = {
   prepare: (_fields, url) => url,
 };
 
-const grokMobileActions = [grokPlugin, grokTeamPlugin, grokTeamBot.mobile, grokBotTemplate.mobile];
+const grokIosActions: readonly ActionDefinition[] = [
+  {
+    ...grokPlugin,
+    evidence: "verified",
+    sources: [...grokPlugin.sources, grokIosPluginCheck],
+    note: "Safari opened installed Grok Bot from the public Slack plugin URL and reached native sign-in. Reviewing or authorizing a plugin needs an eligible account.",
+  },
+  grokTeamPlugin, grokTeamBot.mobile, grokBotTemplate.mobile,
+];
 const codexSettingsSections = [
   { value: "", label: "Main Settings" },
   { value: "browser-use", label: "Browser use" },
@@ -1954,7 +1963,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
   "grok-bot": {
     web: [grokPlugin, grokTeamBot.web, grokBotTemplate.web, grokBotMarketplace, grokBotPage],
     desktop: [grokPlugin, grokTeamPlugin, grokTeamBot.desktop, grokBotTemplate.desktop, grokBotSettings],
-    ios: [...grokMobileActions, grokBotMarketplace, grokBotPage, grokBotIosInstall],
+    ios: [...grokIosActions, grokBotMarketplace, grokBotPage, grokBotIosInstall],
     android: [
       {
         ...grokPlugin, sources: [...grokPlugin.sources, grokAndroidPluginCheck],

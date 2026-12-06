@@ -79,6 +79,7 @@ const physicalIosOpenAiClaudeChecks = "https://github.com/lalalune/agent-deeplin
 const physicalIosPlaygroundChecks = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/physical-ios-v092/proof.json";
 const physicalIosGrokMuseChecks = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/grok-muse-physical-ios/proof.json";
 const physicalIosGrokBuildAndBot = "https://github.com/SlopDotCash/deeplinks.fun/blob/main/research/evidence/grok-build-bot-physical-ios/proof.json";
+const physicalIosMuseGrokKimi = "https://github.com/SlopDotCash/deeplinks.fun/blob/main/research/evidence/ios-muse-grok-kimi-launches/proof.json";
 const claudeMobileDocs = "https://support.claude.com/en/articles/14898120-open-the-claude-mobile-app-with-a-link";
 const claudeAndroidAssociation = "https://claude.ai/.well-known/assetlinks.json";
 const claudeAndroidChecks = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-android-26112419/proof.json";
@@ -328,8 +329,8 @@ const catalog = {
         url: "https://grok.com/",
         behavior: "launch",
         evidence: "source",
-        sources: [grokIosAssociation],
-        note: "Grok iOS associates this URL. Web can open when the app is unavailable.",
+        sources: [grokIosAssociation, physicalIosMuseGrokKimi],
+        note: "Grok iOS associates this URL. On iPhone without the app, Safari displayed the web composer and an Open Grok button leading to the App Store.",
       },
       android: {
         url: "https://grok.com/",
@@ -501,9 +502,9 @@ const catalog = {
       ios: {
         url: "https://applink.muse.ai/",
         behavior: "launch",
-        evidence: "source",
-        sources: ["https://ai.meta.com/muse/", "https://applink.muse.ai/.well-known/apple-app-site-association"],
-        note: "Meta’s iOS app handoff. The exact browser fallback reached the Muse from Meta App Store listing.",
+        evidence: "verified",
+        sources: ["https://ai.meta.com/muse/", "https://applink.muse.ai/.well-known/apple-app-site-association", physicalIosMuseGrokKimi],
+        note: "Safari on iPhone opened installed Muse to Meta Account setup. Without app dispatch, the URL leads to the official App Store listing.",
       },
       android: {
         url: "https://agent.meta.ai/chat",
@@ -820,8 +821,8 @@ const catalog = {
         url: kimiMobile,
         behavior: "handoff",
         evidence: "source",
-        sources: ["https://kimi.onelink.me/.well-known/apple-app-site-association", kimiMobile, iosAssociationCheck],
-        note: "Associated with Kimi for iOS. The browser fallback opens the App Store.",
+        sources: ["https://kimi.onelink.me/.well-known/apple-app-site-association", kimiMobile, iosAssociationCheck, physicalIosMuseGrokKimi],
+        note: "Associated with Kimi for iOS. Safari on iPhone without the app opened Moonshot AI’s native App Store listing.",
       },
       android: {
         url: "kimi://page/chat",
