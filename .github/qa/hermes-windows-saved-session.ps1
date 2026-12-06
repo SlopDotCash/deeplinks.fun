@@ -471,15 +471,25 @@ console.log(result);
       $view = @(Get-WindowSnapshot $handle)
       $all = $view -join [Environment]::NewLine
       if ($all -match $interactiveGate) { throw 'The stock app requested interactive account or permission setup.' }
-      if ($all -match 'Hermes got a new look' -and 'Escape optional design tour' -notin $record.optionalDismissals) {
-        $null = Save-OwnedWindow $handle 'optional-tour.png'
-        $null = [HermesQAWnd]::SetForegroundWindow($handle)
-        if ([HermesQAWnd]::GetForegroundWindow() -eq $handle) {
-          [Windows.Forms.SendKeys]::SendWait('{ESC}')
-          $record.optionalDismissals += 'Escape optional design tour'
-          Start-Sleep -Seconds 2
-          continue
+      $tourButtonName = "Let's get to work"
+      if ($all -match 'Hermes got a new look' -and $tourButtonName -notin $record.optionalDismissals) {
+        $root = [System.Windows.Automation.AutomationElement]::FromHandle($handle)
+        $buttonType = [System.Windows.Automation.PropertyCondition]::new(
+          [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
+          [System.Windows.Automation.ControlType]::Button)
+        $choices = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $buttonType)
+        foreach ($choice in $choices) {
+          $label = ([string]$choice.Current.Name -replace '[\u2018\u2019]', "'").Trim()
+          if ($label -cne $tourButtonName -or $choice.Current.IsOffscreen -or !$choice.Current.IsEnabled) { continue }
+          $invoke = $null
+          if (!$choice.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$invoke)) { continue }
+          $null = Save-OwnedWindow $handle 'optional-tour.png'
+          $invoke.Invoke()
+          $record.optionalDismissals += $tourButtonName
+          Write-Host 'Dismissed the stock optional design tour using its owned UI Automation button.'
+          break
         }
+        if ($tourButtonName -in $record.optionalDismissals) { Start-Sleep -Seconds 2; continue }
       }
       if ($chooseLater -notin $record.optionalDismissals -and $all -match "choose a provider later") {
         $null = [HermesQAWnd]::SetForegroundWindow($handle)
