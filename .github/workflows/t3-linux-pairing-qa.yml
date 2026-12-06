@@ -1,0 +1,94 @@
+name: T3 Code 0.1.14 Desktop and Web pairing QA
+
+on:
+  push:
+    branches: [codex/t3-native-pairing-review-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  pairing:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify the release CLI and install the browser test driver
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/t3-pair-linux"
+          mkdir -p "$scratch/evidence" "$scratch/library" "$scratch/cli"
+          npm install --ignore-scripts --no-audit --no-fund --prefix "$scratch" playwright-core@1.58.2
+          PLAYWRIGHT_BROWSERS_PATH="$scratch/browsers" node "$scratch/node_modules/playwright-core/cli.js" install chromium
+          curl -fsSL --proto '=https' --connect-timeout 15 --retry 1 --max-time 110 --max-filesize 220000000 \
+            https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-linux-arm64.tar.gz -o "$scratch/cli.tgz"
+          test "$(stat -c %s "$scratch/cli.tgz")" = 171777516
+          printf '%s  %s\n' 33044030a98677fd09fc47eb2ad01eea166c53416be25fe46269c97fe27c82af "$scratch/cli.tgz" | sha256sum -c
+          sha256sum "$scratch/cli.tgz" > "$scratch/evidence/cli-sha256.txt"
+          tar -xzf "$scratch/cli.tgz" -C "$scratch/cli" --strip-components 1
+          test -x "$scratch/cli/t3"
+      - name: Install the vendor-checksum package and standard desktop prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/t3-pair-linux"
+          evidence="$scratch/evidence"
+          mkdir -p "$evidence"
+          asset="$scratch/T3-Code-0.1.14-arm64.deb"
+          curl --fail --silent --show-error --location --proto '=https' --connect-timeout 20 --max-time 120 --max-filesize 220000000 \
+            https://github.com/pingdotgg/t3code/releases/download/v0.1.14/T3-Code-0.1.14-arm64.deb -o "$asset"
+          test "$(stat -c %s "$asset")" = 200086848
+          printf '%s  %s\n' 491e9c95c2fc222f7e4f66a8100609326aa3fafa40c300744d3beebfc6546105 "$asset" | sha256sum -c
+          test "$(uname -m)" = aarch64
+          test "$(dpkg-deb -f "$asset" Architecture)" = arm64
+          sha256sum "$asset" > "$evidence/sha256.txt"
+          openssl dgst -sha512 -binary "$asset" | openssl base64 -A > "$evidence/updater-sha512.txt"
+          grep -Fxq 'AE3kp8JlyNy1x8VgWGr27QdVgiLiM9S25eHN3fbTENIBanPlj9HEgF6jeTTwmjLVC9DwkyymqutHnTvFCddfGA==' "$evidence/updater-sha512.txt"
+          uname -m > "$evidence/architecture.txt"
+          sudo apt-get update -o Acquire::Retries=2
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            at-spi2-core dbus-x11 desktop-file-utils gsettings-desktop-schemas libglib2.0-bin openbox \
+            imagemagick scrot tesseract-ocr x11-apps x11-utils xauth xclip xdg-utils xdotool xvfb
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "$asset"
+          dpkg-query -W t3code | tee "$evidence/installed.txt"
+          test "$(dpkg-query -W -f='${Version}' t3code)" = 0.1.14
+          cp /usr/share/applications/t3code.desktop "$evidence/"
+          grep -E '^(Exec|MimeType)=' "$evidence/t3code.desktop"
+          lsb_release -d > "$evidence/os.txt"
+      - name: Check Desktop confirmation and direct browser redemption in an isolated profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/t3-pair-linux"
+          mkdir -m 700 "$scratch/home" "$scratch/config" "$scratch/data" "$scratch/cache" "$scratch/state" "$scratch/runtime" "$scratch/t3" "$scratch/fixture" "$scratch/remote"
+          node_bin="$(command -v node)"
+          # Start only loopback in the new network namespace, then keep all test apps unprivileged.
+          # shellcheck disable=SC2016
+          sudo unshare --net --fork bash -euc '
+            ip link set lo up
+            ip -j link show > "$2/evidence/links.json"
+            ip -j route show table main > "$2/evidence/routes.json"
+            exec runuser -u "$1" -- env -i \
+              PATH="/usr/bin:/bin" HOME="$2/home" XDG_CONFIG_HOME="$2/config" \
+              XDG_DATA_HOME="$2/data" XDG_CACHE_HOME="$2/cache" XDG_STATE_HOME="$2/state" \
+              XDG_RUNTIME_DIR="$2/runtime" XDG_CURRENT_DESKTOP=GNOME XDG_DATA_DIRS=/usr/local/share:/usr/share \
+              T3CODE_HOME="$2/t3" T3CODE_TELEMETRY_ENABLED=false T3CODE_DISABLE_AUTO_UPDATE=true \
+              LANG=C.UTF-8 BROWSER=false PLAYWRIGHT_BROWSERS_PATH="$2/browsers" \
+              xvfb-run -a --server-args="-screen 0 1536x1000x24" dbus-run-session -- \
+              "$3" .github/qa/t3-linux-pairing-qa.mjs "$2"
+          ' qa "$(id -un)" "$scratch" "$node_bin"
+      - name: Save redacted pairing evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: t3-code-0.1.14-arm64-pairing-review
+          path: ${{ runner.temp }}/t3-pair-linux/evidence
+          if-no-files-found: warn
+          retention-days: 14
