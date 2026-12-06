@@ -1,0 +1,280 @@
+{
+  "date": "2026-12-06",
+  "catalogLinks": [
+    {
+      "name": "plugins",
+      "url": "https://www.kimi.ai/plugins",
+      "featurePage": "https://www.kimi.ai/features/plugins",
+      "publisherCta": "Explore Kimi Plugins"
+    },
+    {
+      "name": "skills",
+      "url": "https://www.kimi.ai/skills",
+      "featurePage": "https://www.kimi.ai/features/skills",
+      "publisherCta": "Browse the Skill Store"
+    }
+  ],
+  "npmBaseline": {
+    "version": "0.1.96",
+    "cases": [
+      {
+        "platform": "web",
+        "marketplace": null,
+        "skills": null,
+        "associatedDefault": "https://www.kimi.ai/",
+        "actions": [
+          "agent-mode",
+          "agent-swarm",
+          "website-builder",
+          "slides",
+          "docs",
+          "sheets",
+          "design",
+          "deep-research",
+          "3d-make",
+          "assistant-gallery",
+          "assistant",
+          "shared-chat",
+          "published-app"
+        ]
+      },
+      {
+        "platform": "ios",
+        "marketplace": null,
+        "skills": null,
+        "associatedDefault": "https://kimi.onelink.me/BZg1/",
+        "actions": [
+          "assistant-gallery",
+          "assistant",
+          "shared-chat",
+          "published-app",
+          "install"
+        ]
+      },
+      {
+        "platform": "android",
+        "marketplace": null,
+        "skills": null,
+        "associatedDefault": "https://kimi.onelink.me/BZg1/",
+        "actions": [
+          "assistant-gallery",
+          "assistant",
+          "shared-chat",
+          "published-app",
+          "install"
+        ]
+      }
+    ],
+    "sha256": "95cad6d85cbb1e8918d15e02d11199a3b8b983ad8ae7fd8e6367555148bb8e5e"
+  },
+  "browsers": [
+    {
+      "profile": "desktop-chromium",
+      "version": "158.0.8127.18",
+      "cases": [
+        {
+          "catalog": "plugins",
+          "entry": "publisher-cta",
+          "status": 200,
+          "preservedUrl": "https://www.kimi.ai/plugins",
+          "loginGate": true
+        },
+        {
+          "catalog": "plugins",
+          "entry": "direct",
+          "status": 200,
+          "preservedUrl": "https://www.kimi.ai/plugins",
+          "loginGate": true
+        },
+        {
+          "catalog": "skills",
+          "entry": "publisher-cta",
+          "status": 200,
+          "preservedUrl": "https://www.kimi.ai/skills",
+          "loginGate": true
+        },
+        {
+          "catalog": "skills",
+          "entry": "direct",
+          "status": 200,
+          "preservedUrl": "https://www.kimi.ai/skills",
+          "loginGate": true
+        },
+        {
+          "catalog": "plugins",
+          "entry": "direct-with-observed-read-rpcs",
+          "status": 200,
+          "preservedUrl": "https://www.kimi.ai/plugins",
+          "loginGate": true
+        },
+        {
+          "catalog": "skills",
+          "entry": "direct-with-observed-read-rpcs",
+          "status": 200,
+          "preservedUrl": "https://www.kimi.ai/skills",
+          "loginGate": true
+        }
+      ]
+    },
+    {
+      "profile": "pixel-9-chromium",
+      "version": "158.0.8127.18",
+      "cases": [
+        {
+          "catalog": "plugins",
+          "entry": "publisher-cta",
+          "status": 200,
+          "preservedUrl": "https://www.kimi.ai/plugins",
+          "loginGate": true
+        },
+        {
+          "catalog": "plugins",
+          "entry": "direct",
+          "status": 200,
+          "preservedUrl": "https://www.kimi.ai/plugins",
+          "loginGate": true
+        },
+        {
+          "catalog": "skills",
+          "entry": "publisher-cta",
+          "status": 200,
+          "preservedUrl": "https://www.kimi.ai/skills",
+          "loginGate": true
+        },
+        {
+          "catalog": "skills",
+          "entry": "direct",
+          "status": 200,
+          "preservedUrl": "https://www.kimi.ai/skills",
+          "loginGate": true
+        },
+        {
+          "catalog": "plugins",
+          "entry": "direct-with-observed-read-rpcs",
+          "status": 200,
+          "preservedUrl": "https://www.kimi.ai/plugins",
+          "loginGate": true
+        },
+        {
+          "catalog": "skills",
+          "entry": "direct-with-observed-read-rpcs",
+          "status": 200,
+          "preservedUrl": "https://www.kimi.ai/skills",
+          "loginGate": true
+        }
+      ]
+    },
+    {
+      "profile": "iphone-15-webkit",
+      "version": "27.2",
+      "cases": [
+        {
+          "catalog": "plugins",
+          "entry": "publisher-cta",
+          "status": 200,
+          "preservedUrl": "https://www.kimi.ai/plugins",
+          "loginGate": true
+        },
+        {
+          "catalog": "plugins",
+          "entry": "direct",
+          "status": 200,
+          "preservedUrl": "https://www.kimi.ai/plugins",
+          "loginGate": true
+        },
+        {
+          "catalog": "skills",
+          "entry": "publisher-cta",
+          "status": 200,
+          "preservedUrl": "https://www.kimi.ai/skills",
+          "loginGate": true
+        },
+        {
+          "catalog": "skills",
+          "entry": "direct",
+          "status": 200,
+          "preservedUrl": "https://www.kimi.ai/skills",
+          "loginGate": true
+        },
+        {
+          "catalog": "plugins",
+          "entry": "direct-with-observed-read-rpcs",
+          "status": 200,
+          "preservedUrl": "https://www.kimi.ai/plugins",
+          "loginGate": true
+        },
+        {
+          "catalog": "skills",
+          "entry": "direct-with-observed-read-rpcs",
+          "status": 200,
+          "preservedUrl": "https://www.kimi.ai/skills",
+          "loginGate": true
+        }
+      ]
+    }
+  ],
+  "blankFields": [
+    "Phone number",
+    "Verification code"
+  ],
+  "visibleLoginControls": [
+    "Continue with Google",
+    "Sign in with SSO"
+  ],
+  "browserScope": "Fresh signed-out contexts. Publisher GET, HEAD and OPTIONS in the main series. A fresh direct replay also allowed each observed publisher Get and List RPC and showed the same gate. No catalog contents, sign-in, control selection or installation was exercised.",
+  "desktopScreenshot": {
+    "file": "desktop-plugins-sign-in.png",
+    "sha256": "4faea7c1304346b56faddddd8c6ee6eac2ad267b2b85c18e01e64e31a480cf55"
+  },
+  "appleAssociation": {
+    "origin": "https://www.kimi.ai/.well-known/apple-app-site-association",
+    "cdn": "https://app-site-association.cdn-apple.com/a/v1/www.kimi.ai",
+    "matchingBytesSha256": "e2bf65053b14d5ad7bb178129b4d44d1404833dfe240e2027c0f453b21856fd1",
+    "declaredPaths": [
+      "/wxShare/*",
+      "/app/*"
+    ]
+  },
+  "androidWebsiteAssociation": {
+    "origin": "https://www.kimi.ai/.well-known/assetlinks.json",
+    "initialHttpStatus": 302,
+    "target": "/",
+    "finalBodyType": "text/html"
+  },
+  "androidStockBrowser": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47673068389/job/146156469093",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47673068389/artifacts/15997642171",
+    "artifactSha256": "3efada3ff34667ab9012dd2bfe9ccead5dcd0d0ea494996e36fed72fc27588ac",
+    "qaCommit": "823cc1c6548a7581b3a4794bc939ecc42dcd623e",
+    "platform": "Disposable Android 15 ARM64, stock WebView Browser Tester 128.0.6613.88",
+    "appVersion": "3.2.0",
+    "appBuild": 391,
+    "apk": "https://kimi-img.moonshot.cn/app/download/android/kimi_3.2.0.apk",
+    "apkSha256": "5f842f63736e515de0dd6837953a550b13bc5caab8e5a0c9a5a430b3e9cc2ba5",
+    "appSignerSha256": "ffe237c0e032ca5d2ee217d685edf253382ac7c54316b5b7b7b099e40dbbec3b",
+    "queryOnlyPositiveControl": "https://kimi.onelink.me/BZg1/",
+    "cases": [
+      {
+        "catalog": "plugins",
+        "requestedUrl": "https://www.kimi.ai/plugins",
+        "preservedBrowserAddress": "https://www.kimi.ai/plugins",
+        "topResumedActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+        "appProcessStarted": false,
+        "loginGate": true,
+        "screenshot": "android-plugins-sign-in.png",
+        "screenshotSha256": "31bf2b29e8908585939d52ba487be7edfb6b6ebedc3ca7668e8d838ca3a759e7"
+      },
+      {
+        "catalog": "skills",
+        "requestedUrl": "https://www.kimi.ai/skills",
+        "preservedBrowserAddress": "https://www.kimi.ai/skills",
+        "topResumedActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+        "appProcessStarted": false,
+        "loginGate": true,
+        "screenshot": "android-skills-sign-in.png",
+        "screenshotSha256": "c1f8701bf387af4ef193fd18ab413fb4ea6d83d541a3bc24b00a82d3d4570dac"
+      }
+    ],
+    "observationMethod": "The login gate is visible in screenshots and preserved in accessibility hints. The automatic gate column searched accessibility text and missed those hints."
+  }
+}
