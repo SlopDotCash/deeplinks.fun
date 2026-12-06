@@ -1,0 +1,174 @@
+{
+  "origin": "https://68c7686e.agent-deeplinks.pages.dev/",
+  "asset": "/assets/index-CbghHyqf.js",
+  "results": [
+    {
+      "label": "desktop Chromium",
+      "browser": "158.0.8127.18",
+      "checked": [
+        {
+          "name": "GitHub release",
+          "command": "npm install https://github.com/SlopDotCash/deeplinks.fun/releases/latest/download/agent-deeplinks.tgz",
+          "clipboard": true,
+          "copyConfirmed": true,
+          "width": {
+            "client": 940,
+            "scroll": 940,
+            "withinBar": true,
+            "viewport": 1280
+          }
+        },
+        {
+          "name": "npm registry",
+          "command": "npm install agent-deeplinks",
+          "clipboard": true,
+          "copyConfirmed": true,
+          "width": {
+            "client": 940,
+            "scroll": 940,
+            "withinBar": true,
+            "viewport": 1280
+          }
+        },
+        {
+          "name": "GitHub release",
+          "command": "npm install https://github.com/SlopDotCash/deeplinks.fun/releases/latest/download/agent-deeplinks.tgz",
+          "clipboard": true,
+          "copyConfirmed": true,
+          "width": {
+            "client": 940,
+            "scroll": 940,
+            "withinBar": true,
+            "viewport": 1280
+          }
+        }
+      ]
+    },
+    {
+      "label": "Pixel 9 Chromium",
+      "browser": "158.0.8127.18",
+      "checked": [
+        {
+          "name": "GitHub release",
+          "command": "npm install https://github.com/SlopDotCash/deeplinks.fun/releases/latest/download/agent-deeplinks.tgz",
+          "clipboard": true,
+          "copyConfirmed": true,
+          "width": {
+            "client": 244,
+            "scroll": 244,
+            "withinBar": true,
+            "viewport": 360
+          }
+        },
+        {
+          "name": "npm registry",
+          "command": "npm install agent-deeplinks",
+          "clipboard": true,
+          "copyConfirmed": true,
+          "width": {
+            "client": 244,
+            "scroll": 244,
+            "withinBar": true,
+            "viewport": 360
+          }
+        },
+        {
+          "name": "GitHub release",
+          "command": "npm install https://github.com/SlopDotCash/deeplinks.fun/releases/latest/download/agent-deeplinks.tgz",
+          "clipboard": true,
+          "copyConfirmed": true,
+          "width": {
+            "client": 244,
+            "scroll": 244,
+            "withinBar": true,
+            "viewport": 360
+          }
+        }
+      ]
+    },
+    {
+      "label": "320px Chromium",
+      "browser": "158.0.8127.18",
+      "checked": [
+        {
+          "name": "GitHub release",
+          "command": "npm install https://github.com/SlopDotCash/deeplinks.fun/releases/latest/download/agent-deeplinks.tgz",
+          "clipboard": true,
+          "copyConfirmed": true,
+          "width": {
+            "client": 204,
+            "scroll": 204,
+            "withinBar": true,
+            "viewport": 320
+          }
+        },
+        {
+          "name": "npm registry",
+          "command": "npm install agent-deeplinks",
+          "clipboard": true,
+          "copyConfirmed": true,
+          "width": {
+            "client": 204,
+            "scroll": 204,
+            "withinBar": true,
+            "viewport": 320
+          }
+        },
+        {
+          "name": "GitHub release",
+          "command": "npm install https://github.com/SlopDotCash/deeplinks.fun/releases/latest/download/agent-deeplinks.tgz",
+          "clipboard": true,
+          "copyConfirmed": true,
+          "width": {
+            "client": 204,
+            "scroll": 204,
+            "withinBar": true,
+            "viewport": 320
+          }
+        }
+      ]
+    },
+    {
+      "label": "iPhone 15 WebKit",
+      "browser": "27.2",
+      "checked": [
+        {
+          "name": "GitHub release",
+          "command": "npm install https://github.com/SlopDotCash/deeplinks.fun/releases/latest/download/agent-deeplinks.tgz",
+          "clipboard": false,
+          "copyConfirmed": true,
+          "width": {
+            "client": 277,
+            "scroll": 277,
+            "withinBar": true,
+            "viewport": 393
+          }
+        },
+        {
+          "name": "npm registry",
+          "command": "npm install agent-deeplinks",
+          "clipboard": false,
+          "copyConfirmed": true,
+          "width": {
+            "client": 277,
+            "scroll": 277,
+            "withinBar": true,
+            "viewport": 393
+          }
+        },
+        {
+          "name": "GitHub release",
+          "command": "npm install https://github.com/SlopDotCash/deeplinks.fun/releases/latest/download/agent-deeplinks.tgz",
+          "clipboard": false,
+          "copyConfirmed": true,
+          "width": {
+            "client": 277,
+            "scroll": 277,
+            "withinBar": true,
+            "viewport": 393
+          }
+        }
+      ]
+    }
+  ]
+}

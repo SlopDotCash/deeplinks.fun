@@ -1,0 +1,12 @@
+[
+  {
+    "source": "GitHub release",
+    "command": "npm install https://github.com/SlopDotCash/deeplinks.fun/releases/latest/download/agent-deeplinks.tgz",
+    "installedVersion": "0.1.103"
+  },
+  {
+    "source": "npm registry",
+    "command": "npm install agent-deeplinks",
+    "installedVersion": "0.1.97"
+  }
+]

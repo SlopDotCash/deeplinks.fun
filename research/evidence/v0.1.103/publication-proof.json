@@ -1,0 +1,41 @@
+{
+  "version": "0.1.103",
+  "observedAt": "2026-12-06T18:36:35Z",
+  "tagCommit": "10e3e174bbc91171d099b4b7ff10839ea8f208f6",
+  "githubRelease": "https://github.com/SlopDotCash/deeplinks.fun/releases/tag/v0.1.103",
+  "githubReleaseWorkflow": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47685783864",
+  "assetPublication": "Uploaded the tested archive and tarball directly from the clean tagged checkout. The standalone tarball, embedded tarball, and public demo passed byte comparisons.",
+  "githubZipSha256": "84161c91f86e034932ca02fc7f40febe002e46983a0d556b8c239648aea44772",
+  "githubTarballAndZipTarballSha256": "ed663216ecd5c313914caad165fa2962388a03e481d64c35010bc896428c8b01",
+  "package": {
+    "testsPassed": 106,
+    "freshPublicTarballReactVersions": ["18.3.1", "19.3.1"],
+    "sdkAndSvgExportsByteIdenticalTo": "0.1.102",
+    "consumerIntegration": "../v0.1.102/next-shadcn-consumer.json"
+  },
+  "sitesMatchingGitHubZipDemo": [
+    "https://deeplinks.fun/",
+    "https://agent-deeplinks.pages.dev/",
+    "https://83d0ec2f.agent-deeplinks.pages.dev/",
+    "https://playground.agent-deeplinks.pages.dev/",
+    "https://6a6ae267.agent-deeplinks.pages.dev/",
+    "https://68c7686e.agent-deeplinks.pages.dev/",
+    "https://install-source-validation.agent-deeplinks.pages.dev/"
+  ],
+  "assetSha256": {
+    "index.html": "615444c5e136c5c11885bf41fe3773e446dcf8eac6a0d39c2ea89fc566e4a74d",
+    "assets/index-CbghHyqf.js": "2018787db200da36c8531199232f68cc1043e0913847af1e36473a80779de453",
+    "assets/index-ChiZO8fU.css": "d57dbb1bf51323a9cb70f24702a1e1ee87401fc07617e124e1fe0858483667ba"
+  },
+  "browserCatalogProfilesPerBuild": 5,
+  "browserResults": ["preview-matrix.json", "production-matrix.json", "preview-selector.json", "production-selector.json"],
+  "productionInstallResults": "production-installs.json",
+  "productionInstallVersions": {"GitHub release":"0.1.103","npm registry":"0.1.97"},
+  "npmRegistry": {
+    "publishJob": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47685783806/job/146196864863",
+    "registryResult": "E404 on publish PUT",
+    "exactVersionHttpStatus": 404,
+    "observedLatest": "0.1.97",
+    "publicationConfirmed": false
+  }
+}
