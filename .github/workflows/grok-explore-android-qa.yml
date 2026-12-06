@@ -2,6 +2,7 @@ name: Grok Explore stock ARM64 Android browser QA
 on:
   push:
     branches: [codex/grok-explore-android-qa]
+    paths: [".github/qa/grok-explore-android.sh", ".github/workflows/grok-explore-android-qa.yml"]
 permissions:
   contents: read
 jobs:

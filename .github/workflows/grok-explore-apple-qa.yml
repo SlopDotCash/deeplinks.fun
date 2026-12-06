@@ -1,0 +1,46 @@
+name: Grok Explore Apple universal link exclusions
+on:
+  push:
+    branches: [codex/grok-explore-android-qa]
+    paths: [".github/workflows/grok-explore-apple-qa.yml"]
+permissions:
+  contents: read
+jobs:
+  apple-matching:
+    runs-on: macos-26
+    timeout-minutes: 7
+    steps:
+      - name: Match current publisher and Apple CDN rules
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/grok-explore-apple"
+          mkdir -p "$evidence"
+          cd "$evidence"
+          sw_vers > os.txt
+          curl -fsSL --proto '=https' --max-time 15 --max-filesize 250000 https://grok.com/.well-known/apple-app-site-association -o origin.json
+          curl -fsSL --proto '=https' --max-time 15 --max-filesize 250000 https://app-site-association.cdn-apple.com/a/v1/grok.com -o apple.json
+          cmp origin.json apple.json
+          shasum -a 256 origin.json apple.json | tee digests.txt
+          jq -e '.applinks.details[] | select(.appIDs == ["N66CZ3Y3BX.ai.x.GrokApp"]) | .components[] | select(.exclude == true and (."/")=="/explore")' apple.json > exact-exclusion.json
+          jq -e '.applinks.details[] | select(.appIDs == ["N66CZ3Y3BX.ai.x.GrokApp"]) | .components[] | select(.exclude == true and (."/")=="/explore/*")' apple.json > subtree-exclusion.json
+          sudo -n /usr/bin/swcutil verify -d grok.com -j apple.json -u https://grok.com/ 2>&1 | tee positive-home.txt
+          grep -Eiq 'match(es|ed).*ai\.x\.GrokApp|ai\.x\.GrokApp.*match(es|ed)' positive-home.txt
+          for suffix in '' /imagine /apps /docs /slides /sheets /pdf /bots /plugins; do
+            base="https://grok.com/explore$suffix"
+            slug="explore${suffix//\//-}"
+            for flavor in clean browser; do
+              href="$base"
+              if [[ "$flavor" == browser ]]; then href="$href?stay_in_browser=true"; fi
+              printf '%s\n' "$href" > "$slug-$flavor.txt"
+              sudo -n /usr/bin/swcutil verify -d grok.com -j apple.json -u "$href" 2>&1 | tee -a "$slug-$flavor.txt" || true
+              grep -Eiq 'block|exclude' "$slug-$flavor.txt"
+            done
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: grok-explore-apple-matching
+          path: ${{ runner.temp }}/grok-explore-apple/
+          if-no-files-found: warn
+          retention-days: 30
