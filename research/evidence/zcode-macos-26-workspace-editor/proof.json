@@ -1,0 +1,58 @@
+{
+  "observedOn": "2026-12-06",
+  "qaCommit": "ce3c4006e7631de17ec9e29c06b4dee8c154f454",
+  "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47626250991/job/146008252264",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47626250991/artifacts/15977483552",
+  "artifactSha256": "0be84c51cadb3dd30603bd54dd6a3555c18e0cd79ab36cc887240dede8f00173",
+  "sdk": {
+    "version": "0.1.85",
+    "sha256": "e8e31caca3a14c3dd17b543d5ad27bbc69783bdd981e07459313771639704204"
+  },
+  "client": {
+    "macOS": "26.7.2 (25G332) arm64",
+    "bundleIdentifier": "dev.zcode.app",
+    "version": "4.0.0",
+    "build": "4.0.0.10870",
+    "developerTeamIdentifier": "8A5X4JJ39T",
+    "strictCodeSigningVerified": true,
+    "gatekeeper": "Notarized Developer ID",
+    "installerSha256": "a55661770402f80b1d69fd4fc66a2fa3b483810fe3337c636245e1cabf5cd918",
+    "updaterSha512Base64": "O2WSxGcLfGZW1li1gIxm+zeepEB7zc2JUrgQdGSMYn3d6ZA+bUlFMZ+VvxqF2H2PEotaqf5dG6azd1/CXp2/mg=="
+  },
+  "launch": {
+    "exactUri": "zcode://workspace/open?path=%2Fprivate%2Ftmp%2Fzebra0991",
+    "decodedFolder": "/private/tmp/zebra0991",
+    "pid": 4284,
+    "coldLaunchVerified": true,
+    "method": "Stock macOS Launch Services selected the signed app. Native AX identified the Open this folder in ZCode? dialog title and Vision read the exact scratch folder before Open folder was clicked."
+  },
+  "signedOutContinuation": {
+    "loginPanelControl": "Use API key",
+    "optionalAction": "Skip for now",
+    "onboardingHeading": "What do you do?",
+    "localDismissalKey": "Escape",
+    "occupationSelected": false,
+    "accountUsed": false,
+    "credentialEntered": false,
+    "termsAccepted": false,
+    "permissionGranted": false,
+    "source": "https://github.com/zai-org/ZCode/blob/v4.0.0/packages/ui/src/onboarding/OccupationOnboarding.tsx#L99-L135"
+  },
+  "editor": {
+    "visibleProject": "zebra0991",
+    "selectedComposerWorkspace": "zebra0991",
+    "accessibilityComposerValue": "",
+    "taskStatus": "No tasks yet",
+    "modelStatus": "No model available. Upgrade or set a custom model.",
+    "modelSetupOpened": false,
+    "promptSubmitted": false,
+    "modelEvidenceScope": "Visible stock application state and the native interaction trace. The run did not instrument network traffic.",
+    "scratchEntriesBeforeAndAfter": [
+      "qa-local-only.txt"
+    ]
+  },
+  "screenshots": {
+    "onboarding.png": "8032025f16f2c6b2474d5eddd1e631f2ea86163db2c573103a29a88774caaec3",
+    "editor.png": "e3035f510cfc8d4ac569e0e56f402fedace80dd07596a97542ecc748f9c04631"
+  }
+}
