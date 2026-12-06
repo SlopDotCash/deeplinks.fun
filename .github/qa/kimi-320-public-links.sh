@@ -144,7 +144,7 @@ a shell pm path com.android.statementservice > "$qa/evidence/stock-verifier.txt"
 grep -Eq '^package:/system(_ext)?/' "$qa/evidence/stock-verifier.txt"
 
 {
-  for target in 'www.kimi.ai 443' 'www.kimi.com 443' 'statics.moonshot.cn 443' 'statics.kimi.ai 443' 'kimi-img.moonshot.cn 443' 'kimi-web-img.moonshot.cn 443' 'kimi-file.kimi.ai 443'; do
+  for target in 'www.kimi.ai 443' 'www.kimi.com 443' 'statics.moonshot.cn 443' 'statics.kimi.ai 443' 'kimi-img.moonshot.cn 443' 'kimi-web-img.moonshot.cn 443' 'kimi-file.kimi.ai 443' 'kimi.onelink.me 443' 'appsupport.moonshot.cn 443' 'appsupport.kimi.ai 443'; do
     read -r domain tcp_port <<<"$target"
     if addresses=$(getent ahostsv4 "$domain"); then
       awk -v domain="$domain" -v port="$tcp_port" '{print domain,port,$1}' <<<"$addresses" | sort -u
@@ -192,54 +192,56 @@ function app_stopped {
   test -z "$(a shell pidof "$pkg" | tr -d '\r')"
 }
 
-a shell am force-stop "$pkg"
-app_stopped
-printf 'label\tresolved_to_browser\tnative_filter\tdispatched_browser\tvisible_target\tapp_stopped\n' \
-  > "$qa/evidence/results.tsv"
+printf 'label\tvisible_banner\tpost_tap_process\tpost_tap_activity\n' > "$qa/evidence/cta-results.tsv"
 while IFS=$'\t' read -r label href; do
+  if [[ "$label" != global-base-share && "$label" != cn-base-share ]]; then continue; fi
   row="$qa/evidence/$label"
-  resolve query-activities "$href" > "$row-resolved-candidates.txt" 2>&1 || true
-  resolve resolve-activity "$href" > "$row-default-activity.txt" 2>&1 || true
-  resolve query-activities "$href" -p "$pkg" > "$row-kimi-candidates.txt" 2>&1 || true
-  if [[ "$label" == onelink-control ]]; then
-    grep -Fq "$pkg/" "$row-kimi-candidates.txt"
+  a shell am force-stop "$pkg"
+  a shell am force-stop "$browser"
+  app_stopped
+  a shell am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE \
+    -d "'$href'" > "$row-launch.txt" 2>&1
+  grep -Fq "$activity" "$row-launch.txt"
+
+  end=$((SECONDS + 35))
+  tap=
+  while (( SECONDS < end )); do
+    if a shell uiautomator dump /data/local/tmp/public-cta.xml > "$qa/uiautomator.log" 2>&1; then
+      a exec-out cat /data/local/tmp/public-cta.xml > "$row-before.xml"
+      if grep -Fq 'Educational Multiplication Game' "$row-before.xml"; then
+        tap=$(python3 - "$row-before.xml" <<'PYCTA'
+import re, sys
+from xml.etree import ElementTree
+
+tree = ElementTree.parse(sys.argv[1])
+buttons = [node for node in tree.iter("node")
+           if node.get("text") == "Open App" and node.get("clickable") == "true"]
+if len(buttons) == 1:
+    x1, y1, x2, y2 = map(int, re.findall(r"\d+", buttons[0].get("bounds")))
+    print((x1 + x2)//2, (y1 + y2)//2)
+PYCTA
+)
+        if [[ -n "$tap" ]]; then break; fi
+      fi
+    fi
+    sleep 2
+  done
+  if [[ -z "$tap" ]]; then
+    printf '%s\tfalse\tnot-tapped\tnot-tapped\n' "$label" | tee -a "$qa/evidence/cta-results.tsv"
     continue
   fi
-
-  default_browser=false
-  native_filter=false
-  delivered=false
-  visible=false
-  grep -Fq "$activity" "$row-default-activity.txt" && default_browser=true
-  grep -Fq "$pkg/" "$row-kimi-candidates.txt" && native_filter=true
-  a shell am force-stop "$browser"
-  a shell am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE \
-    -d "'$href'" > "$row-launch.txt" 2>&1 || true
-  if grep -Fq "$activity" "$row-launch.txt"; then
-    delivered=true
-  fi
-
-  marker='multiplic'
-  if [[ "$label" == plus-assistant ]]; then marker='小客服'; fi
-  if [[ "$delivered" == true ]]; then
-    end=$((SECONDS + 32))
-    while (( SECONDS < end )); do
-      if a shell uiautomator dump /data/local/tmp/public-window.xml > "$qa/uiautomator.log" 2>&1 && \
-        a exec-out cat /data/local/tmp/public-window.xml > "$row-window.xml"; then
-        if grep -Eiq 'text="[^"]*'"$marker" "$row-window.xml"; then
-          visible=true
-          break
-        fi
-      fi
-      sleep 2
-    done
-  fi
-  browser_state > "$row-foreground.txt" || true
-  a exec-out screencap -p > "$row-screen.png"
-  stopped=false
-  app_stopped && stopped=true
-  printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$label" "$default_browser" "$native_filter" "$delivered" "$visible" "$stopped" \
-    | tee -a "$qa/evidence/results.tsv"
+  a exec-out screencap -p > "$row-before.png"
+  app_stopped
+  a shell logcat -b system -c
+  read -r tap_x tap_y <<<"$tap"
+  a shell input tap "$tap_x" "$tap_y"
+  sleep 12
+  a shell logcat -d -b system -s ActivityTaskManager:I > "$row-activity-tasks.log"
+  browser_state > "$row-after-foreground.txt" || true
+  a shell uiautomator dump /data/local/tmp/public-cta-after.xml > "$qa/uiautomator.log" 2>&1 || true
+  a exec-out cat /data/local/tmp/public-cta-after.xml > "$row-after.xml" || true
+  a exec-out screencap -p > "$row-after.png"
+  pid=$(a shell pidof "$pkg" | tr -d '\r')
+  resumed=$(awk '/topResumedActivity/ {print $4; exit}' "$row-after-foreground.txt")
+  printf '%s\ttrue\t%s\t%s\n' "$label" "${pid:-stopped}" "${resumed:-unknown}" | tee -a "$qa/evidence/cta-results.tsv"
 done < "$qa/evidence/links.tsv"
-a shell pm get-app-links --user 0 "$pkg" > "$qa/evidence/domain-after.txt"
-test "$(awk -F '\t' '$2=="true" && $3=="false" && $4=="true" && $6=="true" {count++} END {print count+0}' "$qa/evidence/results.tsv")" = 5

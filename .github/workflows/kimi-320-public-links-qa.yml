@@ -1,4 +1,4 @@
-name: Kimi 3.2.0 public links on stock Android
+name: Kimi Android public share Open App button
 on:
   push:
     branches: [codex/kimi-320-public-links-qa]
@@ -87,12 +87,12 @@ jobs:
           assert.equal(launch, 'https://kimi.onelink.me/BZg1/');
           console.log(['onelink-control', launch].join('\t'));
           NODE
-      - name: Open exact published links with stock Android
+      - name: Tap Open App on public Kimi conversation
         run: bash .github/qa/kimi-320-public-links.sh "$RUNNER_TEMP/kimi-320-qa"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: kimi-320-public-links-native
+          name: kimi-320-public-links-banner
           path: ${{ runner.temp }}/kimi-320-qa/evidence/
           if-no-files-found: warn
           retention-days: 30
