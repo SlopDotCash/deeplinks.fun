@@ -2,7 +2,7 @@
 
 **Agents are the new frontend.** Open your app directly inside ChatGPT, Claude, Cursor, Codex, GitHub Copilot, and more with a single deep link.
 
-[deeplinks.fun](https://deeplinks.fun) · [npm](https://www.npmjs.com/package/agent-deeplinks) · [Research notes](research/README.md)
+[deeplinks.fun](https://deeplinks.fun) · [npm](https://www.npmjs.com/package/agent-deeplinks) · [Device and browser coverage](research/README.md#device-and-browser-coverage) · [Research notes](research/README.md)
 
 <p>
   <a href="https://chatgpt.com/?q=tell%20me%20about%20deeplinks.fun&disable_auto_send=1&no_universal_links=1"><img src="assets/readme-buttons/chatgpt.svg" height="36" alt="ChatGPT" /></a>
