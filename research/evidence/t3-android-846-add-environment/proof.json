@@ -1,0 +1,74 @@
+{
+  "checkedOn": "2026-12-06",
+  "apk": {
+    "release": "https://github.com/pingdotgg/t3code/releases/tag/android-beta-846",
+    "versionName": "2.5.0",
+    "versionCode": 846,
+    "package": "com.t3tools.t3code",
+    "sha256": "e191151ab626a945b7017ea9f94bbc1c27c5d1f325fa274efe5da0e86d8abe20",
+    "signerSha256": "b9f51ed5a76cd186c95108f21991b7d53a58fda98312a9e353e21a59b24203b6",
+    "playSourceStampVerified": true,
+    "installation": "Sideloaded publisher-mirrored Play closed-testing APK"
+  },
+  "sdk": {
+    "release": "https://github.com/SlopDotCash/deeplinks.fun/releases/tag/v0.1.101",
+    "tarballSha256": "41a6ccf83f8f111468e897496e510d782f594489b900e1275d1667a02c5eed6b",
+    "platform": "android",
+    "action": "add-environment",
+    "href": "t3code://settings/environment-new",
+    "sdkAcceptsPairingTargetForAction": false
+  },
+  "emulator": {
+    "release": "16",
+    "api": 36,
+    "abi": "arm64-v8a",
+    "freshAvd": true,
+    "wifiAndMobileDataDisabled": true
+  },
+  "dispatch": {
+    "action": "android.intent.action.VIEW",
+    "category": "android.intent.category.BROWSABLE",
+    "explicitPackageOrComponent": false,
+    "coldBaselineAppRunning": false,
+    "cold": {
+      "status": "ok",
+      "launchState": "COLD",
+      "foregroundActivity": "com.t3tools.t3code/.MainActivity",
+      "pid": 2450,
+      "visibleLabels": [
+        "Add environment",
+        "Address",
+        "Code",
+        "Scan QR code"
+      ],
+      "editFieldPlaceholders": {
+        "Address": "192.168.1.100:3773",
+        "Code": "Pairing code"
+      },
+      "screenshot": "cold-add-environment.png",
+      "screenshotSha256": "de40e87bb528d0156e7af3e2c82ef9ffde668d54bc1154bfe05f1263bee3026a"
+    },
+    "warmBaselineScreen": "Settings",
+    "warmBaselineFormPresent": false,
+    "warm": {
+      "status": "ok",
+      "launchState": "UNKNOWN (0)",
+      "foregroundActivity": "com.t3tools.t3code/.MainActivity",
+      "pid": 2450,
+      "visibleLabels": [
+        "Add environment",
+        "Address",
+        "Code",
+        "Scan QR code"
+      ],
+      "editFieldPlaceholders": {
+        "Address": "192.168.1.100:3773",
+        "Code": "Pairing code"
+      },
+      "screenshot": "warm-add-environment.png",
+      "screenshotSha256": "de40e87bb528d0156e7af3e2c82ef9ffde668d54bc1154bfe05f1263bee3026a"
+    },
+    "reusedSameActivityAndProcess": true
+  },
+  "scope": "The emulator used a fresh app profile. The test stopped at the blank native form. No credentials, pairing requests, or sign-in were used."
+}
