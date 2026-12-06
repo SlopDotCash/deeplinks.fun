@@ -1,0 +1,32 @@
+name: T3 Code 0.1.14 signed Windows ARM64 saved thread QA
+
+on:
+  push:
+    branches: [codex/t3-windows-arm64-014-saved-thread-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-11-arm
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify signed T3 v0.1.14 and dispatch npm v0.1.89 links through Windows Shell
+        shell: pwsh
+        run: ./.github/qa/t3-windows-existing-thread-qa.ps1
+      - name: Retain bounded signed-client evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: t3-code-windows-arm64-014-saved-thread
+          path: ${{ runner.temp }}/t3-windows-existing-thread/evidence
+          if-no-files-found: warn
+          retention-days: 30
