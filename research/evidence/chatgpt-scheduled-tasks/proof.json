@@ -1,0 +1,114 @@
+{
+  "checkedOn": "2026-12-06",
+  "sources": [
+    "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt",
+    "https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt",
+    "https://chatgpt.com/.well-known/apple-app-site-association",
+    "https://app-site-association.cdn-apple.com/a/v1/chatgpt.com"
+  ],
+  "appleAssociationSha256": "bae7786f2b3c7568511a1f8b62a7040d9e0585089517adb2a48b26df556f040b",
+  "appleAndDomainBytesIdentical": true,
+  "consumerBundleId": "2DC432GLL2.com.openai.chat",
+  "publishedPaths": [
+    "/scheduled",
+    "/tasks",
+    "/s/task_*",
+    "/s/shareauto_*"
+  ],
+  "browserExclusion": "no_universal_links=1",
+  "signedIn": false,
+  "syntheticTaskIds": true,
+  "liveTaskPublishedOrScheduled": false,
+  "browserCases": [
+    {
+      "profile": "Desktop Chromium",
+      "browser": "158.0.8127.18",
+      "cases": [
+        {
+          "path": "/scheduled?no_universal_links=1",
+          "status": 403,
+          "destination": "https://chatgpt.com/scheduled?no_universal_links=1",
+          "visible": "No destination visible"
+        },
+        {
+          "path": "/tasks",
+          "status": 403,
+          "destination": "https://chatgpt.com/tasks",
+          "visible": "No destination visible"
+        },
+        {
+          "path": "/s/task_00112233445566778899aabbccddeeff?no_universal_links=1",
+          "status": 200,
+          "destination": "https://chatgpt.com/s/task_00112233445566778899aabbccddeeff?no_universal_links=1",
+          "visible": "Shared with you / Couldn't load this shared task"
+        },
+        {
+          "path": "/s/shareauto_00112233445566778899aabbccddeeff?no_universal_links=1",
+          "status": 200,
+          "destination": "https://chatgpt.com/s/shareauto_00112233445566778899aabbccddeeff?no_universal_links=1",
+          "visible": "Shared with you / Couldn't load this shared task"
+        }
+      ]
+    },
+    {
+      "profile": "iPhone WebKit",
+      "browser": "27.2",
+      "cases": [
+        {
+          "path": "/scheduled?no_universal_links=1",
+          "status": 200,
+          "destination": "https://chatgpt.com/auth/login?next=%2Fscheduled%3Fno_universal_links%3D1",
+          "visible": "Log in or sign up"
+        },
+        {
+          "path": "/tasks",
+          "status": 403,
+          "destination": "https://chatgpt.com/tasks",
+          "visible": "No destination visible"
+        },
+        {
+          "path": "/s/task_00112233445566778899aabbccddeeff?no_universal_links=1",
+          "status": 200,
+          "destination": "https://chatgpt.com/s/task_00112233445566778899aabbccddeeff?no_universal_links=1",
+          "visible": "Shared with you / Couldn't load this shared task"
+        },
+        {
+          "path": "/s/shareauto_00112233445566778899aabbccddeeff?no_universal_links=1",
+          "status": 200,
+          "destination": "https://chatgpt.com/s/shareauto_00112233445566778899aabbccddeeff?no_universal_links=1",
+          "visible": "Shared with you / Couldn't load this shared task"
+        }
+      ]
+    },
+    {
+      "profile": "Pixel Chromium",
+      "browser": "158.0.8127.18",
+      "cases": [
+        {
+          "path": "/scheduled?no_universal_links=1",
+          "status": 200,
+          "destination": "https://chatgpt.com/auth/login?next=%2Fscheduled%3Fno_universal_links%3D1",
+          "visible": "Log in or sign up"
+        },
+        {
+          "path": "/tasks",
+          "status": 403,
+          "destination": "https://chatgpt.com/tasks",
+          "visible": "No destination visible"
+        },
+        {
+          "path": "/s/task_00112233445566778899aabbccddeeff?no_universal_links=1",
+          "status": 200,
+          "destination": "https://chatgpt.com/s/task_00112233445566778899aabbccddeeff?no_universal_links=1",
+          "visible": "Shared with you / Couldn't load this shared task"
+        },
+        {
+          "path": "/s/shareauto_00112233445566778899aabbccddeeff?no_universal_links=1",
+          "status": 200,
+          "destination": "https://chatgpt.com/s/shareauto_00112233445566778899aabbccddeeff?no_universal_links=1",
+          "visible": "Shared with you / Couldn't load this shared task"
+        }
+      ]
+    }
+  ]
+}

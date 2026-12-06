@@ -134,6 +134,12 @@ Adding the production Android endpoint `android.chat.openai.com` to that test ne
 
 A separate fresh installation began with the exact Codex wrapper. Tapping the stock **Continue without logging in** button led to a Welcome screen that required agreement to the terms before continuing. The test stopped at that screen, with account, terms, permissions, and messaging controls untouched. [Guest flow evidence](https://github.com/lalalune/agent-deeplinks/actions/runs/45701392543/artifacts/15064155989)
 
+### ChatGPT scheduled tasks and share previews
+
+OpenAI documents opening Scheduled from the sidebar and copying an eligible scheduled task’s share link. The production Apple association identifies `/scheduled`, the older `/tasks` path, and both `/s/task_*` and `/s/shareauto_*` share paths. The SDK uses `/scheduled` for the list and preserves the format from a pasted share link. Web and Android examples add ChatGPT’s browser query. The clean iOS links use Apple's associated domain. [Scheduled tasks](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt) · [Share instructions](https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt) · [Production association](https://chatgpt.com/.well-known/apple-app-site-association)
+
+Fresh iPhone WebKit and Pixel Chromium displayed sign-in with the exact `/scheduled` return destination. Desktop Chromium received HTTP 403 for the list. All three profiles opened the exact modern and legacy share URLs with synthetic IDs, each displaying **Shared with you** and an unavailable-task message. Viewing a real task and checking installed iPhone routing remain open. [Signed-out browser and association evidence](evidence/chatgpt-scheduled-tasks/proof.json)
+
 ### Signed Claude Android
 
 Claude 1.261124.19 build 26112419 installed on an isolated ARM64 Android 15 container. All three unchanged APK splits matched the production signing fingerprint in Anthropic’s Digital Asset Links file and passed source-stamp verification in Android SDK Build-Tools 36.0.0. Android’s own statement verifier marked `claude.ai` verified for `com.anthropic.claude`. [Anthropic association](https://claude.ai/.well-known/assetlinks.json) · [Distribution and runtime proof](evidence/claude-android-26112419/proof.json)
