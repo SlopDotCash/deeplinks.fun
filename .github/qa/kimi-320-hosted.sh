@@ -212,10 +212,14 @@ probe() {
   a exec-out screencap -p > "$qa/evidence/$label.png"
   a shell uiautomator dump "/data/local/tmp/$label.xml" > "$qa/evidence/$label-uia.txt" 2>&1 || true
   a pull "/data/local/tmp/$label.xml" "$qa/evidence/$label-ui.xml" >/dev/null 2>&1 || true
-  grep -Fq "$pkg/" "$qa/evidence/$label-resolve.txt"
+  grep -Fq "$pkg/" "$qa/evidence/$label-candidates.txt"
+  grep -Fq "Activity: $pkg/" "$qa/evidence/$label-start.txt"
   grep -Fq "$pkg/" "$qa/evidence/$label-resumed.txt"
   test -s "$qa/evidence/$label-pid.txt"
   test -s "$qa/evidence/$label.png"
+  grep -Fq 'text="Welcome to Kimi"' "$qa/evidence/$label-ui.xml"
+  grep -Fq 'text="Agree"' "$qa/evidence/$label-ui.xml"
+  grep -Fq 'text="Disagree"' "$qa/evidence/$label-ui.xml"
   if [[ "$launch" = warm ]]; then
     cmp "$qa/evidence/$label-pid-before.txt" "$qa/evidence/$label-pid.txt"
   else
