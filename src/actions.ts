@@ -65,6 +65,11 @@ const cursorMirroredPullRequestChecks = "https://github.com/lalalune/agent-deepl
 const cursorOriginPullRequestChecks = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/cursor-origin-pull-request/proof.json";
 const t3PullRequestSource = "https://github.com/pingdotgg/t3code/blob/v0.1.13/packages/shared/src/promptLinks.ts";
 const t3AddEnvironmentSource = "https://github.com/pingdotgg/t3code/blob/7deb51b5503c172eb3abddc6f0efec701e685cd4/apps/mobile/src/Stack.tsx#L313-L317";
+const t3PairingDocs = "https://github.com/pingdotgg/t3code/blob/v0.1.14/docs/user/remote-access.md#pair-over-a-lan-or-private-network";
+const t3PairingReview = "https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/desktop/DesktopWebLinkCoordinator.tsx#L126-L149";
+const t3PairingBrowser = "https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/auth/PairingRouteSurface.tsx#L42-L81";
+const t3PairingUrl = /^https?:\/\/[^/@?#\\\s]+\/pair[?#]token=[^&#\\\s]+$/u;
+const t3PairingAppUrl = "t3code://pair";
 const t3PullRequestUrl = /^https?:\/\/(?:www\.)?github\.com\/([^/?#]+)\/([^/?#]+)\/pull\/(\d+)(?:[/?#].*)?$/iu;
 const t3PullRequestShorthand = /^([^/\s#]+)\/([^/\s#]+)(?:\/|#)(\d+)$/u;
 const t3PullRequestOwner = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/u;
@@ -1223,6 +1228,37 @@ function normalizeOpenCodeNativePairing(url: string, query: string): string | nu
   return `${url}?${queryItems.join("&")}`;
 }
 
+function t3Pairing(platform: "web" | "desktop"): ActionDefinition {
+  const desktop = platform === "desktop";
+  return {
+    id: "server-pair", label: desktop ? "Review T3 Code pairing" : "Pair T3 Code in the browser",
+    url: desktop ? t3PairingAppUrl : "https://t3.example.com/pair", behavior: desktop ? "confirm" : "launch",
+    evidence: "source", sources: [t3PairingDocs, desktop ? t3PairingReview : t3PairingBrowser],
+    fields: { target: "" }, required: ["target"],
+    inputs: [input("target", "T3 Code CLI pairing URL or app link", "https://t3.example.com/pair#token=…")],
+    note: desktop ? "Opens a confirmation for the backend address before using the one-time token."
+      : "Opening the direct backend link in a signed-out browser uses the one-time token to sign in.",
+    prepare: ({ target }) => {
+      if (!target || unsafeCharacters.test(target)) return null;
+      let value = target.trim();
+      const appLink = readLink(value, t3PairingAppUrl);
+      if (appLink) {
+        const entries = [...appLink.searchParams];
+        if (appLink.hash || !["", "/"].includes(appLink.pathname) || entries.length !== 1 || entries[0]?.[0] !== "pairingUrl") return null;
+        value = entries[0][1];
+      }
+      if (!t3PairingUrl.test(value) || unsafeCharacters.test(value) || /%(?![0-9a-f]{2})/iu.test(value)) return null;
+      const link = parseUrl(value);
+      if (!link || !link.hostname || link.port === "0" || link.pathname !== "/pair") return null;
+      const token = new URLSearchParams(link.hash ? link.hash.slice(1) : link.search).get("token");
+      if (!token || /\s|\ufffd/u.test(token) || unsafeCharacters.test(token)) return null;
+      link.search = "";
+      link.hash = new URLSearchParams({ token }).toString();
+      return desktop ? `${t3PairingAppUrl}?${new URLSearchParams({ pairingUrl: link.href })}` : link.href;
+    },
+  };
+}
+
 const t3AddEnvironment: ActionDefinition = {
   id: "add-environment", label: "Add environment", url: "t3code://settings/environment-new",
   behavior: "launch", evidence: "source", sources: [t3AddEnvironmentSource],
@@ -1400,7 +1436,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
   hermes: { desktop: [hermesSkill, hermesCatalogPlugin] },
   openclaw: { desktop: [openClawCatalogInstall("plugin"), openClawCatalogInstall("skill"), openClawCatalogInstall("template")] },
   "t3-code": {
-    web: [t3PullRequest("web")], desktop: [t3PullRequest("desktop")],
+    web: [t3PullRequest("web"), t3Pairing("web")], desktop: [t3PullRequest("desktop"), t3Pairing("desktop")],
     ios: [t3PullRequest("ios"), t3AddEnvironment],
     android: [t3PullRequest("android"), {
       ...t3AddEnvironment,
