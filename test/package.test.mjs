@@ -1603,6 +1603,27 @@ test("opens Grok Bot Marketplace pages without invoking template import", () => 
   assert.equal(getAgentRoute("grok-bot", "desktop", action), null);
 });
 
+test("opens the official Hermes Desktop download page from web and desktop", () => {
+  const options = { action: "install" };
+  const href = "https://hermes-agent.nousresearch.com/desktop";
+  for (const platform of ["web", "desktop"]) {
+    assert.equal(getAgentLink("hermes", platform, options), href);
+    assert.equal(getAgentRoute("hermes", platform, options.action).behavior, "launch");
+    assert.notEqual(getAgentLink("hermes", platform), href);
+    assert.equal(getAgentLink("hermes", platform, { ...options, target: "https://example.invalid" }), null);
+    assert.equal(getAgentLink("hermes", platform, { ...options, prompt: special }), null);
+    for (const iconOnly of [true, false]) {
+      const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "hermes", platform, options, iconOnly }));
+      assert.ok(markup.includes(`href="${href}"`));
+      assert.ok(markup.includes("<img"));
+      assert.equal(markup.includes('aria-label="Open Hermes Agent on '), iconOnly);
+    }
+  }
+  for (const platform of ["ios", "android"]) {
+    assert.equal(getAgentLink("hermes", platform, options), null);
+  }
+});
+
 test("opens official mobile store listings through explicit install actions", () => {
   const options = { action: "install" };
   const grokBuildStore = "https://apps.apple.com/us/app/grok-build/id6767085653";

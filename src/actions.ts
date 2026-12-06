@@ -770,6 +770,16 @@ const antigravityRemoteSession: ActionDefinition = {
   },
 };
 
+const hermesDesktopDownload: ActionDefinition = {
+  id: "install", label: "Get Hermes Desktop", url: "https://hermes-agent.nousresearch.com/desktop",
+  behavior: "launch", evidence: "verified",
+  sources: ["https://hermes-agent.nousresearch.com/desktop",
+    "https://github.com/SlopDotCash/deeplinks.fun/blob/main/research/evidence/hermes-desktop-download/proof.json"],
+  fields: {}, required: [], inputs: [],
+  note: "Opens Nous Research's download page with macOS, Windows, and Linux installation options.",
+  prepare: (_fields, url) => url,
+};
+
 const hermesCatalogPlugin: ActionDefinition = {
   id: "plugin-install", label: "Review Marketplace plugin", url: "hermes://plugin/install",
   behavior: "confirm", evidence: "verified",
@@ -2015,7 +2025,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     ios: [antigravityWebMarketplace, antigravityWebPlugin, antigravityRemoteSession],
     android: [antigravityWebMarketplace, antigravityWebPlugin, antigravityRemoteSession],
   },
-  hermes: { desktop: [hermesSkill, hermesCatalogPlugin, hermesMcp] },
+  hermes: { web: [hermesDesktopDownload], desktop: [hermesSkill, hermesCatalogPlugin, hermesMcp, hermesDesktopDownload] },
   openclaw: {
     web: [openClawSharedChat, openClawSessionPreview],
     ios: [openClawSharedChat, openClawSessionPreview, {

@@ -504,6 +504,10 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     },
   },
   hermes: {
+    install: {
+      label: "Get desktop app",
+      options: () => ({}),
+    },
     "mcp-install": {
       label: "MCP review",
       options: () => ({ target: "example", config: JSON.stringify({ url: "https://example.com/mcp" }) }),

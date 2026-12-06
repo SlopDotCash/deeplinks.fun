@@ -233,6 +233,10 @@ getAgentLink("openclaw", "desktop", {
 // openclaw://gateway/add?url=https%3A%2F%2Fgateway.example.com%2Foperator%2F&name=Research
 ```
 
+### Install Hermes Desktop
+
+Choose **Hermes Agent → Get desktop app** on Web or Desktop to open Nous Research’s installer page for macOS, Windows, and Linux. The SDK action is `getAgentLink("hermes", platform, { action: "install" })`. [Hermes Desktop downloads](https://hermes-agent.nousresearch.com/desktop)
+
 ### Hermes saved sessions
 
 Sign in to Hermes. In the same browser tab, open the playground and select **Hermes Agent → Saved session** on Web or **Configure Hermes Agent** on Mobile. Paste the saved session URL from your browser. If you have a session ID, enter the Gateway address on Mobile or use the default local Gateway on Web. The one-use sign-in URL is for Hermes itself. [Hermes Web Access guide](https://hermes-agent.nousresearch.com/docs/user-guide/desktop#open-it-from-your-phone-or-another-computer)

@@ -1,0 +1,104 @@
+{
+  "checkedAtUtc": "2026-12-06T18:10:15Z",
+  "officialDesktopPage": "https://hermes-agent.nousresearch.com/desktop",
+  "officialWindowsStoreListing": "https://apps.microsoft.com/detail/9PMXK8CZC7KR?hl=en-us&gl=US&ocid=pdpshare",
+  "microsoftStoreUriReference": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-store-app",
+  "windowsStoreProductUri": "ms-windows-store://pdp/?ProductId=9PMXK8CZC7KR",
+  "observations": [
+    {
+      "profile": "desktopChrome",
+      "browser": "158.0.8127.108",
+      "publisherHttpStatus": 200,
+      "publisherResponseSha256": "7d74276d619c68fcea5d008d1df7c17648d97c84e5e4aee788013ce478c38e06",
+      "storeHref": "https://apps.microsoft.com/detail/9PMXK8CZC7KR?hl=en-us&gl=US&ocid=pdpshare",
+      "clicks": [],
+      "installationChoices": [
+        "macOS",
+        "Windows",
+        "Linux",
+        "Install via terminal"
+      ],
+      "browserFallback": {
+        "httpStatus": 200,
+        "url": "https://apps.microsoft.com/detail/9pmxk8czc7kr?hl=en-US&gl=US&ocid=pdpshare",
+        "title": "Hermes Agent - Free download and install on Windows | Microsoft Store",
+        "titleTextVisible": true
+      }
+    },
+    {
+      "profile": "windowsUserAgent",
+      "browser": "158.0.8127.108",
+      "publisherHttpStatus": 200,
+      "publisherResponseSha256": "7d74276d619c68fcea5d008d1df7c17648d97c84e5e4aee788013ce478c38e06",
+      "storeHref": "ms-windows-store://pdp/?ProductId=9PMXK8CZC7KR",
+      "clicks": [
+        {
+          "name": "Get from Microsoft Store",
+          "href": "ms-windows-store://pdp/?ProductId=9PMXK8CZC7KR",
+          "isTrusted": true
+        },
+        {
+          "name": "Microsoft Store",
+          "href": "ms-windows-store://pdp/?ProductId=9PMXK8CZC7KR",
+          "isTrusted": true
+        }
+      ],
+      "installationChoices": [
+        "macOS",
+        "Windows",
+        "Linux",
+        "Install via terminal"
+      ],
+      "browserFallback": {
+        "httpStatus": 200,
+        "url": "https://apps.microsoft.com/detail/9pmxk8czc7kr?hl=en-US&gl=US&ocid=pdpshare",
+        "title": "Hermes Agent - Free download and install on Windows | Microsoft Store",
+        "titleTextVisible": true
+      }
+    }
+  ],
+  "localPlayground": {
+    "browser": "158.0.8127.108",
+    "mainModule": "/assets/index-DCYeESRj.js",
+    "assetSha256": "6dca52e895497f1af672dc0945a7839072ac75f96d4bcb3fb76ef250d02005ad",
+    "cases": [
+      {
+        "platform": "Web",
+        "iconOnly": false,
+        "interceptedClick": {
+          "href": "https://hermes-agent.nousresearch.com/desktop",
+          "trusted": true
+        }
+      },
+      {
+        "platform": "Web",
+        "iconOnly": true,
+        "interceptedClick": {
+          "href": "https://hermes-agent.nousresearch.com/desktop",
+          "trusted": true
+        }
+      },
+      {
+        "platform": "Desktop",
+        "iconOnly": false,
+        "interceptedClick": {
+          "href": "https://hermes-agent.nousresearch.com/desktop",
+          "trusted": true
+        }
+      },
+      {
+        "platform": "Desktop",
+        "iconOnly": true,
+        "interceptedClick": {
+          "href": "https://hermes-agent.nousresearch.com/desktop",
+          "trusted": true
+        }
+      }
+    ],
+    "mobileInstallLinks": 0
+  },
+  "windowsNativeStoreStarted": false,
+  "installerDownloadedOrRun": false,
+  "accountUsed": false,
+  "scope": "Fresh desktop Chromium and a separate Chromium context with a Windows user agent. Native Store-handoff clicks were captured before dispatch. The official Microsoft product page was loaded over HTTPS."
+}
