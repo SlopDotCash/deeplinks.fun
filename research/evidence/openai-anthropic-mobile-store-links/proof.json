@@ -1,0 +1,139 @@
+{
+  "checkedOnUtc": "2026-12-06",
+  "preview": {
+    "url": "https://cf20a0de.agent-deeplinks.pages.dev/",
+    "scope": "Trusted Playground button clicks were intercepted. No store app or installation was invoked.",
+    "tapCount": 8,
+    "sourceJsonSha256": "c90c6226ae3c6e026e10d91eb9d3e0a7c930b7429e0fe41f51e50943078aac8b",
+    "profiles": [
+      {
+        "platform": "ios",
+        "engine": "27.2",
+        "controls": [
+          {
+            "agent": "claude",
+            "iconOnly": false,
+            "url": "https://apps.apple.com/us/app/claude-by-anthropic/id6473753684"
+          },
+          {
+            "agent": "chatgpt",
+            "iconOnly": false,
+            "url": "https://apps.apple.com/us/app/chatgpt/id6448311069"
+          },
+          {
+            "agent": "claude",
+            "iconOnly": true,
+            "url": "https://apps.apple.com/us/app/claude-by-anthropic/id6473753684"
+          },
+          {
+            "agent": "chatgpt",
+            "iconOnly": true,
+            "url": "https://apps.apple.com/us/app/chatgpt/id6448311069"
+          }
+        ]
+      },
+      {
+        "platform": "android",
+        "engine": "158.0.8127.18",
+        "controls": [
+          {
+            "agent": "claude",
+            "iconOnly": false,
+            "url": "https://play.google.com/store/apps/details?id=com.anthropic.claude"
+          },
+          {
+            "agent": "chatgpt",
+            "iconOnly": false,
+            "url": "https://play.google.com/store/apps/details?id=com.openai.chatgpt"
+          },
+          {
+            "agent": "claude",
+            "iconOnly": true,
+            "url": "https://play.google.com/store/apps/details?id=com.anthropic.claude"
+          },
+          {
+            "agent": "chatgpt",
+            "iconOnly": true,
+            "url": "https://play.google.com/store/apps/details?id=com.openai.chatgpt"
+          }
+        ]
+      }
+    ]
+  },
+  "destinationMethod": "Requested the four exact preview link URLs. Apple served the public listings to a desktop user agent and returned native-scheme redirects to an iPhone Safari user agent. Google Play served its public listings to an Android Chrome user agent.",
+  "destinations": [
+    {
+      "platform": "ios",
+      "appId": "6448311069",
+      "url": "https://apps.apple.com/us/app/chatgpt/id6448311069",
+      "finalUrl": "https://apps.apple.com/us/app/chatgpt/id6448311069",
+      "http": 200,
+      "pageTitle": "ChatGPT App - App Store",
+      "desktopListingMinimumIos": "18.0",
+      "iphoneHttpRedirect": {
+        "status": 301,
+        "destination": "itms-appss://apps.apple.com/us/app/chatgpt/id6448311069"
+      },
+      "agent": "chatgpt",
+      "publisher": "OpenAI OpCo, LLC",
+      "responseBodySha256": "bc2cdbe165ccd11e50d8d098d43d658644fbdc1da824b5763013230800608955",
+      "appleStoreLookup": {
+        "url": "https://itunes.apple.com/lookup?id=6448311069&country=us",
+        "bundleId": "com.openai.chat",
+        "version": "1.2026.328",
+        "minimumIos": "18.0"
+      }
+    },
+    {
+      "platform": "ios",
+      "appId": "6473753684",
+      "url": "https://apps.apple.com/us/app/claude-by-anthropic/id6473753684",
+      "finalUrl": "https://apps.apple.com/us/app/claude-by-anthropic/id6473753684",
+      "http": 200,
+      "pageTitle": "Claude by Anthropic App - App Store",
+      "desktopListingMinimumIos": "18.0",
+      "iphoneHttpRedirect": {
+        "status": 301,
+        "destination": "itms-appss://apps.apple.com/us/app/claude-by-anthropic/id6473753684"
+      },
+      "agent": "claude",
+      "publisher": "Anthropic PBC",
+      "responseBodySha256": "21779718d99c0a790b376787b16df8eacad9992d8d57ad1bb34db46c078b0e66",
+      "appleStoreLookup": {
+        "url": "https://itunes.apple.com/lookup?id=6473753684&country=us",
+        "bundleId": "com.anthropic.claude",
+        "version": "1.261204.19",
+        "minimumIos": "18.0"
+      }
+    },
+    {
+      "platform": "android",
+      "appId": "com.openai.chatgpt",
+      "url": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+      "finalUrl": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+      "http": 200,
+      "pageTitle": "ChatGPT - Apps on Google Play",
+      "agent": "chatgpt",
+      "publisher": "OpenAI",
+      "responseBodySha256": "d6f27b4a4206cb018e9c0cd90b68d06a570596e76dec97a48ab3df85ccf186a5"
+    },
+    {
+      "platform": "android",
+      "appId": "com.anthropic.claude",
+      "url": "https://play.google.com/store/apps/details?id=com.anthropic.claude",
+      "finalUrl": "https://play.google.com/store/apps/details?id=com.anthropic.claude",
+      "http": 200,
+      "pageTitle": "Claude by Anthropic - Apps on Google Play",
+      "agent": "claude",
+      "publisher": "Anthropic PBC",
+      "responseBodySha256": "1fd7387349e56b2749bfd79a31b1a43d1e3843212a4847b14e343f2454d80b83"
+    }
+  ],
+  "providerInstallReferences": {
+    "chatgpt": "https://help.openai.com/en/articles/8142208-chatgpt-ios-and-android-app-faq",
+    "claudeIos": "https://support.claude.com/en/articles/9266462-install-claude-for-ios",
+    "claudeAndroid": "https://support.claude.com/en/articles/9612887-install-claude-for-android"
+  },
+  "nativeStoreOpened": false,
+  "agentAppInstalled": false
+}
