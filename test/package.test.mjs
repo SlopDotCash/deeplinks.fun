@@ -52,6 +52,39 @@ test("keeps issued T3 pairing credentials in a browser fragment or native wrappe
   }
 });
 
+test("opens a hosted T3 pairing review for the exact HTTPS backend and a fragment token", () => {
+  const base = "https://app.t3.codes/pair";
+  const target = "https://t3.example.com:8443/pair#token=fixture_%2B%26%25";
+  const hosted = `${base}?host=https%3A%2F%2Ft3.example.com%3A8443#token=fixture_%2B%26%25`;
+  const wrapper = `t3code://pair?${new URLSearchParams({ pairingUrl: target })}`;
+  const options = { action: "hosted-server-pair" };
+  for (const input of [target, wrapper, hosted, `${base}?host=t3.example.com%3A8443&token=fixture_%2B%26%25`]) {
+    assert.equal(getAgentLink("t3-code", "web", { ...options, target: input }), hosted);
+  }
+  const label = "Pairing QA + café";
+  const labeled = new URL(hosted);
+  labeled.searchParams.set("label", label);
+  assert.equal(getAgentLink("t3-code", "web", { ...options, target: labeled.href }), labeled.href);
+  assert.equal(getAgentRoute("t3-code", "web", options.action).behavior, "confirm");
+  assert.equal(getAgentLink("t3-code", "web", { ...options, target, prompt: "Draft" }), null);
+  assert.equal(getAgentLink("t3-code", "web", { ...options, target: "https://[fd00::1]:8443/pair#token=fixture" }),
+    `${base}?host=https%3A%2F%2F%5Bfd00%3A%3A1%5D%3A8443#token=fixture`);
+  for (const platform of ["desktop", "ios", "android"]) {
+    assert.equal(getAgentLink("t3-code", platform, { ...options, target }), null);
+  }
+  for (const invalid of [
+    "http://t3.example.com/pair#token=fixture", `${base}#token=fixture`, `${base}?host=example.com`,
+    `${base}?host=http%3A%2F%2Fexample.com#token=fixture`, `${base}?host=user%3Asecret%40example.com#token=fixture`,
+    `${base}?host=example.com%2Fprefix#token=fixture`, `${base}?host=example.com%3A0#token=fixture`,
+    `${base}?host=app.t3.codes#token=fixture`, `${base}?host=example.com&host=second.invalid#token=fixture`,
+    `${base}?host=example.com&label=a&label=b#token=fixture`, `${base}?host=example.com&token=a#token=b`,
+    `${base}?host=example.com#token=fixture&other=unexpected`, `${base}?host=example.com&label=%00#token=fixture`,
+    `${base}?host=example.com#token=%A8`, `${base}?host=example.com#token=%ZZ`,
+    "https://guest@app.t3.codes/pair?host=example.com#token=fixture",
+    "https://app.t3.codes.example.invalid/pair?host=example.com#token=fixture",
+  ]) assert.equal(getAgentLink("t3-code", "web", { ...options, target: invalid }), null);
+});
+
 test("opens an OpenCode pairing review from an issued connect link", () => {
   const source = "http://10.0.2.2:18443/auth/connect/qa_Code-123";
   const android = "opencode://pair?code=qa_Code-123&url=http%3A%2F%2F10.0.2.2%3A18443";

@@ -3,7 +3,7 @@ import type { AgentId, AgentRoute, Platform } from "./catalog.js";
 export type AgentActionId =
   | "app" | "plugin" | "plugin-install" | "plugin-chat" | "team-plugin"
   | "skill" | "skill-install" | "template-install" | "connector" | "mcp-install"
-  | "custom-gpt" | "gem" | "project" | "shared-chat" | "team-bot" | "bot-template" | "bot-marketplace" | "bot-page" | "remote-session" | "server-pair"
+  | "custom-gpt" | "gem" | "project" | "shared-chat" | "team-bot" | "bot-template" | "bot-marketplace" | "bot-page" | "remote-session" | "server-pair" | "hosted-server-pair"
   | "settings" | "add-ssh-host" | "skills" | "automations" | "command" | "rule" | "pull-request" | "marketplace" | "install" | "ide-open"
   | "cowork" | "add-environment" | "local-web" | "shared-canvas" | "imagine-post" | "published-app" | "remote-computer" | "manage-shares"
   | "existing-chat" | "cowork-session" | "local-plugin" | "pet-install" | "agent-mode" | "agent-swarm" | "website-builder"
@@ -72,6 +72,11 @@ const t3PairingBrowser = "https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/
 const t3PairingProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/t3-pairing-links/proof.json";
 const t3PairingUrl = /^https?:\/\/[^/@?#\\\s]+\/pair[?#]token=[^&#\\\s]+$/u;
 const t3PairingAppUrl = "t3code://pair";
+const t3HostedPairingUrl = "https://app.t3.codes/pair";
+const t3HostedPairingSource = "https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/hostedPairing.ts#L71-L84";
+const t3HostedPairingReview = "https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/auth/PairingRouteSurface.tsx#L147-L274";
+const t3HostedPairingProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/t3-hosted-pairing-review/proof.json";
+const t3HostedBackend = /^(?:https:\/\/)?[^/@?#\\\s]+\/?$/u;
 const t3PullRequestUrl = /^https?:\/\/(?:www\.)?github\.com\/([^/?#]+)\/([^/?#]+)\/pull\/(\d+)(?:[/?#].*)?$/iu;
 const t3PullRequestShorthand = /^([^/\s#]+)\/([^/\s#]+)(?:\/|#)(\d+)$/u;
 const t3PullRequestOwner = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/u;
@@ -1290,6 +1295,29 @@ function normalizeOpenCodeNativePairing(url: string, query: string): string | nu
   return `${url}?${queryItems.join("&")}`;
 }
 
+function isT3PairingToken(token: string | undefined | null): token is string {
+  return Boolean(token && !/\s|\ufffd/u.test(token) && !unsafeCharacters.test(token));
+}
+
+function readT3PairingUrl(target: string | undefined): URL | null {
+  if (!target || unsafeCharacters.test(target)) return null;
+  let value = target.trim();
+  const appLink = readLink(value, t3PairingAppUrl);
+  if (appLink) {
+    const entries = [...appLink.searchParams];
+    if (appLink.hash || !["", "/"].includes(appLink.pathname) || entries.length !== 1 || entries[0]?.[0] !== "pairingUrl") return null;
+    value = entries[0][1];
+  }
+  if (!t3PairingUrl.test(value) || unsafeCharacters.test(value) || /%(?![0-9a-f]{2})/iu.test(value)) return null;
+  const link = parseUrl(value);
+  if (!link || !link.hostname || link.port === "0" || link.pathname !== "/pair") return null;
+  const token = new URLSearchParams(link.hash ? link.hash.slice(1) : link.search).get("token");
+  if (!isT3PairingToken(token)) return null;
+  link.search = "";
+  link.hash = new URLSearchParams({ token }).toString();
+  return link;
+}
+
 function t3Pairing(platform: "web" | "desktop"): ActionDefinition {
   const desktop = platform === "desktop";
   return {
@@ -1301,25 +1329,50 @@ function t3Pairing(platform: "web" | "desktop"): ActionDefinition {
     note: desktop ? "Opens a confirmation for the backend address before using the one-time token."
       : "Opening the direct backend link in a signed-out browser uses the one-time token to sign in.",
     prepare: ({ target }) => {
-      if (!target || unsafeCharacters.test(target)) return null;
-      let value = target.trim();
-      const appLink = readLink(value, t3PairingAppUrl);
-      if (appLink) {
-        const entries = [...appLink.searchParams];
-        if (appLink.hash || !["", "/"].includes(appLink.pathname) || entries.length !== 1 || entries[0]?.[0] !== "pairingUrl") return null;
-        value = entries[0][1];
-      }
-      if (!t3PairingUrl.test(value) || unsafeCharacters.test(value) || /%(?![0-9a-f]{2})/iu.test(value)) return null;
-      const link = parseUrl(value);
-      if (!link || !link.hostname || link.port === "0" || link.pathname !== "/pair") return null;
-      const token = new URLSearchParams(link.hash ? link.hash.slice(1) : link.search).get("token");
-      if (!token || /\s|\ufffd/u.test(token) || unsafeCharacters.test(token)) return null;
-      link.search = "";
-      link.hash = new URLSearchParams({ token }).toString();
+      const link = readT3PairingUrl(target);
+      if (!link) return null;
       return desktop ? `${t3PairingAppUrl}?${new URLSearchParams({ pairingUrl: link.href })}` : link.href;
     },
   };
 }
+
+const t3HostedPairing: ActionDefinition = {
+  id: "hosted-server-pair", label: "Review T3 Code pairing in the hosted app", url: t3HostedPairingUrl,
+  behavior: "confirm", evidence: "verified", sources: [t3PairingDocs, t3HostedPairingSource, t3HostedPairingReview, t3HostedPairingProof],
+  fields: { target: "" }, required: ["target"],
+  inputs: [input("target", "T3 Code pairing URL or app link", "https://t3.example.com/pair#token=…")],
+  note: "T3 Code shows the HTTPS backend address and waits for Add backend before submitting the one-time token.",
+  prepare: ({ target }, url) => {
+    if (!target || unsafeCharacters.test(target) || /%(?![0-9a-f]{2})/iu.test(target)) return null;
+    const value = target.trim();
+    const review = new URL(url);
+    const direct = readT3PairingUrl(value);
+    if (direct) {
+      if (direct.protocol !== "https:" || direct.origin === review.origin) return null;
+      review.searchParams.set("host", direct.origin);
+      review.hash = direct.hash;
+      return review.href;
+    }
+    if (!value.startsWith(`${url}?`)) return null;
+    const copied = readLink(value, url);
+    if (!copied) return null;
+    const { searchParams } = copied;
+    const hash = new URLSearchParams(copied.hash.slice(1));
+    const [host, ...otherHosts] = searchParams.getAll("host");
+    const [label, ...otherLabels] = searchParams.getAll("label");
+    const [token, ...otherTokens] = [...searchParams.getAll("token"), ...hash.getAll("token")];
+    if (!host || !t3HostedBackend.test(host) || unsafeCharacters.test(host) ||
+      otherHosts.length || otherLabels.length || otherTokens.length || !isT3PairingToken(token) ||
+      [...searchParams.keys()].some(key => !["host", "label", "token"].includes(key)) ||
+      [...hash.keys()].some(key => key !== "token") || (label && /\ufffd/u.test(label)) || (label && unsafeCharacters.test(label))) return null;
+    const backend = parseUrl(host.startsWith("https://") ? host : `https://${host}`);
+    if (!backend || !backend.hostname || backend.port === "0" || backend.origin === review.origin) return null;
+    review.searchParams.set("host", backend.origin);
+    if (label?.trim()) review.searchParams.set("label", label.trim());
+    review.hash = new URLSearchParams({ token }).toString();
+    return review.href;
+  },
+};
 
 const t3AddEnvironment: ActionDefinition = {
   id: "add-environment", label: "Add environment", url: "t3code://settings/environment-new",
@@ -1501,7 +1554,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     desktop: [openClawCatalogInstall("plugin"), openClawCatalogInstall("skill"), openClawCatalogInstall("template")],
   },
   "t3-code": {
-    web: [t3PullRequest("web"), t3Pairing("web")], desktop: [t3PullRequest("desktop"), t3Pairing("desktop")],
+    web: [t3PullRequest("web"), t3Pairing("web"), t3HostedPairing], desktop: [t3PullRequest("desktop"), t3Pairing("desktop")],
     ios: [t3PullRequest("ios"), t3AddEnvironment],
     android: [t3PullRequest("android"), {
       ...t3AddEnvironment,
