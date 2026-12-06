@@ -323,6 +323,7 @@ try {
   proof.dispatch = { uri: petUri, exactStockDispatch: false };
   run('/usr/bin/open', [petUri]);
   proof.dispatch.exactStockDispatch = true;
+  witnessed('stock LaunchServices delivered exact pet URI', { uri: petUri, pid: signedPid });
   const hasReview = screen => {
     const text = visibleLines(screen).join(' ');
     return text.includes(label) && /Official sprite for an isolated review/iu.test(text)
@@ -334,12 +335,14 @@ try {
   if (existsSync(candidate)) copyFileSync(candidate, join(evidence, 'pet-review.png'));
   proof.localPetsUnchanged = JSON.stringify(listPets()) === JSON.stringify(petsBefore);
   assert.equal(proof.localPetsUnchanged, true);
+  witnessed('owned window after exact pet link', { visibleReview: proof.reviewVisible, petsUnchanged: proof.localPetsUnchanged, window: proof.review });
   if (!reviewed) {
     checkpoint('observe general Settings for publicly documented Pets availability');
     run('/usr/bin/open', ['codex://settings']);
     const settings = await screenUntil(screen => visibleLines(screen).some(line => /^(?:General|Settings)$/iu.test(line)), Date.now() + 13000);
     proof.settingsAfter = windowState(settings ?? proof.window);
     if (existsSync(candidate)) copyFileSync(candidate, join(evidence, 'settings-after-pet-link.png'));
+    witnessed('Settings window after no visible review', { window: proof.settingsAfter });
   }
   assert.ok(reviewed, 'The exact fixture name, description, and install control did not appear');
   proof.result = 'exact-native-pet-review-observed';

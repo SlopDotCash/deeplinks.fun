@@ -322,7 +322,8 @@ case "screen":
     let codexHomeArchiveMatch = codexSidebarArchiveMatch &&
         matchesArchivedLabels(image, referencePath: baselineReference, labels: codexHomeLabels, brightLimit: 670)
     let codexHomeVisible = (codexMode || codexSidebarArchiveMatch) && workspaceNavigation &&
-        labels.contains("what should we build?") && labels.contains("this computer")
+        labels.contains("what should we build?") &&
+        !labels.isDisjoint(with: ["this computer", "• this computer"])
     let baseline = (codexHomeArchiveMatch || codexHomeVisible) && !targetTitleAnywhere
     try printJSON(["upperMainTitle": upperMainTitle, "accountGate": !accountGateLabels.isEmpty, "accountGateLabels": accountGateLabels,
                    "workQuestion": workQuestion, "archivedPreferenceMatch": visuallyMatchedWorkPage,
