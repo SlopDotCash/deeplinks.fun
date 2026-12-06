@@ -1556,16 +1556,33 @@ test("opens Grok Bot Marketplace pages without invoking template import", () => 
   assert.equal(getAgentRoute("grok-bot", "desktop", action), null);
 });
 
-test("opens the official Grok Bot App Store listing", () => {
+test("opens the official store listings for Grok Build, Grok, Grok Bot, Muse, and Kimi", () => {
   const options = { action: "install" };
-  const href = "https://apps.apple.com/us/app/grok-bot/id6794501026";
-  assert.equal(getAgentLink("grok-bot", "ios", options), href);
-  assert.equal(getAgentRoute("grok-bot", "ios", options.action).behavior, "handoff");
-  assert.equal(getAgentLink("grok-bot", "ios", { ...options, target: "other" }), null);
-  for (const iconOnly of [true, false]) {
-    const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "grok-bot", platform: "ios", options, iconOnly }));
-    assert.ok(markup.includes(`href="${href}"`));
+  const grokBuildStore = "https://apps.apple.com/us/app/grok-build/id6767085653";
+  const cases = [
+    ["grok-build", "ios", grokBuildStore],
+    ["cursor", "ios", grokBuildStore],
+    ["grok", "ios", "https://apps.apple.com/us/app/grok/id6670324846"],
+    ["grok-bot", "ios", "https://apps.apple.com/us/app/grok-bot/id6794501026"],
+    ["meta-muse", "ios", "https://apps.apple.com/us/app/muse-from-meta/id6760173601"],
+    ["meta-muse", "android", "https://play.google.com/store/apps/details?id=com.facebook.aura"],
+    ["kimi", "ios", "https://apps.apple.com/us/app/kimi-your-personal-ai-agent/id6474233312"],
+    ["kimi", "android", "https://play.google.com/store/apps/details?id=com.moonshot.kimichat"],
+  ];
+  for (const [agent, platform, href] of cases) {
+    assert.equal(getAgentLink(agent, platform, options), href);
+    assert.equal(getAgentRoute(agent, platform, options.action).behavior, "handoff");
+    assert.notEqual(getAgentLink(agent, platform), href);
+    assert.equal(getAgentLink(agent, platform, { ...options, target: "other" }), null);
+    assert.equal(getAgentLink(agent, platform, { ...options, prompt: special }), null);
+    for (const unsupported of ["web", "desktop"]) assert.equal(getAgentLink(agent, unsupported, options), null);
+    for (const iconOnly of [true, false]) {
+      const markup = renderToStaticMarkup(createElement(AgentLink, { agent, platform, options, iconOnly }));
+      assert.ok(markup.includes(`href="${href}"`));
+    }
   }
+  assert.equal(getAgentLink("grok-build", "android", options), null);
+  assert.equal(getAgentLink("grok-build", "android"), "https://cursor.com/agents");
 });
 
 test("opens the Kimi+ gallery and copied assistant links in desktop and mobile browsers", () => {

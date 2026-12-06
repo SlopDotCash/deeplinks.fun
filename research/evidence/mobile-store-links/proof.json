@@ -1,0 +1,98 @@
+{
+  "checkedOn": "2026-12-06",
+  "iosCatalog": "https://itunes.apple.com/lookup?id=6767085653,6670324846,6760173601,6474233312,6794501026&country=us",
+  "ios": [
+    {
+      "agent": "grok-build",
+      "publisherSource": "https://docs.grok.com/build/agents-window/cloud-agent/mobile",
+      "listing": "https://apps.apple.com/us/app/grok-build/id6767085653",
+      "appStoreId": 6767085653,
+      "name": "Grok Build",
+      "bundleId": "co.anysphere.cursor",
+      "version": "1.21.1",
+      "minimumOs": "26.0",
+      "listedPriceUsd": 0.0,
+      "mobileSafariHttpResponse": {
+        "status": 301,
+        "redirect": "itms-appss://apps.apple.com/us/app/grok-build/id6767085653"
+      }
+    },
+    {
+      "agent": "grok",
+      "publisherSource": "https://docs.grok.com/grok/overview",
+      "listing": "https://apps.apple.com/us/app/grok/id6670324846",
+      "appStoreId": 6670324846,
+      "name": "Grok",
+      "bundleId": "ai.x.GrokApp",
+      "version": "1.4.72",
+      "minimumOs": "17.4",
+      "listedPriceUsd": 0.0,
+      "mobileSafariHttpResponse": {
+        "status": 301,
+        "redirect": "itms-appss://apps.apple.com/us/app/grok/id6670324846"
+      }
+    },
+    {
+      "agent": "meta-muse",
+      "publisherSource": "https://ai.meta.com/muse/download/",
+      "listing": "https://apps.apple.com/us/app/muse-from-meta/id6760173601",
+      "appStoreId": 6760173601,
+      "name": "Muse from Meta",
+      "bundleId": "com.facebook.hatch",
+      "version": "19.0",
+      "minimumOs": "18.0",
+      "listedPriceUsd": 0.0,
+      "mobileSafariHttpResponse": {
+        "status": 301,
+        "redirect": "itms-appss://apps.apple.com/us/app/muse-from-meta/id6760173601"
+      }
+    },
+    {
+      "agent": "kimi",
+      "publisherSource": "https://www.kimi.com/en/products/download",
+      "listing": "https://apps.apple.com/us/app/kimi-your-personal-ai-agent/id6474233312",
+      "appStoreId": 6474233312,
+      "name": "Kimi - Your Personal AI Agent",
+      "bundleId": "com.moonshot.kimichat",
+      "version": "3.2.2",
+      "minimumOs": "15.0",
+      "listedPriceUsd": 0.0,
+      "mobileSafariHttpResponse": {
+        "status": 301,
+        "redirect": "itms-appss://apps.apple.com/us/app/kimi-your-personal-ai-agent/id6474233312"
+      }
+    },
+    {
+      "agent": "grok-bot",
+      "publisherSource": "https://docs.grok.com/grok-bot/mobile#requirements",
+      "listing": "https://apps.apple.com/us/app/grok-bot/id6794501026",
+      "appStoreId": 6794501026,
+      "name": "Grok Bot",
+      "bundleId": "co.anysphere.sand",
+      "version": "1.30.0",
+      "minimumOs": "18.0",
+      "listedPriceUsd": 0.0,
+      "mobileSafariHttpResponse": {
+        "status": 301,
+        "redirect": "itms-appss://apps.apple.com/us/app/grok-bot/id6794501026"
+      }
+    }
+  ],
+  "android": [
+    {
+      "agent": "meta-muse",
+      "listing": "https://play.google.com/store/apps/details?id=com.facebook.aura",
+      "package": "com.facebook.aura",
+      "title": "Muse from Meta - Apps on Google Play",
+      "response": 200
+    },
+    {
+      "agent": "kimi",
+      "listing": "https://play.google.com/store/apps/details?id=com.moonshot.kimichat",
+      "package": "com.moonshot.kimichat",
+      "title": "Kimi - Apps on Google Play",
+      "response": 200
+    }
+  ],
+  "scope": "Official US listings, Apple redirect with mobile Safari headers, and Google Play document titles. Installed-app behavior and purchases were outside this check."
+}

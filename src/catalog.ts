@@ -76,6 +76,7 @@ const claudeDesktopChecks = [
   "https://github.com/lalalune/agent-deeplinks/actions/runs/45539037898/artifacts/14987968227",
 ] as const;
 const physicalIosOpenAiClaudeChecks = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/openai-claude-physical-ios/proof.json";
+const physicalIosPlaygroundChecks = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/physical-ios-v092/proof.json";
 const claudeMobileDocs = "https://support.claude.com/en/articles/14898120-open-the-claude-mobile-app-with-a-link";
 const claudeAndroidAssociation = "https://claude.ai/.well-known/assetlinks.json";
 const claudeAndroidChecks = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-android-26112419/proof.json";
@@ -544,8 +545,8 @@ const catalog = {
         url: "https://claude.ai/new",
         behavior: "launch",
         evidence: "verified",
-        sources: [claudeIosAssociation, physicalIosOpenAiClaudeChecks],
-        note: "On a physical iPhone, a Safari tap opened native Claude at its acknowledgment screen. The new-chat composer and prompt handling still need a check.",
+        sources: [claudeIosAssociation, physicalIosOpenAiClaudeChecks, physicalIosPlaygroundChecks],
+        note: "The live Playground opened a new, empty chat in Claude 1.261202.19 on a physical iPhone.",
       },
       android: {
         url: "https://claude.ai/new",
@@ -582,8 +583,9 @@ const catalog = {
       },
       ios: {
         ...claudeCodeMobileRoute,
-        sources: [claudeMobileDocs, physicalIosOpenAiClaudeChecks],
-        note: "On a physical iPhone, the draft link reached Claude’s acknowledgment screen after Safari’s Open confirmation. Draft rendering and cloud-session access still need a check.",
+        evidence: "verified",
+        sources: [claudeMobileDocs, physicalIosOpenAiClaudeChecks, physicalIosPlaygroundChecks],
+        note: "After Safari’s Open confirmation, Claude 1.261202.19 on a physical iPhone showed the exact unsent draft. Saved cloud-session access still needs a device check.",
       },
       android: {
         ...claudeCodeMobileRoute,
@@ -657,8 +659,8 @@ const catalog = {
         url: "https://chatgpt.com/#native",
         behavior: "launch",
         evidence: "verified",
-        sources: [chatgptIosAssociation, physicalIosOpenAiClaudeChecks],
-        note: "On a physical iPhone, Safari stayed on ChatGPT’s web page on the first attempt. Repeated same-tab and new-tab taps opened the native home composer.",
+        sources: [chatgptIosAssociation, physicalIosOpenAiClaudeChecks, physicalIosPlaygroundChecks],
+        note: "The live Playground opened the native Ask anything composer in ChatGPT 1.2026.328 on a physical iPhone.",
       },
       android: {
         url: "https://chatgpt.com/open-app",
@@ -697,9 +699,9 @@ const catalog = {
         url: codexMobile,
         behavior: "handoff",
         evidence: "verified",
-        sources: [chatgptIosAssociation, codexMobile, codexCloudTaskSource, physicalIosOpenAiClaudeChecks],
+        sources: [chatgptIosAssociation, codexMobile, codexCloudTaskSource, physicalIosOpenAiClaudeChecks, physicalIosPlaygroundChecks],
         fields: { task: "" },
-        note: "The blank link opened the native Ask Codex composer on a physical iPhone. The browser fallback reaches the App Store. Existing cloud task navigation still needs a device check.",
+        note: "The live Playground opened the native Ask Codex composer in ChatGPT 1.2026.328 on a physical iPhone. Existing cloud task navigation still needs a device check.",
       },
       android: {
         url: codexMobile,

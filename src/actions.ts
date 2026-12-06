@@ -65,6 +65,7 @@ const antigravityNativeEntry = /^antigravity:\/\/(?:plugin\/([a-z0-9-]+)(?:\?mar
 const antigravitySessionDocs = "https://antigravity.google/docs/remote-control/#enable-remote-control-in-an-active-session-remote-control";
 const cursorCustomizationName = /^(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$)(?!.*\.\.)[a-z0-9_.-]{1,100}$/iu;
 const cursorDeeplinkDocs = "https://docs.grok.com/build/agents-window/reference/deeplinks";
+const mobileStoreProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/mobile-store-links/proof.json";
 const cursorMcpDocs = "https://cursor.com/docs/mcp/install-links";
 const cursorOriginDocs = "https://cursor.com/docs/origin/pull-requests";
 const cursorOriginPullRequestPath = /^([A-Za-z0-9][A-Za-z0-9_-]*\/(?!\.{1,2}\/)[A-Za-z0-9_.-]+)\/(github\/)?pull\/[1-9][0-9]*$/u;
@@ -1090,6 +1091,16 @@ function googlePlayInstall(name: string, packageId: string, sources: string[]): 
   };
 }
 
+function appStoreInstall(name: string, url: string, minimumOs: string, sources: string[]): ActionDefinition {
+  return {
+    id: "install", label: `Get ${name} on the App Store`, url,
+    behavior: "handoff", evidence: "verified", sources: [...sources, url],
+    fields: {}, required: [], inputs: [],
+    note: `Opens the official ${name} listing for iPhone and iPad. Requires iOS or iPadOS ${minimumOs} or later.`,
+    prepare: (_fields, url) => url,
+  };
+}
+
 const claudeAndroidInstall = googlePlayInstall("Claude", "com.anthropic.claude", [
   "https://support.claude.com/en/articles/9612887-install-claude-for-android",
   "https://github.com/lalalune/agent-deeplinks/actions/runs/45494428908/artifacts/14967049982",
@@ -1102,14 +1113,29 @@ const grokBotAndroidInstall = googlePlayInstall("Grok Bot", "ai.x.grok.bot", [
   "https://docs.grok.com/grok-bot/mobile#requirements",
   "https://play.google.com/store/apps/details?id=ai.x.grok.bot",
 ]);
-const grokBotIosStore = "https://apps.apple.com/us/app/grok-bot/id6794501026";
-const grokBotIosInstall: ActionDefinition = {
-  id: "install", label: "Get Grok Bot on the App Store", url: grokBotIosStore,
-  behavior: "handoff", evidence: "verified", sources: ["https://docs.grok.com/grok-bot/mobile#requirements", grokBotIosStore],
-  fields: {}, required: [], inputs: [],
-  note: "Opens the official Grok Bot listing for iPhone and iPad. Requires iOS or iPadOS 18 or later.",
-  prepare: (_fields, url) => url,
-};
+const grokBotIosInstall = appStoreInstall("Grok Bot", "https://apps.apple.com/us/app/grok-bot/id6794501026", "18", [
+  "https://docs.grok.com/grok-bot/mobile#requirements",
+]);
+const grokBuildIosInstall = appStoreInstall("Grok Build", "https://apps.apple.com/us/app/grok-build/id6767085653", "26", [
+  "https://docs.grok.com/build/agents-window/cloud-agent/mobile", mobileStoreProof,
+]);
+const grokIosInstall = appStoreInstall("Grok", "https://apps.apple.com/us/app/grok/id6670324846", "17.4", [
+  "https://docs.grok.com/grok/overview", mobileStoreProof,
+]);
+const museDownload = "https://ai.meta.com/muse/download/";
+const museIosInstall = appStoreInstall("Muse from Meta", "https://apps.apple.com/us/app/muse-from-meta/id6760173601", "18", [
+  museDownload, mobileStoreProof,
+]);
+const museAndroidInstall = googlePlayInstall("Muse from Meta", "com.facebook.aura", [
+  museDownload, "https://play.google.com/store/apps/details?id=com.facebook.aura", mobileStoreProof,
+]);
+const kimiDownload = "https://www.kimi.com/en/products/download";
+const kimiIosInstall = appStoreInstall("Kimi", "https://apps.apple.com/us/app/kimi-your-personal-ai-agent/id6474233312", "15", [
+  kimiDownload, mobileStoreProof,
+]);
+const kimiAndroidInstall = googlePlayInstall("Kimi", "com.moonshot.kimichat", [
+  kimiDownload, "https://play.google.com/store/apps/details?id=com.moonshot.kimichat", mobileStoreProof,
+]);
 const openClawAndroidInstall = googlePlayInstall("OpenClaw", "ai.openclaw.app", [
   "https://docs.openclaw.ai/platforms/android",
   "https://play.google.com/store/apps/details?id=ai.openclaw.app",
@@ -1711,7 +1737,7 @@ const claudeCowork: ActionDefinition = {
 const cursorActions = {
   web: [cursorPlugin, cursorMcp("https://cursor.com/install-mcp", "handoff"), cursorCustomization("command", "web"), cursorCustomization("rule", "web"), cursorPullRequest("web"), cursorSharedChat, cursorSharedCanvas],
   desktop: [cursorMcp("cursor://anysphere.cursor-deeplink/mcp/install", "confirm"), cursorCustomization("command", "desktop"), cursorCustomization("rule", "desktop")],
-  ios: [cursorPullRequest("ios"), cursorSharedChat, cursorSharedCanvas],
+  ios: [cursorPullRequest("ios"), cursorSharedChat, cursorSharedCanvas, grokBuildIosInstall],
   android: [cursorPullRequest("android"), cursorSharedChat, cursorSharedCanvas],
 } satisfies Readonly<Partial<Record<Platform, readonly ActionDefinition[]>>>;
 
@@ -1750,7 +1776,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     ios: [sharedChat({
       url: grokSharedChat, evidence: "source", sources: ["https://grok.com/.well-known/apple-app-site-association", "https://github.com/lalalune/agent-deeplinks/actions/runs/45693328012/artifacts/15057684811"],
       note: "The clean share link matches Grok’s production Universal Link. In-app conversation rendering still needs a device check.",
-    }, "", grokShareFormat), grokImaginePostIos, grokPublishedApp],
+    }, "", grokShareFormat), grokImaginePostIos, grokPublishedApp, grokIosInstall],
     android: [sharedChat({
       url: grokSharedChat, evidence: "source", sources: ["https://grok.com/.well-known/assetlinks.json", grokShareAndroidChecks, grokShareAndroid14Checks],
       note: "Stock Android 14 and 15 opened the signed Grok app with the clean share link. Both checks reached Google Play license verification. Opening the conversation requires a licensed install.",
@@ -1774,6 +1800,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
   },
   cursor: cursorActions,
   "grok-build": cursorActions,
+  "meta-muse": { ios: [museIosInstall], android: [museAndroidInstall] },
   antigravity: {
     web: [antigravityWebMarketplace, antigravityWebPlugin, antigravityRemoteSession],
     desktop: [antigravityMarketplace, antigravityPlugin, antigravitySkill, antigravityIdeOpen],
@@ -1869,8 +1896,8 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
   },
   kimi: {
     web: [kimiAgentMode, kimiAgentSwarm, kimiWebsiteBuilder, ...kimiWebToolActions, kimiPlusGallery, kimiPlusAssistant, kimiSharedChat, kimiPublishedSite],
-    ios: [kimiPlusGallery, kimiPlusAssistant, kimiSharedChat, kimiPublishedSite],
-    android: [kimiPlusGallery, kimiPlusAssistant, kimiSharedChat, kimiPublishedSite],
+    ios: [kimiPlusGallery, kimiPlusAssistant, kimiSharedChat, kimiPublishedSite, kimiIosInstall],
+    android: [kimiPlusGallery, kimiPlusAssistant, kimiSharedChat, kimiPublishedSite, kimiAndroidInstall],
   },
   "kimi-code": {
     desktop: [kimiCodeSavedSession],

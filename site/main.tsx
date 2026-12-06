@@ -385,6 +385,7 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     },
   },
   "grok-build": {
+    install: { label: "Install", options: () => ({}) },
     plugin: {
       label: "Marketplace plugin",
       options: () => ({ target: "cursor/google-drive" }),
@@ -423,7 +424,7 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
   },
   grok: {
     install: {
-      label: "Google Play",
+      label: "Install",
       options: () => ({}),
     },
     "imagine-post": {
@@ -468,6 +469,9 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
       label: "Public Page",
       options: () => ({ target: "https://bot-team-kanban-example-2ncd.pages.grok.bot/" }),
     },
+  },
+  "meta-muse": {
+    install: { label: "Install", options: () => ({}) },
   },
   antigravity: {
     marketplace: {
@@ -532,6 +536,7 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     },
   },
   kimi: {
+    install: { label: "Install", options: () => ({}) },
     "agent-mode": {
       label: "General Agent",
       options: () => ({}),
