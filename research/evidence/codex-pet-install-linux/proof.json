@@ -1,0 +1,34 @@
+{
+  "platform": "Ubuntu 24.04 x64",
+  "appVersion": "26.1201.41126",
+  "packageBuiltFromCheckout": true,
+  "candidateSdkCommit": "34a092a",
+  "qaCommit": "8c54c243f1626985756675c40769a89eed1c6814",
+  "stockDebSha256": "d36ae731696996058332c2b03961c19e752e5c33015d425b8068c25f87695aa6",
+  "aptSigningKey": "3BFA0E4AE8B8CC16A2D9BA684A3B4A566C4660E4",
+  "officialSprite": {
+    "url": "https://persistent.oaistatic.com/codex/pets/v1/dewey-spritesheet-v4.webp",
+    "width": 1536,
+    "height": 1872,
+    "sha256": "a53372a73467c5583fe512ed18443d1a8107cfb43060e4398ba1b7c679358ed0"
+  },
+  "exactStockGioDispatch": {
+    "uri": "codex://pets/install?name=Dewey%20Review%20%2B%20Caf%C3%A9&imageUrl=https%3A%2F%2Fpersistent.oaistatic.com%2Fcodex%2Fpets%2Fv1%2Fdewey-spritesheet-v4.webp&description=An%20official%20sprite%20in%20a%20review-only%20fixture.&spriteVersionNumber=1",
+    "code": 0,
+    "signal": null
+  },
+  "exactGioDelivery": true,
+  "packageOwnedWindowPid": "3704",
+  "exactAppProcessArgvObserved": false,
+  "visibleDestination": "ChatGPT desktop work-preference onboarding",
+  "reviewVisible": false,
+  "installClicked": false,
+  "accountUsed": false,
+  "localPetsUnchanged": true,
+  "gatewayRequests": [],
+  "firstRunScreenshot": "first-run.png",
+  "screenshotSha256": "a041bb4c8897e2d7177cc2132a15a09c0b523ca129513184c71405ace29314b4",
+  "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47616290466",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47616290466/artifacts/15973577554",
+  "artifactSha256": "402a90f24deeda8576c44da337f6b6c3422ce89873b6bfd1fb09a0db3cbc9600"
+}
