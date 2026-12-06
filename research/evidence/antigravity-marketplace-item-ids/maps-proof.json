@@ -1,0 +1,52 @@
+{
+  "publishedNpmVersion": "0.1.97",
+  "browser": "Chrome/158.0.8127.108",
+  "target": "google_maps_platform",
+  "libraryResults": {
+    "desktop": {
+      "published": null,
+      "candidate": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/google_maps_platform"
+    },
+    "web": {
+      "published": null,
+      "candidate": "https://antigravity.google/docs/marketplace/?plugin=google_maps_platform#browse-marketplace-plugins"
+    },
+    "ios": {
+      "published": null,
+      "candidate": "https://antigravity.google/docs/marketplace/?plugin=google_maps_platform#browse-marketplace-plugins"
+    },
+    "android": {
+      "published": null,
+      "candidate": "https://antigravity.google/docs/marketplace/?plugin=google_maps_platform#browse-marketplace-plugins"
+    }
+  },
+  "comparison": [
+    {
+      "label": "selected",
+      "exactUrl": "https://antigravity.google/docs/marketplace/?plugin=google_maps_platform#browse-marketplace-plugins",
+      "title": "Google Maps Platform",
+      "article": "plugin-official-google_maps_platform",
+      "highlighted": true,
+      "border": "1px solid rgb(138, 180, 248)",
+      "launcher": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/google_maps_platform",
+      "launcherLabel": "Open Google Maps Platform plugin in Antigravity"
+    },
+    {
+      "label": "ordinary",
+      "exactUrl": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+      "title": "Google Maps Platform",
+      "article": "plugin-official-google_maps_platform",
+      "highlighted": false,
+      "border": "1px solid rgba(255, 255, 255, 0.12)",
+      "launcher": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/google_maps_platform",
+      "launcherLabel": "Open Google Maps Platform plugin in Antigravity"
+    }
+  ],
+  "testedNativeOutcome": "Exact Google-published desktop anchor matched the library link. This browser probe did not dispatch to the native app.",
+  "checkedOnUtc": "2026-12-06",
+  "candidateCommit": "fa3de8c19e154d195a219b03c96258206be31dc0",
+  "publishedNpmSha256": "2ed7644c130453bb279ac896da352af517da090eb37e92af868b74fbb0a74058",
+  "nativeInstalledVersion": "2.38.0",
+  "nativeInstalledGoogleSignatureVerified": true,
+  "signedInMapsDetailVerified": false
+}

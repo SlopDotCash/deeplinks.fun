@@ -1,0 +1,59 @@
+{
+  "checkedOnUtc": "2026-12-06",
+  "currentlyPublishedAppVersion": "2.38.0",
+  "publicCatalog": {
+    "url": "https://antigravity.google/docs/marketplace/",
+    "concretePluginDetailLinks": 119,
+    "standaloneSkillDetailLinks": 0,
+    "catalogScope": "Distinct concrete native plugin-detail URIs. Excludes empty examples and the Marketplace home."
+  },
+  "renderer": {
+    "sourcePage": "https://antigravity.google.com/remote",
+    "asset": "https://www.gstatic.com/_/mss/boq-jetski/_/js/k=boq-jetski.GoogleAntigravity.en_US.Y9ddLByXbzM.2024.O/ck=boq-jetski.GoogleAntigravity.H5Drh7J_xsE.L.W.O/d=1/exm=_b/excm=_b/ed=1/wt=2/ujg=1/rs=AGC4XsoaJJsNP94vdfPex487Hd9ea0QKOA/ee=Pjplud:PoEs9b;QGR0gd:Mlhmy;ScI3Yc:e7Hzgb;Uvc8o:VDovNc;YIZmRd:A1yn5d;cEt90b:ws9Tlc;dowIGb:ebZ3mb;lOO0Vd:OTA3Ae/dti=1/m=Mc2QKe",
+    "sha256": "fefc5926d41ccce3231fb5da13c3e478e07f443c53f42ae883f106d1c2c0d8fa",
+    "spans": {
+      "C$d": [
+        4126197,
+        4126537
+      ],
+      "Lpf": [
+        5959636,
+        5959983
+      ],
+      "Wpf": [
+        5960826,
+        5961832
+      ],
+      "Ypf": [
+        5961876,
+        5962046
+      ],
+      "listener": [
+        14739987,
+        14742095
+      ]
+    }
+  },
+  "controlledReceiverCases": [
+    {
+      "case": "official Firebase Basics as standalone",
+      "href": "antigravity://customizations/marketplaces/antigravity-plugins-official/skills/firebase-basics",
+      "lookupId": "antigravity-plugins-official/skill/firebase-basics",
+      "emittedRoute": "/customizations"
+    },
+    {
+      "case": "only plugin record resolves",
+      "href": "antigravity://customizations/marketplaces/antigravity-plugins-partners/skills/qa-example",
+      "lookupId": "antigravity-plugins-partners/skill/qa-example",
+      "emittedRoute": "/customizations"
+    },
+    {
+      "case": "synthetic standalone skill record resolves",
+      "href": "antigravity://customizations/marketplaces/antigravity-plugins-partners/skills/qa-example",
+      "lookupId": "antigravity-plugins-partners/skill/qa-example",
+      "emittedRoute": "/customizations/marketplaces/$marketplace/skills/$skillId"
+    }
+  ],
+  "boundary": "Current first-party renderer functions run in a constrained VM with catalog records stubbed. The public web catalog inventory does not establish complete private catalogs. No standalone skill display or membership in the signed-in catalog was proven.",
+  "priorSignedInFirebaseFallback": "evidence/antigravity-2380-signed-in/proof.json"
+}
