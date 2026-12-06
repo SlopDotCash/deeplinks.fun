@@ -22,7 +22,7 @@ export type LinkBehavior = "draft" | "launch" | "handoff" | "confirm" | "configu
 
 export type LinkField =
   | "prompt" | "cwd" | "repo" | "path" | "originUrl" | "directory"
-  | "provider" | "model" | "botId" | "folder" | "server" | "mode" | "branch"
+  | "provider" | "model" | "botId" | "folder" | "server" | "gatewayName" | "mode" | "branch"
   | "session" | "environment" | "task" | "cloudAgent" | "pr" | "customAgent" | "workspace" | "sshHost" | "sshPort" | "sshFolder" | "project";
 
 export interface AgentRoute {
@@ -1075,7 +1075,7 @@ const catalog = {
           "https://github.com/lalalune/agent-deeplinks/actions/runs/45517891382/artifacts/14978123936",
           "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/openclaw-windows-edge-dashboard/README.md",
         ],
-        fields: { prompt: "message", server: "" },
+        fields: { prompt: "message", server: "", gatewayName: "" },
         serverBehavior: "confirm",
         serverSource: openClawMacGatewaySource,
         required: ["prompt"],

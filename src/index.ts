@@ -93,7 +93,7 @@ function isOpenClawLocalHost(hostname: string): boolean {
     (first === 169 && second === 254) || (first === 172 && second >= 16 && second <= 31);
 }
 
-function getOpenClawGatewayLink(address: string, platform: "desktop" | "ios"): string | null {
+function getOpenClawGatewayLink(address: string, platform: "desktop" | "ios", displayName?: string): string | null {
   const match = /^(?:https?|wss?):\/\/([^/\s@\\?#]+)(\/[^\\?#]*)?$/iu.exec(address);
   if (!match || hiddenPathCharacters.test(address)) return null;
   let gateway: URL;
@@ -104,9 +104,10 @@ function getOpenClawGatewayLink(address: string, platform: "desktop" | "ios"): s
   }
   if (gateway.port === "0") return null;
   if (platform === "desktop") {
-    return gateway.protocol === "https:"
-      ? `openclaw://gateway/add?url=${encodeURIComponent(gateway.href)}`
-      : null;
+    if (gateway.protocol !== "https:") return null;
+    const name = displayName?.trim();
+    const nameParameter = name ? `&name=${encodeLinkValue(name)}` : "";
+    return `openclaw://gateway/add?url=${encodeURIComponent(gateway.href)}${nameParameter}`;
   }
   const [, authority = "", path] = match;
   if (path && path !== "/") return null;
@@ -315,6 +316,7 @@ export function getAgentLink(
   if ((fields.sshHost || fields.sshPort || fields.sshFolder) &&
     (fields.folder || !isSshTarget(fields.sshHost ?? "", fields.sshPort, fields.sshFolder))) return null;
   if (fields.model && !fields.provider) return null;
+  if (fields.gatewayName && !fields.server) return null;
   if (fields.mode && !route.modes?.includes(fields.mode)) return null;
   if (fields.branch && (!fields.repo || hiddenPathCharacters.test(fields.branch))) return null;
   if (!codexDesktopSession && !hermesBrowser && !openClawBrowser && agent !== "opencode" && agent !== "t3-code" &&
@@ -378,7 +380,7 @@ export function getAgentLink(
     return baseUrl + getLinkParameters(route, fields, baseUrl);
   }
   if (agent === "openclaw" && (platform === "desktop" || platform === "ios") && fields.server) {
-    return fields.prompt ? null : getOpenClawGatewayLink(fields.server, platform);
+    return fields.prompt ? null : getOpenClawGatewayLink(fields.server, platform, fields.gatewayName);
   }
   if (agent === "hermes" && fields.session) {
     if (hermesBrowser) {

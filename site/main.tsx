@@ -35,10 +35,10 @@ const DESKTOP_CHAT_AGENTS = ["chatgpt", "codex"] as const;
 type DesktopChatAgent = (typeof DESKTOP_CHAT_AGENTS)[number];
 
 type DesktopToolField = "cwd" | "repo" | "session" | "workspace" | "path" | "originUrl" | "folders" | "files" | "target" | "marketplacePath" | "mode"
-  | "imageUrl" | "description" | "spriteVersionNumber";
+  | "imageUrl" | "description" | "spriteVersionNumber" | "server" | "gatewayName";
 
 interface DesktopToolExample {
-  agent: "claude" | "claude-code" | "github-copilot" | "codex";
+  agent: "claude" | "claude-code" | "github-copilot" | "codex" | "openclaw";
   platform: "cli" | "vscode" | "desktop";
   action?: AgentActionId;
   label: string;
@@ -108,6 +108,15 @@ const DESKTOP_TOOL_EXAMPLES: readonly DesktopToolExample[] = [
     ],
     note: "Pets must be enabled in the desktop app.",
     invalidInput: "Enter a pet name and an HTTPS sprite-sheet URL.",
+  },
+  {
+    agent: "openclaw", platform: "desktop", label: "Mac Gateway", name: "OpenClaw Mac Gateway",
+    fields: [
+      { key: "server", label: "Gateway HTTPS address", placeholder: "https://gateway.example.com/operator/" },
+      { key: "gatewayName", label: "Gateway display name (optional)", placeholder: "Research" },
+    ],
+    note: "The Mac app opens Add Gateway. Choose Connect after reviewing the address.",
+    invalidInput: "Enter a Gateway HTTPS address without credentials or query parameters.",
   },
 ];
 
@@ -969,10 +978,11 @@ function DesktopToolLinkSetup({ example, iconOnly }: { example: DesktopToolExamp
   const [prompt, setPrompt] = useState(LIVE_PROMPT);
   const route = example.action ? getAgentRoute(example.agent, example.platform, example.action)
     : getAgentRoute(example.agent, example.platform);
-  const supportsPrompt = Boolean(route?.fields?.prompt);
-  const needsPrompt = route?.required?.includes("prompt") ?? false;
+  const isGatewayReview = example.agent === "openclaw";
+  const supportsPrompt = !isGatewayReview && Boolean(route?.fields?.prompt);
+  const needsPrompt = supportsPrompt && Boolean(route?.required?.includes("prompt"));
   const { folders, files, ...singleFields } = fields;
-  const href = getAgentLink(example.agent, example.platform, {
+  const href = isGatewayReview && !singleFields.server ? null : getAgentLink(example.agent, example.platform, {
     ...singleFields, prompt: supportsPrompt ? prompt : undefined, action: example.action,
     folders: folders?.split("\n").filter(Boolean),
     files: files?.split("\n").filter(Boolean),

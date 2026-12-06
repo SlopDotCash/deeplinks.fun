@@ -816,6 +816,13 @@ test("opens the OpenClaw macOS Gateway review with an uncredentialed HTTPS addre
   assert.equal(gateway.host, "gateway");
   assert.equal(gateway.pathname, "/add");
   assert.deepEqual([...gateway.searchParams], [["url", server]]);
+  const gatewayName = "Research + équipe & name=west";
+  const namedGateway = new URL(getAgentLink("openclaw", "desktop", { server, gatewayName: `  ${gatewayName}  ` }));
+  assert.deepEqual([...namedGateway.searchParams], [["url", server], ["name", gatewayName]]);
+  assert.equal(getAgentLink("openclaw", "desktop", { server, gatewayName: " " }), href);
+  assert.equal(getAgentLink("openclaw", "desktop", { gatewayName }), null);
+  assert.equal(getAgentLink("openclaw", "ios", { server, gatewayName }), null);
+  assert.equal(getAgentLink("openclaw", "desktop", { server, gatewayName, prompt: special }), null);
   assert.equal(getAgentRoute("openclaw", "desktop").serverBehavior, "confirm");
   assert.equal(getAgentLink("openclaw", "desktop", { server, prompt: special }), null);
   for (const invalid of [

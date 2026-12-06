@@ -191,6 +191,16 @@ Append `:line:column` to a file path to position the cursor. [Antigravity IDE ru
 
 Choose **Configure OpenClaw** in the Web or Android playground and enter your Gateway address. Sign in to the Gateway in the same tab, then go back and paste a session link copied from OpenClaw. You can add an unsent draft to a Chat or Dashboard session. Use Focus and Beam links with an empty draft. [OpenClaw URL guide](https://docs.openclaw.ai/web/urls) · [Live playground](https://deeplinks.fun/)
 
+On Desktop, choose **OpenClaw → Mac Gateway** to stage an HTTPS Gateway address and optional display name in the Mac app. Review both fields in **Add Gateway**, then choose **Connect**. [OpenClaw Mac Gateway guide](https://docs.openclaw.ai/platforms/mac/remote#open-the-mac-app-from-a-website)
+
+```ts
+getAgentLink("openclaw", "desktop", {
+  server: "https://gateway.example.com/operator/",
+  gatewayName: "Research",
+})
+// openclaw://gateway/add?url=https%3A%2F%2Fgateway.example.com%2Foperator%2F&name=Research
+```
+
 ### Hermes saved sessions
 
 Sign in to Hermes. In the same browser tab, open the playground and select **Hermes Agent → Saved session** on Web or **Configure Hermes Agent** on Mobile. Paste the saved session URL from your browser. If you have a session ID, enter the Gateway address on Mobile or use the default local Gateway on Web. The one-use sign-in URL is for Hermes itself. [Hermes Web Access guide](https://hermes-agent.nousresearch.com/docs/user-guide/desktop#open-it-from-your-phone-or-another-computer)
