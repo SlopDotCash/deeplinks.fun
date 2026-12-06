@@ -197,6 +197,8 @@ getAgentLink("codex", "desktop", { action: "add-ssh-host", target: "build-box" }
 
 ### Open a local file in Antigravity IDE
 
+Use **Antigravity → Download desktop app** under Web or Desktop to open Google’s Antigravity App download section. In the SDK, use `getAgentLink("antigravity", "desktop", { action: "install" })`. [Antigravity App downloads](https://antigravity.google/download/#antigravity-2)
+
 Choose **Antigravity → IDE file or folder** under Desktop in the playground. Enter the absolute path to a file, folder, or workspace on this computer. The standalone IDE may ask for confirmation before opening it. [Google Antigravity downloads](https://antigravity.google/download?app=antigravity-ide)
 
 ```ts
