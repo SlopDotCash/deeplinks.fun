@@ -241,9 +241,6 @@ test("opens the official OpenCode mobile store listings as explicit install acti
       assert.ok(markup.includes(`href="${href}"`));
     }
   }
-  for (const platform of ["web", "desktop"]) {
-    assert.equal(getAgentLink("opencode", platform, options), null);
-  }
 });
 
 test("opens the official T3 Code mobile store listings as explicit install actions", () => {
@@ -259,8 +256,6 @@ test("opens the official T3 Code mobile store listings as explicit install actio
       assert.ok(markup.includes(`href="${url}"`));
     }
   }
-  assert.equal(getAgentLink("t3-code", "desktop", { action: "install" }), null);
-  assert.equal(getAgentLink("t3-code", "web", { action: "install" }), null);
 });
 
 test("opens the official OpenClaw mobile store listings as explicit install actions", () => {
@@ -279,9 +274,6 @@ test("opens the official OpenClaw mobile store listings as explicit install acti
       const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "openclaw", platform, options, iconOnly }));
       assert.ok(markup.includes(`href="${href}"`));
     }
-  }
-  for (const platform of ["web", "desktop"]) {
-    assert.equal(getAgentLink("openclaw", platform, options), null);
   }
 });
 
@@ -984,7 +976,7 @@ test("builds OpenClaw desktop ClawHub review links for valid package names", () 
     ["skill-install", "skills"],
     ["template-install", "templates"],
   ];
-  assert.deepEqual(getAgentActions("openclaw", "desktop").map(({ id }) => id), actions.map(([id]) => id));
+  assert.deepEqual(getAgentActions("openclaw", "desktop").map(({ id }) => id), [...actions.map(([id]) => id), "install"]);
   for (const [action, family] of actions) {
     const route = getAgentRoute("openclaw", "desktop", action);
     assert.equal(route.behavior, "confirm");
@@ -1651,9 +1643,6 @@ test("opens official mobile store listings through explicit install actions", ()
     assert.notEqual(getAgentLink(agent, platform), href);
     assert.equal(getAgentLink(agent, platform, { ...options, target: "other" }), null);
     assert.equal(getAgentLink(agent, platform, { ...options, prompt: special }), null);
-    if (agent !== "meta-muse" && agent !== "kimi") {
-      for (const unsupported of ["web", "desktop"]) assert.equal(getAgentLink(agent, unsupported, options), null);
-    }
     for (const iconOnly of [true, false]) {
       const markup = renderToStaticMarkup(createElement(AgentLink, { agent, platform, options, iconOnly }));
       assert.ok(markup.includes(`href="${href}"`));
@@ -1663,9 +1652,19 @@ test("opens official mobile store listings through explicit install actions", ()
   assert.equal(getAgentLink("grok-build", "android"), "https://cursor.com/agents");
 });
 
-test("opens first-party Muse, Kimi and ZCode desktop downloads without replacing their app links", () => {
+test("opens first-party desktop download and setup pages from Web and Desktop", () => {
   const options = { action: "install" };
   const destinations = {
+    chatgpt: "https://chatgpt.com/download/",
+    codex: "https://chatgpt.com/download/",
+    claude: "https://claude.com/download",
+    "claude-code": "https://claude.com/download",
+    "grok-build": "https://cursor.com/download#downloads",
+    cursor: "https://cursor.com/download#downloads",
+    "grok-bot": "https://grok.com/bot/download",
+    "t3-code": "https://t3.codes/download",
+    opencode: "https://opencode.ai/desktop#download",
+    openclaw: "https://docs.openclaw.ai/platforms",
     "meta-muse": "https://ai.meta.com/muse/download/",
     kimi: "https://www.kimi.com/en/products/kimi-work#download",
     zcode: "https://zcode.z.ai/en/docs/install#download",
@@ -1686,6 +1685,11 @@ test("opens first-party Muse, Kimi and ZCode desktop downloads without replacing
   }
   assert.equal(getAgentLink("meta-muse", "desktop"), "https://agent.meta.ai/chat");
   assert.equal(getAgentLink("kimi", "desktop"), "kimi-work://home");
+  assert.equal(getAgentLink("codex", "desktop"), "codex://threads/new");
+  assert.equal(getAgentLink("openclaw", "desktop"), "openclaw://dashboard");
+  assert.equal(getAgentLink("opencode", "desktop"), "opencode://");
+  assert.equal(getAgentLink("grok", "desktop", options), null);
+  assert.equal(getAgentLink("grok", "web", options), null);
   assert.equal(getAgentLink("zcode", "desktop", { directory: "/tmp/zcode" }), "zcode://workspace/open?path=%2Ftmp%2Fzcode");
   for (const platform of ["ios", "android"]) assert.equal(getAgentLink("zcode", platform, options), null);
 });
@@ -2543,9 +2547,6 @@ test("opens the correct Google Play listing for Grok and Grok Bot", () => {
     assert.notEqual(getAgentLink(agent, "android"), href);
     assert.equal(getAgentLink(agent, "android", { ...options, prompt: special }), null);
     assert.equal(getAgentLink(agent, "android", { ...options, target: "com.anthropic.claude" }), null);
-    for (const platform of ["web", "desktop"]) {
-      assert.equal(getAgentLink(agent, platform, options), null);
-    }
     for (const iconOnly of [true, false]) {
       const markup = renderToStaticMarkup(createElement(AgentLink, { agent, platform: "android", options, iconOnly }));
       assert.ok(markup.includes(`href="${href}"`));

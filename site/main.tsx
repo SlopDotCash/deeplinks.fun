@@ -305,7 +305,7 @@ const DESTINATION_EXAMPLES: readonly DestinationExample[] = [
 
 const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, ActionExampleSpec>>>> = {
   chatgpt: {
-    install: { label: "Install", options: () => ({}) },
+    install: { label: installExampleLabel, options: () => ({}) },
     "scheduled-tasks": {
       label: "Scheduled",
       options: () => ({}),
@@ -376,7 +376,7 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
       options: () => ({}),
     },
     install: {
-      label: "Install",
+      label: installExampleLabel,
       options: () => ({}),
     },
     plugin: {
@@ -397,7 +397,7 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     "scheduled-tasks": { label: "Scheduled", options: () => ({}) },
   },
   "grok-build": {
-    install: { label: "Install", options: () => ({}) },
+    install: { label: installExampleLabel, options: () => ({}) },
     plugin: {
       label: "Marketplace plugin",
       options: () => ({ target: "cursor/google-drive" }),
@@ -450,7 +450,7 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
   },
   "grok-bot": {
     install: {
-      label: "Install",
+      label: installExampleLabel,
       options: () => ({}),
     },
     settings: {
@@ -526,7 +526,7 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
   },
   openclaw: {
     install: {
-      label: "Install",
+      label: (platform) => platform === "desktop" || platform === "web" ? "Desktop setup" : "Install",
       options: () => ({}),
     },
     "plugin-install": {
@@ -544,7 +544,7 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
   },
   opencode: {
     install: {
-      label: "Install",
+      label: installExampleLabel,
       options: () => ({}),
     },
     "server-pair": {
@@ -553,7 +553,7 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     },
   },
   "t3-code": {
-    install: { label: "Install", options: () => ({}) },
+    install: { label: installExampleLabel, options: () => ({}) },
     "add-environment": {
       label: "Add environment",
       options: () => ({}),
@@ -684,8 +684,8 @@ function resolveActionExamples(platform: ActivePlatform): ActionExample[] {
   for (const agent of orderedAgents) {
     const actions = getAgentActions(agent.id, platform);
     for (const action of actions) {
-      // On desktop, Codex already showcases the shared codex:// plugin detail/install/chat routes
-      if (platform === "desktop" && agent.id === "chatgpt" && action.id !== "app") continue;
+      // Codex showcases the shared desktop plugin and utility routes.
+      if (platform === "desktop" && agent.id === "chatgpt" && action.id !== "app" && action.id !== "install") continue;
 
       const spec = ACTION_EXAMPLES[agent.id]?.[action.id];
       if (!spec) continue;

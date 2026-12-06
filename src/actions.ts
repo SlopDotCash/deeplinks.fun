@@ -1293,6 +1293,21 @@ const kimiAndroidInstall = googlePlayInstall("Kimi", "com.moonshot.kimichat", [
 ]);
 const zcodeDesktopDownload = desktopDownload("Download ZCode for desktop", "https://zcode.z.ai/en/docs/install#download",
   "Opens Z.ai’s installer choices for macOS, Windows, and Linux.", desktopDownloadProof);
+const desktopInstallProof = "https://github.com/SlopDotCash/deeplinks.fun/blob/main/research/evidence/official-desktop-install-actions/proof.json";
+const chatgptDesktopDownload = desktopDownload("Download ChatGPT for desktop", "https://chatgpt.com/download/",
+  "Opens OpenAI’s download page for the desktop app that includes ChatGPT and Codex.", desktopInstallProof);
+const claudeDesktopDownload = desktopDownload("Download Claude for desktop", "https://claude.com/download",
+  "Opens Anthropic’s download page for Claude Desktop, which includes Claude Code.", desktopInstallProof);
+const grokBuildDesktopDownload = desktopDownload("Download Grok Build for desktop", "https://cursor.com/download#downloads",
+  "Opens the Cursor installer list for Grok Build on macOS, Windows, and Linux.", desktopInstallProof);
+const grokBotDesktopDownload = desktopDownload("Download Grok Bot for desktop", "https://grok.com/bot/download",
+  "Opens the official Grok Bot download page for macOS, Windows, and Linux.", desktopInstallProof);
+const t3DesktopDownload = desktopDownload("Download T3 Code for desktop", t3Download,
+  "Opens T3 Code’s stable and nightly downloads for macOS, Windows, and Linux.", desktopInstallProof);
+const openCodeDesktopDownload = desktopDownload("Download OpenCode for desktop", "https://opencode.ai/desktop#download",
+  "Opens OpenCode’s installer choices for macOS, Windows, and Linux.", desktopInstallProof);
+const openClawDesktopSetup = desktopDownload("Set up OpenClaw for desktop", "https://docs.openclaw.ai/platforms",
+  "Opens OpenClaw’s platform guide with desktop setup for macOS, Windows, and Linux.", desktopInstallProof);
 const openCodeAndroidInstall = googlePlayInstall("OpenCode", "ai.opencode.mobilecode", [
   openCodeMobilePage, "https://play.google.com/store/apps/details?id=ai.opencode.mobilecode",
   "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/opencode-android-0825/distribution-proof.json",
@@ -1949,8 +1964,8 @@ const claudeCowork: ActionDefinition = {
 };
 
 const cursorActions = {
-  web: [cursorPlugin, cursorMcp("https://cursor.com/install-mcp", "handoff"), cursorCustomization("command", "web"), cursorCustomization("rule", "web"), cursorPullRequest("web"), cursorSharedChat, cursorSharedCanvas],
-  desktop: [cursorMcp("cursor://anysphere.cursor-deeplink/mcp/install", "confirm"), cursorCustomization("command", "desktop"), cursorCustomization("rule", "desktop")],
+  web: [cursorPlugin, cursorMcp("https://cursor.com/install-mcp", "handoff"), cursorCustomization("command", "web"), cursorCustomization("rule", "web"), cursorPullRequest("web"), cursorSharedChat, cursorSharedCanvas, grokBuildDesktopDownload],
+  desktop: [cursorMcp("cursor://anysphere.cursor-deeplink/mcp/install", "confirm"), cursorCustomization("command", "desktop"), cursorCustomization("rule", "desktop"), grokBuildDesktopDownload],
   ios: [cursorPullRequest("ios"), cursorSharedChat, cursorSharedCanvas, grokBuildIosInstall],
   android: [cursorPullRequest("android"), cursorSharedChat, cursorSharedCanvas],
 } satisfies Readonly<Partial<Record<Platform, readonly ActionDefinition[]>>>;
@@ -1961,8 +1976,8 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
       sharedChat({
         url: chatgptSharedChat, evidence: "verified", sources: [chatgptShareDocs, sharedChatBrowserChecks],
         note: "The public conversation rendered in desktop Chromium and iPhone WebKit. The web query excludes iOS handoff. Android may still open ChatGPT.",
-      }, "?no_universal_links=1")],
-    desktop: [chatgptDesktopApp, ...codexDesktopActions],
+      }, "?no_universal_links=1"), chatgptDesktopDownload],
+    desktop: [chatgptDesktopApp, ...codexDesktopActions, chatgptDesktopDownload],
     ios: [{
       ...chatgptApp("chatgpt://plugins/", true),
       sources: [appSpec, "https://github.com/openai/mcp-extensions/issues/56"],
@@ -1980,7 +1995,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     }), chatgptAndroidInstall],
   },
   codex: {
-    web: [codexSharedChat], desktop: codexDesktopActions,
+    web: [codexSharedChat, chatgptDesktopDownload], desktop: [...codexDesktopActions, chatgptDesktopDownload],
     ios: [codexSharedChat, chatgptIosInstall], android: [codexSharedChat, chatgptAndroidInstall],
   },
   grok: {
@@ -1998,8 +2013,8 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     }, "", grokShareFormat), grokExplore, grokImaginePostAndroid, grokPublishedApp, grokAndroidInstall],
   },
   "grok-bot": {
-    web: [grokPlugin, grokTeamBot.web, grokBotTemplate.web, grokBotMarketplace, grokBotPage],
-    desktop: [grokPlugin, grokTeamPlugin, grokTeamBot.desktop, grokBotTemplate.desktop, grokBotSettings],
+    web: [grokPlugin, grokTeamBot.web, grokBotTemplate.web, grokBotMarketplace, grokBotPage, grokBotDesktopDownload],
+    desktop: [grokPlugin, grokTeamPlugin, grokTeamBot.desktop, grokBotTemplate.desktop, grokBotSettings, grokBotDesktopDownload],
     ios: [...grokIosActions, grokBotMarketplace, grokBotPage, grokBotIosInstall],
     android: [
       {
@@ -2024,7 +2039,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
   },
   hermes: { web: [hermesDesktopDownload], desktop: [hermesSkill, hermesCatalogPlugin, hermesMcp, hermesDesktopDownload] },
   openclaw: {
-    web: [openClawSharedChat, openClawSessionPreview],
+    web: [openClawSharedChat, openClawSessionPreview, openClawDesktopSetup],
     ios: [openClawSharedChat, openClawSessionPreview, {
       id: "install", label: "Get OpenClaw on the App Store", url: openClawIosStore,
       behavior: "handoff", evidence: "verified",
@@ -2034,10 +2049,11 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
       prepare: (_fields, url) => url,
     }],
     android: [openClawSharedChat, openClawSessionPreview, openClawAndroidInstall],
-    desktop: [openClawCatalogInstall("plugin"), openClawCatalogInstall("skill"), openClawCatalogInstall("template")],
+    desktop: [openClawCatalogInstall("plugin"), openClawCatalogInstall("skill"), openClawCatalogInstall("template"), openClawDesktopSetup],
   },
   "t3-code": {
-    web: [t3PullRequest("web"), t3Pairing("web"), t3HostedPairing], desktop: [t3PullRequest("desktop"), t3Pairing("desktop")],
+    web: [t3PullRequest("web"), t3Pairing("web"), t3HostedPairing, t3DesktopDownload],
+    desktop: [t3PullRequest("desktop"), t3Pairing("desktop"), t3DesktopDownload],
     ios: [t3PullRequest("ios"), t3AddEnvironment, {
       id: "install", label: "Get T3 Code on the App Store", url: t3IosStore,
       behavior: "handoff", evidence: "verified", sources: [t3Download, t3IosStore],
@@ -2054,12 +2070,12 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     }, googlePlayInstall("T3 Code", "com.t3tools.t3code", [t3Download, "https://play.google.com/store/apps/details?id=com.t3tools.t3code"])],
   },
   opencode: {
-    desktop: [openCodeOpenProject, openCodeDesktopSession],
+    desktop: [openCodeOpenProject, openCodeDesktopSession, openCodeDesktopDownload],
     web: [openCodePairing({
       url: "https://code.example.com/auth/connect/", label: "Sign in to a server", behavior: "launch", evidence: "verified",
       sources: [openCodePairDocs, "https://opencode.ai/docs/cli/web/"],
       note: "Opening this link signs the browser in and uses the one-time code.",
-    })],
+    }), openCodeDesktopDownload],
     ios: [openCodePairing({
       url: "opencode-ios://pair", label: "Pair with a server", behavior: "launch", evidence: "source",
       sources: [openCodePairSource, openCodeMobilePage, openCodePairDocs],
@@ -2087,8 +2103,8 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
       sharedChat({
         url: claudeSharedChat, evidence: "verified", sources: [claudeShareDocs, sharedChatBrowserChecks],
         note: "The public snapshot rendered in iPhone WebKit. Desktop Chromium reached a security verification page. The web fragment excludes iOS handoff.",
-      }, "#no_universal_links")],
-    desktop: [claudePlugin, claudeCowork, claudeSavedDestination("chat", "desktop"), claudeSavedDestination("project", "desktop")],
+      }, "#no_universal_links"), claudeDesktopDownload],
+    desktop: [claudePlugin, claudeCowork, claudeSavedDestination("chat", "desktop"), claudeSavedDestination("project", "desktop"), claudeDesktopDownload],
     ios: [claudeArtifact("claude", "ios"), ...claudeScheduledActions("ios"), claudeSavedDestination("chat", "ios"), claudeSavedDestination("project", "ios"), claudeSavedDestination("cowork", "ios"), sharedChat({
       url: claudeSharedChat, evidence: "verified",
       sources: [claudeAppleAssociation, sharedChatAppleChecks, publicIosClaudeCodexProof],
@@ -2102,7 +2118,8 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     })],
   },
   "claude-code": {
-    web: [...claudeCodeLists("web"), claudeArtifact("claude-code", "web")],
+    web: [...claudeCodeLists("web"), claudeArtifact("claude-code", "web"), claudeDesktopDownload],
+    desktop: [claudeDesktopDownload],
     ios: [...claudeCodeLists("ios"), claudeArtifact("claude-code", "ios"), claudeIosInstall],
     android: [...claudeCodeLists("android"), claudeArtifact("claude-code", "android"), claudeAndroidInstall],
   },
