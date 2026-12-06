@@ -1,0 +1,80 @@
+{
+  "checkedAtUtc": "2026-12-06",
+  "host": {
+    "version": "macOS 15.8.2 (24H232)",
+    "architecture": "arm64",
+    "environment": "GitHub-hosted"
+  },
+  "workflow": {
+    "runId": 47630650784,
+    "jobId": 146022192706,
+    "commit": "6b3c5ac5ea333ec2d7bf4e860c63ee74210d418d",
+    "artifactId": 15979995555,
+    "artifactSha256": "82900884360b8833e1b7265d8b8ce205eeeda62e206b8fc3dde3f5d0ef520c7c",
+    "originalRuntimeJsonSha256": "64e563e590f2a603181488302615f6cb5eb5fea298de86d2e27b7015ada3cf47"
+  },
+  "desktop": {
+    "version": "1.6.0",
+    "release": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.0",
+    "dmgSha256": "14cbe6e06ab7e8bd8ccd26a132f2801ad2630c88c73f9aa68d62c72876012b03",
+    "bundleId": "com.kimi.code.desktop",
+    "signingAuthority": "Beijing Moonshot Technology Co., Ltd (2J9472RW75)",
+    "strictCodeSignatureVerified": true,
+    "gatekeeperSource": "Notarized Developer ID",
+    "launchServicesDefaultHandler": "/Users/runner/work/_temp/kimi-code-mac-qa/apps/Kimi Code.app"
+  },
+  "cli": {
+    "version": "2.9.0",
+    "release": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.9.0",
+    "archiveSha256": "55a5650b7bedc3b958cf0f92608c36d5647e038c017c11a851aa39c57db0a638",
+    "strictCodeSignatureVerified": true,
+    "idleSessionsSeededAndAuditedViaOfficialLoopbackApi": true
+  },
+  "sdk": {
+    "version": "0.1.87",
+    "tarball": "https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.87.tgz",
+    "tarballSha256": "162f605cc9e097f4c65b27cf71b7aeef4c043890db2427c0da0ae7a7ed9a3a30",
+    "agent": "kimi-code",
+    "platform": "desktop",
+    "action": "existing-chat"
+  },
+  "setup": {
+    "explicitWorkspaceLink": "kimi-code://open?root=%2FUsers%2Frunner%2Fwork%2F_temp%2Fkimi-code-mac-qa%2FEmpty%20Kimi%20QA%20Project&new=1",
+    "onlyTrustedProject": "/Users/runner/work/_temp/kimi-code-mac-qa/Empty Kimi QA Project",
+    "initialAppearanceSetupSkipped": true,
+    "appStoppedBeforeColdDispatch": true,
+    "projectStayedEmpty": true
+  },
+  "nativeChecks": {
+    "cold": {
+      "sdkInput": "bare local session ID",
+      "defaultHandlerOpened": "kimi-code://sessions/session_d1139eab-4c86-42b5-b5fc-2f3268d6354d",
+      "pid": 8180,
+      "windowId": 39,
+      "selectedSidebarRow": "North Loom Session",
+      "selectionConfirmedByVisualInspection": true,
+      "visibleBlankComposer": true,
+      "visibleAccountState": "Not signed in",
+      "turnsBefore": 0,
+      "turnsAfter": 0,
+      "screenshot": "cold-session.png",
+      "screenshotSha256": "2fdf0e54c4f7cbad615f2352f5e1ed5f8c3ccc100bd889d88bc3143a88c32d5a"
+    },
+    "warm": {
+      "sdkInput": "copied-format application URI",
+      "defaultHandlerOpened": "kimi-code://sessions/session_68580324-ab54-45a3-8439-084ab44ea958",
+      "pid": 8180,
+      "windowId": 39,
+      "selectedSidebarRow": "Quartz Hill Session",
+      "selectionConfirmedByVisualInspection": true,
+      "visibleBlankComposer": true,
+      "visibleAccountState": "Not signed in",
+      "turnsBefore": 0,
+      "turnsAfter": 0,
+      "screenshot": "warm-session.png",
+      "screenshotSha256": "8a17ae594333d592783099a587f0258ebfab85a6f22477d96312b53f7b3867c1"
+    }
+  },
+  "accountUsed": false,
+  "promptSubmitted": false
+}
