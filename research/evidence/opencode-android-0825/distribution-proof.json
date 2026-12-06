@@ -1,0 +1,33 @@
+{
+  "checkedAtUtc": "2026-12-06",
+  "release": {
+    "page": "https://github.com/anomalyco/opencode-android/releases/tag/v0.8.25",
+    "tag": "v0.8.25",
+    "publishedAt": "2026-12-05T18:10:36Z",
+    "tagCommit": "fe2764a2e76680005867dd6a243696ead42b2c57",
+    "apk": "https://github.com/anomalyco/opencode-android/releases/download/v0.8.25/opencode-android.apk",
+    "apkSha256": "655c4680508e0e9aba6c871ad80f5c4e8a450fdf9f9d4354ca7d9bf15d7d2254",
+    "bytes": 71066838,
+    "package": "ai.opencode.mobilecode",
+    "versionCode": 1070,
+    "versionName": "0.8.25",
+    "minSdk": 33,
+    "targetSdk": 37,
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86",
+      "x86_64"
+    ]
+  },
+  "publisher": {
+    "releaseWorkflow": "https://github.com/anomalyco/opencode-android/blob/v0.8.25/.github/workflows/release.yml#L170-L199",
+    "passingJob": "https://github.com/anomalyco/opencode-android/actions/runs/47551444751/job/145773447626",
+    "githubApkAndPlayUploadUseSeparateSigningSteps": true,
+    "apkV3Verified": true,
+    "apkSignerDistinguishedName": "CN=OpenCode, O=\"Anomaly Innovations, Inc.\"",
+    "apkSignerSha256": "20f14410393ac82a006493a4d3f2deaf4b348d391ab174b240c1ab1efec29441",
+    "googlePlaySourceStampVerified": false,
+    "archivedPlaySignerSha256": "0aafd2181b878d49e25fb9cf6b2b4f291b51fefbc971db890fabab1f422d268c"
+  }
+}
