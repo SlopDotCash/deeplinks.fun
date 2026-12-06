@@ -26,7 +26,7 @@
   "visiblePublisher": "Peter Steinberger (@steipete)",
   "visibleAddInScreenshot": true,
   "clickedAdd": false,
-  "grounding": "Unmodified signed app channels and bundled Gateway UI. Registry reads were replayed from first-party public ClawHub metadata.",
+  "grounding": "Checksum-verified release AppImage and npm Gateway with its bundled UI. Registry reads were replayed from first-party public ClawHub metadata.",
   "modelRequests": 0,
   "catalogWrites": 0,
   "screenshot": "review.png",
