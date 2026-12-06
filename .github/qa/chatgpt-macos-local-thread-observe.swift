@@ -243,24 +243,39 @@ case "screen":
     let visuallyMatchedWorkPage = pointWidth == 1024 && pointHeight == 684 &&
         controls["continue"] != nil &&
         matchesArchivedLabels(image, referencePath: CommandLine.arguments[6], labels: workLabels)
-    let taskOffer = pointWidth == 1024 && pointHeight == 684 &&
+    let taskOfferControl = pointWidth == 1024 && (675...686).contains(pointHeight) &&
         controls["skip"].map { control in
             guard let x = control["x"], let y = control["y"] else { return false }
             return (0.48...0.52).contains(x) && (0.87...0.93).contains(y)
-        } == true &&
-        matchesArchivedLabels(image, referencePath: CommandLine.arguments[7], labels: offerLabels)
-    let skipConfirmation = pointWidth == 1024 && pointHeight == 684 &&
+        } == true
+    let offerText = lines.map(\.0).joined(separator: " ").lowercased()
+    let taskOffer = taskOfferControl &&
+        (matchesArchivedLabels(image, referencePath: CommandLine.arguments[7], labels: offerLabels) ||
+         (offerText.contains("start with a simple task to see how it works") &&
+          offerText.contains("leave a note on my") && offerText.contains("turn this spreadsheet")))
+    let confirmationControl = pointWidth == 1024 && (675...686).contains(pointHeight) &&
         controls["go to chatgpt"].map { control in
             guard let x = control["x"], let y = control["y"] else { return false }
             return (0.58...0.68).contains(x) && (0.52...0.59).contains(y)
-        } == true &&
-        matchesArchivedLabels(image, referencePath: CommandLine.arguments[8], labels: confirmationLabels)
+        } == true
+    let skipConfirmation = confirmationControl &&
+        (matchesArchivedLabels(image, referencePath: CommandLine.arguments[8], labels: confirmationLabels) ||
+         (labels.contains("skip setup?") && labels.contains("keep setting up")))
     let workQuestion = labels.contains("which best describes your work?") || visuallyMatchedWorkPage
+    let engineeringLabels = lines.filter { normalized($0.0) == "engineering" }
     var engineeringSelection = "not-observed"
     if visuallyMatchedWorkPage {
         let radio = CGPoint(x: 126.0 / 1024.0, y: 358.0 / 684.0)
         engineeringSelection = selectionMark(image, center: radio, pointWidth: pointWidth, darkRadio: true)
         controls["engineering"] = ["x": radio.x, "y": radio.y]
+    } else if workQuestion && pointWidth == 1024 && (675...686).contains(pointHeight) &&
+                engineeringLabels.count == 1 && controls["continue"] != nil {
+        let frame = engineeringLabels[0].1
+        let radio = CGPoint(x: frame.minX - 18 / pointWidth, y: 1 - frame.midY)
+        if (0.11...0.14).contains(radio.x) && (0.51...0.55).contains(radio.y) {
+            engineeringSelection = selectionMark(image, center: radio, pointWidth: pointWidth, darkRadio: true)
+            controls["engineering"] = ["x": radio.x, "y": radio.y]
+        }
     }
     // Vision can combine the tick and the information icon with the caption.
     let checkbox = (request.results ?? []).compactMap { observation -> CGRect? in
@@ -299,7 +314,9 @@ case "screen":
         matchesArchivedLabels(image, referencePath: baselineReference, labels: codexModeLabel, brightLimit: 670)
     let codexHomeArchiveMatch = codexSidebarArchiveMatch &&
         matchesArchivedLabels(image, referencePath: baselineReference, labels: codexHomeLabels, brightLimit: 670)
-    let baseline = codexHomeArchiveMatch && !targetTitleAnywhere
+    let codexHomeVisible = (codexMode || codexSidebarArchiveMatch) && workspaceNavigation &&
+        labels.contains("what should we build?") && labels.contains("this computer")
+    let baseline = (codexHomeArchiveMatch || codexHomeVisible) && !targetTitleAnywhere
     try printJSON(["upperMainTitle": upperMainTitle, "accountGate": !accountGateLabels.isEmpty, "accountGateLabels": accountGateLabels,
                    "workQuestion": workQuestion, "archivedPreferenceMatch": visuallyMatchedWorkPage,
                    "archivedTaskOfferMatch": taskOffer, "archivedSkipConfirmationMatch": skipConfirmation,

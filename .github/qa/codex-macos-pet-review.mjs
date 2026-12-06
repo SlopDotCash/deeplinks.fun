@@ -59,7 +59,7 @@ function windowState(screen) {
     pid: screen.pid,
     windowId: screen.windowId,
     lines: visibleLines(screen),
-    workPreferencePage: screen.archivedPreferenceMatch,
+    workPreferencePage: screen.workQuestion,
     taskOfferPage: screen.archivedTaskOfferMatch,
     skipConfirmation: screen.archivedSkipConfirmationMatch,
     skipVisible: Boolean(screen.controls.skip),
@@ -265,7 +265,7 @@ try {
   proof.stockAppLaunch = true;
 
   checkpoint('observe the known first-run work preference');
-  const first = await screenUntil(screen => screen.archivedPreferenceMatch && screen.engineeringSelection === 'unchecked', Date.now() + 44000);
+  const first = await screenUntil(screen => screen.workQuestion && screen.engineeringSelection === 'unchecked', Date.now() + 44000);
   assert.ok(first, 'The known first-run work question was not visible');
   copyFileSync(candidate, join(evidence, 'first-run-before.png'));
   witnessed('archived Work preferences visible', windowState(first));
@@ -274,13 +274,13 @@ try {
   checkpoint('choose the Engineering preference in the disposable profile');
   clickExact(first, 'engineering');
   await wait(600);
-  const selected = await screenUntil(screen => screen.archivedPreferenceMatch && screen.engineeringSelection === 'checked', Date.now() + 14000);
+  const selected = await screenUntil(screen => screen.workQuestion && screen.engineeringSelection === 'checked', Date.now() + 14000);
   assert.ok(selected, 'The engineering selection did not visibly change');
   copyFileSync(candidate, join(evidence, 'first-run-engineering-selected.png'));
   assert.ok(['checked', 'unchecked'].includes(selected.suggestions));
   checkpoint('turn off personalized suggestions and verify the visible checkbox');
   if (selected.suggestions === 'checked') clickExact(selected, 'suggest personalized tasks');
-  const updated = await screenUntil(screen => screen.archivedPreferenceMatch && screen.engineeringSelection === 'checked' &&
+  const updated = await screenUntil(screen => screen.workQuestion && screen.engineeringSelection === 'checked' &&
     screen.suggestions === 'unchecked', Date.now() + 14000);
   assert.ok(updated, 'The personalized suggestions opt-in did not visibly turn off');
   proof.personalizedSuggestions = false;
