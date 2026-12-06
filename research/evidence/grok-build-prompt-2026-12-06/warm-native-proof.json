@@ -1,0 +1,49 @@
+{
+  "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47613984378/job/145969806431",
+  "workflowCommit": "0e22405d0eb2e9c1b2f93953dd6b3a86148630f2",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47613984378/artifacts/15973125373",
+  "artifactSha256": "e9ce0e876a53c926e666b977a8da1b414a93c23fec84a25eb1fc26966ba7cdc6",
+  "platform": "Ubuntu 24.04.5 LTS amd64",
+  "signedAptPackage": "cursor 3.33.23-1796366965",
+  "nativeApp": "Grok Build",
+  "installerSha256": "a749006ac3349fba0f3563412e746d63cfc45ed503b7e7ee57a3b74e2cdfbd80",
+  "aptSigningFingerprint": "380FF4BCDC34A4BD92A3565342A1772E62E492D6",
+  "sdkComparison": {
+    "old": "0.1.80 Cursor",
+    "current": "0.1.81 Grok Build",
+    "outputs": [
+      {
+        "platform": "desktop",
+        "exactUri": "cursor://anysphere.cursor-deeplink/prompt?text=Synthetic%2520prompt%2520%252B%2520%2526%2520sample%2520%25252F%250AExact%2520draft%2520review"
+      },
+      {
+        "platform": "web",
+        "exactUri": "https://cursor.com/link/prompt?text=Synthetic%20prompt%20%2B%20%26%20sample%20%252F%0AExact%20draft%20review"
+      }
+    ]
+  },
+  "stockDesktopHandler": "cursor-url-handler.desktop",
+  "receivedExactGioUri": true,
+  "xdgExit": 0,
+  "scenario": "warm classic editor",
+  "originalAppWindow": {
+    "id": "0x00400003",
+    "pid": 3611,
+    "title": "Grok Build"
+  },
+  "externalPromptReview": {
+    "title": "Create chat with prompt",
+    "preview": "Synthetic prompt + & sample %2F\nExact draft review",
+    "choices": [
+      "Cancel (esc)",
+      "Create Chat"
+    ]
+  },
+  "screenshot": {
+    "file": "warm-gnome-prompt-review.png",
+    "sha256": "868042ae1705918f80e0feaefe53de782cd833f7b9fe02696b96b52986a92ccd"
+  },
+  "signedIn": false,
+  "clickedReview": false,
+  "submittedPrompt": false
+}
