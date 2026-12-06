@@ -20,7 +20,7 @@ const { getAgentLink } = await import(pathToFileURL(join(scratch, "library/dist/
 const mime = "x-scheme-handler/t3code";
 const marker = "LinuxProof8296 T3 saved thread + & %2F café ☃\nSecond line stays unsent";
 const expectedCounts = { threads: 1, runs: 0, provider_sessions: 0, provider_turns: 0 };
-const proof = { revision: "T3 Code 0.1.14 Linux arm64 DEB", libraryVersion: "0.1.82", binary,
+const proof = { revision: "T3 Code 0.1.14 Linux arm64 DEB", libraryVersion: "0.1.83", binary,
   accountUsed: false, providerConnected: false, promptSubmitted: false };
 const observerOrigin = "http://127.0.0.1:14637";
 
@@ -48,12 +48,25 @@ function projection() {
     const counts = Object.fromEntries(Object.keys(expectedCounts).map(name => [
       name, db.prepare("SELECT count(*) AS n FROM " + prefix + name).get().n,
     ]));
-    const thread = db.prepare("SELECT thread_id, title FROM " + prefix + "threads").all();
-    const projects = db.prepare("SELECT workspace_root FROM projection_projects").all();
+    const thread = db.prepare("SELECT thread_id, project_id, title, active_provider_thread_id, created_at, updated_at, archived_at, deleted_at FROM " + prefix + "threads ORDER BY thread_id").all();
+    const projects = db.prepare("SELECT project_id, workspace_root FROM projection_projects ORDER BY project_id").all();
     return { counts, thread, projects };
   } finally {
     db.close();
   }
+}
+
+function assertIdleFixture(state, seed) {
+  assert.deepEqual(state.counts, expectedCounts);
+  const thread = state.thread[0];
+  assert.equal(thread.thread_id, seed.thread[0].thread_id);
+  assert.equal(thread.project_id, seed.thread[0].project_id);
+  assert.equal(thread.active_provider_thread_id, null);
+  assert.equal(thread.created_at, seed.thread[0].created_at);
+  assert.equal(thread.archived_at, null);
+  assert.equal(thread.deleted_at, null);
+  const project = state.projects.find(project => project.project_id === thread.project_id);
+  assert.equal(project?.workspace_root, seed.projects[0].workspace_root);
 }
 
 function registration() {
@@ -208,7 +221,8 @@ try {
       return null;
     }
   });
-  assert.deepEqual(seed.counts, expectedCounts);
+  proof.seedProjection = seed;
+  assertIdleFixture(seed, seed);
   assert.equal(realpathSync(seed.projects[0].workspace_root), realpathSync(fixture));
   const environmentId = readFileSync(identity, "utf8").trim();
   const threadId = seed.thread[0].thread_id;
@@ -266,9 +280,12 @@ try {
     check("xdg-open", [baseline]);
     await page.getByText(baselineMarker, { exact: true }).waitFor({ state: "visible", timeout: 22000 });
     assert.match(new URL(page.url()).hash, /^#\/draft\//u);
-    check("scrot", ["--overwrite", join(evidence, "warm-before-saved-thread.png")]);
-    const warmWindow = await eventually("The signed app did not own its warm foreground window", 12000,
-      () => foreground(desktop.pid));
+    const warmWindow = await eventually("The installed app did not own its warm foreground window", 12000,
+      () => ownedX11Windows(owned()).find(window => window.pid === desktop.pid && window.active &&
+        window.mapState === "IsViewable"));
+    assert.ok(captureX11Window(warmWindow.id, join(evidence, "warm-before-saved-thread.png")));
+    proof.warmFixtureBefore = projection();
+    assertIdleFixture(proof.warmFixtureBefore, seed);
 
     checkpoint("warm-dispatch the exact saved-thread link through stock XDG and GIO");
     check("xdg-open", [blank]);
@@ -285,16 +302,18 @@ try {
       return editor ? (editor.value ?? editor.innerText).trimEnd() : null;
     });
     assert.equal(value, "", "The saved thread's warm composer must remain an empty editable control");
-    proof.warmRenderer = { launch: warmLaunch, exactSavedThread: true, composerText: value, baselineRoute: baseline };
+    proof.warmRenderer = { launch: warmLaunch, exactSavedThread: true, composerText: value, baselineRoute: baseline,
+      landingRoute: page.url(), beforeWindow: warmWindow };
     const landedWindow = await eventually("The saved thread is not visible in its original owned X11 window", 10000,
       () => ownedX11Windows(owned()).find(window => window.pid === desktop.pid &&
-        Number(window.id) === Number(warmWindow.id) && window.mapState === "IsViewable"));
-    assert.deepEqual(projection(), seed);
+        Number(window.id) === Number(warmWindow.id) && window.active && window.mapState === "IsViewable"));
     assert.ok(captureX11Window(landedWindow.id, join(evidence, "warm-existing-thread-blank.png")));
+    proof.warmFixtureAfter = projection();
+    assertIdleFixture(proof.warmFixtureAfter, seed);
     proof.warmSavedThread = { ...proof.warmRenderer, unchangedOwner: landedWindow };
 
   } catch (error) {
-    proof.warmObserverFailure = error.message.split("\n")[0].replaceAll(scratch, "<scratch>").slice(0, 260);
+    proof.warmObserverFailure = error.message.replaceAll(scratch, "<scratch>").slice(0, 1400);
     proof.warmCheckpoint = proof.lastStage;
     if (foreground(desktop.pid)) check("scrot", ["--overwrite", join(evidence, "warm-last-visible.png")]);
   }
@@ -404,6 +423,10 @@ try {
   proof.stockXdgStartupErrorKinds = [...new Set(readFileSync(xdgLogPath, "utf8").match(
     /failed to move to new namespace|no usable sandbox|running as root without --no-sandbox|failed to connect to .*?bus|gpu process isn't usable/giu) ?? [])];
   assert.ok(proof.stockXdgVisible, "Stock XDG did not verify a visible saved-thread draft; inspect the packaged control");
+  assert.equal(proof.stockXdgVisible.window.pid, proof.gioLaunch.pid);
+  assert.equal(proof.stockXdgVisible.linkNotice, true);
+  proof.coldFixture = projection();
+  assertIdleFixture(proof.coldFixture, seed);
   assert.ok(proof.warmSavedThread, "Stock XDG did not verify the warm saved thread with an empty composer");
   checkpoint("complete");
 } finally {

@@ -1,14 +1,14 @@
-name: T3 Code 0.1.14 Linux ARM64 saved-thread QA
+name: T3 Code 0.1.14 Linux ARM64 warm and cold saved-thread QA with npm 0.1.83
 
 on:
   push:
-    branches: [codex/t3-linux-014-arm64-saved-thread-qa]
+    branches: [codex/t3-linux-014-arm64-warm-v083-qa]
 
 permissions:
   contents: read
 
 jobs:
-  cold:
+  saved-thread:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 12
     steps:
@@ -27,11 +27,11 @@ jobs:
           mkdir -p "$scratch/evidence" "$scratch/library" "$scratch/cli"
           npm install --ignore-scripts --no-audit --no-fund --prefix "$scratch" playwright-core@1.58.2
           curl -fsSL --proto '=https' --connect-timeout 15 --retry 1 --max-time 45 --max-filesize 300000 \
-            https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.82.tgz -o "$scratch/library.tgz"
-          printf '%s  %s\n' 286533b47829db482337ca557a8ddd5ebde82d23232e7c72f7d3fb21612fd934 "$scratch/library.tgz" | sha256sum -c
+            https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.83.tgz -o "$scratch/library.tgz"
+          printf '%s  %s\n' 291506b06d5677fe084649f228b74066760c92a9be5148b1926beb73c7bbf664 "$scratch/library.tgz" | sha256sum -c
           sha256sum "$scratch/library.tgz" > "$scratch/evidence/library-sha256.txt"
           tar -xzf "$scratch/library.tgz" -C "$scratch/library" --strip-components 1
-          test "$(node -p 'require(process.argv[1]).version' "$scratch/library/package.json")" = 0.1.82
+          test "$(node -p 'require(process.argv[1]).version' "$scratch/library/package.json")" = 0.1.83
           curl -fsSL --proto '=https' --connect-timeout 15 --retry 1 --max-time 110 --max-filesize 220000000 \
             https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-linux-arm64.tar.gz -o "$scratch/cli.tgz"
           test "$(stat -c %s "$scratch/cli.tgz")" = 171777516
@@ -93,7 +93,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: t3-code-0.1.14-linux-saved-thread-evidence
+          name: t3-code-0.1.14-arm64-warm-and-cold-v083
           path: ${{ runner.temp }}/t3-cold-linux/evidence
           if-no-files-found: warn
           retention-days: 14
