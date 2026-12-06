@@ -593,7 +593,7 @@ const catalog = {
         evidence: "source",
         sources: [
           "https://claude.ai/.well-known/assetlinks.json",
-          "https://github.com/SlopDotCash/deeplinks.fun/blob/main/research/evidence/claude-duet-public/proof.json",
+          "https://github.com/SlopDotCash/deeplinks.fun/blob/main/research/evidence/claude-duet-public/android-manifest.json",
         ],
         note: "The publisher-signed app declares this exact App Link. Device dispatch is unverified. Service access requires an invitation.",
       },
