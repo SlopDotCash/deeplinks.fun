@@ -546,6 +546,24 @@ test("builds a project-only desktop review without changing existing OpenCode dr
   }
 });
 
+test("opens a copied OpenClaw public transcript without carrying credentials or drafts", () => {
+  const action = "shared-chat";
+  const target = "https://gateway.example:18443/openclaw/chat/research/topic/with%20spaces";
+  for (const platform of ["web", "ios", "android"]) {
+    assert.equal(getAgentLink("openclaw", platform, { action, target }), target);
+    assert.equal(getAgentLink("openclaw", platform, { action, target: "http://127.0.0.1:18789/chat/main" }), "http://127.0.0.1:18789/chat/main");
+    assert.equal(getAgentLink("openclaw", platform, { action, target, prompt: "Only a draft" }), null);
+    for (const invalid of [
+      "https://gateway.example/control/dashboard/main/check",
+      "https://gateway.example/control/chat", "http://gateway.example/chat/main/check",
+      "https://person:password@gateway.example/chat/main/check", "https://gateway.example:0/chat/main/check",
+      "https://gateway.example/chat/main/../other", "https://gateway.example/chat/main/%2e%2E/other",
+      `${target}?token=private`, `${target}#draft=private`, `${target}\n`,
+    ]) assert.equal(getAgentLink("openclaw", platform, { action, target: invalid }), null, invalid);
+  }
+  assert.equal(getAgentLink("openclaw", "desktop", { action, target }), null);
+});
+
 test("opens OpenCode Desktop saved sessions from an ID or an unscoped native link", () => {
   const action = "existing-chat";
   const id = "ses_fixture-34.test";

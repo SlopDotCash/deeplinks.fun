@@ -696,6 +696,25 @@ const openClawCatalogNotes = {
   template: "The signed Linux AppImage opened the Travel Copilot review with experimental workspace templates enabled in the Gateway and its published archive available. Adding the template is a separate action.",
 } as const;
 
+const openClawSharedChat: ActionDefinition = {
+  id: "shared-chat", label: "Open an OpenClaw shared chat", url: "https://gateway.example.com/chat/",
+  behavior: "launch", evidence: "documented",
+  sources: ["https://docs.openclaw.ai/web/urls#public-session-transcripts"],
+  fields: { target: "" }, required: ["target"],
+  inputs: [input("target", "Copied OpenClaw public link", "https://gateway.example.com/chat/main/session-01234567")],
+  note: "Use Copy public link in OpenClaw. The transcript is readable while public access is enabled for that session.",
+  prepare: ({ target }) => {
+    if (!target || unsafeCharacters.test(target)) return null;
+    const value = target.trim();
+    if (/[\\?#]|\/(?:\.|%2e){1,2}(?=\/|$)/iu.test(value)) return null;
+    const link = parseUrl(value);
+    if (!link || link.username || link.password || link.port === "0") return null;
+    const loopback = link.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(link.hostname);
+    if (!loopback && link.protocol !== "https:") return null;
+    return /\/chat\/[A-Za-z0-9_-]+(?:\/[^/]+)*\/?$/u.test(link.pathname) ? link.href : null;
+  },
+};
+
 function openClawCatalogInstall(kind: "plugin" | "skill" | "template"): ActionDefinition {
   return {
     id: `${kind}-install`, label: `Review ClawHub ${kind}`, url: `openclaw://${kind}s/install`,
@@ -1398,7 +1417,10 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     android: [antigravityRemoteSession],
   },
   hermes: { desktop: [hermesSkill, hermesCatalogPlugin] },
-  openclaw: { desktop: [openClawCatalogInstall("plugin"), openClawCatalogInstall("skill"), openClawCatalogInstall("template")] },
+  openclaw: {
+    web: [openClawSharedChat], ios: [openClawSharedChat], android: [openClawSharedChat],
+    desktop: [openClawCatalogInstall("plugin"), openClawCatalogInstall("skill"), openClawCatalogInstall("template")],
+  },
   "t3-code": {
     web: [t3PullRequest("web")], desktop: [t3PullRequest("desktop")],
     ios: [t3PullRequest("ios"), t3AddEnvironment],
