@@ -1,0 +1,170 @@
+{
+  "os": "Microsoft Windows NT 10.0.26200.0",
+  "architecture": "Arm64",
+  "appVersion": "2.4.5.0",
+  "installedMachineId": "0xAA64",
+  "installerUrl": "https://github.com/anomalyco/opencode/releases/download/v2.4.5/opencode-desktop-win-arm64.exe",
+  "installerSha256": "7011ef56088ac929aca58ee196b46a6e392290845577a19d09a9a8ebfdf085ea",
+  "installerBytes": 263776760,
+  "installerSignature": "Valid",
+  "publisher": "CN=\"Anomaly Innovations, Inc https://anoma.ly/\", O=\"Anomaly Innovations, Inc https://anoma.ly/\", L=Dover, S=Delaware, C=US",
+  "installedExeSignature": "Valid",
+  "installedExePublisher": "CN=\"Anomaly Innovations, Inc https://anoma.ly/\", O=\"Anomaly Innovations, Inc https://anoma.ly/\", L=Dover, S=Delaware, C=US",
+  "effectiveRegistryCommand": "\"D:\\a\\_temp\\opencode-245-arm64-qa\\app\\OpenCode.exe\" \"%1\"",
+  "libraryVersion": "0.1.83",
+  "registryTarballSha256": "291506b06d5677fe084649f228b74066760c92a9be5148b1926beb73c7bbf664",
+  "libraryURI": "opencode://open-project?directory=D%3A%5Ca%5C_temp%5Copencode-245-arm64-qa%5CQA%20%2B%20%26%20caf%C3%A9",
+  "project": "D:\\a\\_temp\\opencode-245-arm64-qa\\QA + & café",
+  "exactDispatch": true,
+  "freshColdProfile": true,
+  "processesBeforeCold": [],
+  "primaryPid": 6216,
+  "primaryHwnd": 393914,
+  "initialGitHead": "b76f87b3be7b4845c31c9728e1f957a25666a1f2",
+  "finalGitHead": "b76f87b3be7b4845c31c9728e1f957a25666a1f2",
+  "finalWorkingTreeEntries": [
+    ".git"
+  ],
+  "finalGitStatus": [],
+  "signedIn": false,
+  "sent": false,
+  "result": "verified-folder-review-cancel-and-approval",
+  "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47620116682/job/145989063818",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47620116682/artifacts/15974678141",
+  "artifactSha256": "1d146741439965ef541f29ea3e7704012f1ebb46eed6c230f8b711794208438b",
+  "harness": "https://github.com/lalalune/agent-deeplinks/tree/codex/opencode-windows-245-arm64-project-qa",
+  "launches": [
+    {
+      "phase": "cold Cancel",
+      "choice": "Cancel",
+      "cancelFocused": true,
+      "blankPrompt": {
+        "exactValue": "",
+        "title": "OpenCode",
+        "pid": 6216,
+        "control": "Prompt",
+        "hwnd": 393914
+      },
+      "review": {
+        "pid": 6216,
+        "labels": [
+          "OpenCode",
+          "Minimize",
+          "Maximize",
+          "Close",
+          "Open “QA + & café” as a project?",
+          "A link asked OpenCode to open this folder.",
+          "Folder",
+          "D:\\a\\_temp\\opencode-245-arm64-qa\\QA + & café",
+          "Opening a folder runs the plugins and settings inside it. Only open folders you trust.",
+          "Cancel",
+          "Open project"
+        ],
+        "hwnd": 393914
+      },
+      "destination": {
+        "pid": 6216,
+        "labels": [
+          "OpenCode",
+          "Minimize",
+          "Maximize",
+          "Close",
+          "OpenCode menu",
+          "Home",
+          "Search sessions",
+          "Automations",
+          "Session",
+          "Close tab",
+          "New session",
+          "Prompt",
+          "​",
+          "Ask anything, / for commands, @ for context…",
+          "Add images and files",
+          "Choose agent",
+          "Select model",
+          "Send",
+          "D Default Project",
+          "C:\\Users\\runneradmin\\Documents\\Default Project",
+          "Connect to 75+ providers to use other models, including Claude, GPT, Gemini, etc",
+          "Dismiss"
+        ],
+        "hwnd": 393914
+      },
+      "destinationImage": {
+        "sha256": "c06318ba864b82f2ffa67b8ed42057d8d1cc39452441a2fd146cff378e48128e",
+        "file": "cold-cancelled.png"
+      },
+      "coldStockDispatch": {
+        "ProcessId": 6216,
+        "CommandLine": "\"D:\\a\\_temp\\opencode-245-arm64-qa\\app\\OpenCode.exe\" \"opencode://open-project/?directory=D%3A%5Ca%5C_temp%5Copencode-245-arm64-qa%5CQA%20%2B%20%26%20caf%C3%A9\"",
+        "ExecutablePath": "D:\\a\\_temp\\opencode-245-arm64-qa\\app\\OpenCode.exe"
+      }
+    },
+    {
+      "phase": "warm Open project",
+      "choice": "Open project",
+      "cancelFocused": true,
+      "blankPrompt": {
+        "exactValue": "",
+        "title": "OpenCode",
+        "pid": 6216,
+        "control": "Prompt",
+        "hwnd": 393914
+      },
+      "review": {
+        "pid": 6216,
+        "labels": [
+          "OpenCode",
+          "Minimize",
+          "Maximize",
+          "Close",
+          "Open “QA + & café” as a project?",
+          "A link asked OpenCode to open this folder.",
+          "Folder",
+          "D:\\a\\_temp\\opencode-245-arm64-qa\\QA + & café",
+          "Opening a folder runs the plugins and settings inside it. Only open folders you trust.",
+          "Cancel",
+          "Open project"
+        ],
+        "hwnd": 393914
+      },
+      "destination": {
+        "pid": 6216,
+        "labels": [
+          "OpenCode",
+          "Minimize",
+          "Maximize",
+          "Close",
+          "OpenCode menu",
+          "Home",
+          "Search sessions",
+          "Automations",
+          "Session",
+          "Close tab",
+          "New session",
+          "Prompt",
+          "​",
+          "Ask anything, / for commands, @ for context…",
+          "Add images and files",
+          "Choose agent",
+          "Select model",
+          "Send",
+          "Q QA + & café",
+          "No branch",
+          "D:\\a\\_temp\\opencode-245-arm64-qa\\QA + & café",
+          "Connect to 75+ providers to use other models, including Claude, GPT, Gemini, etc",
+          "Dismiss"
+        ],
+        "hwnd": 393914
+      },
+      "destinationImage": {
+        "sha256": "170dd2a901eabb7c1493488c96ca7e353dc490746a92c63a599616e732574324",
+        "file": "warm-approved.png"
+      },
+      "reviewImage": {
+        "sha256": "4fc63df283d6bb4908083028d4ad43900c4f311f2df2ba5ea008edd218e04212",
+        "file": "warm-approval-review.png"
+      }
+    }
+  ]
+}
