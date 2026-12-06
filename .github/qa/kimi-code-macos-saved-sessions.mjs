@@ -101,7 +101,7 @@ async function awaitSession(saved, phase) {
     run('/usr/sbin/screencapture', ['-x', '-o', '-l', windowId, file]);
     const visible = run(observer, ['recognize', file]);
     writeFileSync(join(evidence, phase + '-latest-text.txt'), visible + '\n');
-    if (/Trust this project/i.test(visible) && /Empty Kimi QA Project/i.test(visible) && /Reject/i.test(visible) && !proof.trustedScratchProject) {
+    if (phase === 'scratch-setup' && /Trust this project/i.test(visible) && /Reject/i.test(visible) && !proof.trustedScratchProject) {
       assert.deepEqual(readdirSync(workspace), []);
       if (run(observer, ['click', file, 'Trust project', windowId])) {
         proof.trustedScratchProject = true;
@@ -109,11 +109,11 @@ async function awaitSession(saved, phase) {
       }
       continue;
     }
-    if (/Welcome to Kimi Code/i.test(visible) && /Language/i.test(visible) && !proof.skippedWelcome) {
+    if (phase === 'scratch-setup' && /Welcome to Kimi Code/i.test(visible) && /Skip/i.test(visible) && !proof.skippedWelcome) {
       proof.skippedWelcome = Boolean(run(observer, ['click', file, 'Skip', windowId]));
       continue;
     }
-    if (!normalize(visible).includes(normalize(saved.title)) || !/reference files/i.test(visible)
+    if ((saved && !normalize(visible).includes(normalize(saved.title))) || !/reference files/i.test(visible)
       || !/Empty Kimi QA Project/i.test(visible) || !/Not signed in/i.test(visible)) continue;
     copyFileSync(file, join(evidence, phase + '-session.png'));
     return { pid, windowId, visible, filename: phase + '-session.png' };
@@ -137,7 +137,7 @@ try {
   });
   const [north, quartz] = proof.sessions;
   assert.notEqual(north.id, quartz.id);
-  proof.stage = 'cold LaunchServices default-handler dispatch';
+  proof.stage = 'prepare only the explicitly addressed empty scratch workspace';
   const coldUri = link(north.id);
   assert.equal(coldUri, 'kimi-code://sessions/' + north.id);
   proof.stockHandler = run(observer, ['resolve', coldUri]);
@@ -147,6 +147,17 @@ try {
     '--env', 'KIMI_CODE_HOME=' + cliHome, '--env', 'KIMI_DISABLE_TELEMETRY=1',
     '--env', 'KIMI_DESKTOP_NO_SHELL_ENV=1', '--env', 'XDG_CONFIG_HOME=' + profile,
   ];
+  const scratchUri = getAgentLink('kimi-code', 'desktop', { directory: workspace });
+  assert.equal(new URL(scratchUri).searchParams.get('root'), workspace);
+  proof.scratchSetup = { url: scratchUri };
+  run('/usr/bin/open', [...env, scratchUri]);
+  proof.scratchSetup.screen = await awaitSession(null, 'scratch-setup');
+  const records = run('/usr/bin/find', [cliHome, '-path', '*/workspace-trust/*.json', '-type', 'f']).split('\n').filter(Boolean);
+  proof.trustRoots = records.map(file => realpathSync(JSON.parse(readFileSync(file, 'utf8')).root));
+  assert.deepEqual(proof.trustRoots, [workspace]);
+  await stopNative();
+
+  proof.stage = 'cold LaunchServices default-handler dispatch';
   proof.cold = { url: coldUri, processAbsentBeforeDispatch: true };
   run('/usr/bin/open', [...env, coldUri]);
   proof.cold.dispatchAccepted = true;
