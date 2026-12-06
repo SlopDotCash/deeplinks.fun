@@ -909,18 +909,35 @@ test("builds documented Claude Code mobile drafts and their HTTPS equivalents", 
   assert.equal(getAgentLink("claude-code", "ios", { folder: "/tmp/project" }), null);
 });
 
-test("opens documented Claude Code cloud session IDs on web and mobile", () => {
+test("opens documented Claude Code cloud session IDs and copied URLs on web and mobile", () => {
   const bases = { web: "https://claude.ai/code", ios: "claude://code", android: "claude://code" };
   for (const [platform, base] of Object.entries(bases)) {
     for (const session of ["session_01HJKLMNOPQRSTUVWXYZ", "cse_test-0123_"]) {
       assert.equal(getAgentLink("claude-code", platform, { session }), `${base}/${session}`);
       assert.equal(getAgentLink("claude-code", platform, { session, browserOnly: true }),
         `${base}/${session}${platform === "web" ? "#no_universal_links" : ""}`);
+      const copiedLinks = [
+        `https://claude.ai/code/${session}`,
+        `https://claude.ai/code/${session}?from=cli&m=0`,
+        `https://claude.ai/code/${session}#no_universal_links`,
+        `claude://code/${session}`,
+      ];
+      for (const copied of copiedLinks) {
+        assert.equal(getAgentLink("claude-code", platform, { session: copied }), `${base}/${session}`);
+        assert.equal(getAgentLink("claude-code", platform, { session: copied, browserOnly: true }),
+          `${base}/${session}${platform === "web" ? "#no_universal_links" : ""}`);
+        assert.equal(getAgentLink("claude-code", platform, { session: copied, prompt: special }), null);
+      }
       for (const draft of [{ prompt: special }, { mode: "plan" }, { repo: "owner/repo", branch: "main" }]) {
         assert.equal(getAgentLink("claude-code", platform, { session, ...draft }), null);
       }
     }
-    for (const invalid of ["new", "sessions", "session_", "cse_", "session_./path", "session_x%2Fy", "cse_x?mode=code", "session_x#hash", "session_x\n", "cse_…"]) {
+    for (const invalid of [
+      "new", "sessions", "session_", "cse_", "session_./path", "session_x%2Fy", "cse_x?mode=code", "session_x#hash", "session_x\n", "cse_…",
+      "http://claude.ai/code/session_x", "https://claude.ai.example/code/session_x",
+      "https://claude.ai/code/session_x?token=discarded", "https://claude.ai/code/session_x#access",
+      "https://claude.ai/code/%73ession_x", "https://claude.ai/code/session_x\n", "claude://code/session_x?from=cli&m=0",
+    ]) {
       assert.equal(getAgentLink("claude-code", platform, { session: invalid }), null, invalid);
     }
   }

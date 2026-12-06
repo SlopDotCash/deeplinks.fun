@@ -27,6 +27,7 @@ const grokBuildCloudAgentUrl = /^https:\/\/grok\.com\/build(?:\/t\/([a-z0-9_-]+)
 const codexCloudTaskId = /^task_[A-Za-z0-9_-]+$/u;
 const codexCloudTaskPath = /^https:\/\/chatgpt\.com(?:\/app)?(\/codex\/(?:cloud\/)?tasks\/[A-Za-z0-9_-]+)\/?(?:[?#][^\s]*)?$/u;
 const claudeCodeCloudSessionId = /^(?:session|cse)_[A-Za-z0-9_-]+$/u;
+const copiedClaudeCodeCloudSessionUrl = /^(?:https:\/\/claude\.ai\/code\/([A-Za-z0-9_-]+)(?:\?from=cli&m=0)?(?:#no_universal_links)?|claude:\/\/code\/([A-Za-z0-9_-]+))$/u;
 const githubRepo = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/iu;
 const hiddenPathCharacters = /[\p{Cc}\p{Cf}]/u;
 const invalidSessionId = /[\\/\u0000]|\.\./u;
@@ -50,6 +51,13 @@ function getCopiedCodexThreadLink(value: string): string | null {
   return hostId && hostId !== "local" && opaqueCodexHostId.test(hostId) && params.toString() === query
     ? value
     : null;
+}
+
+function getClaudeCodeCloudSessionId(value: string): string | null {
+  if (hiddenPathCharacters.test(value)) return null;
+  const [, webId, mobileId] = copiedClaudeCodeCloudSessionUrl.exec(value) ?? [];
+  const id = webId ?? mobileId ?? value;
+  return claudeCodeCloudSessionId.test(id) ? id : null;
 }
 
 function parseServerUrl(value: string): URL | null {
@@ -294,6 +302,7 @@ export function getAgentLink(
     return actionRoute.urlLimit && url.length > actionRoute.urlLimit ? null : url;
   }
   const codexDesktopSession = platform === "desktop" && (agent === "codex" || agent === "chatgpt");
+  const claudeCodeCloudSession = agent === "claude-code" && route.sessionUrl !== undefined;
   const hermesBrowser = agent === "hermes" && (platform === "web" || platform === "ios" || platform === "android");
   const openClawBrowser = agent === "openclaw" && (platform === "web" || platform === "android");
   const openCodeAndroid = agent === "opencode" && platform === "android";
@@ -319,7 +328,7 @@ export function getAgentLink(
   if (fields.gatewayName && !fields.server) return null;
   if (fields.mode && !route.modes?.includes(fields.mode)) return null;
   if (fields.branch && (!fields.repo || hiddenPathCharacters.test(fields.branch))) return null;
-  if (!codexDesktopSession && !hermesBrowser && !openClawBrowser && agent !== "opencode" && agent !== "t3-code" &&
+  if (!codexDesktopSession && !claudeCodeCloudSession && !hermesBrowser && !openClawBrowser && agent !== "opencode" && agent !== "t3-code" &&
     fields.session && invalidSessionId.test(fields.session)) return null;
   if (fields.workspace) {
     const workspace = parseWorkspaceUri(fields.workspace);
@@ -337,10 +346,14 @@ export function getAgentLink(
   if ((route.experimental && !allowExperimental) ||
     (route.behavior === "send" && !allowSend)) return null;
   if (route.sessionUrl && fields.session) {
-    const sessionId = agent === "claude-code" ? claudeCodeCloudSessionId : conversationId;
     if (Object.entries(fields).some(([field, value]) => field !== "session" && value)) return null;
-    if (!sessionId.test(fields.session)) return codexDesktopSession ? getCopiedCodexThreadLink(fields.session) : null;
-    return `${route.sessionUrl}/${fields.session}${fragment}`;
+    const sessionId = claudeCodeCloudSession
+      ? getClaudeCodeCloudSessionId(fields.session)
+      : fields.session;
+    if (sessionId && (claudeCodeCloudSession || conversationId.test(sessionId))) {
+      return `${route.sessionUrl}/${sessionId}${fragment}`;
+    }
+    return codexDesktopSession ? getCopiedCodexThreadLink(fields.session) : null;
   }
   if ((agent === "cursor" || agent === "grok-build") && fields.cloudAgent) {
     if (fields.prompt || hiddenPathCharacters.test(fields.cloudAgent)) return null;
