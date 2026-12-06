@@ -161,7 +161,7 @@ try {
   $env:OPENCODE_DISABLE_FREE_MODELS = '1'
   $env:OPENCODE_DISABLE_DEFAULT_PLUGINS = '1'
   $env:ELECTRON_ENABLE_LOGGING = '1'
-  $env:ELECTRON_LOG_FILE = Join-Path $evidenceDir 'electron.log'
+  $env:ELECTRON_LOG_FILE = Join-Path $scratch 'electron.log'
   $env:GIT_CONFIG_NOSYSTEM = '1'
   $env:GIT_CONFIG_GLOBAL = 'NUL'
   $emptyTemplates = Join-Path $scratch 'empty-git-templates'
@@ -191,27 +191,27 @@ public static class WindowsBounds {
   [DllImport("user32.dll")] public static extern bool PrintWindow(System.IntPtr h, System.IntPtr dc, uint flags);
 }
 '@
-  if (!$record.registrationAfterInstall) {
-    $env:OPENCODE_DESKTOP_TEST_ROOT = Join-Path $scratch 'profile-registration'
-    $registration = Start-Process -FilePath $binary.FullName -WorkingDirectory $binary.DirectoryName -PassThru
-    $record.registrationProcessId = $registration.Id
-    for ($attempt = 0; $attempt -lt 25 -and !(Get-RegistryCommand); $attempt++) { Start-Sleep -Milliseconds 450 }
-  }
-  $handler = Get-RegistryCommand
-  $record.effectiveRegistryCommand = $handler
-  if (!$handler -or !$handler.Contains('%1') -or $handler.IndexOf($binary.FullName, [StringComparison]::OrdinalIgnoreCase) -lt 0) { throw 'The stock association did not point to the signed installed executable.' }
   Stop-OwnedProcesses
   for ($attempt = 0; $attempt -lt 12 -and (Get-OwnedProcesses); $attempt++) { Start-Sleep -Milliseconds 250 }
   if (Get-OwnedProcesses) { throw 'The signed receiver was still running before fixture launch.' }
+  $env:OPENCODE_QA_OWNED_ROOT = $scratch
   $env:OPENCODE_DESKTOP_TEST_ROOT = Join-Path $scratch 'profile'
+  $registrationFile = Join-Path $stockProfile '.local\state\opencode\service.json'
+  if (Test-Path -LiteralPath $registrationFile) { throw 'Disposable runner already has an OpenCode service registration.' }
+  $record.registrationAbsentBeforeStartup = $true
+  $record.registrationLocation = '.local/state/opencode/service.json in the hosted runner home'
   $seedProcess = Start-Process -FilePath $binary.FullName -WorkingDirectory $binary.DirectoryName -PassThru
+  $record.seedProcessId = $seedProcess.Id
+  for ($attempt = 0; $attempt -lt 25 -and !(Get-RegistryCommand); $attempt++) { Start-Sleep -Milliseconds 450 }
+  $handler = Get-RegistryCommand
+  $record.effectiveRegistryCommand = $handler
+  if (!$handler -or !$handler.Contains('%1') -or $handler.IndexOf($binary.FullName, [StringComparison]::OrdinalIgnoreCase) -lt 0) { throw 'The stock association did not point to the signed installed executable.' }
   $fixtureFile = Join-Path $evidenceDir 'fixtures.json'
   & node .github/qa/opencode-windows-session-fixture.mjs seed $fixtureFile
   if ($LASTEXITCODE -ne 0) { throw 'Could not create idle sessions in the signed app sidecar.' }
   [array]$fixtures = Get-Content -LiteralPath $fixtureFile -Raw | ConvertFrom-Json
   if ($fixtures.Count -ne 2) { throw 'Expected two idle saved sessions.' }
   $record.fixtures = $fixtures
-  $record.seedProcessId = $seedProcess.Id
   foreach ($item in $fixtures) {
     if ($item.phase -ceq 'cold') {
       Stop-OwnedProcesses
@@ -263,6 +263,18 @@ public static class WindowsBounds {
 
 } catch {
   $record.error = $_.Exception.Message
+  $diagnostics = [ordered]@{}
+  if ($registrationFile) { $diagnostics.registrationExists = Test-Path -LiteralPath $registrationFile }
+  if ($env:OPENCODE_DESKTOP_TEST_ROOT) {
+    $diagnostics.scratchStateExists = Test-Path -LiteralPath (Join-Path $env:OPENCODE_DESKTOP_TEST_ROOT 'state\opencode')
+  }
+  if ($env:ELECTRON_LOG_FILE -and (Test-Path -LiteralPath $env:ELECTRON_LOG_FILE)) {
+    $log = Get-Content -LiteralPath $env:ELECTRON_LOG_FILE -Raw
+    $diagnostics.rendererEvaluatedOnboarding = $log.Contains('first launch onboarding evaluated')
+    $diagnostics.rendererStartedFirstLaunchDraft = $log.Contains('starting first launch draft')
+    $diagnostics.backgroundServiceFailed = $log -match 'background service failed|failed to start server'
+  }
+  $record.startupDiagnostics = $diagnostics
   throw
 } finally {
   $record | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $evidenceDir 'native-evidence.json') -Encoding utf8

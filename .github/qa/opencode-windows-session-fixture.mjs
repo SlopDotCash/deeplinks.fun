@@ -1,24 +1,38 @@
 import assert from 'node:assert/strict';
-import { readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { readFile, realpath, writeFile } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import { basename, isAbsolute, join, relative } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 
 assert.equal(process.env.RUNNER_ENVIRONMENT, 'github-hosted');
 const [phase, fixtureFile] = process.argv.slice(2);
-const profile = process.env.OPENCODE_DESKTOP_TEST_ROOT;
 const project = process.env.OPENCODE_QA_PROJECT;
+const ownedRoot = await realpath(process.env.OPENCODE_QA_OWNED_ROOT);
 const { getAgentLink } = await import(pathToFileURL(process.env.OPENCODE_QA_SDK_ENTRY));
 
 async function connectService() {
-  const file = join(profile, 'state', 'opencode', 'service.json');
+  const file = join(homedir(), '.local', 'state', 'opencode', 'service.json');
+  let checkpoint = 'waiting for app-owned registration';
   for (let i = 0; i < 36; i++) {
     try {
       const data = JSON.parse(await readFile(file, 'utf8'));
+      checkpoint = 'registration read, checking ownership';
+      assert.ok(Number.isSafeInteger(data.pid) && data.pid > 0);
+      const publishedPath = execFileSync('pwsh.exe', [
+        '-NoProfile', '-NonInteractive', '-Command',
+        `(Get-CimInstance Win32_Process -Filter 'ProcessId=${data.pid}').ExecutablePath`,
+      ], { encoding: 'utf8', timeout: 4000, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+      const executable = await realpath(publishedPath);
+      const withinScratch = relative(ownedRoot, executable);
+      assert.ok(withinScratch && !withinScratch.startsWith('..') && !isAbsolute(withinScratch));
+      assert.equal(basename(executable).toLowerCase(), 'opencode-cli.exe');
       const endpoint = new URL(data.url);
       assert.equal(endpoint.protocol, 'http:');
       assert.ok(['127.0.0.1', 'localhost', '[::1]'].includes(endpoint.hostname));
       assert.ok(typeof data.password === 'string' && data.password.length > 8);
+      checkpoint = 'owned loopback process verified, checking API health';
       const headers = { Authorization: `Basic ${Buffer.from(`opencode:${data.password}`).toString('base64')}`, 'Content-Type': 'application/json' };
       const request = async (path, payload) => {
         const response = await fetch(new URL(path, endpoint), { headers, redirect: 'error', signal: AbortSignal.timeout(3000),
@@ -28,9 +42,10 @@ async function connectService() {
         return body.data ?? body;
       };
       await request('/api/info');
+      console.log(`Authenticated scratch service verified on loopback, PID ${data.pid}.`);
       return request;
     } catch {
-      if (i === 35) throw new Error('The test profile did not expose an authenticated loopback OpenCode sidecar.');
+      if (i === 35) throw new Error(`The scratch loopback service did not become healthy: ${checkpoint}.`);
     }
     await wait(1500);
   }
