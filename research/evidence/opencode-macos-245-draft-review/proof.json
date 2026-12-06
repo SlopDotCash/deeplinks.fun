@@ -46,5 +46,25 @@
     "visualRunClipboardNote": "The visual comparison passed. The clipboard shortcut was not dispatched on this run after OCR included the insertion caret in its focus-target text."
   },
   "accountUsed": false,
-  "promptSubmitted": false
+  "promptSubmitted": false,
+  "clipboardRun": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47671657269/job/146151940020",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47671657269/artifacts/15997111295",
+    "artifactSha256": "759e1f95cbb45fcdd84aa32564d7d5277be6fc78680e2369d794a3f500082f67",
+    "qaCommit": "2815b72d1e9df274b1ec3be9dff65a7f03e77735",
+    "startup": "cold",
+    "processId": 2220,
+    "nativeWindowId": 29,
+    "url": "opencode://new-session?prompt=OpenCode%202.4.5%20review%20QA%20%2B%20%26%20caf%C3%A9%20literal%20%252F%0ASecond%20line%20stays%20unsent.&directory=%2FUsers%2Frunner%2Fwork%2F_temp%2Foc245%2FQA%20%2B%20%26%20caf%C3%A9",
+    "actualClipboardText": "OpenCode 2.4.5 review QA + & café literal %2F\nSecond line stays unsent.",
+    "readMethod": "Command+A and Command+C from the naturally focused native composer",
+    "repeatReviewScreenshotSha256": "c598003151bbd1e5777a2c6caf0daff2208cc970a2f6ca3a9924f81755d02808",
+    "repeatEditorScreenshotSha256": "2484c2648f25fb4074be20fe88b2fe6c2b81251261bb36f6ba0b725040c11926",
+    "gitHeadUnchanged": true,
+    "scratchFolderEntries": [
+      ".git"
+    ],
+    "accountUsed": false,
+    "promptSubmitted": false
+  }
 }
