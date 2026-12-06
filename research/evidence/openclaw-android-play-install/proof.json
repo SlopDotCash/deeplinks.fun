@@ -1,0 +1,33 @@
+{
+  "verifiedAtUtc": "2026-12-06T14:43:51Z",
+  "sdk": {
+    "version": "0.1.94",
+    "registryTarballSha256": "01f81603058ff734949974cc600346f2664a0afeb7fc49e1599bbf10c25e917b",
+    "agent": "openclaw",
+    "platform": "android",
+    "action": "install",
+    "exactHref": "https://play.google.com/store/apps/details?id=ai.openclaw.app"
+  },
+  "nativePlayStore": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47662394932/job/146122650677",
+    "qaCommit": "5dad57c8888af2ed1661add15c351e135114d636",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47662394932/artifacts/15992747808",
+    "artifactSha256": "d0465029ce77c3542e79d046a1b76ae327cfc229644a0b3516cd3b7318aee238",
+    "systemImage": "system-images;android-35;google_apis_playstore;x86_64",
+    "systemImageRevision": 9,
+    "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+    "builtinStorePath": "/product/priv-app/Phonesky/Phonesky.apk",
+    "storeVersion": "41.3.25-31 [0] [PR] 640531013",
+    "intentAction": "android.intent.action.VIEW",
+    "intentCategory": "android.intent.category.BROWSABLE",
+    "explicitIntentPackage": false,
+    "resolverQueryActivity": "android/com.android.internal.app.ResolverActivity",
+    "launchState": "COLD",
+    "launchedAndForegroundActivity": "com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity",
+    "visibleControl": "Sign in",
+    "usedCredentials": false,
+    "openclawPackagePresentBeforeOrAfter": false,
+    "screenshot": "native-play-sign-in.png",
+    "screenshotSha256": "38acb0112741bfe9743cace4bb8386a5adbe60ace90ab6adef9ca32b47598afd"
+  }
+}
