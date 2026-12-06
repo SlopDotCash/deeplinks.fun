@@ -74,6 +74,56 @@
       ]
     },
     {
+      "profile": "desktop WebKit",
+      "browser": "27.2",
+      "cases": [
+        {
+          "sample": "legacy-health-chart",
+          "url": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611",
+          "destination": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611",
+          "status": 200,
+          "visibleHeadings": [
+            "Interactive Climate Change and Polar Ice Dashboard"
+          ],
+          "publishedContentVisible": true
+        },
+        {
+          "sample": "current-gist",
+          "url": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw",
+          "destination": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw",
+          "status": 200,
+          "visibleHeadings": [
+            "Create an essential project page",
+            "Task card",
+            "Intro",
+            "Choose a page"
+          ],
+          "publishedContentVisible": true
+        },
+        {
+          "sample": "code-published",
+          "url": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview",
+          "destination": "https://claude.ai/artifact/LmH8e52HVrHcSSsVgHMmx4#overview",
+          "status": 200,
+          "visibleHeadings": [
+            "How a Claude Code agent fleet runs my SaaS",
+            "What the human still does"
+          ],
+          "publishedContentVisible": true
+        },
+        {
+          "sample": "code-git-example",
+          "url": "https://claude.ai/code/artifact/e2438a48-35b9-46bb-902e-fc59665782e2",
+          "destination": "https://claude.ai/code/artifact/e2438a48-35b9-46bb-902e-fc59665782e2",
+          "status": 200,
+          "visibleHeadings": [
+            "Sign in to view this page"
+          ],
+          "publishedContentVisible": false
+        }
+      ]
+    },
+    {
       "profile": "iPhone WebKit",
       "browser": "27.2",
       "cases": [
