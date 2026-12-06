@@ -544,9 +544,10 @@ const openCodeOpenProject: ActionDefinition = {
 
 const openCodeDesktopSession: ActionDefinition = {
   id: "existing-chat", label: "Open an OpenCode Desktop saved session", url: "opencode://session/",
-  behavior: "launch", evidence: "source",
+  behavior: "launch", evidence: "verified",
   sources: ["https://github.com/anomalyco/opencode/blob/v2.4.4/packages/app/src/shell/deep-links/machine.ts",
-    "https://github.com/anomalyco/opencode/blob/v2.4.4/packages/app/src/shell/deep-links/deep-links.tsx"],
+    "https://github.com/anomalyco/opencode/blob/v2.4.4/packages/app/src/shell/deep-links/deep-links.tsx",
+    "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/opencode-macos-245-saved-session/proof.json"],
   fields: { target: "" }, required: ["target"],
   inputs: [input("target", "OpenCode session ID or desktop link", "opencode://session/ses_…")],
   note: "Requires OpenCode Desktop 2.4.4 or later. The app looks for the session on its own server first, then on its other connected servers.",

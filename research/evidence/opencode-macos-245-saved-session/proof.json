@@ -1,0 +1,58 @@
+{
+  "deployments": [
+    {
+      "phase": "warm",
+      "href": "opencode://session/ses_db5da9ddeffeciueJZzStCgppR",
+      "beforeDispatch": 3604,
+      "screen": {
+        "pid": 3604,
+        "window": "29",
+        "visible": "O_ Session\n(S Session Fixture / Warm Cedar Session\nS Warm Cedar Session\n+\n• 0 • $0.00|\nAsk anything, / for commands,@ for context…\n+ Build v\nSelect model v",
+        "file": "warm.png",
+        "sha256": "cbe6e92b9536f52676d8be3641f97e0620bdd9457f4ffa4aae11c57ce0e39a7c"
+      }
+    },
+    {
+      "phase": "cold",
+      "href": "opencode://session/ses_db5da9d22ffeFfJNI8fsSyxpjV",
+      "beforeDispatch": null,
+      "screen": {
+        "pid": 3699,
+        "window": "38",
+        "visible": "Q\n0. Session\nS Session Fixture / Cold Violet Session\nS Warm Cedar Session\nE Cold Violet Session\n+\n• 0 • $0.00|\nAsk anything, / for commands, @ for context...\nBuildv\nSelect model",
+        "file": "cold.png",
+        "sha256": "c460da052432c83b9617b3a0103f7db9dbbe9a43ba6a7a2b54a898929bd9b8d6"
+      }
+    }
+  ],
+  "fixture": [
+    {
+      "title": "Warm Cedar Session",
+      "id": "ses_db5da9ddeffeciueJZzStCgppR"
+    },
+    {
+      "title": "Cold Violet Session",
+      "id": "ses_db5da9d22ffeFfJNI8fsSyxpjV"
+    }
+  ],
+  "providerInvoked": false,
+  "accountUsed": false,
+  "handler": "/Users/runner/work/_temp/opencode-macos-session/OpenCode.app",
+  "messageCounts": [
+    0,
+    0
+  ],
+  "passed": true,
+  "version": "2.4.5",
+  "platform": "macOS 15.8.2 arm64",
+  "build": "24H232",
+  "qaCommit": "bac0084",
+  "sdkCommit": "fa1f3ac",
+  "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47620436193/job/145990067508",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47620436193/artifacts/15975078717",
+  "artifactSha256": "1ceb6677e1bad42055042a758ad615b74d335c1ba37db847b46a932cd8e912a2",
+  "installer": "https://github.com/anomalyco/opencode/releases/download/v2.4.5/opencode-desktop-mac-arm64.dmg",
+  "installerSha256": "26bc952d6917311e5d6c80bd006781d0d7410c6027e54959aa70584ffe648c65",
+  "signatureVerified": true,
+  "notarizedDeveloperTeam": "5NZ4Q7NXJ4"
+}
