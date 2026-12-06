@@ -1,0 +1,84 @@
+{
+  "source": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47657164092/job/146106150348",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47657164092/artifacts/15990259455",
+    "artifactSha256": "3a7e921a7ba85e8cabbdff650755820c783d60e259040f764d048bb3d222d2b4",
+    "qaCommit": "94678fca24f253ace93620a8870c8b06c8cda98e"
+  },
+  "desktop": {
+    "host": "Windows Server 2025 Datacenter x64",
+    "appVersion": "4.1.2.11125",
+    "installerUrl": "https://cdn-zcode.z.ai/zcode/electron/releases/4.1.2/windows-x64/ZCode-4.1.2-win-x64.exe",
+    "stableUpdater": "https://zcode.z.ai/api/v1/releases/electron/manifest?platform=windows-x86_64&channel=1",
+    "cdnUpdater": "https://cdn-zcode.z.ai/zcode/electron/releases/4.1.2/windows-x64/latest.yml",
+    "installerBytes": 238663304,
+    "installerSha512Base64": "Ex4biyO+U9WYwkbRhJu8l/d0Hl6cXn/WtHbzEj/2vG4nuoT9+7V6qIua02OMaBWfNMPw+1RYadpCDHvrOyeDmA==",
+    "publisher": "Zhipu, registration 91110108MA01KP2T5U",
+    "installerAuthenticode": "Valid",
+    "executableAuthenticode": "Valid"
+  },
+  "sdk": {
+    "version": "0.1.92",
+    "sha256": "89621152ba5f09d96e820c42c8e0144c8ab7dea4892b1a4276545811c93eae1e"
+  },
+  "baseline": {
+    "workspace": "D:\\a\\_temp\\ZCodeFirst412",
+    "url": "zcode://workspace/open?path=D%3A%5Ca%5C_temp%5CZCodeFirst412",
+    "optionalSetup": [
+      "Open Use API key without entering values",
+      "Skip for now",
+      "Dismiss occupation with Escape"
+    ],
+    "pid": 5512,
+    "windowHandle": 196702,
+    "projects": [
+      "ZCodeFirst412"
+    ],
+    "visibleComposerWorkspace": "Select project",
+    "composerEmpty": true,
+    "screenshot": {
+      "file": "baseline-editor.png",
+      "sha256": "242a07035a41fce0354e5d3f047c2b37ece2368149c64c5f7e5768094de0d7bc"
+    }
+  },
+  "warmDispatch": {
+    "workspace": "D:\\a\\_temp\\ZCodeWarm412",
+    "url": "zcode://workspace/open?path=D%3A%5Ca%5C_temp%5CZCodeWarm412",
+    "stockWindowsShell": true,
+    "exactSignedRelayArgv": true,
+    "signedRelayPid": 8684,
+    "reviewOwnerPid": 5512,
+    "reviewQuestion": "Open this folder in ZCode?",
+    "exactPathObserved": true,
+    "approvedControl": "Open folder",
+    "screenshot": {
+      "file": "warm-review.png",
+      "sha256": "d95d9e5d8182a7c17c3e7a079c8b203257d39a60a1a68c154e233a7d852dbccd"
+    }
+  },
+  "warmEditor": {
+    "pid": 5512,
+    "windowHandle": 196702,
+    "projects": [
+      "ZCodeWarm412",
+      "ZCodeFirst412"
+    ],
+    "visibleComposerWorkspace": "ZCodeWarm412",
+    "accessibilitySelectorName": "Choose workspace",
+    "accessibilitySelectionControl": "Remove current project selection",
+    "selectionEvidence": "Owned-window screenshot identifies the exact selected project. The selector’s accessible name is generic in both editor captures.",
+    "composerEmpty": true,
+    "taskList": "No tasks yet",
+    "model": "No model available. Upgrade or set a custom model.",
+    "observationSecondsAfterApproval": 14.2,
+    "screenshot": {
+      "file": "warm-editor.png",
+      "sha256": "8f603aa72fc316af748c9edd6291363e8f0d8037904ceee57ce4f61a9e3cc7cf"
+    }
+  },
+  "manualProjectSelection": false,
+  "accountUsed": false,
+  "credentialsEntered": false,
+  "promptSubmitted": false,
+  "totalScratchFolderEntriesAfter": 0
+}
