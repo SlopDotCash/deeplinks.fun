@@ -1,0 +1,186 @@
+{
+  "checkedOn": "2026-12-06",
+  "release": {
+    "version": "0.1.102",
+    "tagCommit": "a492c013f9eb1f6b80b5cfc2b8e37d1c28931606",
+    "url": "https://github.com/SlopDotCash/deeplinks.fun/releases/download/v0.1.102/agent-deeplinks.tgz",
+    "sha256": "73dbfc1d94afa5dc655e2b9863bb6705e9be6132c21aa5204380c3d209104d04",
+    "npmLockIntegrityMatchesDownloadedReleaseOnBothInstallations": true
+  },
+  "docs": {
+    "nextAppRouter": "https://nextjs.org/docs/app/getting-started/installation",
+    "nextRelease": "https://github.com/vercel/next.js/releases/tag/v16.5.0",
+    "shadcnButton": "https://ui.shadcn.com/docs/components/radix/button#as-child"
+  },
+  "nextAppRouter": {
+    "version": "16.5.0",
+    "bundler": "Turbopack",
+    "mode": "Production build and next start",
+    "declaredReact": "19.3.1",
+    "appRouterReactRuntime": {
+      "server": "19.3.0-canary-89d7b2b4-20261123",
+      "client": "19.3.0-canary-89d7b2b4-20261123"
+    },
+    "radixUi": "1.8.2",
+    "browser": "Chrome/158.0.8127.108",
+    "buttonComposition": "A shadcn-style Button rendered Radix Slot.Root for asChild and passed its props directly to the installed package AgentLink.",
+    "directServerComponentImport": true,
+    "routes": [
+      {
+        "urlPath": "/",
+        "rendering": "static prerender",
+        "httpStatus": 200,
+        "preHydrationAnchors": 18,
+        "serverComponentButtons": 12,
+        "trustedClientButtonActivations": 12,
+        "modeCounts": {
+          "iconAndName": 6,
+          "iconOnly": 6
+        },
+        "forwardedAnchorRef": true,
+        "configuredNativeLink": "zcode://workspace/open?path=%2Ftmp%2FQA%20Caf%C3%A9%20%2B%20%26%20project",
+        "unavailableAnchorOmitted": true,
+        "rawSvg": {
+          "path": "/_next/static/media/zcode.01upg65t6whn5.svg",
+          "sha256": "44bb3b6780e40fe23b6f7f1aeaa5a87aad9964851b69b10211533e35ea459e10",
+          "matchesPackageBytes": true
+        },
+        "browserExceptions": [],
+        "browserConsoleWarningsOrErrors": []
+      },
+      {
+        "urlPath": "/request",
+        "rendering": "server render on request",
+        "httpStatus": 200,
+        "preHydrationAnchors": 18,
+        "serverComponentButtons": 12,
+        "trustedClientButtonActivations": 12,
+        "modeCounts": {
+          "iconAndName": 6,
+          "iconOnly": 6
+        },
+        "forwardedAnchorRef": true,
+        "configuredNativeLink": "zcode://workspace/open?path=%2Ftmp%2FQA%20Caf%C3%A9%20%2B%20%26%20project",
+        "unavailableAnchorOmitted": true,
+        "rawSvg": {
+          "path": "/_next/static/media/zcode.01upg65t6whn5.svg",
+          "sha256": "44bb3b6780e40fe23b6f7f1aeaa5a87aad9964851b69b10211533e35ea459e10",
+          "matchesPackageBytes": true
+        },
+        "browserExceptions": [],
+        "browserConsoleWarningsOrErrors": []
+      }
+    ],
+    "renderedIconDataMatchedPackage": true,
+    "iconOnlyAccessibleNamesPresent": true
+  },
+  "react18Ssr": {
+    "react": "18.3.1",
+    "radixUi": "1.8.2",
+    "buttonRenders": 14,
+    "svgExportChecks": [
+      {
+        "id": "meta-desktop",
+        "rawIconSha256": "ec2614991da567f9149bde336472e5fefacb4d06842574584537649f4ac61fab"
+      },
+      {
+        "id": "kimi-desktop",
+        "rawIconSha256": "96e67a4ce82cbccf08e999212fcdc85d7072ce550cf329183aa25b80f1f18cdc"
+      },
+      {
+        "id": "zcode-desktop",
+        "rawIconSha256": "44bb3b6780e40fe23b6f7f1aeaa5a87aad9964851b69b10211533e35ea459e10"
+      },
+      {
+        "id": "hermes-web",
+        "rawIconSha256": "9a04db481015d34f2b135ff81f0cab673e613c679cee61e8e8499c7bd8dc814e"
+      },
+      {
+        "id": "claude-ios",
+        "rawIconSha256": "29922da24828238991d3c786d67dbe7264fb0a5840d3027d58414e7b83984a8a"
+      },
+      {
+        "id": "t3-android",
+        "rawIconSha256": "fbceddbceeb75136fb8e2c702cf0fe459d153b629abbda6262a63d7c4c65e673"
+      },
+      {
+        "id": "configured-zcode",
+        "rawIconSha256": "44bb3b6780e40fe23b6f7f1aeaa5a87aad9964851b69b10211533e35ea459e10"
+      }
+    ],
+    "unavailableMarkup": ""
+  },
+  "expectedLinks": [
+    {
+      "id": "meta-desktop",
+      "agent": "meta-muse",
+      "platform": "desktop",
+      "options": {
+        "action": "install"
+      },
+      "href": "https://ai.meta.com/muse/download/"
+    },
+    {
+      "id": "kimi-desktop",
+      "agent": "kimi",
+      "platform": "desktop",
+      "options": {
+        "action": "install"
+      },
+      "href": "https://www.kimi.com/en/products/kimi-work#download"
+    },
+    {
+      "id": "zcode-desktop",
+      "agent": "zcode",
+      "platform": "desktop",
+      "options": {
+        "action": "install"
+      },
+      "href": "https://zcode.z.ai/en/docs/install#download"
+    },
+    {
+      "id": "hermes-web",
+      "agent": "hermes",
+      "platform": "web",
+      "options": {
+        "action": "install"
+      },
+      "href": "https://hermes-agent.nousresearch.com/desktop"
+    },
+    {
+      "id": "claude-ios",
+      "agent": "claude",
+      "platform": "ios",
+      "options": {
+        "action": "artifact",
+        "target": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw#no_universal_links"
+      },
+      "href": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw"
+    },
+    {
+      "id": "t3-android",
+      "agent": "t3-code",
+      "platform": "android",
+      "options": {
+        "action": "add-environment"
+      },
+      "href": "t3code://settings/environment-new"
+    }
+  ],
+  "configure": {
+    "agent": "zcode",
+    "platform": "desktop",
+    "blankAndRelativeInputsDisabled": true,
+    "relativeInput": "relative/path",
+    "validInput": "/tmp/QA Café + & project",
+    "href": "zcode://workspace/open?path=%2Ftmp%2FQA%20Caf%C3%A9%20%2B%20%26%20project"
+  },
+  "unavailable": {
+    "agent": "hermes",
+    "platform": "android",
+    "options": {
+      "action": "install"
+    }
+  },
+  "scope": "Browser link activations were observed on the composed anchor and intercepted by the fixture. No native schemes or external actions were dispatched."
+}
