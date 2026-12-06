@@ -110,5 +110,18 @@
         }
       ]
     }
-  ]
+  ],
+  "appleMatcher": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47628316843/job/146014776488",
+    "checkedPackageSource": "ba9a485",
+    "tool": "/usr/bin/swcutil verify",
+    "deviceDispatchPerformed": false,
+    "matchedCleanPaths": [
+      "/scheduled",
+      "/s/task_00112233445566778899aabbccddeeff",
+      "/s/shareauto_00112233445566778899aabbccddeeff"
+    ],
+    "matchedConsumerApp": "2DC432GLL2.com.openai.chat",
+    "browserQueryExcludedAllThree": true
+  }
 }
