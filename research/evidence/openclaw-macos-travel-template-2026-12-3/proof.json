@@ -92,5 +92,60 @@
     "failureBoundary": "XCTest expected a publisher label without the @. The native screenshot and accessibility tree display the complete @jjjhenriksen handle.",
     "screenshot": "first-template-review.png",
     "screenshotSha256": "87abc0c6e8220b720bc7396bb74709d3825ccabd67ab9bb8df2f5cfa6aa49234"
+  },
+  "passingFollowUp": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47660653902/job/146117169564",
+    "commit": "d323123361a4fba907dc5a443d8a0db4b7162f80",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47660653902/artifacts/15992551178",
+    "artifactSha256": "2fcbdd9d661e4cbbb3510dc63a10bd45946534bf118ab8a15ec5302386e1ae0d",
+    "jobConclusion": "success",
+    "checkedAtUtc": "2026-12-06T14:27:33Z",
+    "exactDefaultLaunchServicesDispatch": true,
+    "observedCatalogRequests": [
+      {
+        "method": "GET",
+        "path": "/api/v1/packages/%40jjjhenriksen%2Ftravel-copilot",
+        "cached": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/packages/%40jjjhenriksen%2Ftravel-copilot/versions/0.2.8",
+        "cached": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/packages/%40jjjhenriksen%2Ftravel-copilot/versions/0.2.8/artifact/download",
+        "cached": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/packages/%40jjjhenriksen%2Ftravel-copilot/versions/0.2.8/security",
+        "cached": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/skills/goplaces/card?ownerHandle=steipete&version=1.0.0",
+        "cached": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/packages/%40expediagroup%2Fexpedia-openclaw/detail?version=1.0.4",
+        "cached": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/packages/openclaw-travel-themes/detail?version=0.1.0",
+        "cached": false
+      }
+    ],
+    "visibleTitle": "Travel Copilot",
+    "visiblePublisher": "@jjjhenriksen",
+    "visibleWorkspacePreview": "SOUL.md",
+    "visibleAction": "Add",
+    "addSelected": false,
+    "catalogInstallAuditPassed": true,
+    "loopbackModelRequests": 0,
+    "screenshot": "template-review.png",
+    "screenshotSha256": "cff85f9a3dcc453425040665ad5bc2d3c5697ad1d14c63563eb012c798de07ea"
   }
 }
