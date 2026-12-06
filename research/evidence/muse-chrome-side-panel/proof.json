@@ -1,0 +1,103 @@
+{
+  "checkedOnUtc": "2026-12-06",
+  "officialListingPublisher": "Meta Platforms, INC.",
+  "officialListingDeveloperSite": "https://muse.ai/",
+  "providerSidePanelHelp": "https://www.meta.com/help/superintelligence/2124746764949121/",
+  "chromeSidePanelApi": "https://developer.chrome.com/docs/extensions/reference/api/sidePanel#method-open",
+  "chromeAllowedExternalOrigins": "https://developer.chrome.com/docs/extensions/develop/concepts/messaging#external-webpage",
+  "chromeExtensionResourceBoundary": "https://developer.chrome.com/docs/extensions/reference/manifest/web-accessible-resources",
+  "signedPublicArtifact": {
+    "updateOrigin": "https://clients2.google.com/service/update2/crx",
+    "signatureSpec": "https://chromium.googlesource.com/chromium/src/+/main/components/crx_file/crx3.proto",
+    "extensionId": "jnakhhjmpmoohbjgfccbccfoifnmbdjd",
+    "version": "2.1.42",
+    "sha256": "6be32d70e0678f885a834dca0657a4e1532f489ea73a4484c4e8f32682f0aa97",
+    "crx3Proofs": [
+      {
+        "keySha256": "b5e4096227b83f82101fc2aa49f2a251accde3d98471464dd17d1819b43786b0",
+        "algorithm": "RSA_SHA256",
+        "matchesId": false,
+        "verified": true
+      },
+      {
+        "keySha256": "9d0a779cfcee71965221225e85dc13936670828b303f8a8eee319e2c0a9a7471",
+        "algorithm": "RSA_SHA256",
+        "matchesId": true,
+        "verified": true
+      },
+      {
+        "keySha256": "61f7f2a6bfcf74cd0bc1fe2497cc9b04254c658f79f2145392867ea8366367cf",
+        "algorithm": "ECDSA_SHA256",
+        "matchesId": false,
+        "verified": true
+      }
+    ],
+    "manifestSha256": "94de7561f426d4593ef3b9d0f6b6a00d006a95676b610283c538658ba82c41f7",
+    "packageFiles": 73
+  },
+  "browserListing": {
+    "browser": "Chrome/158.0.8127.108",
+    "publicListing": {
+      "href": "https://chromewebstore.google.com/detail/muse-from-meta/jnakhhjmpmoohbjgfccbccfoifnmbdjd",
+      "title": "Muse from Meta - Chrome Web Store",
+      "heading": "Muse from Meta",
+      "installControls": [
+        "Add to Chrome"
+      ],
+      "displaysVersion": true,
+      "displaysMetaPublisher": true,
+      "displaysSidePanelDescription": true,
+      "extensionAnchors": []
+    },
+    "responseStatuses": [
+      {
+        "url": "https://chromewebstore.google.com/detail/muse-from-meta/jnakhhjmpmoohbjgfccbccfoifnmbdjd",
+        "status": 200
+      }
+    ],
+    "installed": false,
+    "accountUsed": false
+  },
+  "shippedRegistration": {
+    "minimumChromeVersion": "137",
+    "manifestVersion": 3,
+    "defaultPanelPath": "panel/index.html",
+    "chromeToolbarClickEnabled": true,
+    "explicitPanelOpenApplicationInputs": [
+      "Chrome context menu",
+      "ask-muse keyboard shortcut"
+    ],
+    "suggestedShortcut": "Alt+Shift+C",
+    "externalWebOriginPatterns": [
+      "https://hatch.ecto1.ai/*",
+      "https://hatch.club/*",
+      "https://hatch.meta.ai/*",
+      "https://agent.meta.ai/*",
+      "https://muse.ai/*",
+      "https://production.museai.com/*"
+    ],
+    "externalPortMessageTypes": [
+      "link.hello",
+      "task.show",
+      "preview.watch",
+      "preview.unwatch"
+    ],
+    "declaresWebAccessiblePanelHtml": false,
+    "declaresProtocolHandlers": false,
+    "backgroundScriptSha256": "06864864c92103e5e4a57a54b5bade0867093c5139c13821ea581ba7a518a852",
+    "backgroundOffsets": {
+      "onlySidePanelOpen": 130097,
+      "toolbarBinding": 357334,
+      "externalPortHandler": [
+        143764,
+        144798
+      ]
+    }
+  },
+  "publicExternalLaunchUrlFound": false,
+  "listingScreenshot": {
+    "file": "listing.png",
+    "sha256": "2b131cea1cf75f6511b3f5aa87f511388571b7f4b9c255e544e4366fafd9d204"
+  },
+  "scope": "Published Chrome Web Store UI and signed CRX source inspection. The observed listing had an Add to Chrome control. The extension was never installed or run, and no sign-in or browsing activity was accessed."
+}
