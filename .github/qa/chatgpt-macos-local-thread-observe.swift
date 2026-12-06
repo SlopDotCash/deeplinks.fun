@@ -262,7 +262,14 @@ case "screen":
         (matchesArchivedLabels(image, referencePath: CommandLine.arguments[8], labels: confirmationLabels) ||
          (labels.contains("skip setup?") && labels.contains("keep setting up")))
     let workQuestion = labels.contains("which best describes your work?") || visuallyMatchedWorkPage
-    let engineeringLabels = lines.filter { normalized($0.0) == "engineering" }
+    let engineeringLabels = (request.results ?? []).compactMap { observation -> CGRect? in
+        guard let candidate = observation.topCandidates(1).first,
+              normalized(candidate.string).range(of: #"^(?:[o0q◎◉⦿○●⊙] )?engineering$"#,
+                                                  options: .regularExpression) != nil,
+              let range = candidate.string.range(of: "Engineering", options: .caseInsensitive),
+              let caption = try? candidate.boundingBox(for: range) else { return nil }
+        return caption.boundingBox
+    }
     var engineeringSelection = "not-observed"
     if visuallyMatchedWorkPage {
         let radio = CGPoint(x: 126.0 / 1024.0, y: 358.0 / 684.0)
@@ -270,7 +277,7 @@ case "screen":
         controls["engineering"] = ["x": radio.x, "y": radio.y]
     } else if workQuestion && pointWidth == 1024 && (675...686).contains(pointHeight) &&
                 engineeringLabels.count == 1 && controls["continue"] != nil {
-        let frame = engineeringLabels[0].1
+        let frame = engineeringLabels[0]
         let radio = CGPoint(x: frame.minX - 18 / pointWidth, y: 1 - frame.midY)
         if (0.11...0.14).contains(radio.x) && (0.51...0.55).contains(radio.y) {
             engineeringSelection = selectionMark(image, center: radio, pointWidth: pointWidth, darkRadio: true)
