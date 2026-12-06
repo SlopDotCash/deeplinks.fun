@@ -1,0 +1,62 @@
+{
+  "libraryVersion": "0.1.89",
+  "libraryTarballSha512": "Cr4yN0XT3eG6fXj4lh92kEUBOMMn5S0dMnEjEDMqjFrxM3SNKiJY6blFPOirX1mZd4xpIrS0xLuFYnuvmMVI+A==",
+  "href": "openclaw://skills/install?name=%40steipete%2Fweather",
+  "publisherZip": "https://github.com/openclaw/openclaw/releases/download/v2026.12.3/OpenClaw-2026.12.3-arm64.zip",
+  "publisherZipSha256": "9fdae57a6528fd3eaf099440bd2cba6e245f9d7bab5f20702c765bb485bd0c37",
+  "deepStrictSignatureVerified": true,
+  "signingTeam": "FWJYW4S8P8",
+  "gatekeeper": "Notarized Developer ID",
+  "host": "Apple Silicon macOS 26.7.2 (25G332)",
+  "gateway": {
+    "appVersion": "2026.12.3",
+    "gatewayVersion": "2026.12.3",
+    "transport": "direct",
+    "address": "loopback only",
+    "configuredAuthentication": "none",
+    "stateBeforeDispatch": "connected"
+  },
+  "livePublicClawHubMetadata": {
+    "name": "Weather",
+    "slug": "weather",
+    "owner": "steipete",
+    "release": "1.0.0"
+  },
+  "catalogControlsSelected": false,
+  "catalogInstallAuditPassed": true,
+  "firstObservation": {
+    "run": "https://github.com/lalalune/agent-deeplinks/actions/runs/47634211180/job/146033455759",
+    "head": "461333dad57291970c2a34c0fef4fa4498865b4d",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47634211180/artifacts/15980638526",
+    "artifactSha256": "b21b047996ecb91e679d2f313ae54e7c7b2731495daa3d7cdb4913dead9971e3",
+    "exactLaunchServicesDispatch": true,
+    "visiblePanel": {
+      "title": "Weather",
+      "publisher": "Peter Steinberger (@steipete)",
+      "action": "Add",
+      "accessibleAction": "Add Weather"
+    },
+    "conclusion": "failure",
+    "failureBoundary": "The Weather review was visible in the app screenshot and Accessibility tree. XCTest looked for Add or Install, while the control is labeled Add Weather.",
+    "screenshot": "first-weather-review.png",
+    "screenshotSha256": "3808fe63b4de12e24f6038d6f9e1ee519c450c06844cf89ad7245d9a687e43cb"
+  },
+  "passingFollowUp": {
+    "run": "https://github.com/lalalune/agent-deeplinks/actions/runs/47634971125/job/146035884472",
+    "head": "e4c39a5f4d48d09ce83019499ea73380453afd5e",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47634971125/artifacts/15980953420",
+    "artifactSha256": "29fcce88a32ea6ece24fce54aa8a4f568327c8a42e43e807c2515652994307e4",
+    "conclusion": "success",
+    "exactLaunchServicesDispatch": true,
+    "visiblePanel": {
+      "title": "Weather",
+      "publisher": "Peter Steinberger (@steipete)",
+      "action": "Add",
+      "accessibleAction": "Add Weather"
+    },
+    "catalogControlsSelected": false,
+    "catalogInstallAuditPassed": true,
+    "screenshot": "weather-review.png",
+    "screenshotSha256": "fafcb1d40e2a0e7a57211c97a9c9b012e0733a48d665eb7f5e94ec284a2b3782"
+  }
+}
