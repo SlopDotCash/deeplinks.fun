@@ -1,0 +1,74 @@
+{
+  "source": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47656564631/job/146104233773",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47656564631/artifacts/15991140932",
+    "artifactSha256": "ef75e5dfd4295c77e1a43f8c83911c224f9dbe945dd3fb35d2c657c7d5eeb84c",
+    "qaCommit": "8eba1bcd7fba09a25ea3533907119d3f0642ec8d"
+  },
+  "desktop": {
+    "version": "0.1.14",
+    "host": "macOS 26.7.2 (25G332) ARM64",
+    "release": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.14",
+    "installer": "T3-Code-0.1.14-arm64.dmg",
+    "sha256": "4b81fb43d00d960cec2f18440b865b8a4a18cefb3a2360242eb32dfb12d61893",
+    "updaterSha512Base64": "lTpkD8Ug58+Z3tlUX/tbwFeGifCs4R2+2omA0XoeuwGi0KQdzUVQvdNd2k45aqZrfRJCbgcVVy/wcS/pVLh60g==",
+    "bundleId": "com.t3tools.t3code",
+    "signer": "Developer ID Application: T3 Tools, Inc. (ARK85ZXQ4Z)",
+    "strictCodeSigningVerified": true,
+    "gatekeeperSource": "Notarized Developer ID"
+  },
+  "sdk": {
+    "version": "0.1.92",
+    "sha256": "89621152ba5f09d96e820c42c8e0144c8ab7dea4892b1a4276545811c93eae1e"
+  },
+  "fixture": {
+    "environmentId": "f2c996f2-dd45-4744-b179-d73f254ce749",
+    "threadId": "thread:project:99400858-1b74-40a3-8434-e60c464e45b4:f11bf470-9b2e-4afd-992a-744c9f12baa6",
+    "source": "The signed bundle’s server initialized one idle scratch thread in a disposable loopback profile.",
+    "providerCliPresent": false,
+    "accountUsed": false,
+    "providerSubmission": false
+  },
+  "warm": {
+    "precondition": "The observer loaded the packaged home view off the target route to reach an empty draft before dispatch.",
+    "operation": "Stock Launch Services selected the running signed bundle.",
+    "url": "t3code://threads/f2c996f2-dd45-4744-b179-d73f254ce749/thread%3Aproject%3A99400858-1b74-40a3-8434-e60c464e45b4%3Af11bf470-9b2e-4afd-992a-744c9f12baa6",
+    "pid": 2405,
+    "visibleRoute": "/f2c996f2-dd45-4744-b179-d73f254ce749/thread%3Aproject%3A99400858-1b74-40a3-8434-e60c464e45b4%3Af11bf470-9b2e-4afd-992a-744c9f12baa6",
+    "editableText": "",
+    "window": {
+      "ownedWindowId": 33,
+      "windowTitle": "fixture / New thread",
+      "rendererFrame": true
+    },
+    "nativeScreenshot": "warm-blank-composer.png",
+    "nativeScreenshotSha256": "158edd5aee0eee82ab3cac2861256be0d18a7952d6c67e11e9b633b63d054e97"
+  },
+  "cold": {
+    "precondition": "All instances of the signed app had exited. The SDK took a copied-format HTTPS thread URL and draft text.",
+    "operation": "Stock Launch Services started a new process from the registered signed bundle.",
+    "url": "t3code://threads/f2c996f2-dd45-4744-b179-d73f254ce749/thread%3Aproject%3A99400858-1b74-40a3-8434-e60c464e45b4%3Af11bf470-9b2e-4afd-992a-744c9f12baa6?prompt=T3%20Apple%20Silicon%20cold%20saved%20thread%20%2B%20%26%20literal%20%252F%20caf%C3%A9%20%E2%98%83%0ASecond%20line%20stays%20unsent",
+    "newPid": 3442,
+    "visibleRoute": "/f2c996f2-dd45-4744-b179-d73f254ce749/thread%3Aproject%3A99400858-1b74-40a3-8434-e60c464e45b4%3Af11bf470-9b2e-4afd-992a-744c9f12baa6",
+    "visiblePromptAddedFromLink": true,
+    "editableTextCopiedFromNativeClipboard": "T3 Apple Silicon cold saved thread + & literal %2F café ☃\nSecond line stays unsent",
+    "renderedEditorParagraphs": [
+      "T3 Apple Silicon cold saved thread + & literal %2F café ☃",
+      "Second line stays unsent"
+    ],
+    "rendererInnerText": "T3 Apple Silicon cold saved thread + & literal %2F café ☃\n\nSecond line stays unsent",
+    "window": {
+      "ownedWindowId": 48,
+      "windowTitle": "fixture / New thread",
+      "rendererFrame": true
+    },
+    "nativeScreenshot": "cold-unsent-draft.png",
+    "nativeScreenshotSha256": "d347d5cf24ebd4e910975df9a8c7d359b8244d47a1ba46b1aa096e05e3ec68de"
+  },
+  "databaseAudit": {
+    "threads": 1,
+    "runs": 0,
+    "provider_sessions": 0,
+    "provider_turns": 0
+  }
+}
