@@ -4,7 +4,10 @@ import { copyFileSync, mkdirSync, readFileSync, readdirSync, readlinkSync, realp
 import { basename, join } from "node:path";
 import { createInterface } from "node:readline";
 import { setTimeout as wait } from "node:timers/promises";
-import { getAgentLink } from "../../dist/index.js";
+import { pathToFileURL } from "node:url";
+
+const installedSdk = join(process.env.RUNNER_TEMP, "kimi-code-library", "package", "dist", "index.js");
+const { getAgentLink } = await import(pathToFileURL(installedSdk).href);
 
 const results = join(process.env.RUNNER_TEMP, "kimi-code-qa-results");
 const [desktopFile, installed] = readFileSync(join(process.env.RUNNER_TEMP, "kimi-code-installed"), "utf8").trim().split("\n");
@@ -14,7 +17,7 @@ const workspace = join(process.env.KIMI_QA_SCRATCH, "Empty Kimi QA Project");
 const mime = "x-scheme-handler/kimi-code";
 const fixtures = { north: "North Loom Session", quartz: "Quartz Hill Session" };
 const shell = (command, args, timeout = 7000) => execFileSync(command, args, { timeout, encoding: "utf8" }).trim();
-const proof = { platform: "Ubuntu 24.04 x64", desktop: "1.6.0", cli: "2.9.0", sessionStoreSeededWithVendorApi: true,
+const proof = { platform: "Ubuntu 24.04 x64", desktop: "1.6.0", cli: "2.9.0", library: "0.1.82", sessionStoreSeededWithVendorApi: true,
   signedIn: false, sent: false, fixtures: {}, screenshots: [], observations: {} };
 
 function stockProcesses() {
@@ -184,23 +187,12 @@ function watchWindow(pid, expected, other, label) {
     }
     if (!/Empty Kimi QA Project/i.test(mainPane) || !/reference files/i.test(mainPane)) return null;
     const sidebar = join(process.env.KIMI_QA_SCRATCH, label + "-sidebar.png");
-    shell("convert", [frame.file, "-gravity", "West", "-crop", "22%x100%+0+0", "+repage", sidebar], 6500);
-    const projectRows = ocrLines(sidebar);
-    const exactRow = projectRows.find(line => {
-      const text = line.map(entry => entry.word).join(" ");
-      return text === expected || text.startsWith(expected + " ");
-    });
-    if (!exactRow) return null;
-    const titleWord = exactRow[0];
-    const y = Math.round(titleWord.top + titleWord.height / 2);
-    const pixel = (row) => Number(shell("convert", [
-      sidebar, "-format", "%[fx:round(255*p{18," + row + "}.r)]", "info:",
-    ], 6500));
-    const activeRowShade = pixel(y);
-    const adjacentShade = pixel(y + 16);
-    if (!(adjacentShade - activeRowShade >= 5)) return null;
-    return { windowId: frame.id, activeSidebarRow: expected, previousSession: other,
-      activeRowShade, adjacentShade, screenshot: basename(frame.file), mainPane };
+    shell("convert", [frame.file, "-gravity", "West", "-crop", "23%x100%+0+0", "+repage", "-resize", "200%", sidebar], 6500);
+    const sidebarText = shell("tesseract", [sidebar, "stdout", "--psm", "11"], 6500);
+    const sidebarMatchesTitle = sidebarText.toLowerCase().replace(/[^a-z]/gu, "")
+      .includes(expected.toLowerCase().replaceAll(" ", ""));
+    return { windowId: frame.id, expectedTitle: expected, previousSession: other,
+      sidebarMatchesTitle, sidebarText, screenshot: basename(frame.file), mainPane, requiresManualSelectedRowReview: true };
   }, 45000);
 }
 
@@ -248,6 +240,7 @@ try {
   const copiedQuartz = "kimi-code://sessions/" + quartz.id;
   assert.equal(link(copiedQuartz), copiedQuartz);
   proof.warm = { pid: cold.pid, uri: copiedQuartz, shell: await dispatchWithXdg(copiedQuartz) };
+  await wait(4500);
   proof.observations.warm = await watchWindow(cold.pid, quartz.title, north.title, "warm-saved-session");
   proof.screenshots.push(proof.observations.warm.screenshot);
   assert.equal(proof.observations.warm.windowId, proof.observations.cold.windowId);

@@ -46,7 +46,7 @@ jobs:
           grep -Fq 'x-scheme-handler/kimi-code' "$desktop_file"
           grep -Eq '^Exec=.*%[Uu]' "$desktop_file"
           printf '%s\n' "$desktop_file" "$binary" > "$RUNNER_TEMP/kimi-code-installed"
-      - name: Verify the published CLI and build the candidate SDK
+      - name: Verify the published CLI and SDK
         shell: bash
         run: |
           set -euo pipefail
@@ -59,8 +59,13 @@ jobs:
           tar -xzf "$cli" -C "$RUNNER_TEMP/kimi-code-cli"
           find "$RUNNER_TEMP/kimi-code-cli" -type f -name kimi -print > "$RUNNER_TEMP/kimi-code-cli/path.txt"
           test "$(wc -l < "$RUNNER_TEMP/kimi-code-cli/path.txt")" = 1
-          npm ci --ignore-scripts --no-audit --no-fund
-          npm run build:package
+          library="$RUNNER_TEMP/kimi-code-library"
+          mkdir "$library"
+          curl -fsSL --proto '=https' --connect-timeout 15 --retry 1 --max-time 50 --max-filesize 240000 \
+            "https://github.com/lalalune/agent-deeplinks/releases/download/v0.1.82/agent-deeplinks.tgz" -o "$library/agent-deeplinks.tgz"
+          printf '%s  %s\n' 286533b47829db482337ca557a8ddd5ebde82d23232e7c72f7d3fb21612fd934 "$library/agent-deeplinks.tgz" | sha256sum -c
+          tar -xzf "$library/agent-deeplinks.tgz" -C "$library"
+          test "$(node -p 'require(process.argv[1]).version' "$library/package/package.json")" = 0.1.82
           git rev-parse HEAD > "$RUNNER_TEMP/kimi-code-qa-results/qa-commit.txt"
       - name: Dispatch the link in a loopback-only virtual desktop
         shell: bash
