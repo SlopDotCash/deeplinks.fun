@@ -1,0 +1,102 @@
+name: Signed ChatGPT Android 1.2026.335 project dispatch
+on:
+  push:
+    branches: [codex/chatgpt-project-335-android-qa]
+permissions:
+  contents: read
+jobs:
+  stock-native:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify exact SDK and signed split package
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          qa="$RUNNER_TEMP/android-agent-links"
+          mkdir -p "$qa"/{evidence,chatgpt}
+          test "$(uname -m)" = aarch64
+          printf '%s\n' "$(uname -m)" "$(uname -r)" > "$qa/evidence/host.txt"
+          download() {
+            curl -fsSL --proto '=https' --connect-timeout 20 --retry 1 --max-time 140 --max-filesize 172000000 \
+              "https://d.apkpure.net/b/APK/$1?version=latest" -o "$qa/$2.apk"
+          }
+          download com.openai.chatgpt chatgpt & download_pid=$!
+          image='docker.io/redroid/redroid@sha256:dc2024a999dd0acb1112a23cddc9537ec8cb60a0dbe5a87ce9fbd75a2f5e94d2'
+          timeout 240 docker pull --platform linux/arm64 "$image" > "$qa/evidence/image-pull.txt" 2>&1 &
+          image_pid=$!
+          sudo apt-get update -qq 2>&1 | tee "$qa/apt-update.log" >/dev/null
+          sudo apt-get install -y --no-install-recommends adb apksigner dnsmasq-base 2>&1 | tee "$qa/apt-tools.log" >/dev/null
+          sudo modprobe binder_linux devices=binder,hwbinder,vndbinder
+          for mod in iptable_filter ip6table_filter iptable_raw ip6table_raw iptable_mangle ip6table_mangle iptable_nat ip6table_nat; do sudo modprobe "$mod"; done
+          wait "$download_pid"
+          wait "$image_pid"
+          test "$(docker image inspect --format '{{.Architecture}}' "$image")" = arm64
+          cd "$qa"
+          sha256sum --check <<'HASH' | tee evidence/artifact-digests.txt
+          eaef41ab1dda17ab974bdcb1cdbac53029a8377b4eb2fccad28a9b56eac3509d  chatgpt.apk
+          HASH
+          test "$(wc -c < chatgpt.apk)" -eq 147539872
+          python3 - <<'PYZIP'
+          import zipfile, re
+          with zipfile.ZipFile("chatgpt.apk") as archive:
+              apks = [item for item in archive.infolist() if item.filename.endswith(".apk")]
+              assert len(apks) == 20
+              assert sum(item.file_size for item in apks) < 180000000
+              assert all(re.fullmatch(r"[a-zA-Z0-9_.]+\.apk", item.filename) for item in apks)
+              archive.extractall("splits", apks)
+          PYZIP
+          sha256sum splits/*.apk > evidence/split-sha256.txt
+          curl -fsSL --proto '=https' --max-time 20 https://chatgpt.com/.well-known/assetlinks.json -o evidence/chatgpt-dal.json
+          verify_set() {
+            local key=$1 pkg=$2 apk fingerprint
+            shift 2
+            for apk; do
+              fingerprint="$(apksigner verify --min-sdk-version 35 --max-sdk-version 35 --print-certs "$apk" | awk '/Signer #1 certificate SHA-256 digest:/{print $NF;exit}')"
+              test -n "$fingerprint"
+              jq -r --arg app "$pkg" '.[]|select(.target.package_name==$app and (.relation | index("delegate_permission/common.handle_all_urls")))|.target.sha256_cert_fingerprints[]|gsub(":";"")|ascii_downcase' "evidence/$key-dal.json" | grep -Fx "$fingerprint"
+              printf '%s %s %s\n' "$pkg" "$apk" "$fingerprint" | tee -a evidence/verified-signers.txt
+            done
+          }
+          verify_set chatgpt com.openai.chatgpt splits/*.apk
+          test "$(wc -l < evidence/verified-signers.txt)" -eq 20
+          for apk in com.openai.chatgpt.apk config.arm64_v8a.apk config.en.apk config.xxhdpi.apk; do
+            cp "splits/$apk" "chatgpt/$apk"
+          done
+          sha256sum --check <<'SPLITS'
+          7b5d28370b1da37a4de256ccfd29436fd96749d65d020b270c4fc8517b78b1d8  chatgpt/com.openai.chatgpt.apk
+          1e47f5677c7c3e80235d6bc2f32a9d2cf7b15be4a883690ae87361d80c9e365e  chatgpt/config.arm64_v8a.apk
+          fd80173d8b0b952098acc7213acfee201cdd2e1cc10fad2766eab2959bbc5551  chatgpt/config.en.apk
+          ebdeb04d590e89db930d70d74f7fc9c582c714f8558ee59d75f19f98209f6fbd  chatgpt/config.xxhdpi.apk
+          SPLITS
+          curl -fsSL --proto '=https' --max-time 35 --max-filesize 2000000 https://github.com/lalalune/agent-deeplinks/releases/download/v0.1.96/agent-deeplinks.tgz -o agent-deeplinks.tgz
+          printf '%s  %s\n' 95cad6d85cbb1e8918d15e02d11199a3b8b983ad8ae7fd8e6367555148bb8e5e agent-deeplinks.tgz | sha256sum --check | tee evidence/library-digest.txt
+          tar -xzf agent-deeplinks.tgz
+          node --input-type=module > evidence/project-url.txt <<'NODE'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          import { getAgentLink } from './package/dist/index.js';
+          assert.equal(JSON.parse(readFileSync('./package/package.json')).version,'0.1.96');
+          const target='g-p-00000000000000000000000000000000';
+          const href=getAgentLink('chatgpt','android',{action:'project',target});
+          assert.equal(href,'https://chatgpt.com/g/'+target+'/project');
+          console.log(href);
+          NODE
+      - name: Open synthetic project through stock Android resolver
+        run: bash .github/qa/chatgpt-project-android.sh "$RUNNER_TEMP/android-agent-links"
+      - name: Upload bounded evidence only
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: chatgpt-project-335-android-proof
+          path: ${{ runner.temp }}/android-agent-links/evidence/
+          if-no-files-found: warn
+          retention-days: 14
