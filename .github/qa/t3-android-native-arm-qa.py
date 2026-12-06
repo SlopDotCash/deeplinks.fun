@@ -316,6 +316,23 @@ try:
     screenshot("replace-staged-new-draft", changed)
     proof["replaceStagedExactDraft"] = replacement
     checkpoint("Replace staged the exact replacement draft without sending")
+    observed_thread, observed_counts = projection()
+    assert observed_thread == thread_id and observed_counts == counts_before
+    proof["projectionAfterBothChoices"] = observed_counts
+
+    phase = "replacement in settled editor before ordinary backgrounding"
+    settled = await_ui(lambda x: foreground_is_t3() and has_editable_draft(x, replacement)
+                       and any("T3 Scratch Android QA" in (name or "") for name in labels(x))
+                       and not any((name or "").startswith("Reconnecting") for name in labels(x)), 45)
+    screenshot("replacement-after-reconnect", settled)
+    proof["replacementRemainedAfterConnectionSettled"] = True
+    shell("input", "keyevent", "KEYCODE_HOME")
+    stop = time.monotonic() + 10
+    while foreground_is_t3() and time.monotonic() < stop:
+        time.sleep(0.3)
+    assert not foreground_is_t3(), "The scratch app did not enter background before its cold restart"
+    proof["backgroundedBeforeColdReopen"] = True
+    time.sleep(2)
 
     phase = "cold reopen plain link preserves replacement"
     cold_dispatch(links["plain"], "cold-plain-thread")
