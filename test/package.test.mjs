@@ -2099,7 +2099,7 @@ test("opens the correct Google Play listing for Grok and Grok Bot", () => {
 });
 
 test("discovers supported actions without replacing default routes and uses them through React", () => {
-  assert.deepEqual(getAgentActions("chatgpt", "android").map(({ id }) => id), ["shared-chat"]);
+  assert.deepEqual(getAgentActions("chatgpt", "android").map(({ id }) => id), ["scheduled-tasks", "shared-task", "shared-chat"]);
   assert.equal(getAgentLink("chatgpt", "android"), "https://chatgpt.com/open-app");
   assert.deepEqual(getAgentActions("claude", "android").map(({ id }) => id), ["install", "existing-chat", "project", "cowork-session", "shared-chat"]);
   assert.equal(getAgentLink("claude", "android"), "https://claude.ai/new");
