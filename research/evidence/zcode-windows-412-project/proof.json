@@ -1,0 +1,79 @@
+{
+  "platform": "Windows Server 2025 x64",
+  "releaseVersion": "4.1.2",
+  "appVersion": "4.1.2.11125",
+  "publisher": "Zhipu, registration 91110108MA01KP2T5U",
+  "installerAuthenticode": "Valid",
+  "executableAuthenticode": "Valid",
+  "installerUrl": "https://cdn-zcode.z.ai/zcode/electron/releases/4.1.2/windows-x64/ZCode-4.1.2-win-x64.exe",
+  "installerBytes": 238663304,
+  "installerSha512Base64": "Ex4biyO+U9WYwkbRhJu8l/d0Hl6cXn/WtHbzEj/2vG4nuoT9+7V6qIua02OMaBWfNMPw+1RYadpCDHvrOyeDmA==",
+  "stableUpdater": "https://zcode.z.ai/api/v1/releases/electron/manifest?platform=windows-x86_64&channel=1",
+  "cdnUpdater": "https://cdn-zcode.z.ai/zcode/electron/releases/4.1.2/windows-x64/latest.yml",
+  "testedPackageVersion": "0.1.88",
+  "testedPackageSha256": "ee71e48dad011d9da03e5290db68d942681bc7362c5724f2919aa407202a4203",
+  "equivalentPackageVersion": "0.1.89",
+  "equivalentPackageSha256": "46f01b40169b801c097cc6df710bd2949005b9c683df431b2c1aab13962a04f0",
+  "workspace": "D:\\a\\_temp\\ZCodeLinkDestination412",
+  "dispatch": {
+    "uri": "zcode://workspace/open?path=D%3A%5Ca%5C_temp%5CZCodeLinkDestination412",
+    "stockWindowsShell": true,
+    "exactSignedRelayArgv": true,
+    "signedRelayPid": 3076,
+    "originalAppPid": 4540
+  },
+  "review": {
+    "title": "Open external ZCode link?",
+    "question": "Open this folder in ZCode?",
+    "approved": "Open folder",
+    "screenshot": "review.png",
+    "screenshotSha256": "f511e44b79ed17b739ad472f54fa8b657e8515beea6137b1c4482bde064103b8"
+  },
+  "optionalSetup": [
+    "Open Use API key to expose optional navigation",
+    "Select Skip for now",
+    "Dismiss occupation onboarding with Escape"
+  ],
+  "firstEditorObservation": {
+    "sameAppPid": 4540,
+    "projectInProjects": "ZCodeLinkDestination412",
+    "workspaceSelectorAccessibleName": "Choose workspace",
+    "composerPlaceholder": "Ask ZCode anything, @ to add context, / for commands or capabilities",
+    "taskList": "No tasks yet",
+    "modelState": "No model available. Upgrade or set a custom model.",
+    "composerAutoSelectionVerified": false
+  },
+  "accountsUsed": false,
+  "credentialsEntered": false,
+  "promptSubmitted": false,
+  "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47632897715/job/146029280316",
+  "qaCommit": "bd6a0462cae6769bb7fbee3a6c061c1cd317546a",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47632897715/artifacts/15980049680",
+  "artifactSha256": "f91ae586fcfe484077d5886614dc72459761f53c694f475c5e71b2139fd09115",
+  "visualRepeat": {
+    "sameSignedAppPid": 5988,
+    "stockWindowsShell": true,
+    "exactSignedRelayArgv": true,
+    "sameScratchFolderApproved": true,
+    "projectInProjects": "ZCodeLinkDestination412",
+    "projectSidebarAccessible": true,
+    "workspaceSelectorVisibleLabel": "Select project",
+    "workspaceSelectorAccessibleName": "Choose workspace",
+    "composerAutoSelectionVerified": false,
+    "emptyComposer": true,
+    "taskList": "No tasks yet",
+    "modelState": "No model available. Upgrade or set a custom model.",
+    "scratchFolderEntriesAfter": 0,
+    "screenshot": "editor.png",
+    "earlyAndTerminalScreenshotSha256": "6196610ddc74f698ba646b64787e7d13dd43c776cf4f9f4c705b256d9f3ab31f",
+    "screenshotBounds": {
+      "width": 1024,
+      "height": 728,
+      "clippedToVisibleDesktop": true
+    },
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47633376666/job/146030832710",
+    "qaCommit": "35e070babf25bc71f3ab49b6186a808c08671640",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47633376666/artifacts/15981231262",
+    "artifactSha256": "27d49414f1a378ad6e1b42ecf4c35e81fc4b7fad8101cca776f78b9ed3542596"
+  }
+}
