@@ -53,5 +53,37 @@
       "promptSubmitted": false,
       "observation": "Stock Launch Services accepted dispatch after resolver and signature checks. The full-screen Vision process timed out on the first capture, which showed Finder during launch. The native dialog and later destination remained unobserved on this Intel run."
     }
+  ],
+  "shortPathRetries": [
+    {
+      "qaCommit": "0a30a414dea9265738174991bd4d84055f7f311f",
+      "architecture": "arm64",
+      "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47621559707/job/145993571127",
+      "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47621559707/artifacts/15975882488",
+      "artifactSha256": "8e6172eb161c256d7fc08df0421a5d34353f3e08e8ab240d10fcb7b83491369a",
+      "exactUri": "zcode://workspace/open?path=%2Fprivate%2Ftmp%2Fzqa.ZVrhky%2FQA%20%2B%20%26%20caf%C3%A9",
+      "decodedWorkspacePath": "/private/tmp/zqa.ZVrhky/QA + & café",
+      "screenshot": "apple-silicon-short-path-review.png",
+      "screenshotSha256": "4c0558e96fbf6ecfd8d036226b6a82b9d4638cb47af62bad27a3b3e784787769",
+      "observation": "The dialog visibly shows the exact shorter Unicode path and both controls. AppKit still wrapped before & café. Vision misread the start of /private and omitted the second line, so the strict path guard did not activate Open folder.",
+      "approvalClicked": false,
+      "accountUsed": false,
+      "promptSubmitted": false
+    },
+    {
+      "qaCommit": "0a30a414dea9265738174991bd4d84055f7f311f",
+      "architecture": "x86_64",
+      "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47621559707/job/145993571417",
+      "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47621559707/artifacts/15975871829",
+      "artifactSha256": "42564d2927625b5b73a406c769082442c5e549f94a32a99779406b46d242dba7",
+      "exactUri": "zcode://workspace/open?path=%2Fprivate%2Ftmp%2Fzqa.dWScOY%2FQA%20%2B%20%26%20caf%C3%A9",
+      "decodedWorkspacePath": "/private/tmp/zqa.dWScOY/QA + & café",
+      "artifactScreenshot": "review.png",
+      "screenshotSha256": "4f39d3d85e2a5fb03070e926d93c0a244d54873ec04fc17573341f8929662aa7",
+      "observation": "ZCode owned the macOS menu bar in the final native screenshot. The window area remained empty, so the workspace confirmation and destination are unverified on Intel.",
+      "approvalClicked": false,
+      "accountUsed": false,
+      "promptSubmitted": false
+    }
   ]
 }
