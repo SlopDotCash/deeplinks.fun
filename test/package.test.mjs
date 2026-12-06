@@ -1709,6 +1709,22 @@ test("opens copied Antigravity Marketplace links on the selected surface", () =>
   }
 });
 
+test("opens Google's Antigravity desktop download section", () => {
+  const options = { action: "install" };
+  const expected = "https://antigravity.google/download/#antigravity-2";
+  for (const platform of ["web", "desktop"]) {
+    assert.equal(getAgentLink("antigravity", platform, options), expected);
+    for (const iconOnly of [false, true]) {
+      const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "antigravity", platform, options, iconOnly }));
+      assert.ok(markup.includes(`href="${expected}"`));
+    }
+  }
+  for (const platform of ["ios", "android"]) {
+    assert.equal(getAgentLink("antigravity", platform, options), null);
+    assert.equal(getAgentLink("antigravity", platform), "https://antigravity.google.com/");
+  }
+});
+
 test("opens the official Antigravity Google Maps Platform Marketplace item", () => {
   const target = "google_maps_platform";
   const short = `antigravity://plugin/${target}`;

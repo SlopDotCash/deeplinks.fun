@@ -1,0 +1,148 @@
+{
+  "checkedOnUtc": "2026-12-06",
+  "candidateBase": "63917455b7487e199584ab225332fba04ddd1428",
+  "downloadPage": "https://antigravity.google/download/#antigravity-2",
+  "appVersionShown": "2.38.0",
+  "browserProof": {
+    "browser": "Chrome/158.0.8127.108",
+    "links": {
+      "web": "https://antigravity.google/download/#antigravity-2",
+      "desktop": "https://antigravity.google/download/#antigravity-2",
+      "ios": null,
+      "android": null
+    },
+    "results": [
+      {
+        "os": "mac",
+        "href": "https://antigravity.google/download/#antigravity-2",
+        "activeOs": "mac",
+        "heading": "Antigravity App",
+        "headingInViewport": true,
+        "headingTop": 188.3125,
+        "visibleDownloads": [
+          {
+            "href": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/darwin-arm/Antigravity.dmg",
+            "label": "Download for Apple Silicon"
+          },
+          {
+            "href": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/darwin-x64/Antigravity.dmg",
+            "label": "Download for Intel"
+          }
+        ],
+        "webKitOrChromiumPlatform": "MacIntel",
+        "responseStatuses": [
+          {
+            "url": "https://antigravity.google/download/",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "os": "windows",
+        "href": "https://antigravity.google/download/#antigravity-2",
+        "activeOs": "windows",
+        "heading": "Antigravity App",
+        "headingInViewport": true,
+        "headingTop": 188.3125,
+        "visibleDownloads": [
+          {
+            "href": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/windows-x64/Antigravity-x64.exe",
+            "label": "Download for x64"
+          },
+          {
+            "href": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/windows-arm/Antigravity-arm64.exe",
+            "label": "Download for ARM64"
+          }
+        ],
+        "webKitOrChromiumPlatform": "Win32",
+        "responseStatuses": [
+          {
+            "url": "https://antigravity.google/download/",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "os": "linux",
+        "href": "https://antigravity.google/download/#antigravity-2",
+        "activeOs": "linux",
+        "heading": "Antigravity App",
+        "headingInViewport": true,
+        "headingTop": 188.3125,
+        "visibleDownloads": [
+          {
+            "href": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/linux-x64/Antigravity.tar.gz",
+            "label": "Download for x64"
+          },
+          {
+            "href": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/linux-arm/Antigravity.tar.gz",
+            "label": "Download for ARM64"
+          }
+        ],
+        "webKitOrChromiumPlatform": "Linux x86_64",
+        "responseStatuses": [
+          {
+            "url": "https://antigravity.google/download/",
+            "status": 200
+          }
+        ]
+      }
+    ],
+    "clickedInstaller": false,
+    "installed": false
+  },
+  "installers": {
+    "method": "Public HTTPS HEAD only. Publisher hash values were read from response headers. The binaries were not downloaded for this check.",
+    "responses": [
+      {
+        "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/darwin-arm/Antigravity.dmg",
+        "status": 200,
+        "size": 244076025,
+        "publisherStorageHash": "crc32c=LsMw4g=="
+      },
+      {
+        "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/darwin-x64/Antigravity.dmg",
+        "status": 200,
+        "size": 254414306,
+        "publisherStorageHash": "crc32c=d069IA=="
+      },
+      {
+        "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/linux-arm/Antigravity.tar.gz",
+        "status": 200,
+        "size": 208540801,
+        "publisherStorageHash": "crc32c=5FNrcg=="
+      },
+      {
+        "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/linux-x64/Antigravity.tar.gz",
+        "status": 200,
+        "size": 215710606,
+        "publisherStorageHash": "crc32c=axCSnw=="
+      },
+      {
+        "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/windows-arm/Antigravity-arm64.exe",
+        "status": 200,
+        "size": 163642456,
+        "publisherStorageHash": "crc32c=gl5dfA=="
+      },
+      {
+        "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/windows-x64/Antigravity-x64.exe",
+        "status": 200,
+        "size": 173276120,
+        "publisherStorageHash": "crc32c=aVRrtw=="
+      }
+    ]
+  },
+  "phoneScope": {
+    "documentedLaunch": "https://antigravity.google/docs/remote-control/#connecting-from-a-web-browser",
+    "url": "https://antigravity.google.com/",
+    "manifest": "https://antigravity.google.com/assets/manifest.json",
+    "manifestStartUrl": "/",
+    "manifestDisplay": "browser",
+    "googlePlayListing": "https://play.google.com/store/apps/details?id=com.google.android.apps.antigravity",
+    "googlePlayRequirement": "Googlebook OS, as listed by Google’s official download page"
+  },
+  "screenshot": {
+    "file": "macos-download.png",
+    "sha256": "ae47fd1fdc4f7c8ae016dc562cc6be52724fcdc4b469acafd2607858a0c4aa25"
+  }
+}

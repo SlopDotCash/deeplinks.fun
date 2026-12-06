@@ -664,6 +664,17 @@ const antigravityIdeOpen: ActionDefinition = {
   },
 };
 
+const antigravityDesktopInstall: ActionDefinition = {
+  id: "install", label: "Download Antigravity for desktop",
+  url: "https://antigravity.google/download/#antigravity-2",
+  behavior: "launch", evidence: "verified",
+  sources: ["https://antigravity.google/download/#antigravity-2", "https://antigravity.google/docs/getting-started#install-antigravity-app",
+    "https://github.com/SlopDotCash/deeplinks.fun/blob/main/research/evidence/antigravity-desktop-download/proof.json"],
+  fields: {}, required: [], inputs: [],
+  note: "Opens Google’s Antigravity App download section for macOS, Windows, and Linux.",
+  prepare: (_fields, url) => url,
+};
+
 const antigravityMarketplace: ActionDefinition = {
   id: "marketplace", label: "Browse Antigravity Marketplace", url: "antigravity://customizations/marketplaces",
   behavior: "launch", evidence: "verified",
@@ -1980,8 +1991,8 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
   "grok-build": cursorActions,
   "meta-muse": { ios: [museIosInstall], android: [museAndroidInstall] },
   antigravity: {
-    web: [antigravityWebMarketplace, antigravityWebPlugin, antigravityRemoteSession],
-    desktop: [antigravityMarketplace, antigravityPlugin, antigravitySkill, antigravityIdeOpen],
+    web: [antigravityWebMarketplace, antigravityWebPlugin, antigravityRemoteSession, antigravityDesktopInstall],
+    desktop: [antigravityMarketplace, antigravityPlugin, antigravitySkill, antigravityIdeOpen, antigravityDesktopInstall],
     ios: [antigravityWebMarketplace, antigravityWebPlugin, antigravityRemoteSession],
     android: [antigravityWebMarketplace, antigravityWebPlugin, antigravityRemoteSession],
   },

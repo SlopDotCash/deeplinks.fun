@@ -483,6 +483,7 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     install: { label: "Install", options: () => ({}) },
   },
   antigravity: {
+    install: { label: "Download desktop app", options: () => ({}) },
     marketplace: {
       label: "Marketplace",
       options: () => ({}),
