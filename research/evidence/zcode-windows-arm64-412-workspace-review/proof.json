@@ -1,0 +1,64 @@
+{
+  "source": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47661036309/job/146118390046",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47661036309/artifacts/15993275047",
+    "artifactSha256": "34b474a864ac8e3ef20fd860e3dc63049b1e3888efe4987f56ee75ae571b7afc",
+    "qaCommit": "59c5d5241017e0ed3382a5ba60c02665cb85799c",
+    "corroboratingAccessibilityRun": {
+      "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47660409434/job/146116406238",
+      "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47660409434/artifacts/15992760459",
+      "artifactSha256": "c989e0ffe13889d2c9f12daf86e89ef4163c4cee9e1b934271ac564fd6c9d2fb",
+      "qaCommit": "efaf7dd3c00611f4581e80dd6ec7d073cbd07b27"
+    }
+  },
+  "desktop": {
+    "host": "Microsoft Windows 11 Enterprise",
+    "hostArchitecture": "ARM64-based PC",
+    "appVersion": "4.1.2.11125",
+    "installedExecutablePeMachine": "0xAA64",
+    "installerBootstrapPeMachine": "0x014C",
+    "officialInstallerUrl": "https://cdn-zcode.z.ai/zcode/electron/releases/4.1.2/windows-arm64/ZCode-4.1.2-win-arm64.exe",
+    "stableUpdater": "https://zcode.z.ai/api/v1/releases/electron/manifest?platform=windows-aarch64&channel=1",
+    "cdnUpdater": "https://cdn-zcode.z.ai/zcode/electron/releases/4.1.2/windows-arm64/latest.yml",
+    "installerBytes": 229040920,
+    "installerSha512Base64": "kaAVbQNn/Q4tDCaqog5ks1LSadrLlCyEcL+UfQRbH4owqlyebvRp23X7snAt8y7WvQGvAx1AJGFkOedJ9DEh3Q==",
+    "installerAuthenticode": "Valid",
+    "executableAuthenticode": "Valid",
+    "publisher": "Zhipu, registration 91110108MA01KP2T5U"
+  },
+  "sdk": {
+    "version": "0.1.94",
+    "sha256": "01f81603058ff734949974cc600346f2664a0afeb7fc49e1599bbf10c25e917b"
+  },
+  "dispatch": {
+    "stockWindowsShell": true,
+    "url": "zcode://workspace/open?path=D%3A%5Ca%5C_temp%5CZCodeFirst412",
+    "workspace": "D:\\a\\_temp\\ZCodeFirst412",
+    "exactSignedRelayArgv": true,
+    "signedRelayPid": 6784,
+    "originalOwnerPid": 10360
+  },
+  "folderReview": {
+    "ownerPid": 10360,
+    "nativeWindowHandle": 66280,
+    "nativeWindowClass": "#32770",
+    "title": "Open external ZCode link?",
+    "question": "Open this folder in ZCode?",
+    "exactPath": "D:\\a\\_temp\\ZCodeFirst412",
+    "observedThroughWindowsAccessibility": true,
+    "visibleControls": [
+      "Open folder",
+      "Cancel"
+    ],
+    "screenCapture": true,
+    "folderApproved": false,
+    "screenCaptureMethod": "owned PrintWindow",
+    "nativeScreenshot": "native-review.png",
+    "nativeScreenshotSha256": "0deb0c29f858f19944c20bb70c96ccfade34a8a2a7a2811d50871b8b18df3c87",
+    "approvalBoundary": "The hosted Windows foreground and hit-test checks did not permit activation of Open folder."
+  },
+  "workspaceEntriesAfter": 0,
+  "accountUsed": false,
+  "credentialsEntered": false,
+  "promptSubmitted": false
+}
