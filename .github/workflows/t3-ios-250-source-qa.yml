@@ -1,0 +1,41 @@
+name: T3 Code 2.5 iOS simulator source check
+
+on:
+  push:
+    branches: [codex/t3-ios-250-source-qa]
+    paths:
+      - .github/workflows/t3-ios-250-source-qa.yml
+      - .github/qa/t3-ios-250-source.sh
+
+permissions:
+  contents: read
+
+jobs:
+  add-environment:
+    runs-on: xcode-27
+    timeout-minutes: 55
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
+      APP_VARIANT: production
+      EXPO_NO_DOTENV: "1"
+      EXPO_NO_TELEMETRY: "1"
+      COCOAPODS_DISABLE_STATS: "1"
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26.13.1
+      - name: Install pnpm from the production source lock
+        run: npm install --global pnpm@12.14.0
+      - name: Build and check the native Add environment link
+        run: bash .github/qa/t3-ios-250-source.sh
+      - name: Save screenshots and build diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: t3-ios-250-source-native-link
+          path: ${{ runner.temp }}/t3-ios-250-evidence/
+          if-no-files-found: error
