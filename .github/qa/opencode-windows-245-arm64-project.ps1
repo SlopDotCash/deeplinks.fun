@@ -178,7 +178,7 @@ try {
     $record.installedMachineId = '0x{0:X4}' -f $pe.ReadUInt16()
     if ($record.installedMachineId -cne '0xAA64') { throw 'The installed program is not native ARM64.' }
   } finally { $pe.Dispose() }
-  Write-Host "Installed $($binary.Name) version $($record.appVersion) ($($record.installedMachineId)).
+  Write-Host "Installed $($binary.Name) version $($record.appVersion) ($($record.installedMachineId))."
 
   $record.registrationAfterInstall = Get-RegistryCommand
   $record.windowsProfilePreserved = $env:USERPROFILE -eq $stockProfile
