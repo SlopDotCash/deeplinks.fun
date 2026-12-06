@@ -1,0 +1,326 @@
+{
+  "checkedOn": "2026-12-06",
+  "publisherLinks": {
+    "projects": {
+      "docs": "https://code.claude.com/docs/en/claude-projects",
+      "url": "https://claude.ai/code/projects/browse"
+    },
+    "scheduled": {
+      "docs": "https://code.claude.com/docs/en/routines",
+      "url": "https://claude.ai/code/routines"
+    }
+  },
+  "signedOutBrowser": [
+    {
+      "profile": "Desktop Chromium",
+      "browser": "158.0.8127.18",
+      "cases": [
+        {
+          "url": "https://claude.ai/code/projects/browse",
+          "finalUrl": "https://claude.ai/code/projects/browse",
+          "httpStatus": 403,
+          "visibleState": "web security verification"
+        },
+        {
+          "url": "https://claude.ai/code/projects/browse#no_universal_links",
+          "finalUrl": "https://claude.ai/code/projects/browse#no_universal_links",
+          "httpStatus": 403,
+          "visibleState": "web security verification"
+        },
+        {
+          "url": "https://claude.ai/code/routines",
+          "finalUrl": "https://claude.ai/code/routines",
+          "httpStatus": 403,
+          "visibleState": "web security verification"
+        },
+        {
+          "url": "https://claude.ai/code/routines#no_universal_links",
+          "finalUrl": "https://claude.ai/code/routines#no_universal_links",
+          "httpStatus": 403,
+          "visibleState": "web security verification"
+        },
+        {
+          "url": "https://claude.ai/code/scheduled",
+          "finalUrl": "https://claude.ai/code/scheduled",
+          "httpStatus": 403,
+          "visibleState": "web security verification"
+        },
+        {
+          "url": "https://claude.ai/code",
+          "finalUrl": "https://claude.ai/code",
+          "httpStatus": 403,
+          "visibleState": "web security verification"
+        }
+      ]
+    },
+    {
+      "profile": "Desktop WebKit",
+      "browser": "27.2",
+      "cases": [
+        {
+          "url": "https://claude.ai/code/projects/browse",
+          "finalUrl": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcode%2Fprojects%2Fbrowse%3F",
+          "httpStatus": 200,
+          "visibleState": "Claude Code sign-in",
+          "returnPath": "/code/projects/browse?"
+        },
+        {
+          "url": "https://claude.ai/code/projects/browse#no_universal_links",
+          "finalUrl": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcode%2Fprojects%2Fbrowse%3F",
+          "httpStatus": 200,
+          "visibleState": "Claude Code sign-in",
+          "returnPath": "/code/projects/browse?"
+        },
+        {
+          "url": "https://claude.ai/code/routines",
+          "finalUrl": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcode%2Froutines%3F",
+          "httpStatus": 200,
+          "visibleState": "Claude Code sign-in",
+          "returnPath": "/code/routines?"
+        },
+        {
+          "url": "https://claude.ai/code/routines#no_universal_links",
+          "finalUrl": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcode%2Froutines%3F",
+          "httpStatus": 200,
+          "visibleState": "Claude Code sign-in",
+          "returnPath": "/code/routines?"
+        },
+        {
+          "url": "https://claude.ai/code/scheduled",
+          "finalUrl": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcode%2Fscheduled%3F",
+          "httpStatus": 200,
+          "visibleState": "Claude Code sign-in",
+          "returnPath": "/code/scheduled?"
+        },
+        {
+          "url": "https://claude.ai/code",
+          "finalUrl": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcode%3F",
+          "httpStatus": 200,
+          "visibleState": "Claude Code sign-in",
+          "returnPath": "/code?"
+        }
+      ]
+    },
+    {
+      "profile": "iPhone WebKit",
+      "browser": "27.2",
+      "cases": [
+        {
+          "url": "https://claude.ai/code/projects/browse",
+          "finalUrl": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcode%2Fprojects%2Fbrowse%3F",
+          "httpStatus": 200,
+          "visibleState": "Claude Code sign-in",
+          "returnPath": "/code/projects/browse?"
+        },
+        {
+          "url": "https://claude.ai/code/projects/browse#no_universal_links",
+          "finalUrl": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcode%2Fprojects%2Fbrowse%3F",
+          "httpStatus": 200,
+          "visibleState": "Claude Code sign-in",
+          "returnPath": "/code/projects/browse?"
+        },
+        {
+          "url": "https://claude.ai/code/routines",
+          "finalUrl": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcode%2Froutines%3F",
+          "httpStatus": 200,
+          "visibleState": "Claude Code sign-in",
+          "returnPath": "/code/routines?"
+        },
+        {
+          "url": "https://claude.ai/code/routines#no_universal_links",
+          "finalUrl": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcode%2Froutines%3F",
+          "httpStatus": 200,
+          "visibleState": "Claude Code sign-in",
+          "returnPath": "/code/routines?"
+        },
+        {
+          "url": "https://claude.ai/code/scheduled",
+          "finalUrl": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcode%2Fscheduled%3F",
+          "httpStatus": 200,
+          "visibleState": "Claude Code sign-in",
+          "returnPath": "/code/scheduled?"
+        },
+        {
+          "url": "https://claude.ai/code",
+          "finalUrl": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcode%3F",
+          "httpStatus": 200,
+          "visibleState": "Claude Code sign-in",
+          "returnPath": "/code?"
+        }
+      ]
+    },
+    {
+      "profile": "Pixel Chromium",
+      "browser": "158.0.8127.18",
+      "cases": [
+        {
+          "url": "https://claude.ai/code/projects/browse",
+          "finalUrl": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcode%2Fprojects%2Fbrowse%3F",
+          "httpStatus": 200,
+          "visibleState": "Claude Code sign-in",
+          "returnPath": "/code/projects/browse?"
+        },
+        {
+          "url": "https://claude.ai/code/projects/browse#no_universal_links",
+          "finalUrl": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcode%2Fprojects%2Fbrowse%3F",
+          "httpStatus": 200,
+          "visibleState": "Claude Code sign-in",
+          "returnPath": "/code/projects/browse?"
+        },
+        {
+          "url": "https://claude.ai/code/routines",
+          "finalUrl": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcode%2Froutines%3F",
+          "httpStatus": 200,
+          "visibleState": "Claude Code sign-in",
+          "returnPath": "/code/routines?"
+        },
+        {
+          "url": "https://claude.ai/code/routines#no_universal_links",
+          "finalUrl": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcode%2Froutines%3F",
+          "httpStatus": 200,
+          "visibleState": "Claude Code sign-in",
+          "returnPath": "/code/routines?"
+        },
+        {
+          "url": "https://claude.ai/code/scheduled",
+          "finalUrl": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcode%2Fscheduled%3F",
+          "httpStatus": 200,
+          "visibleState": "Claude Code sign-in",
+          "returnPath": "/code/scheduled?"
+        },
+        {
+          "url": "https://claude.ai/code",
+          "finalUrl": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcode%3F",
+          "httpStatus": 200,
+          "visibleState": "Claude Code sign-in",
+          "returnPath": "/code?"
+        }
+      ]
+    }
+  ],
+  "appleAppAssociation": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47674570592/job/146161256736",
+    "archive": "https://github.com/lalalune/agent-deeplinks/actions/runs/47674570592/artifacts/15997803584",
+    "archiveSha256": "574068c9a31d4ca8b7e162f7cbaa81ffbe5039919a39643cf910d6e0ccd36a74",
+    "appID": "Q6L2SF6YDW.com.anthropic.claude",
+    "originAndCdnSha256": "bae226e9d31c7f081d9ea10642a961c427b2ffa029649796d88a444fcea477b2",
+    "exactMatches": [
+      {
+        "url": "https://claude.ai/code/projects/browse",
+        "consumerAppMatches": true
+      },
+      {
+        "url": "https://claude.ai/code/projects/browse#no_universal_links",
+        "consumerAppMatches": false
+      },
+      {
+        "url": "https://claude.ai/code/routines",
+        "consumerAppMatches": true
+      },
+      {
+        "url": "https://claude.ai/code/routines#no_universal_links",
+        "consumerAppMatches": false
+      }
+    ]
+  },
+  "signedAndroid": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47674570592/job/146161256540",
+    "archive": "https://github.com/lalalune/agent-deeplinks/actions/runs/47674570592/artifacts/15997469844",
+    "archiveSha256": "0e76c3dbf11cb616020471f666ca499c1866e2a2452f22682038a9751cd20898",
+    "appID": "com.anthropic.claude",
+    "version": "1.261203.19",
+    "signerSha256": "305a1e8a432e5ec0c612b2465359c3b88e3c95d6253599ac6088562b818b64a0",
+    "runtime": "Android 15 arm64-v8a, verified claude.ai",
+    "stockUntargetedColdIntents": [
+      {
+        "case": "native-new-control",
+        "url": "https://claude.ai/new",
+        "coldStartedAndResumedActivity": "com.anthropic.claude/.mainactivity.MainActivity",
+        "visibleState": "native Claude sign-in"
+      },
+      {
+        "case": "code-projects",
+        "url": "https://claude.ai/code/projects/browse",
+        "coldStartedAndResumedActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+        "visibleState": "WebView browser with exact requested URL"
+      },
+      {
+        "case": "code-scheduled",
+        "url": "https://claude.ai/code/routines",
+        "coldStartedAndResumedActivity": "com.anthropic.claude/.mainactivity.MainActivity",
+        "visibleState": "native Claude sign-in"
+      },
+      {
+        "case": "code-scheduled-alias",
+        "url": "https://claude.ai/code/scheduled",
+        "coldStartedAndResumedActivity": "com.anthropic.claude/.mainactivity.MainActivity",
+        "visibleState": "native Claude sign-in"
+      },
+      {
+        "case": "web-code-projects",
+        "url": "https://claude.ai/code/projects/browse#no_universal_links",
+        "coldStartedAndResumedActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+        "visibleState": "WebView browser with exact requested URL"
+      },
+      {
+        "case": "web-code-scheduled",
+        "url": "https://claude.ai/code/routines#no_universal_links",
+        "coldStartedAndResumedActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+        "visibleState": "WebView browser with exact requested URL"
+      }
+    ],
+    "browserScope": "The browser resolved and retained the exact URL. Its initial load displayed a connection error naming assets-proxy.anthropic.com. The independent Pixel Chromium profile reached sign-in.",
+    "screenshot": {
+      "file": "android-scheduled-sign-in.png",
+      "sha256": "818a4848d262b0850697181267db9df34032bc3d1dd4edd07a028e3166327462"
+    },
+    "followUpWithClaudeAssetsHost": {
+      "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47674841087",
+      "archive": "https://github.com/lalalune/agent-deeplinks/actions/runs/47674841087/artifacts/15998945333",
+      "archiveSha256": "29c11d2b7ba6a0c05063ce0776c987d876f5cf79e41ffdbd1d5363fe682c159b",
+      "stockUntargetedColdIntents": [
+        {
+          "case": "native-new-control",
+          "url": "https://claude.ai/new",
+          "coldStartedAndResumedActivity": "com.anthropic.claude/.mainactivity.MainActivity",
+          "visibleState": "native Claude sign-in"
+        },
+        {
+          "case": "code-projects",
+          "url": "https://claude.ai/code/projects/browse",
+          "coldStartedAndResumedActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+          "browserUrl": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcode%2Fprojects%2Fbrowse%3F",
+          "returnPath": "/code/projects/browse?"
+        },
+        {
+          "case": "code-scheduled",
+          "url": "https://claude.ai/code/routines",
+          "coldStartedAndResumedActivity": "com.anthropic.claude/.mainactivity.MainActivity",
+          "visibleState": "native Claude sign-in"
+        },
+        {
+          "case": "code-scheduled-alias",
+          "url": "https://claude.ai/code/scheduled",
+          "coldStartedAndResumedActivity": "com.anthropic.claude/.mainactivity.MainActivity",
+          "visibleState": "native Claude sign-in"
+        },
+        {
+          "case": "web-code-projects",
+          "url": "https://claude.ai/code/projects/browse#no_universal_links",
+          "coldStartedAndResumedActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+          "browserUrl": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcode%2Fprojects%2Fbrowse%3F",
+          "returnPath": "/code/projects/browse?"
+        },
+        {
+          "case": "web-code-scheduled",
+          "url": "https://claude.ai/code/routines#no_universal_links",
+          "coldStartedAndResumedActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+          "browserUrl": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fcode%2Froutines%3F",
+          "returnPath": "/code/routines?"
+        }
+      ],
+      "visibleBrowserScope": "The browser address was the login URL with the exact return path. The Projects WebView screenshot displayed Claude web security verification."
+    }
+  },
+  "scope": "No signed-in list rendering, task creation, scheduled run, or physical iOS dispatch was observed."
+}
