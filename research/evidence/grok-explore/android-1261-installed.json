@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-06",
+  "runtime": "Disposable redroid ARM64 Android 15 API 35 with stock WebView Browser Tester 128.0.6613.88",
+  "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47671246217/job/146150632266",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47671246217/artifacts/15997270497",
+  "artifactSha256": "6476c78840b25f3d4aefdf99a05e30ede98aceb4246f528262ec1cdf3ec5ba67",
+  "qaCommit": "2b9b66f6969158f42defd6769b0dbbd7df9fb5de",
+  "npm": {
+    "version": "0.1.96",
+    "tarballSha256": "95cad6d85cbb1e8918d15e02d11199a3b8b983ad8ae7fd8e6367555148bb8e5e"
+  },
+  "app": {
+    "package": "ai.x.grok",
+    "version": "1.2.61-release.00",
+    "build": 11261200,
+    "mirrorUrl": "https://d.apkpure.net/b/APK/ai.x.grok?version=latest",
+    "mirrorXapkBytes": 65641724,
+    "mirrorXapkSha256": "23ebbf71665e2509fcc17bf31337f73fa9a0b522f12120aa39ac0249ff108297",
+    "publisherCertificateSha256": "521bf5ce7c981faba4ebd86d23f778885537cad021bc107d8915d005e99f4a12",
+    "splitSha256": {
+      "ai.x.grok.apk": "7093f76a760c3c1c18da8866dd1946a98eaef18e9d7d4927903ce7d1396e9464",
+      "config.arm64_v8a.apk": "8b4776cc6b10d540dbcc82f645258a3dc557936f69593011e8354fc9c7a9655a",
+      "config.en.apk": "918166c204c1300a57fd8e1f640d5ea414a514e09dbf0dde82cfcc08b9c66082",
+      "config.mdpi.apk": "d4b2cec2f72f9ade35b28109b5302e8debe75d6a602b915556621ea4199f3c8d"
+    },
+    "signedManifest": {
+      "activity": "ai.x.grok/.main.GrokActivity",
+      "host": "grok.com",
+      "autoVerify": true,
+      "observedStaticQueryExclusion": "mwbv=true",
+      "containsBrowserFlagExclusion": false
+    }
+  },
+  "association": {
+    "url": "https://grok.com/.well-known/assetlinks.json",
+    "sha256": "5e07a890c80ef5953ef525a568fe5f2fe6524d5532f38f2bd9359ac891fcedcc",
+    "androidVerifiedDomain": "grok.com",
+    "browserFlagDynamicExclusion": "stay_in_browser=true"
+  },
+  "dispatch": "Stock ACTION_VIEW/CATEGORY_BROWSABLE with no component or package restriction",
+  "cases": [
+    {
+      "input": "https://grok.com/explore?stay_in_browser=true",
+      "fromPublishedSdk": true,
+      "beforeInstallResolver": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "installedStandaloneResolver": "android/com.android.internal.app.ResolverActivity",
+      "packageRestrictedCandidate": "ai.x.grok/.main.GrokActivity",
+      "actualColdActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "topResumedActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "browserAddress": "https://grok.com/explore?stay_in_browser=true",
+      "visibleCategory": "Templates, apps, and Bots to start from.",
+      "grokProcessAfter": null
+    },
+    {
+      "input": "https://grok.com/explore/apps?stay_in_browser=true",
+      "fromPublishedSdk": true,
+      "beforeInstallResolver": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "installedStandaloneResolver": "android/com.android.internal.app.ResolverActivity",
+      "packageRestrictedCandidate": "ai.x.grok/.main.GrokActivity",
+      "actualColdActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "topResumedActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "browserAddress": "https://grok.com/explore/apps?stay_in_browser=true",
+      "visibleCategory": "Apps templates",
+      "grokProcessAfter": null,
+      "screenshot": "android-1261-flagged-apps.png",
+      "screenshotSha256": "64c457c66423d895e5fded4489c70bdaa6d4221768d1d45da979ec71783f7374"
+    },
+    {
+      "input": "https://grok.com/explore/plugins?stay_in_browser=true",
+      "fromPublishedSdk": true,
+      "beforeInstallResolver": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "installedStandaloneResolver": "android/com.android.internal.app.ResolverActivity",
+      "packageRestrictedCandidate": "ai.x.grok/.main.GrokActivity",
+      "actualColdActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "topResumedActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "browserAddress": "https://grok.com/explore/plugins?stay_in_browser=true",
+      "visibleCategory": "Plugins and connectors",
+      "grokProcessAfter": null
+    },
+    {
+      "input": "https://grok.com/explore/apps",
+      "fromPublishedSdk": false,
+      "beforeInstallResolver": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "installedStandaloneResolver": "android/com.android.internal.app.ResolverActivity",
+      "packageRestrictedCandidate": "ai.x.grok/.main.GrokActivity",
+      "actualColdActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "topResumedActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "browserAddress": "https://grok.com/explore/apps",
+      "visibleCategory": "Apps templates",
+      "grokProcessAfter": 2570,
+      "screenshot": "android-1261-clean-apps-control.png",
+      "screenshotSha256": "d0aa63af4a36355ffdc78973167d83adc011ce080640bde49b2ad8d7f2e92eba"
+    }
+  ],
+  "scope": "Three released browser URLs rendered while Grok stayed stopped. The bare comparison URL also rendered in the browser and a Grok process appeared. A Grok activity was not reported as foregrounded. No chooser, sign-in, license, or terms control was activated. An earlier run recorded only the landing because ADB consumed the loop input; this four-case artifact used isolated ADB stdin."
+}
