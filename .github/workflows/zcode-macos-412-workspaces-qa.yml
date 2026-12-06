@@ -1,0 +1,145 @@
+name: Notarized ZCode 4.1.2 Mac cold and warm workspace links
+
+on:
+  push:
+    branches: [codex/zcode-macos-412-workspaces-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  workspace:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - host: macos-26
+            machine: arm64
+            release_arch: arm64
+            size: 318192211
+            sha512: Ebrla+KNVZueAvxPMKZ4/rn5WaeDsqrAIL2dbU5JWEQ/tzlPEMVMfz1wM4lZgcy0rucVJpRWj7QIh59tmpcC7w==
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 14
+    env:
+      MACHINE: ${{ matrix.machine }}
+      RELEASE_ARCH: ${{ matrix.release_arch }}
+      RELEASE_SIZE: ${{ matrix.size }}
+      RELEASE_SHA512: ${{ matrix.sha512 }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify the official release and published link generator
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$(cd "$RUNNER_TEMP" && pwd -P)/zcode-folder"
+          output="$root/evidence"
+          fixture="/private/tmp/zebra${GITHUB_RUN_ID: -4}"
+          warm_fixture="/private/tmp/finch${GITHUB_RUN_ID: -4}"
+          mkdir -m 700 "$fixture" "$warm_fixture"
+          mkdir -p "$output" "$root/mount" "$root/apps" "$root/sdk"
+          printf '%s\n' "$fixture" > "$root/fixture.txt"
+          printf '%s\n' "$warm_fixture" > "$root/warm-fixture.txt"
+          printf 'Disposable local workspace fixture\n' > "$fixture/qa-local-only.txt"
+          printf 'Disposable warm local workspace fixture\n' > "$warm_fixture/qa-warm-only.txt"
+          mkdir -m 700 "$root"/{home,zcode-home,zcode-data,desktop-home,desktop-user,desktop-session}
+          sw_vers | tee "$output/system.txt"
+          uname -m | tee -a "$output/system.txt"
+          test "$(uname -m)" = "$MACHINE"
+          sdk_sha=3e6ce412cfaccf12d6db044cfb6054af8d4c7eb9aab9270e228b9697e19b7e61
+          curl -fsSL --proto '=https' --max-time 30 https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.91.tgz -o "$root/sdk/package.tgz"
+          printf '%s  %s\n' "$sdk_sha" "$root/sdk/package.tgz" | shasum -a 256 -c | tee "$output/sdk-sha256.txt"
+          tar -xzf "$root/sdk/package.tgz" -C "$root/sdk"
+          node --input-type=module - "$root" <<'NODE'
+          import assert from 'node:assert/strict';
+          import { readFileSync, realpathSync, writeFileSync } from 'node:fs';
+          import { join } from 'node:path';
+          import { pathToFileURL } from 'node:url';
+          const root = process.argv[2];
+          assert.equal(JSON.parse(readFileSync(join(root, 'sdk/package/package.json'), 'utf8')).version, '0.1.91');
+          const { getAgentLink } = await import(pathToFileURL(join(root, 'sdk/package/dist/index.js')));
+          for (const [fixture, filename] of [['fixture.txt', 'cold-url.txt'], ['warm-fixture.txt', 'warm-url.txt']]) {
+            const directory = realpathSync(readFileSync(join(root, fixture), 'utf8').trim());
+            const uri = getAgentLink('zcode', 'desktop', { directory });
+            assert.equal(uri, 'zcode://workspace/open?path=' + encodeURIComponent(directory));
+            assert.equal(new URL(uri).searchParams.get('path'), directory);
+            writeFileSync(join(root, 'evidence', filename), uri + '\n');
+            console.log(filename, uri);
+          }
+          NODE
+          base="https://cdn-zcode.z.ai/zcode/electron/releases/4.1.2/macos-$RELEASE_ARCH"
+          name="ZCode-4.1.2-mac-$RELEASE_ARCH.dmg"
+          curl -fsSL --proto '=https' --max-time 20 --max-filesize 30000 "$base/latest.yml" -o "$output/updater.yml"
+          awk -v name="$name" -v digest="$RELEASE_SHA512" '
+            $1 == "-" && $2 == "url:" && $3 == name { getline; found = ($1 == "sha512:" && $2 == digest) }
+            END { exit !found }
+          ' "$output/updater.yml"
+          curl -fsSL --proto '=https' --connect-timeout 20 --max-time 180 --max-filesize 340000000 "$base/$name" -o "$root/$name"
+          test "$(stat -f %z "$root/$name")" = "$RELEASE_SIZE"
+          actual_sha512="$(openssl dgst -sha512 -binary "$root/$name" | openssl base64 -A)"
+          test "$actual_sha512" = "$RELEASE_SHA512"
+          printf 'SHA-512 %s\n' "$actual_sha512" | tee "$output/installer-sha512.txt"
+          shasum -a 256 "$root/$name" | tee "$output/installer-sha256.txt"
+          hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$root/mount" "$root/$name"
+          trap 'hdiutil detach "$root/mount" >/dev/null' EXIT
+          app="$root/apps/ZCode.app"
+          ditto "$root/mount/ZCode.app" "$app"
+          info="$app/Contents/Info.plist"
+          test "$(plutil -extract CFBundleIdentifier raw "$info")" = dev.zcode.app
+          test "$(plutil -extract CFBundleShortVersionString raw "$info")" = 4.1.2
+          printf 'bundle=%s build=%s\n' "$(plutil -extract CFBundleShortVersionString raw "$info")" "$(plutil -extract CFBundleVersion raw "$info")" | tee "$output/bundle.txt"
+          plutil -extract CFBundleURLTypes json -o "$output/schemes.json" "$info"
+          jq -e 'any(.[]; (.CFBundleURLSchemes // []) | index("zcode") != null)' "$output/schemes.json" >/dev/null
+          bin="$(plutil -extract CFBundleExecutable raw "$info")"
+          lipo -archs "$app/Contents/MacOS/$bin" | tee "$output/arch.txt"
+          grep -qw "$MACHINE" "$output/arch.txt"
+          codesign --verify --deep --strict "$app"
+          codesign -dv --verbose=4 "$app" 2>&1 | tee "$output/signature.txt"
+          grep -Fx 'TeamIdentifier=8A5X4JJ39T' "$output/signature.txt"
+          spctl --assess --type execute --verbose=4 "$app" 2>&1 | tee "$output/gatekeeper.txt"
+          /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$app"
+      - name: Observe the exact project destinations in the signed Mac app
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$(cd "$RUNNER_TEMP" && pwd -P)/zcode-folder"
+          output="$root/evidence"
+          project="$root/project"
+          testdir="$project/NativeWorkspaceTests"
+          mkdir -p "$project/QAHost" "$testdir"
+          cp .github/qa/zcode-macos-ascii-editor/project.yml "$project/"
+          cp .github/qa/zcode-macos-ascii-editor/Host.swift "$project/QAHost/main.swift"
+          cp .github/qa/zcode-macos-ascii-editor/Workspace.swift "$testdir/"
+          python3 - "$root" "$testdir/NativeScope.swift" <<'PYTHON'
+          import json, sys
+          with open(sys.argv[2], "w") as destination:
+              destination.write("enum NativeScope { static let directory = " + json.dumps(sys.argv[1]) + " }\n")
+          PYTHON
+          if ! command -v xcodegen >/dev/null; then HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen; fi
+          xcodegen generate --spec "$project/project.yml"
+          result="$root/NativeWorkspace.xcresult"
+          status=0
+          xcodebuild test -project "$project/ZCodeNativeWorkspace.xcodeproj" -scheme NativeWorkspace \
+            -destination "platform=macOS,arch=$MACHINE" -derivedDataPath "$root/derived" \
+            -resultBundlePath "$result" -parallel-testing-enabled NO | tee "$output/xctest.log" || status=$?
+          if test -d "$result"; then
+            xcrun xcresulttool export attachments --path "$result" --output-path "$root/attachments"
+            for stage in cold-review after-approval api-key-panel onboarding-before-dismissal cold-editor warm-review warm-editor; do
+              name=$(jq -r --arg prefix "zcode-${stage}_" 'last([.[].attachments[] | select(.suggestedHumanReadableName | startswith($prefix)) | .exportedFileName][]?) // empty' "$root/attachments/manifest.json")
+              if [[ "$name" =~ ^[[:xdigit:]-]{36}\.png$ ]]; then cp "$root/attachments/$name" "$output/$stage.png"; fi
+            done
+          fi
+          exit "$status"
+      - name: Upload the scoped native evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: zcode-signed-workspace-${{ matrix.machine }}
+          path: ${{ runner.temp }}/zcode-folder/evidence
+          if-no-files-found: ignore
+          retention-days: 14
