@@ -15,7 +15,7 @@ const uri = getAgentLink("codex", "desktop", { action: "skills" });
 assert.equal(uri, "codex://skills");
 assert.equal(getAgentLink("chatgpt", "desktop", { action: "skills" }), uri);
 const proof = { packageVersion: "0.1.87", accountUsed: false, promptSubmitted: false,
-  skillsClicked: false, installs: 0, gatewayRequests: [], startupActions: [] };
+  skillsClicked: false, installs: 0, gatewayRequests: [], startupActions: [], modeActions: [] };
 
 const service = createServer((request, response) => {
   const metadata = request.method === "GET" && request.url === "/v1/models";
@@ -101,13 +101,13 @@ try {
     if (current) {
       proof.lastStartup = current;
       assertLocal(current);
-      if (current.hasWorkspace) {
+      if (current.hasWorkspace && !current.labels.includes("Finishing Windows setup")) {
         baseline = current;
         break;
       }
       if (current.safeAction && !proof.startupActions.includes(current.safeAction)) {
         proof.startupScreenshot = screenshot("before-" + current.safeAction);
-        const action = checked("onboarding", current.safeAction, 24000);
+        const action = checked("ui-action", current.safeAction, 24000);
         assert.equal(action.performed, true);
         proof.startupActions.push(current.safeAction);
         annotate({ stage: "stock local onboarding", action: current.safeAction, pid: current.pid });
@@ -116,6 +116,31 @@ try {
     await wait(1100);
   }
   assert.ok(baseline, "The signed app did not show an idle local workspace");
+  proof.workBaseline = baseline;
+  proof.workBaselineScreenshot = screenshot("initialized-workspace");
+
+  stage = "verify active Codex mode after Windows sandbox setup";
+  const modeDeadline = Date.now() + 45000;
+  let mode = baseline;
+  while (Date.now() < modeDeadline) {
+    assertLocal(mode);
+    if (mode.hasWorkspace && mode.labels.includes("Switch mode, current mode: Codex")) break;
+    if (mode.modeAction && !proof.modeActions.includes(mode.modeAction)) {
+      const action = checked("ui-action", mode.modeAction, 24000);
+      assert.equal(action.performed, true);
+      proof.modeActions.push(mode.modeAction);
+      annotate({ stage, action: mode.modeAction, pid: mode.pid, handle: mode.windowHandle });
+    }
+    await wait(750);
+    mode = ownedState() ?? mode;
+    proof.lastMode = mode;
+  }
+  proof.modeScreenshot = screenshot("after-mode-selection");
+  assert.ok(mode.hasWorkspace && mode.labels.includes("Switch mode, current mode: Codex"), "The app did not show active Codex mode");
+  assert.equal(mode.pid, baseline.pid);
+  assert.equal(mode.windowHandle, baseline.windowHandle);
+  baseline = mode;
+
   proof.baseline = baseline;
   proof.baselineScreenshot = screenshot("workspace-before-skills");
   assert.ok(!baseline.tabs.some(tab => tab.name === "Skills" && tab.selected === true));
@@ -147,7 +172,7 @@ try {
   if (proof.gatewayRequests.some(request => request.method !== "GET" || !request.metadata)) process.exitCode = 1;
   writeFileSync(join(evidence, "proof.json"), JSON.stringify(proof, null, 2) + "\n");
   annotate({ stage: "terminal native result", result: proof.exactSkillsTabSelected ?? false,
-    observed: proof.after ?? proof.lastStartup, blocker: proof.blocker, requests: proof.gatewayRequests.length });
+    observed: proof.after ?? proof.lastMode ?? proof.lastStartup, blocker: proof.blocker, requests: proof.gatewayRequests.length });
   observe("close");
   service.closeAllConnections();
   service.close();

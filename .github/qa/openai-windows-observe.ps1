@@ -48,7 +48,7 @@ if ($Action -eq 'owned') {
   ConvertTo-Json -InputObject @($apps | ForEach-Object ProcessId) -Compress
   exit
 }
-if ($Action -in @('native','onboarding','screenshot')) {
+if ($Action -in @('native','ui-action','screenshot')) {
   Add-Type -TypeDefinition @'
 using System;
 using System.Runtime.InteropServices;
@@ -58,13 +58,13 @@ public static class QaForeground {
 '@
   $foregroundHandle = [QaForeground]::GetForegroundWindow()
 }
-if ($Action -in @('native','onboarding')) {
+if ($Action -in @('native','ui-action')) {
   Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
   $windows = @($apps | Where-Object { $_.CommandLine -notmatch '--type=' } |
     ForEach-Object { Get-Process -Id $_.ProcessId -ErrorAction SilentlyContinue } |
     Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero })
   $allow = @('New chat','New thread','Ask anything','Do anything','Projects','Recents','Plugins','Skills','Create skill','Installed skills',
-    'Codex','ChatGPT Work','Switch mode, current mode: Codex','Switch mode, current mode: ChatGPT Work',
+    'Codex','ChatGPT Work','Switch to Codex','Switch mode, current mode: Codex','Switch mode, current mode: ChatGPT Work',
     'What should we build?','Finishing Windows setup','What type of work do you do?',
     'Customize ChatGPT to fit the way you work','Which best describes your work?','Engineering',
     'Suggest personalized tasks','Continue','Skip','Skip setup?','Keep setting up','Go to ChatGPT',
@@ -73,7 +73,7 @@ if ($Action -in @('native','onboarding')) {
   $gates = @('Sign in','Log in','Continue with Google','Continue with Apple','Create an account',
     'Enter your email','Enter your API key','Accept terms','I agree')
   $results = foreach ($window in $windows) {
-    if ($Action -eq 'onboarding' -and $window.MainWindowHandle -ne $foregroundHandle) { continue }
+    if ($Action -eq 'ui-action' -and $window.MainWindowHandle -ne $foregroundHandle) { continue }
     $root = [System.Windows.Automation.AutomationElement]::FromHandle($window.MainWindowHandle)
     $nodes = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
     $labels = @()
@@ -85,28 +85,37 @@ if ($Action -in @('native','onboarding')) {
         if ($current.IsOffscreen -or $current.Name -cnotin $allow) { continue }
         $name = $current.Name
         $labels += $name
-        if ($name -cin @('Skills','Plugins') -and $current.ControlType -eq [System.Windows.Automation.ControlType]::TabItem) {
+        if ($name -cin @('Skills','Plugins') -and $current.ControlType -cin @(
+          [System.Windows.Automation.ControlType]::TabItem,[System.Windows.Automation.ControlType]::RadioButton,[System.Windows.Automation.ControlType]::Button)) {
           $selection = $null
+          $toggle = $null
           $selected = $null
           if ($node.TryGetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern, [ref]$selection)) {
             $selected = $selection.Current.IsSelected
           }
-          $tabs += @{ name = $name; selected = $selected }
+          if ($node.TryGetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern, [ref]$toggle)) {
+            $selected = $toggle.Current.ToggleState -eq [System.Windows.Automation.ToggleState]::On
+          }
+          $tabs += @{ name = $name; selected = $selected; role = $current.ControlType.ProgrammaticName }
         }
-        if ($current.IsEnabled -and $name -cin @('Engineering','Suggest personalized tasks','Continue','Skip','Go to ChatGPT')) {
+        if ($current.IsEnabled -and $name -cin @('Engineering','Suggest personalized tasks','Continue','Skip','Go to ChatGPT',
+          'Codex','Switch to Codex','Switch mode, current mode: ChatGPT Work')) {
           $invoke = $null
           $selection = $null
           $toggle = $null
+          $expand = $null
           $checked = $null
           [void]$node.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$invoke)
+          [void]$node.TryGetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern, [ref]$expand)
           if ($node.TryGetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern, [ref]$selection)) {
             $checked = $selection.Current.IsSelected
           }
           if ($node.TryGetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern, [ref]$toggle)) {
             $checked = $toggle.Current.ToggleState -eq [System.Windows.Automation.ToggleState]::On
           }
-          if ($invoke -or $selection -or $toggle) {
-            $controls += @{ name = $name; invoke = $invoke; selection = $selection; toggle = $toggle; checked = $checked }
+          if ($invoke -or $selection -or $toggle -or $expand) {
+            $controls += @{ name = $name; role = $current.ControlType.ProgrammaticName; invoke = $invoke;
+              selection = $selection; toggle = $toggle; expand = $expand; checked = $checked }
           }
         }
       } catch { continue }
@@ -142,11 +151,39 @@ if ($Action -in @('native','onboarding')) {
         }
       }
     }
-    if ($Action -eq 'onboarding') {
+    $modeAction = $null
+    $modeTarget = $null
+    if ($labels -ccontains 'Switch mode, current mode: ChatGPT Work' -and $labels -cnotcontains 'Finishing Windows setup' -and
+        !@($labels | Where-Object { $_ -cin $gates }).Count) {
+      $switcher = @($controls | Where-Object { $_.name -ceq 'Switch mode, current mode: ChatGPT Work' -and ($_.invoke -or $_.expand) })
+      $codexChoice = @($controls | Where-Object {
+        ($_.name -ceq 'Switch to Codex' -or ($_.name -ceq 'Codex' -and $_.role -cin @(
+          'ControlType.MenuItem','ControlType.ListItem','ControlType.RadioButton','ControlType.Button'))) -and
+          ($_.invoke -or $_.selection)
+      })
+      if ($codexChoice.Count -eq 1) {
+        $modeAction = 'choose-codex-mode'
+        $modeTarget = $codexChoice[0]
+      } elseif ($switcher.Count -eq 1) {
+        $modeAction = 'open-mode-switcher'
+        $modeTarget = $switcher[0]
+      }
+    }
+    if ($Action -eq 'ui-action') {
+      if ($Value -cin @('open-mode-switcher','choose-codex-mode')) {
+        $safeAction = $modeAction
+        $target = $modeTarget
+      }
       if (!$target -or $Value -cne $safeAction -or [QaForeground]::GetForegroundWindow() -ne $foregroundHandle) {
-        throw 'The requested optional setup control was not uniquely witnessed in the signed foreground window'
+        throw 'The requested local control was not uniquely witnessed in the signed foreground window'
       }
       if ($safeAction -eq 'disable-suggestions') { $target.toggle.Toggle() }
+      elseif ($safeAction -eq 'open-mode-switcher' -and $target.expand) {
+        if ($target.expand.Current.ExpandCollapseState -ne [System.Windows.Automation.ExpandCollapseState]::Collapsed) {
+          throw 'The local switcher was already expanded'
+        }
+        $target.expand.Expand()
+      }
       elseif ($target.invoke) { $target.invoke.Invoke() }
       elseif ($target.selection) { $target.selection.Select() }
       elseif ($target.toggle) { $target.toggle.Toggle() }
@@ -162,9 +199,10 @@ if ($Action -in @('native','onboarding')) {
       labels = @($labels | Select-Object -Unique)
       tabs = @($tabs)
       safeAction = $safeAction
+      modeAction = $modeAction
     }
   }
-  if ($Action -eq 'onboarding') { throw 'The signed app did not own any foreground setup window' }
+  if ($Action -eq 'ui-action') { throw 'The signed app did not own a foreground window' }
   ConvertTo-Json -InputObject @($results) -Depth 5 -Compress
   exit
 }
