@@ -1,0 +1,47 @@
+name: ZCode 4.1.2 signed Windows ARM64 workspace review and editor
+
+on:
+  push:
+    branches: [codex/zcode-windows-arm64-412-editor-selection-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  selected-workspace:
+    runs-on: windows-11-arm
+    timeout-minutes: 11
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify and prepare the published v0.1.97 link generator
+        shell: powershell
+        run: |
+          $scratch = Join-Path $env:RUNNER_TEMP 'zcode-windows-arm64-412-editor'
+          New-Item -ItemType Directory -Path $scratch -Force | Out-Null
+          $tarball = Join-Path $scratch 'agent-deeplinks-0.1.97.tgz'
+          & curl.exe -fsSL --proto '=https' --max-time 30 --max-filesize 700000 https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.97.tgz -o $tarball
+          if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $tarball -Algorithm SHA256).Hash.ToLowerInvariant() -cne '2ed7644c130453bb279ac896da352af517da090eb37e92af868b74fbb0a74058') { throw 'Public SDK tarball verification failed' }
+          npm install --prefix $scratch --ignore-scripts --no-fund --no-audit $tarball
+          if ($LASTEXITCODE -ne 0) { throw 'SDK preparation failed' }
+          $tokens = $null
+          $errors = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path .github/qa/zcode-windows-412-editor.ps1).Path, [ref]$tokens, [ref]$errors)
+          if ($errors) { throw ($errors | Out-String) }
+      - name: Observe exact Windows Shell handoff to a second empty workspace
+        shell: powershell
+        timeout-minutes: 9
+        run: ./.github/qa/zcode-windows-412-editor.ps1
+      - name: Save native window and startup evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: zcode-4.1.2-windows-arm64-editor-selection
+          path: ${{ runner.temp }}/zcode-windows-arm64-412-editor/evidence
+          if-no-files-found: warn
+          retention-days: 14
