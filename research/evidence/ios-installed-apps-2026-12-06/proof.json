@@ -1,0 +1,23 @@
+{
+  "observedOn": "2026-12-06",
+  "device": {
+    "model": "iPhone 15 Pro",
+    "os": "iOS 27.2.1"
+  },
+  "scope": "Verify public links and unsent drafts using already installed apps.",
+  "method": "Apple CoreDevice returned a successful all-apps inventory using --include-all-apps. Only the requested bundle identifiers are recorded.",
+  "installed": {
+    "com.openai.chat": "1.2026.328",
+    "com.anthropic.claude": "1.261130.19"
+  },
+  "absent": {
+    "co.anysphere.cursor": "Grok Build (formerly Cursor)",
+    "ai.x.GrokApp": "Grok",
+    "co.anysphere.sand": "Grok Bot",
+    "com.facebook.hatch": "Muse from Meta",
+    "com.moonshot.kimichat": "Kimi"
+  },
+  "appInstalledDuringCheck": false,
+  "linksDispatched": 0,
+  "uiObservation": "iPhone Mirroring reported the phone was in use and requested the owner lock the phone before connecting."
+}

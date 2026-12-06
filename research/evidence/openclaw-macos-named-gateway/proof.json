@@ -1,0 +1,28 @@
+{
+  "observedOn": "2026-12-06",
+  "client": {
+    "version": "2026.12.3",
+    "platform": "macOS 26.7.2 (25G332) arm64",
+    "bundleIdentifier": "ai.openclaw.mac",
+    "developerTeamIdentifier": "FWJYW4S8P8",
+    "archive": "https://github.com/openclaw/openclaw/releases/download/v2026.12.3/OpenClaw-2026.12.3-arm64.zip",
+    "archiveSha256": "9fdae57a6528fd3eaf099440bd2cba6e245f9d7bab5f20702c765bb485bd0c37",
+    "strictSignatureVerified": true,
+    "gatekeeper": "Notarized Developer ID"
+  },
+  "sdkSource": "38c0790",
+  "testSource": "4c98f954e6ae9ee05f56e25a98abb0b8592bd50e",
+  "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47617672095/job/145981410634",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47617672095/artifacts/15974316925",
+  "artifactSha256": "2c3523197a41e5e29e6d5010f192ab20644bc8823380705f891f67a0da2bbf32",
+  "method": "XCTest verified the signed bundle had no Add Gateway window before dispatch, then delivered the exact SDK-generated link through stock Launch Services with the vendor app already running in a fresh profile.",
+  "url": "openclaw://gateway/add?url=https%3A%2F%2Fgateway.example.invalid%3A18443%2Fteam%2Fopenclaw%2F&name=Research%20%2B%20%C3%A9quipe%20%26%20West",
+  "window": "Add Gateway",
+  "editableAddress": "https://gateway.example.invalid:18443/team/openclaw/",
+  "editableName": "Research + équipe & West",
+  "connectControlVisible": true,
+  "connectClicked": false,
+  "credentialsUsed": false,
+  "screenshot": "gateway.png",
+  "screenshotSha256": "3c650887187e0bb55a5d517cba603acff908ff009b98b0d6873adc251624cd7f"
+}
