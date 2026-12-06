@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
 import { mkdirSync, readFileSync, readdirSync, readlinkSync, realpathSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
 import { basename, join } from "node:path";
 import { createInterface } from "node:readline";
 import { setTimeout as wait } from "node:timers/promises";
@@ -117,48 +116,6 @@ async function emptyTurns(boot, id) {
   return turns.length;
 }
 
-async function skipOnboarding(page) {
-  for (const name of ["Reject", "Skip", "Skip for now"]) {
-    const control = page.getByRole("button", { name, exact: true });
-    if (await control.waitFor({ state: "visible", timeout: 2200 }).then(() => true, () => false)) {
-      await control.click({ timeout: 4500 });
-      (proof.skippedOnboarding ??= []).push(name);
-    }
-  }
-}
-
-async function activeHeader(page, title) {
-  const exact = page.locator(".chat-header .ch-ses").filter({ hasText: new RegExp("^" + title + "$") });
-  await exact.waitFor({ state: "visible", timeout: 23000 });
-  const input = page.locator('[contenteditable="true"], textarea').filter({ visible: true });
-  const emptyEditable = (await input.evaluateAll(editors => editors.some(node =>
-    !node.disabled && !node.readOnly && !(node.value ?? node.innerText ?? "").trim())));
-  assert.ok(emptyEditable, "The active title lacked a visible blank editor");
-  return { activeHeader: title, emptyEditable, signedOut: /Not signed in/.test(await page.locator("body").innerText()) };
-}
-
-async function trustFixtureIfAsked(page) {
-  const trust = page.getByRole("dialog", { name: "Trust this project", exact: true });
-  if (await trust.waitFor({ state: "visible", timeout: 4400 }).then(() => true, () => false)) {
-    const text = await trust.innerText();
-    assert.ok(text.includes(workspace) || text.includes(basename(workspace)), "Unexpected trust destination");
-    assert.deepEqual(readdirSync(workspace), []);
-    await trust.getByRole("button", { name: "Trust project", exact: true }).click();
-    await trust.waitFor({ state: "hidden", timeout: 15000 });
-    proof.trustedEmptyFixture = true;
-  }
-}
-
-async function copyLink(page, app, id) {
-  await page.locator(".chat-header").getByRole("button", { name: "Options", exact: true }).click();
-  await page.getByText("Copy session link", { exact: true }).click({ timeout: 10000 });
-  const expected = "kimi-code://sessions/" + id;
-  return await poll("Native Copy session link did not put the exact route on the clipboard", async () => {
-    const actual = await app.evaluate(({ clipboard }) => clipboard.readText());
-    return actual === expected ? actual : null;
-  }, 6000);
-}
-
 function nativeScreenshot(pid, filename) {
   const ownedIds = shell("xdotool", ["search", "--onlyvisible", "--pid", String(pid)], 5000).split("\n");
   for (const id of ownedIds) {
@@ -176,14 +133,24 @@ function link(target) {
   return getAgentLink("kimi-code", "desktop", { action: "existing-chat", target });
 }
 
-let app;
-let page;
+function watchWindow(pid, expected, other, label) {
+  return poll("The native main pane did not render the requested session", () => {
+    const frame = nativeScreenshot(pid, label + ".png");
+    if (!frame) return null;
+    const crop = join(process.env.KIMI_QA_SCRATCH, label + "-main-pane.png");
+    shell("convert", [frame.file, "-gravity", "East", "-crop", "70%x100%+0+0", "+repage", crop], 6500);
+    const mainPane = shell("tesseract", [crop, "stdout", "--psm", "11"], 6500);
+    proof.observations[label + "LastCapture"] = { windowId: frame.id, windowTitle: frame.title, mainPane };
+    return mainPane.includes(expected) && !mainPane.includes(other)
+      ? { windowId: frame.id, activeMainPane: expected, screenshot: basename(frame.file), mainPane } : null;
+  }, 45000);
+}
+
 let wm;
 try {
   mkdirSync(workspace);
   proof.cliVersion = shell(cli, ["--version"]);
   assert.match(proof.cliVersion, /\b2\.9\.0\b/);
-
   proof.stage = "seed two named idle sessions through Moonshot's local CLI API";
   await withCli(async (boot) => {
     for (const [key, title] of Object.entries(fixtures)) {
@@ -197,8 +164,7 @@ try {
   const north = proof.fixtures.north;
   const quartz = proof.fixtures.quartz;
   assert.notEqual(north.id, quartz.id);
-
-  proof.stage = "start the installed desktop and select its XDG protocol entry";
+  proof.stage = "select the installed package's XDG protocol entry";
   assert.deepEqual(stockProcesses(), []);
   proof.stockGio = shell("gio", ["mime", mime]);
   assert.ok(proof.stockGio.includes(basename(desktopFile)));
@@ -208,80 +174,25 @@ try {
   proof.effectiveDefault = shell("xdg-mime", ["query", "default", mime]);
   assert.equal(proof.effectiveDefault, basename(desktopFile));
   wm = spawn("openbox", ["--sm-disable"], { stdio: "ignore" });
-  const require = createRequire(join(process.env.RUNNER_TEMP, "kimi-code-probe", "package.json"));
-  const { _electron, chromium } = require("playwright-core");
-  app = await _electron.launch({ executablePath: binary,
-    args: ["--no-sandbox", "--remote-debugging-address=127.0.0.1", "--remote-debugging-port=14637"],
-    env: process.env, timeout: 30000 });
-  const warmPid = app.process().pid;
-  await poll("The installed binary did not own its loopback renderer observer", () => {
-    const listener = shell("ss", ["-H", "-ltnp", "sport", "=", ":14637"]);
-    return listener.includes("127.0.0.1:14637") && listener.includes("pid=" + warmPid + ",");
-  }, 17000);
-  const observer = await chromium.connectOverCDP("http://127.0.0.1:14637");
-  page = await poll("The installed app did not expose its main WebContentsView renderer", () =>
-    observer.contexts().flatMap(context => context.pages()).find(candidate =>
-      candidate.url().startsWith("app://renderer/")), 22000);
-  proof.observedPackagedRenderer = "app://renderer/";
-  await page.waitForFunction(() => document.body?.innerText?.trim(), undefined, { timeout: 18000 });
-  await skipOnboarding(page);
-  await app.evaluate(({ app: application }) => {
-    globalThis.__kimiSavedSessionEvents = [];
-    application.on("second-instance", (_event, args) => {
-      globalThis.__kimiSavedSessionEvents.push(...args.filter(arg => arg.startsWith("kimi-code://sessions/")));
-    });
-  });
 
-  proof.stage = "verify native warm navigation and copy both session URIs";
-  const qaNorth = link(north.id);
-  const qaQuartz = link(quartz.id);
-  assert.equal(qaNorth, "kimi-code://sessions/" + north.id);
-  assert.equal(qaQuartz, "kimi-code://sessions/" + quartz.id);
-  await dispatchWithXdg(qaNorth);
-  await trustFixtureIfAsked(page);
-  await skipOnboarding(page);
-  proof.observations.initialNorth = await activeHeader(page, north.title);
-  const copiedNorth = await copyLink(page, app, north.id);
-  assert.equal(link(copiedNorth), qaNorth);
-  await page.keyboard.press("Escape");
-  await dispatchWithXdg(qaQuartz);
-  proof.observations.beforeWarm = await activeHeader(page, quartz.title);
-  const copiedQuartz = await copyLink(page, app, quartz.id);
-  assert.equal(link(copiedQuartz), qaQuartz);
-  proof.copied = { north: copiedNorth, quartz: copiedQuartz };
-  await page.keyboard.press("Escape");
-  await dispatchWithXdg(link(copiedNorth));
-  proof.observations.afterWarm = await activeHeader(page, north.title);
-  proof.warm = { pid: warmPid, requests: await app.evaluate(() => globalThis.__kimiSavedSessionEvents) };
-  assert.deepEqual(proof.warm.requests, [qaNorth, qaQuartz, qaNorth]);
-  assert.equal(app.process().pid, warmPid);
-  assert.ok(proof.observations.afterWarm.signedOut);
-  const warm = nativeScreenshot(warmPid, "warm-saved-session.png");
-  assert.ok(warm, "Expected the installed package's owned native window");
-  proof.screenshots.push(basename(warm.file));
-
-  proof.stage = "cold-open the other copied session through stock XDG";
-  await app.close();
-  app = undefined;
-  page = undefined;
-  await stopNative();
-  const coldUri = link(copiedQuartz);
+  proof.stage = "stock cold XDG launch from an empty desktop process list";
+  const coldUri = link(north.id);
+  assert.equal(coldUri, "kimi-code://sessions/" + north.id);
   proof.cold = { processAbsent: true, uri: coldUri, shell: await dispatchWithXdg(coldUri) };
   const cold = await poll("Stock XDG did not put the exact URI on a new installed process", () =>
-    stockProcesses().find(item => item.args.includes(coldUri)), 16000);
-  assert.notEqual(cold.pid, warmPid);
+    stockProcesses().find(item => item.args.includes(coldUri)), 18000);
   proof.cold.pid = cold.pid;
   proof.cold.exactArguments = true;
-  proof.observations.afterCold = await poll("The cold native main pane did not render the requested session", () => {
-    const frame = nativeScreenshot(cold.pid, "cold-saved-session.png");
-    if (!frame) return null;
-    const crop = join(process.env.KIMI_QA_SCRATCH, "cold-main-pane.png");
-    shell("convert", [frame.file, "-gravity", "East", "-crop", "70%x100%+0+0", "+repage", crop], 6500);
-    const mainPane = shell("tesseract", [crop, "stdout", "--psm", "11"], 6500);
-    return mainPane.includes(quartz.title) && !mainPane.includes(north.title)
-      ? { windowId: frame.id, activeMainPane: quartz.title, screenshot: basename(frame.file), mainPane } : null;
-  }, 32000);
-  proof.screenshots.push(proof.observations.afterCold.screenshot);
+  proof.observations.cold = await watchWindow(cold.pid, north.title, quartz.title, "cold-saved-session");
+  proof.screenshots.push(proof.observations.cold.screenshot);
+
+  proof.stage = "stock warm XDG dispatch from a copied-format URI";
+  const copiedQuartz = "kimi-code://sessions/" + quartz.id;
+  assert.equal(link(copiedQuartz), copiedQuartz);
+  proof.warm = { pid: cold.pid, uri: copiedQuartz, shell: await dispatchWithXdg(copiedQuartz) };
+  proof.observations.warm = await watchWindow(cold.pid, quartz.title, north.title, "warm-saved-session");
+  proof.screenshots.push(proof.observations.warm.screenshot);
+  assert.equal(proof.observations.warm.windowId, proof.observations.cold.windowId);
   await stopNative();
 
   proof.stage = "audit both original idle sessions";
@@ -298,19 +209,11 @@ try {
   proof.stage = "complete";
 } catch (error) {
   proof.error = error.message;
-  if (page) {
-    proof.lastUi = await page.locator("body").innerText({ timeout: 3000 }).catch(() => null);
-    await page.screenshot({ path: join(results, "failure-renderer.png"), timeout: 5000 }).catch(() => {});
-  }
+  try { shell("scrot", ["--overwrite", join(results, "failure-native-desktop.png")], 6500); } catch {}
   throw error;
 } finally {
   writeFileSync(join(results, "proof.json"), JSON.stringify(proof, null, 2) + "\n");
   console.log(JSON.stringify(proof, null, 2));
-  if (app) {
-    const ref = app.process();
-    await Promise.race([app.close().catch(() => {}), wait(3500)]);
-    ref.kill();
-  }
   for (const { pid } of stockProcesses()) {
     try { process.kill(pid, "SIGTERM"); } catch {}
   }

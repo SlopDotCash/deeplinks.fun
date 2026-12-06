@@ -61,7 +61,6 @@ jobs:
           test "$(wc -l < "$RUNNER_TEMP/kimi-code-cli/path.txt")" = 1
           npm ci --ignore-scripts --no-audit --no-fund
           npm run build:package
-          npm install --ignore-scripts --no-audit --no-fund --no-save --prefix "$RUNNER_TEMP/kimi-code-probe" playwright-core@1.58.2
           git rev-parse HEAD > "$RUNNER_TEMP/kimi-code-qa-results/qa-commit.txt"
       - name: Dispatch the link in a loopback-only virtual desktop
         shell: bash
