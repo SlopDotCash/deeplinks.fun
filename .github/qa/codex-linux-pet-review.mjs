@@ -76,16 +76,6 @@ const capture = (name) => {
   const tsv = command("tesseract", [photo, "stdout", "--psm", "11", "tsv"], 9000).out;
   return { photo, text, owner, active, lines: tsv.split("\n").slice(1).map(line => line.split("\t")) };
 };
-const clickWord = (frame, token, offset = 0) => {
-  const words = frame.lines.filter(row => row[11]?.toLowerCase() === token.toLowerCase());
-  assert.equal(words.length, 1, "Expected one visible stock label " + token);
-  assert.equal(command("xdotool", ["getactivewindow"]).out, frame.active);
-  const row = words[0];
-  const x = Number(row[6]) + Math.floor(Number(row[8]) / 2) + offset;
-  const y = Number(row[7]) + Math.floor(Number(row[9]) / 2);
-  const click = command("xdotool", ["mousemove", String(x), String(y), "click", "1"]);
-  assert.equal(click.status, 0);
-};
 async function untilFrame(name, expression, milliseconds = 24000) {
   const deadline = Date.now() + milliseconds;
   while (Date.now() < deadline) {
@@ -97,55 +87,32 @@ async function untilFrame(name, expression, milliseconds = 24000) {
 }
 
 let stage = "warm stock desktop with supported credential-free provider";
-let desktop;
 try {
   const mime = "x-scheme-handler/codex";
   proof.gioBefore = command("gio", ["mime", mime]);
   assert.match(proof.gioBefore.out, /chatgpt\.desktop/u);
   proof.stockSelected = command("xdg-mime", ["default", "chatgpt.desktop", mime]);
   assert.equal(proof.stockSelected.status, 0);
-  desktop = spawn("chatgpt", [], { stdio: "ignore" });
-  stage = "visible stock first-run or normal workspace";
-  const first = await untilFrame("before", /Which best describes your work|New chat|Sign in/iu);
-  assert.ok(first, "No account-free stock app window was visible");
-  proof.first = { text: first.text, owner: first.owner };
-  if (/Which best describes your work/iu.test(first.text)) {
-    assert.match(first.text, /Engineering[\s\S]*Suggest personalized tasks/iu);
-    // This app version's first-run preferences show the checked Suggestions box
-    // immediately before the exact Suggest label. This scratch profile uses a click
-    // on that label to turn it off, followed by the synthetic Engineering choice.
-    clickWord(first, "Suggest");
-    clickWord(first, "Engineering");
-    const selected = await untilFrame("work-preferences", /Continue/iu, 12000);
-    assert.ok(selected);
-    clickWord(selected, "Continue");
-    const offer = await untilFrame("after-preference", /Skip|New chat|Sign in/iu);
-    if (offer && /Skip/iu.test(offer.text) && !/Sign in/iu.test(offer.text)) {
-      clickWord(offer, "Skip");
-      const confirmation = await untilFrame("after-skip", /Go to ChatGPT|New chat|Sign in/iu);
-      if (confirmation && /Go to ChatGPT/iu.test(confirmation.text)) clickWord(confirmation, "Go");
-    }
-  }
-  const ready = await untilFrame("ready", /New chat|Sign in|Go to ChatGPT/iu, 17000);
-  proof.ready = ready && { text: ready.text, owner: ready.owner };
-  // Dispatch remains valuable if the installed app stopped at an account gate.
-  const controlled = capture("pre-dispatch");
-  assert.ok(controlled, "A currently owned stock window was required before dispatch");
-  proof.preDispatchWindow = { text: controlled.text, owner: controlled.owner };
+  await wait(1000);
+  assert.equal(owned().length, 0, "The disposable stock app was already running");
+  proof.coldLaunch = true;
   stage = "stock XDG dispatch of exact documented pet install link";
   const options = { action: "pet-install", target: label, imageUrl, description, spriteVersionNumber: "1" };
   const uri = getAgentLink("codex", "desktop", options);
   const expected = `codex://pets/install?name=${encodeURIComponent(label)}&imageUrl=${encodeURIComponent(imageUrl)}&description=${encodeURIComponent(description)}&spriteVersionNumber=1`;
   assert.equal(uri, expected);
   assert.equal(getAgentLink("chatgpt", "desktop", options), expected);
-  assert.ok(!controlled.text.includes(label));
   const petsPath = join(process.env.CODEX_HOME, "pets");
   const petsBefore = existsSync(petsPath) ? readdirSync(petsPath).sort() : [];
   proof.dispatch = dispatch(uri);
-  const observed = await untilFrame("after-pet-link", /Dewey Review[\s\S]*Install|Install[\s\S]*Dewey Review/iu, 26000) ??
+  const observed = await untilFrame("after-pet-link", /Dewey Review|Which best describes your work|Sign in/iu, 42000) ??
     capture("after-pet-link");
-  proof.after = observed && { text: observed.text, owner: observed.owner };
-  proof.reviewVisible = Boolean(observed && /Dewey Review/iu.test(observed.text) && /Install|Add pet/iu.test(observed.text));
+  assert.ok(observed, "No signed stock process owned a native window after XDG dispatch");
+  proof.after = { text: observed.text, owner: observed.owner, active: observed.active };
+  proof.reviewVisible = /Dewey Review/iu.test(observed.text) && /Install|Add pet/iu.test(observed.text);
+  const process = owned().find(candidate => String(candidate.pid) === observed.owner);
+  proof.ownedExactArgv = Boolean(process?.argv.includes(uri));
+  proof.publicFixtureUrl = imageUrl;
   stage = "verify read-only outcomes";
   proof.localPetsUnchanged = JSON.stringify(existsSync(petsPath) ? readdirSync(petsPath).sort() : []) === JSON.stringify(petsBefore);
   assert.equal(proof.localPetsUnchanged, true, "The fixture was unexpectedly installed");
@@ -163,7 +130,6 @@ try {
   for (const app of owned()) {
     try { process.kill(app.pid, "SIGTERM"); } catch (error) { if (error.code !== "ESRCH") throw error; }
   }
-  if (desktop) desktop.kill("SIGTERM");
   bus.kill("SIGTERM");
   manager.kill("SIGTERM");
   service.close();
