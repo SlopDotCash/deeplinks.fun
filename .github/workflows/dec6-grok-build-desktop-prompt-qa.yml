@@ -48,7 +48,7 @@ jobs:
             sudo tee /etc/apt/sources.list.d/cursor-browser-qa.list
           sudo apt-get update -o Acquire::Retries=2
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-            dbus-x11 desktop-file-utils libglib2.0-bin openbox python3-pyatspi at-spi2-core scrot tesseract-ocr wmctrl xauth xdg-utils xdotool xvfb
+            dbus-x11 desktop-file-utils libglib2.0-bin openbox imagemagick scrot tesseract-ocr wmctrl xauth xdg-utils xdotool xvfb
           (
             cd "$scratch"
             apt-cache policy cursor > "$evidence/apt-policy.txt"
@@ -78,15 +78,17 @@ jobs:
           set -euo pipefail
           scratch="$GROK_BUILD_QA_SCRATCH"
           node_bin="$(command -v node)"
-          for item in cold; do
+          status=0
+          for item in warm; do
             profile="$scratch/$item"
             mkdir -p -m 700 "$profile"/{home,config,data,cache,state,runtime,project}
             env -i PATH="/usr/bin:/bin" HOME="$profile/home" XDG_CONFIG_HOME="$profile/config" \
               XDG_DATA_HOME="$profile/data" XDG_CACHE_HOME="$profile/cache" XDG_STATE_HOME="$profile/state" \
               XDG_RUNTIME_DIR="$profile/runtime" XDG_CURRENT_DESKTOP=GNOME XDG_DATA_DIRS=/usr/local/share:/usr/share \
-              LANG=C.UTF-8 GTK_MODULES=atk-bridge xvfb-run -a --server-args='-screen 0 1440x1000x24' dbus-run-session -- \
-              "$node_bin" "$scratch/probe.mjs" "$scratch" "$item"
+              LANG=C.UTF-8 timeout -k 8s 140s xvfb-run -a --server-args='-screen 0 1440x1000x24' dbus-run-session -- \
+              "$node_bin" "$scratch/probe.mjs" "$scratch" "$item" || status=1
           done
+          exit "$status"
       - name: Save native editor evidence
         if: always()
         uses: actions/upload-artifact@v6
