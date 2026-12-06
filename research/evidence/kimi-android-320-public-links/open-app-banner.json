@@ -1,0 +1,75 @@
+{
+  "observedUtc": "2026-12-06T14:23:12Z",
+  "runner": "https://github.com/lalalune/agent-deeplinks/actions/runs/47660530280/job/146116782719",
+  "qaCommit": "755d81e51369d5ab2624d59415f804ab4b69af34",
+  "artifact": "kimi-320-public-links-banner",
+  "artifactSha256": "29a5bc0e2d27a3d91a189e2cc14d550acf75a164ca462ac4e9141b448797d887",
+  "apkAndSdk": "Same pinned, checked package, publisher APK, signer and disposable Android image recorded in proof.json.",
+  "cases": [
+    {
+      "exactSdkUrl": "https://www.kimi.ai/share/d1qvs6d96bk3t9j9ble0",
+      "bannerText": "Open App",
+      "clickableBounds": "[393,150][526,194]",
+      "browserLaunch": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "kimiProcessBeforeTap": "no PID",
+      "kimiPidAfterTap": 2222,
+      "topResumedActivity": "ActivityRecord{20070875 u0 com.moonshot.kimichat/.MainActivity t9}",
+      "nativeIntents": [
+        {
+          "systemTime": "12-06 14:24:22.015",
+          "action": "android.intent.action.VIEW",
+          "category": "android.intent.category.BROWSABLE",
+          "systemRedactedData": "kimi://page/...",
+          "component": "com.moonshot.kimichat/.route.ExternalLinkActivity"
+        },
+        {
+          "systemTime": "12-06 14:24:22.133",
+          "action": "android.intent.action.VIEW",
+          "category": "android.intent.category.BROWSABLE",
+          "systemRedactedData": "kimi://page/...",
+          "component": "com.moonshot.kimichat/.MainActivity"
+        }
+      ],
+      "visibleAfterTap": "Welcome to Kimi",
+      "choicesVisible": [
+        "Disagree",
+        "Agree"
+      ],
+      "nativeTranscriptVisible": false,
+      "screenshot": "open-app-native-consent.png",
+      "screenshotSha256": "8f6d51e6cd7ce2d0729d20b8819a9cfa8870940fdab4b65ed3b7a75ff9590038"
+    },
+    {
+      "exactSdkUrl": "https://www.kimi.com/share/d1qvs6d96bk3t9j9ble0",
+      "bannerText": "Open App",
+      "clickableBounds": "[393,150][526,194]",
+      "browserLaunch": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "kimiProcessBeforeTap": "no PID",
+      "kimiPidAfterTap": 2625,
+      "topResumedActivity": "ActivityRecord{84462467 u0 com.moonshot.kimichat/.MainActivity t11}",
+      "nativeIntents": [
+        {
+          "systemTime": "12-06 14:24:48.141",
+          "action": "android.intent.action.VIEW",
+          "category": "android.intent.category.BROWSABLE",
+          "systemRedactedData": "kimi://page/...",
+          "component": "com.moonshot.kimichat/.route.ExternalLinkActivity"
+        },
+        {
+          "systemTime": "12-06 14:24:48.231",
+          "action": "android.intent.action.VIEW",
+          "category": "android.intent.category.BROWSABLE",
+          "systemRedactedData": "kimi://page/...",
+          "component": "com.moonshot.kimichat/.MainActivity"
+        }
+      ],
+      "visibleAfterTap": "Welcome to Kimi",
+      "choicesVisible": [
+        "Disagree",
+        "Agree"
+      ],
+      "nativeTranscriptVisible": false
+    }
+  ],
+  "scope": "Actual touch on the public webpage Open App control, with Kimi stopped before each click. The signed app was foregrounded through untouched first-run consent. Exact unredacted URI and post-consent destination were not observed. No account, terms selection, prompt or store interaction."
+}
