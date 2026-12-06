@@ -1,0 +1,44 @@
+{
+  "checkedAtUtc": "2026-12-06T06:27:25Z",
+  "distribution": {
+    "publisher": "https://www.kimi.com/en/products/download",
+    "downloadEntry": "https://appsupport.moonshot.cn/api/app/pkg/latest/android/download",
+    "artifact": "https://kimi-img.moonshot.cn/app/download/android/kimi_3.2.0.apk",
+    "sha256": "5f842f63736e515de0dd6837953a550b13bc5caab8e5a0c9a5a430b3e9cc2ba5",
+    "version": "3.2.0",
+    "build": 391,
+    "package": "com.moonshot.kimichat",
+    "signingScheme": "v2",
+    "signerSha256": "ffe237c0e032ca5d2ee217d685edf253382ac7c54316b5b7b7b099e40dbbec3b",
+    "association": "https://kimi.onelink.me/.well-known/assetlinks.json",
+    "associationSignerMatches": true
+  },
+  "android": {
+    "release": "16",
+    "api": "36",
+    "fingerprint": "google/sdk_gphone64_arm64/emu64a:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys",
+    "abis": "arm64-v8a",
+    "image": "Stock Android SDK Google APIs arm64-v8a. Fresh isolated emulator with stock resolver settings."
+  },
+  "androidLinkState": {
+    "kimi.onelink.me": "verified",
+    "kimi.volctrack.com": "verified"
+  },
+  "sdkPackageVersion": "0.1.82",
+  "exactNpmLink": "https://kimi.onelink.me/BZg1/",
+  "dispatch": "Untargeted android.intent.action.VIEW with android.intent.category.BROWSABLE, using the system default link settings.",
+  "firstRun": {
+    "topResumedActivity": "com.moonshot.kimichat/.MainActivity",
+    "screenshot": {
+      "file": "kimi-welcome-pixel-launcher-error.png",
+      "sha256": "1cf56f64e259a73b4e7f8473be8a8e94b53ef8f27afc3bcc16ecc60ff56baa15"
+    },
+    "visualCheckpoint": "Welcome to Kimi was visible behind an Android system dialog reading Pixel Launcher isn’t responding.",
+    "harnessResult": "UI Automator timed out. The emulator system server restarted before its Wait control could be activated."
+  },
+  "replay": {
+    "environmentFailure": "After the reboot of Android system services, stock intent resolution failed for the OneLink and the activity diagnostic timed out during the draft attempt.",
+    "oneLinkResolver": "No activity found"
+  },
+  "scope": "Official app signature, domain verification, and observed native OneLink launch to the first-launch screen. No Kimi terms selection, account, composer prefill assertion, Remote Control UI assertion, or sends."
+}
