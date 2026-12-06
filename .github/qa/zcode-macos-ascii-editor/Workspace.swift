@@ -6,12 +6,14 @@ import XCTest
 final class Workspace: XCTestCase {
     let bundle = "dev.zcode.app"
 
-    func frame(_ name: String) throws -> [String] {
+    func frame(_ name: String, save: Bool = true) throws -> [String] {
         let screenshot = XCUIScreen.main.screenshot()
-        let attachment = XCTAttachment(screenshot: screenshot)
-        attachment.name = "zcode-" + name
-        attachment.lifetime = .keepAlways
-        add(attachment)
+        if save {
+            let attachment = XCTAttachment(screenshot: screenshot)
+            attachment.name = "zcode-" + name
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
         let request = VNRecognizeTextRequest()
         request.recognitionLevel = .accurate
         request.usesLanguageCorrection = false
@@ -83,10 +85,20 @@ final class Workspace: XCTestCase {
         print("ZCODE_FOLDER_APPROVED pid=\(running.processIdentifier) target=\(target)")
 
         let apiKey = visibleButton("Use API key", in: app.buttons)
-        let canOfferSkip = apiKey.waitForExistence(timeout: 35)
-        let login = try frame("after-approval")
+        var canOfferSkip = false
+        let fixtureName = URL(fileURLWithPath: target).lastPathComponent
+        var login = [String]()
+        for _ in 0..<10 {
+            Thread.sleep(forTimeInterval: 3)
+            login = try frame("account-provider-loading", save: false)
+            canOfferSkip = login.contains { $0.localizedCaseInsensitiveContains("Use API key") }
+                && login.contains { $0.localizedCaseInsensitiveContains("Welcome to ZCode") || $0.localizedCaseInsensitiveContains("Login with Browser") }
+                && apiKey.exists && apiKey.isHittable
+            if canOfferSkip { break }
+        }
+        login = try frame("after-approval")
         if !canOfferSkip {
-            if login.contains(where: { $0.contains(URL(fileURLWithPath: target).lastPathComponent) }) {
+            if login.contains(where: { $0.contains(fixtureName) }) {
                 print("ZCODE_POSSIBLE_EDITOR_AFTER_APPROVAL target=\(target)")
                 return
             }
@@ -99,16 +111,24 @@ final class Workspace: XCTestCase {
         apiKey.click()
         let skipButton = visibleButton("Skip", in: app.buttons)
         let skipLink = visibleButton("Skip", in: app.links)
-        let optionalSkip = skipButton.waitForExistence(timeout: 8) ? skipButton : skipLink
+        var optionalSkip: XCUIElement?
+        for _ in 0..<7 {
+            Thread.sleep(forTimeInterval: 2)
+            let panel = try frame("api-key-loading", save: false)
+            if panel.contains(where: { $0.localizedCaseInsensitiveContains("API key") })
+                && panel.contains(where: { $0.caseInsensitiveCompare("Skip") == .orderedSame }) {
+                optionalSkip = [skipButton, skipLink].first { $0.exists && $0.isHittable }
+                if optionalSkip != nil { break }
+            }
+        }
         _ = try frame("api-key-panel")
-        guard optionalSkip.exists else {
+        guard let optionalSkip else {
             XCTFail("No documented Skip control appeared. Stopped at the captured account boundary.")
             return
         }
         optionalSkip.click()
         print("ZCODE_USED_DOCUMENTED_SKIP credentialsUsed=false")
 
-        let fixtureName = URL(fileURLWithPath: target).lastPathComponent
         var selected: [String] = []
         for _ in 0..<5 {
             Thread.sleep(forTimeInterval: 3)
