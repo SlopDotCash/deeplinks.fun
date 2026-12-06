@@ -1,0 +1,40 @@
+{
+  "localProductionBuild": true,
+  "chrome": "158.0.8127.108",
+  "results": [
+    {
+      "style": "Icons + names",
+      "targetKind": "session ID",
+      "click": {
+        "trusted": true,
+        "href": "kimi-code://sessions/QA_Kimi_Alpha-01"
+      }
+    },
+    {
+      "style": "Icons + names",
+      "targetKind": "copied link",
+      "click": {
+        "trusted": true,
+        "href": "kimi-code://sessions/QA_Kimi_Alpha-01"
+      }
+    },
+    {
+      "style": "Icons only",
+      "targetKind": "session ID",
+      "click": {
+        "trusted": true,
+        "href": "kimi-code://sessions/QA_Kimi_Alpha-01"
+      }
+    },
+    {
+      "style": "Icons only",
+      "targetKind": "copied link",
+      "click": {
+        "trusted": true,
+        "href": "kimi-code://sessions/QA_Kimi_Alpha-01"
+      }
+    }
+  ],
+  "candidateCommit": "f9a834b20502f613a432177b8592eb832f756002",
+  "scope": "Trusted browser clicks were captured at the exact href before OS dispatch."
+}
