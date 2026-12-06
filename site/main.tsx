@@ -491,6 +491,10 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     },
   },
   hermes: {
+    "mcp-install": {
+      label: "MCP review",
+      options: () => ({ target: "example", config: JSON.stringify({ url: "https://example.com/mcp" }) }),
+    },
     "skill-install": {
       label: "Skill install",
       options: () => ({ target: "official/security/1password" }),

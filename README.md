@@ -219,6 +219,8 @@ getAgentLink("hermes", "web", {
 
 On **Desktop**, select **Hermes Agent → Saved session** and enter the session ID. Connect Hermes Desktop to the Gateway that owns that session. Continuing the conversation requires a configured model.
 
+**Hermes Agent → MCP review** opens the desktop confirmation dialog for one MCP server. Use `getAgentLink("hermes", "desktop", { action: "mcp-install", target: "my-server", config: JSON.stringify({ url: "https://example.com/mcp" }) })`. Hermes accepts either an HTTP URL or a stdio command configuration, up to 32 KiB of JSON. The link contains the configuration, so share configurations that contain no secrets. [Hermes MCP link reference](https://hermes-agent.nousresearch.com/docs/reference/mcp-config-reference#add-to-hermes-link)
+
 ```ts
 getAgentLink("hermes", "desktop", { session: "20261127_222101_a1b2c3" })
 // hermes://open/20261127_222101_a1b2c3

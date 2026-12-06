@@ -535,6 +535,10 @@ function t3PullRequest(platform: "web" | "desktop" | "ios" | "android"): ActionD
   };
 }
 
+function encodeBase64(bytes: Uint8Array): string {
+  return btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(""));
+}
+
 function cursorMcp(url: string, behavior: "confirm" | "handoff"): ActionDefinition {
   return {
     id: "mcp-install", label: "Open MCP install", url, behavior,
@@ -556,7 +560,7 @@ function cursorMcp(url: string, behavior: "confirm" | "handoff"): ActionDefiniti
         const config: { url?: unknown; command?: unknown } | null = JSON.parse(fields.config ?? "");
         if (!config || ![config.url, config.command].some((value) => typeof value === "string" && value.trim())) return null;
         const bytes = new TextEncoder().encode(JSON.stringify(config));
-        fields.config = btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(""));
+        fields.config = encodeBase64(bytes);
         return url;
       } catch {
         return null;
@@ -564,6 +568,40 @@ function cursorMcp(url: string, behavior: "confirm" | "handoff"): ActionDefiniti
     },
   };
 }
+
+const hermesMcp: ActionDefinition = {
+  id: "mcp-install", label: "Review MCP server", url: "hermes://mcp/install",
+  behavior: "confirm", evidence: "documented",
+  sources: [
+    "https://hermes-agent.nousresearch.com/docs/reference/mcp-config-reference#add-to-hermes-link",
+    "https://github.com/NousResearch/hermes-agent/blob/v0.23.6/apps/desktop/src/lib/mcp-deeplink.ts",
+  ],
+  fields: { target: "name", config: "config" }, required: ["target", "config"],
+  inputs: [
+    input("target", "MCP server name", "example"),
+    input("config", "MCP server configuration (JSON)", '{"url":"https://example.com/mcp"}'),
+  ],
+  note: "Opens a review for a single HTTP or stdio server. The configuration is visible to anyone who receives the link.",
+  prepare: (fields, url) => {
+    if (!fields.target || !/^[A-Za-z0-9._-]{1,64}$/u.test(fields.target)) return null;
+    try {
+      const config = JSON.parse(fields.config ?? "") as Record<string, unknown> | null;
+      if (!config || typeof config !== "object" || Array.isArray(config)) return null;
+      if (typeof config.url === "string") {
+        const server = parseUrl(config.url);
+        if ("command" in config || !server || !["http:", "https:"].includes(server.protocol)) return null;
+      } else if (typeof config.command !== "string" || !config.command.trim()) {
+        return null;
+      }
+      const bytes = new TextEncoder().encode(JSON.stringify(config));
+      if (bytes.length > 32 * 1024) return null;
+      fields.config = encodeBase64(bytes).replace(/\+/gu, "-").replace(/\//gu, "_").replace(/=+$/u, "");
+      return url;
+    } catch {
+      return null;
+    }
+  },
+};
 
 export function isOpenCodeDesktopDirectory(path: string): boolean {
   return (/^\/(?![\\/])|^[a-z]:[\\/]/iu.test(path)) && !unsafeCharacters.test(path) &&
@@ -1811,7 +1849,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     ios: [antigravityWebMarketplace, antigravityWebPlugin, antigravityRemoteSession],
     android: [antigravityWebMarketplace, antigravityWebPlugin, antigravityRemoteSession],
   },
-  hermes: { desktop: [hermesSkill, hermesCatalogPlugin] },
+  hermes: { desktop: [hermesSkill, hermesCatalogPlugin, hermesMcp] },
   openclaw: {
     web: [openClawSharedChat, openClawSessionPreview],
     ios: [openClawSharedChat, openClawSessionPreview, {

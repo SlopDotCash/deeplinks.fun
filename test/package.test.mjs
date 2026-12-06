@@ -1698,6 +1698,51 @@ test("encodes Cursor MCP configurations as UTF-8 base64 in review links", () => 
   }
 });
 
+test("builds Hermes MCP review links for one HTTP or stdio server", () => {
+  const options = { action: "mcp-install", target: "fixture.server_01" };
+  const route = getAgentRoute("hermes", "desktop", options.action);
+  assert.equal(route.behavior, "confirm");
+  for (const config of [
+    { url: "http://127.0.0.1:47831/mcp", headers: { "X-Fixture": "Café + 🎉" } },
+    { command: "fixture-mcp", args: ["--label", "Café + 🎉"] },
+  ]) {
+    const href = getAgentLink("hermes", "desktop", { ...options, config: JSON.stringify(config) });
+    const parsed = new URL(href);
+    assert.equal(href.split("?")[0], "hermes://mcp/install");
+    assert.equal(parsed.searchParams.get("name"), options.target);
+    const encoded = parsed.searchParams.get("config");
+    assert.match(encoded, /^[A-Za-z0-9_-]+$/u);
+    assert.deepEqual(JSON.parse(Buffer.from(encoded, "base64url").toString("utf8")), config);
+    for (const iconOnly of [true, false]) {
+      const markup = renderToStaticMarkup(createElement(AgentLink, {
+        agent: "hermes", platform: "desktop", iconOnly, options: { ...options, config: JSON.stringify(config) },
+      }));
+      assert.ok(markup.includes(`href="${href.replaceAll("&", "&amp;")}"`));
+    }
+  }
+  for (const config of [
+    "{", "null", "true", "[]", "{}", '{"url":"ftp://example.com/mcp"}', '{"url":"invalid"}',
+    '{"command":" "}', '{"url":"https://example.com/mcp","command":"fixture-mcp"}',
+    '{"url":"https://example.com/mcp","command":null}',
+  ]) {
+    assert.equal(getAgentLink("hermes", "desktop", { ...options, config }), null);
+  }
+  const url = "https://example.com/mcp";
+  const jsonOverhead = Buffer.byteLength(JSON.stringify({ url, label: "" }));
+  const maxLabelBytes = 32 * 1024 - jsonOverhead;
+  const maxLabel = "é".repeat(Math.floor(maxLabelBytes / 2)) + "a".repeat(maxLabelBytes % 2);
+  const config = JSON.stringify({ url, label: maxLabel });
+  assert.equal(Buffer.byteLength(config), 32 * 1024);
+  assert.ok(getAgentLink("hermes", "desktop", { ...options, target: "a".repeat(64), config }));
+  assert.equal(getAgentLink("hermes", "desktop", { ...options, config: JSON.stringify({ url, label: maxLabel + "a" }) }), null);
+  for (const target of ["bad name", "café", "a".repeat(65)]) {
+    assert.equal(getAgentLink("hermes", "desktop", { ...options, target, config }), null);
+  }
+  for (const platform of ["web", "ios", "android"]) {
+    assert.equal(getAgentLink("hermes", platform, { ...options, config }), null);
+  }
+});
+
 test("opens Grok Bot Team Bots and templates with the vendor's share and native URLs", () => {
   const team = "3f937d36-4777-4c7c-9139-a8a48a38c7fe";
   const template = "W4Z5pvEm6UgCml48Ig4dT";
