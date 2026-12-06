@@ -32,15 +32,13 @@ Try Desktop & Mobile native links (`claude://`, `cursor://`, `codex://`, `ghapp:
 
 ## Install
 
-```sh
-npm install agent-deeplinks
-```
-
-To install the latest GitHub release directly, use its package archive.
+Install the latest GitHub release with npm.
 
 ```sh
 npm install https://github.com/SlopDotCash/deeplinks.fun/releases/latest/download/agent-deeplinks.tgz
 ```
+
+To use the version currently published to the npm registry, run `npm install agent-deeplinks`.
 
 The [GitHub release ZIP](https://github.com/SlopDotCash/deeplinks.fun/releases/latest/download/agent-deeplinks.zip) includes the npm tarball, SVGs, and static shadcn/ui demo. The playground offers icon-only and labeled buttons. Workspace and self-hosted examples accept your folder or server address.
 
