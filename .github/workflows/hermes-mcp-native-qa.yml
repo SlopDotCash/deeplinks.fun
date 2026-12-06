@@ -1,0 +1,54 @@
+name: Hermes MCP link native review
+on:
+  push:
+    branches:
+      - codex/hermes-mcp-native-qa
+permissions:
+  contents: read
+jobs:
+  signed-macos:
+    runs-on: macos-26
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build the candidate and verify the publisher bundle
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run build:package
+          scratch="$RUNNER_TEMP/hermes-mcp-qa"
+          output="$RUNNER_TEMP/hermes-mcp-evidence"
+          mkdir -p "$scratch" "$output"
+          curl -fsSL --proto '=https' --connect-timeout 10 --max-time 210 --max-filesize 939543596 -o "$scratch/Hermes.zip" 'https://hermes-assets.nousresearch.com/releases/tag/canary.20261204T064749Z-v0.23.6/HermesBundled-0.23.6%2Bcanary.20261204T064749Z-mac-arm64.zip'
+          test "$(stat -f %z "$scratch/Hermes.zip")" = 939543596
+          hash=$(openssl dgst -sha512 -binary "$scratch/Hermes.zip" | openssl base64 -A)
+          test "$hash" = 'wbY1PwCmZfJ7fHuymeXJ2jB6aKCLhGP9+2EWGOpeIcQ3Q9suIWGk2nCltaNdGrNoWlJL+KCsPpQ7tejQhn4ELA=='
+          printf '%s\n' "$hash" > "$output/archive-sha512.txt"
+          ditto -x -k "$scratch/Hermes.zip" "$scratch"
+          app="$scratch/Hermes Agent Canary.app"
+          test "$(uname -m)" = arm64
+          test "$(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist")" = com.nousresearch.hermes-bundled-canary
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = '0.23.6+canary.20261204T064749Z'
+          codesign -dv --verbose=4 "$app" 2>&1 | tee "$output/signature.txt"
+          grep -Fx 'TeamIdentifier=763K57MW7Z' "$output/signature.txt"
+          codesign --verify --strict --deep --verbose=2 "$app" 2>&1 | tee "$output/strict-signature.txt"
+          spctl --assess --type execute --verbose=2 "$app" 2>&1 | tee "$output/gatekeeper.txt"
+          sw_vers > "$output/os.txt"
+          npm install --prefix "$scratch" --no-audit --no-fund --ignore-scripts playwright-core@1.65.1
+          /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$app"
+      - name: Verify review without adding either configuration
+        run: node .github/qa/hermes-mcp-review.mjs "$RUNNER_TEMP/hermes-mcp-qa" "$RUNNER_TEMP/hermes-mcp-evidence"
+      - name: Save native evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: hermes-mcp-native-review-macos
+          path: ${{ runner.temp }}/hermes-mcp-evidence
+          if-no-files-found: ignore
+          retention-days: 7
