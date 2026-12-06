@@ -2459,6 +2459,8 @@ test("opens copied ChatGPT project links on web and mobile", () => {
   assert.equal(route("web", id), `https://chatgpt.com/g/${id}/project?no_universal_links=1`);
   assert.equal(route("web", link + "?utm_source=chatgpt"), link + "?no_universal_links=1");
   assert.equal(route("ios", link + "?no_universal_links=1"), link);
+  assert.equal(route("ios", link.replace("chatgpt.com", "www.chatgpt.com")), link);
+  assert.equal(route("ios", link.replace("chatgpt.com", "chat.openai.com")), link);
   assert.equal(route("android", uuid), `https://chatgpt.com/g/${uuid}/project`);
   assert.equal(getAgentRoute("chatgpt", "ios", "project").behavior, "handoff");
   assert.equal(getAgentRoute("chatgpt", "desktop", "project"), null);
@@ -2467,6 +2469,7 @@ test("opens copied ChatGPT project links on web and mobile", () => {
     `https://chatgpt.com/g/${id}/shared/c/1234`, `https://chatgpt.com/g/${id}/project/extra`,
     `https://chatgpt.com/g/${id}-%2F/project`, `https://example.com/g/${id}/project`,
     `https://username@chatgpt.com/g/${id}/project`, `http://chatgpt.com/g/${id}/project`,
+    `https://chat.openai.com:8443/g/${id}/project`,
   ]) assert.equal(route("web", target), null);
   for (const iconOnly of [true, false]) {
     const options = { action: "project", target: link };

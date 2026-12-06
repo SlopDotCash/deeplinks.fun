@@ -1009,6 +1009,7 @@ const customGpt = pathAction({
 }, /^g-[a-z0-9]+(?:-[a-z0-9-]+)?$/iu);
 
 const chatgptProjectSlug = /^g-p-(?:[a-f0-9]{32}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})(?:-[\p{L}\p{M}\p{N}_-]+)?$/iu;
+const chatgptProjectHosts = ["chatgpt.com", "www.chatgpt.com", "chat.openai.com"];
 
 function chatgptProject(platform: "web" | "ios" | "android"): ActionDefinition {
   const ios = platform === "ios";
@@ -1027,7 +1028,10 @@ function chatgptProject(platform: "web" | "ios" | "android"): ActionDefinition {
     prepare: ({ target }, url) => {
       if (!target || unsafeCharacters.test(target)) return null;
       const value = target.trim();
-      const copiedSlug = readLink(value, url)?.pathname.match(/^\/g\/([^/]+)\/project\/?$/u)?.[1];
+      const copied = parseUrl(value);
+      if (copied && (copied.protocol !== "https:" || !chatgptProjectHosts.includes(copied.hostname) ||
+        copied.username || copied.password || copied.port)) return null;
+      const copiedSlug = copied?.pathname.match(/^\/g\/([^/]+)\/project\/?$/u)?.[1];
       try {
         const project = copiedSlug ? decodeURIComponent(copiedSlug) : value;
         return chatgptProjectSlug.test(project)
@@ -1287,7 +1291,7 @@ const grokExplore: ActionDefinition = {
     "https://grok.com/explore",
     "https://grok.com/.well-known/apple-app-site-association",
     "https://grok.com/.well-known/assetlinks.json",
-    "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/grok-explore-browser/proof.json",
+    "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/grok-explore/proof.json",
   ],
   fields: { target: "" }, required: [],
   inputs: [{ field: "target", label: "Explore category", choices: grokExploreSections }],

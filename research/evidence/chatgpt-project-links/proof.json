@@ -153,5 +153,46 @@
     }
   ],
   "scope": "This uses a synthetic ID and fresh signed-out browser profiles. Browser writes were blocked. No account was used, project access was not granted, and no installed client was observed.",
-  "staticMethod": "Located the route, copy-link builder, and accepted ID forms at recorded byte offsets in the published JavaScript. Full REA analysis reached its per-source deadline before returning a route."
+  "staticMethod": "Located the route, copy-link builder, and accepted ID forms at recorded byte offsets in the published JavaScript. Full REA analysis reached its per-source deadline before returning a route.",
+  "aliasRedirects": [
+    {
+      "host": "www.chatgpt.com",
+      "status": 301,
+      "location": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project"
+    },
+    {
+      "host": "chat.openai.com",
+      "status": 308,
+      "location": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project"
+    }
+  ],
+  "appleMatcher": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47669128022/job/146143880402",
+    "qaCommit": "e11a8ea7d08dad86e4cab64601d43ae9d4e85af7",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47669128022/artifacts/15996340808",
+    "artifactSha256": "25f75f3389dd7546a25618843f729d33163a7b49948b13af8d91a951197d480b",
+    "associationMatchesOriginBytes": true,
+    "checks": [
+      {
+        "case": "ios-compact",
+        "url": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project",
+        "appLinkMatched": true
+      },
+      {
+        "case": "ios-hyphenated",
+        "url": "https://chatgpt.com/g/g-p-00000000-0000-0000-0000-000000000000-synthetic/project",
+        "appLinkMatched": true
+      },
+      {
+        "case": "web-compact",
+        "url": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project?no_universal_links=1",
+        "appLinkMatched": false
+      },
+      {
+        "case": "web-hyphenated",
+        "url": "https://chatgpt.com/g/g-p-00000000-0000-0000-0000-000000000000-synthetic/project?no_universal_links=1",
+        "appLinkMatched": false
+      }
+    ]
+  }
 }
