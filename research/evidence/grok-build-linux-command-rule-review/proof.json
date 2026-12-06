@@ -1,0 +1,66 @@
+{
+  "observedAtUtc": "2026-12-06",
+  "library": "agent-deeplinks@0.1.80",
+  "libraryTarballSha256": "48efd0848e91421c81348163cc7c4bd725870ccfc9fcff300601bcdd6dbdb3de",
+  "aptPackage": "cursor 3.33.23-1796366965",
+  "packageSha256": "a749006ac3349fba0f3563412e746d63cfc45ed503b7e7ee57a3b74e2cdfbd80",
+  "operatingSystem": "Ubuntu 24.04.5 LTS amd64",
+  "run": "https://github.com/lalalune/agent-deeplinks/actions/runs/47613386109/job/145967941303",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47613386109/artifacts/15972905251",
+  "artifactSha256": "e4f66447d165dce90f62659e388b2fee1195772e74153b39bc2647fab4da1886",
+  "signedIn": false,
+  "promptSubmitted": false,
+  "commandExecuted": false,
+  "cases": [
+    {
+      "action": "command",
+      "uri": "cursor://anysphere.cursor-deeplink/command?name=cursor-proof-command&text=Cursor%2520QA%2520exact%2520%252B%2520%2526fixture%253Dproof%2520%25252F%250Acaf%25C3%25A9%2520%25E2%2598%2583",
+      "reviewTitle": "Create Custom Command",
+      "choice": "Decline",
+      "gioRecordedExactUri": true,
+      "reviewDismissed": true,
+      "fixtureFilePresentBeforeChoice": false,
+      "fixtureFilePresentAfterChoice": false,
+      "resultScreenshot": "command-declined.png",
+      "resultScreenshotSha256": "9040e45b76ab04594cf10eefd43accc434a1da081238548d92d1b507aa0dd18a",
+      "syntheticFixtureName": "cursor-proof-command",
+      "reviewChoicesVisible": [
+        "Decline",
+        "Add to Home"
+      ],
+      "sameSignedProcessOwnedForegroundWindow": true,
+      "reviewScreenshot": "command-review.png",
+      "reviewScreenshotSha256": "6004360789e059fc3d9f43fb39b19a90002dc3348adf8ab95b99d0171432032d"
+    },
+    {
+      "action": "rule",
+      "uri": "cursor://anysphere.cursor-deeplink/rule?name=cursor-proof-rule&text=Cursor%2520QA%2520exact%2520%252B%2520%2526fixture%253Dproof%2520%25252F%250Acaf%25C3%25A9%2520%25E2%2598%2583",
+      "reviewTitle": "Create Custom Rule",
+      "choice": "Add to Home",
+      "gioRecordedExactUri": true,
+      "reviewDismissed": true,
+      "fixtureFilePresentBeforeChoice": false,
+      "fixtureFilePresentAfterChoice": true,
+      "resultScreenshot": "rule-approved.png",
+      "resultScreenshotSha256": "9040e45b76ab04594cf10eefd43accc434a1da081238548d92d1b507aa0dd18a",
+      "savedRuleBody": "Cursor QA exact + &fixture=proof %2F\ncafé ☃",
+      "savedRuleFrontmatter": {
+        "alwaysApply": true
+      },
+      "nativeRuleFileEndsWithLineFeed": true,
+      "nativeRuleFileSha256": "feec56abdda2f219162c7da11bd7ae21998b7bb4d523706c544799a3bf04fe6c",
+      "syntheticFixtureName": "cursor-proof-rule",
+      "reviewChoicesVisible": [
+        "Decline",
+        "Add to Home"
+      ],
+      "sameSignedProcessOwnedForegroundWindow": true,
+      "reviewScreenshot": "rule-review.png",
+      "reviewScreenshotSha256": "65868ae0b40de0679e902f4b3c19a7d6340651987220b1ab8e8b80316e298e3c"
+    }
+  ],
+  "nativeAppBrand": "Grok Build",
+  "aptReleaseSigningFingerprint": "380FF4BCDC34A4BD92A3565342A1772E62E492D6",
+  "signedOutScreenshot": "signed-out.png",
+  "signedOutScreenshotSha256": "dea9dc96281f69a5ea77018577fc605b03d3fd5eea122dbabc5e5fd6a63371f3"
+}
