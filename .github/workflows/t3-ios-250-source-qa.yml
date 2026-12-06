@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/t3-ios-250-source-qa.yml
       - .github/qa/t3-ios-250-source.sh
+      - .github/qa/t3-ios-250-screen.swift
 
 permissions:
   contents: read
@@ -13,7 +14,7 @@ permissions:
 jobs:
   add-environment:
     runs-on: xcode-27
-    timeout-minutes: 55
+    timeout-minutes: 80
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
       APP_VARIANT: production
@@ -31,10 +32,11 @@ jobs:
       - name: Install pnpm from the production source lock
         run: npm install --global pnpm@12.14.0
       - name: Build and check the native Add environment link
+        timeout-minutes: 74
         run: bash .github/qa/t3-ios-250-source.sh
       - name: Save screenshots and build diagnostics
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: t3-ios-250-source-native-link
           path: ${{ runner.temp }}/t3-ios-250-evidence/

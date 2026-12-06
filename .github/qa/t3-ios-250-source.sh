@@ -3,17 +3,40 @@ set -euo pipefail
 
 source_commit=276d1ee5fa90b8f0d46ef42049aca2ce6325aa91
 source_tag=mobile-ios-build/production/2.5.0/405429817d1117ad1248c5de64afe1b917f9ebb9
-package_version=0.1.103
-package_sha=ed663216ecd5c313914caad165fa2962388a03e481d64c35010bc896428c8b01
-runtime=com.apple.CoreSimulator.SimRuntime.iOS-27-1
+package_version=0.1.105
+package_sha=08948d7da825cb647152952e2d8f783802eae0ccc109de6ef2dcde84818395a1
+release="https://github.com/SlopDotCash/deeplinks.fun/releases/download/v$package_version/agent-deeplinks.tgz"
+runtime=com.apple.CoreSimulator.SimRuntime.iOS-27-0
+device_name='iPhone 17'
 bundle_id=com.t3tools.t3code
-# iPhone Duo exposes two internal displays. Display 1 is the primary LCD.
-simulator_display=1
+script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 
 qa=$(mktemp -d "${RUNNER_TEMP}/t3-ios-250.XXXXXX")
 evidence="${RUNNER_TEMP}/t3-ios-250-evidence"
 mkdir -p "$evidence" "$qa/sdk"
 simulator=""
+href=""
+device_type=""
+executable_sha=""
+installed_sha=""
+phase=setup
+boot_exit=null
+boot_finished=false
+ready_screen=false
+release_built=false
+install_exit=null
+container_exit=null
+cold_openurl_exit=null
+settings_openurl_exit=null
+warm_openurl_exit=null
+cold_form=false
+settings_baseline=false
+warm_form=false
+cold_before_pid=unverified
+cold_after_pid=unverified
+warm_before_pid=unverified
+warm_after_pid=unverified
+
 checkpoint() {
   printf '%s %s\n' "$(date -u +%FT%TZ)" "$*" | tee -a "$evidence/checkpoints.log"
 }
@@ -40,11 +63,108 @@ PY
   return "$result"
 }
 
+capture() {
+  local name=$1 expected=$2 attempt screenshot status labels
+  for attempt in 1 2; do
+    screenshot="$evidence/$name-$attempt.png"
+    status=0
+    simctl_logged "$name-screenshot-$attempt" 80 io "$simulator" screenshot "$screenshot" || status=$?
+    if [[ "$status" != 0 && "$status" != 124 ]] || [[ ! -s "$screenshot" ]]; then
+      continue
+    fi
+    if ! "$qa/read-screen" "$screenshot" > "$evidence/$name-$attempt.txt" 2> "$evidence/$name-$attempt-ocr.log"; then
+      checkpoint "No complete iPhone 17 frame could be decoded for $name (attempt $attempt)"
+      continue
+    fi
+    labels=$(tr '\n' ' ' < "$evidence/$name-$attempt.txt" | tr '[:upper:]' '[:lower:]')
+    case "$expected" in
+      home)
+        [[ "$labels" == *calendar* && "$labels" == *photos* && "$labels" == *maps* && "$labels" == *settings* ]] || continue
+        ;;
+      form)
+        [[ "$labels" == *"add environment"* && "$labels" == *"address"* && "$labels" == *"pairing code"* ]] || continue
+        grep -Eiq '^[[:space:]]*code([[:space:]]+pairing[[:space:]]+code)?[[:space:]]*$' "$evidence/$name-$attempt.txt" || continue
+        ;;
+      settings)
+        [[ "$labels" == *"settings"* && "$labels" == *"environments"* &&
+           "$labels" == *"connections"* && "$labels" != *"pairing code"* ]] || continue
+        ;;
+    esac
+    cp "$screenshot" "$evidence/$name.png"
+    cp "$evidence/$name-$attempt.txt" "$evidence/$name.txt"
+    printf '%s\n' "$status" > "$evidence/$name-screenshot-exit.txt"
+    checkpoint "Observed $name from a fully decoded frame (screenshot command exit $status)"
+    return 0
+  done
+  checkpoint "Did not observe the expected $name screen"
+  return 1
+}
+
+record_pid() {
+  local name=$1 candidates rpc_exit=0
+  current_pid=unverified
+  # iOS simulator apps are host processes. Match only this device's verified
+  # installed executable, so the process list need not be saved in the artifact.
+  candidates=$(ps axww -o pid=,command= | awk -v binary="$installed_app/$executable" '
+    $1 ~ /^[0-9]+$/ {
+      pid = $1
+      sub(/^[[:space:]]*[0-9]+[[:space:]]+/, "")
+      if ($0 == binary || index($0, binary " ") == 1) print pid
+    }
+  ')
+  if [[ "$candidates" =~ ^[0-9]+$ ]]; then
+    current_pid=$candidates
+    printf 'installed-executable-host-ps\n' > "$evidence/$name-pid-source.txt"
+  else
+    simctl_logged "$name-processes" 65 spawn "$simulator" launchctl list || rpc_exit=$?
+    candidates=$(awk -v id="$bundle_id" '
+      $1 ~ /^[0-9]+$/ && index($3, "UIKitApplication:" id "[") == 1 { print $1 }
+    ' "$evidence/$name-processes.log")
+    if [[ "$candidates" =~ ^[0-9]+$ ]]; then
+      current_pid=$candidates
+    elif [[ -z "$candidates" && "$rpc_exit" == 0 ]] &&
+         grep -Eq '^PID[[:space:]]+Status[[:space:]]+Label' "$evidence/$name-processes.log"; then
+      current_pid=absent
+    fi
+    printf 'launchctl exit %s\n' "$rpc_exit" > "$evidence/$name-pid-source.txt"
+  fi
+  printf '%s\n' "$current_pid" > "$evidence/$name-pid.txt"
+  checkpoint "$name app PID: $current_pid"
+}
+
+write_receipt() {
+  jq -n --arg sourceCommit "$source_commit" --arg tag "$source_tag" --arg release "$release" \
+    --arg packageSha "$package_sha" --arg href "$href" --arg runtime "$runtime" --arg deviceType "$device_type" \
+    --arg phase "$phase" --arg executableSha "$executable_sha" --arg installedSha "$installed_sha" \
+    --arg coldBefore "$cold_before_pid" --arg coldAfter "$cold_after_pid" \
+    --arg warmBefore "$warm_before_pid" --arg warmAfter "$warm_after_pid" \
+    --argjson bootExit "$boot_exit" --argjson bootFinished "$boot_finished" --argjson ready "$ready_screen" \
+    --argjson built "$release_built" --argjson installExit "$install_exit" --argjson containerExit "$container_exit" \
+    --argjson coldLink "$cold_openurl_exit" --argjson settingsLink "$settings_openurl_exit" --argjson warmLink "$warm_openurl_exit" \
+    --argjson coldForm "$cold_form" --argjson baseline "$settings_baseline" --argjson warmForm "$warm_form" --argjson exit "$1" '
+    {
+      sourceCommit: $sourceCommit, productionSourceTag: $tag, sdkTarball: $release,
+      sdkTarballSha256: $packageSha, href: $href, xcodeSdk: "27.1",
+      runtime: $runtime, simulatorDeviceType: $deviceType,
+      lastPhase: $phase, scriptExit: $exit,
+      bootstatusExit: $bootExit, terminalBootFinished: $bootFinished, homeScreenObserved: $ready,
+      releaseBuilt: $built, simulatorExecutableSha256: $executableSha,
+      installExit: $installExit, installedContainerCommandExit: $containerExit, installedExecutableSha256: $installedSha,
+      cold: {beforePid: $coldBefore, openurlExit: $coldLink, formObserved: $coldForm, afterPid: $coldAfter},
+      warm: {settingsOpenurlExit: $settingsLink, settingsObserved: $baseline, beforePid: $warmBefore,
+             openurlExit: $warmLink, formObserved: $warmForm, afterPid: $warmAfter},
+      nativeProofComplete: ($phase == "complete" and $exit == 0),
+      appStoreBinaryInstalled: false, pairingAttempted: false
+    }' > "$evidence/proof.json"
+}
+
 cleanup() {
   local result=$?
-  checkpoint "Finished QA script (exit $result)"
+  checkpoint "Finished QA script in phase $phase (exit $result)"
+  write_receipt "$result" || true
   if [[ -n "$simulator" ]]; then
-    simctl_logged shutdown 30 shutdown "$simulator" || true
+    simctl_logged shutdown 25 shutdown "$simulator" || true
+    simctl_logged delete 25 delete "$simulator" || true
   fi
   return "$result"
 }
@@ -61,16 +181,44 @@ trap cleanup EXIT
 [[ $(uname -m) == arm64 ]]
 [[ $(xcrun --sdk iphonesimulator --show-sdk-version) == 27.1 ]]
 grep -qx 'Xcode 27.1' "$evidence/host.txt"
-xcrun simctl list runtimes --json > "$evidence/runtimes.json"
-jq -e --arg runtime "$runtime" 'any(.runtimes[]; .identifier == $runtime and .isAvailable)' "$evidence/runtimes.json"
+simctl_logged runtimes 30 list runtimes --json
+jq -e --arg runtime "$runtime" --arg name "$device_name" '
+  .runtimes[]
+  | select(.identifier == $runtime and .isAvailable)
+  | .supportedDeviceTypes[]
+  | select(.name == $name)
+  | .identifier
+' "$evidence/runtimes.log" > "$evidence/device-type.json"
+device_type=$(jq -er . "$evidence/device-type.json")
+simctl_logged available-devices 30 list devices available --json
+jq -e --arg runtime "$runtime" --arg device "$device_type" '
+  any(.devices[$runtime][]; .isAvailable and .deviceTypeIdentifier == $device)
+' "$evidence/available-devices.log" > /dev/null
+simctl_logged create 40 create "T3 Code 2.5 link test" "$device_type" "$runtime"
+created=$(cat "$evidence/create.log")
+[[ "$created" =~ ^[[:xdigit:]-]{36}$ ]]
+simulator=$created
 
-xcrun simctl list devices available --json > "$qa/devices.json"
-device_type=$(jq -er --arg runtime "$runtime" \
-  '[.devices[$runtime][] | select(.name == "iPhone Duo") | .deviceTypeIdentifier][0]' "$qa/devices.json")
-simulator=$(xcrun simctl create "T3 Code 2.5 link test" "$device_type" "$runtime")
+phase='simulator-readiness'
+swiftc -O "$script_dir/t3-ios-250-screen.swift" -o "$qa/read-screen"
+boot_exit=0
+simctl_logged boot 240 bootstatus "$simulator" -b || boot_exit=$?
+awk '
+  /isTerminal=YES/ { status = $0; getline; message = $0 }
+  END { if (status) { print status; print message } }
+' "$evidence/boot.log" | tee "$evidence/boot-terminal.txt"
+if [[ "$boot_exit" == 0 ]] && grep -Eq '^[[:space:]]*Finished[[:space:]]*$' "$evidence/boot-terminal.txt"; then
+  boot_finished=true
+fi
+if [[ "$boot_finished" != true ]]; then
+  checkpoint 'Simulator did not report a successful terminal boot status'
+  exit 1
+fi
+capture pre-install home
+ready_screen=true
 
-release="https://github.com/SlopDotCash/deeplinks.fun/releases/download/v$package_version/agent-deeplinks.tgz"
-curl -fsSL --proto '=https' --retry 1 --connect-timeout 12 --max-time 60 --max-filesize 600000 \
+phase=build
+curl -fsSL --proto '=https' --proto-redir '=https' --retry 1 --connect-timeout 12 --max-time 60 --max-filesize 600000 \
   "$release" -o "$qa/agent-deeplinks.tgz"
 printf '%s  %s\n' "$package_sha" "$qa/agent-deeplinks.tgz" | shasum -a 256 -c
 tar -xzf "$qa/agent-deeplinks.tgz" -C "$qa/sdk" --strip-components=1
@@ -107,6 +255,7 @@ if xcodebuild -workspace T3Code.xcworkspace -scheme T3Code -configuration Releas
   -destination "id=$simulator" -derivedDataPath "$qa/build" -jobs 2 -hideShellScriptEnvironment \
   ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO \
   build > "$evidence/build.log" 2>&1; then
+  release_built=true
   checkpoint 'Release simulator build succeeded'
 else
   build_result=$?
@@ -124,46 +273,24 @@ plutil -extract CFBundleURLTypes json -o - "$info" | jq -e 'any(.[]; .CFBundleUR
 executable=$(plutil -extract CFBundleExecutable raw "$info")
 executable_sha=$(shasum -a 256 "$app/$executable" | awk '{print $1}')
 
-cat > "$qa/ReadScreen.swift" <<'SWIFT'
-import Foundation
-import Vision
-
-let request = VNRecognizeTextRequest()
-request.recognitionLevel = .accurate
-let image = URL(fileURLWithPath: CommandLine.arguments[1])
-try VNImageRequestHandler(url: image).perform([request])
-for result in request.results ?? [] {
-    if let text = result.topCandidates(1).first?.string {
-        print(text)
-    }
-}
-SWIFT
-swiftc -O "$qa/ReadScreen.swift" -o "$qa/read-screen"
-
-simctl_logged boot 300 bootstatus "$simulator" -b
-
-# Completion of bootstatus does not establish that SpringBoard and the simulator
-# display can answer a request. Probe both before installing or delivering links.
-ready=false
-for attempt in {1..5}; do
-  if simctl_logged "boot-processes-$attempt" 15 spawn "$simulator" launchctl list &&
-     awk '$1 ~ /^[0-9]+$/ && $3 == "com.apple.SpringBoard" { found = 1 } END { exit !found }' "$evidence/boot-processes-$attempt.log" &&
-     simctl_logged "boot-display-$attempt" 15 io "$simulator" screenshot --display="$simulator_display" "$evidence/pre-install.png" &&
-     [[ -s "$evidence/pre-install.png" ]]; then
-    ready=true
-    break
+phase=install
+install_exit=0
+simctl_logged install 240 install "$simulator" "$app" || install_exit=$?
+container_exit=0
+simctl_logged installed-app 90 get_app_container "$simulator" "$bundle_id" app || container_exit=$?
+simulator_bundle_root="$HOME/Library/Developer/CoreSimulator/Devices/$simulator/data/Containers/Bundle/Application"
+installed_app=$(awk -v root="$simulator_bundle_root/" 'index($0, root) == 1 { print; exit }' "$evidence/installed-app.log")
+if [[ ! -f "$installed_app/$executable" && -d "$simulator_bundle_root" ]]; then
+  installed_candidates=$(find "$simulator_bundle_root" -mindepth 2 -maxdepth 2 -type d -name 'T3Code.app')
+  if [[ -n "$installed_candidates" && "$installed_candidates" != *$'\n'* ]]; then
+    installed_app=$installed_candidates
+    checkpoint 'Found the installed bundle on the owned simulator after the container query did not return a usable path'
   fi
-  checkpoint 'Simulator readiness pending (SpringBoard or display unavailable)'
-  sleep 2
-done
-if [[ "$ready" != true ]]; then
-  checkpoint 'Simulator booted but did not report a ready SpringBoard and display'
+fi
+if [[ "$installed_app" != "$simulator_bundle_root/"* || ! -f "$installed_app/$executable" ]]; then
+  checkpoint 'No installed simulator executable was available to verify'
   exit 1
 fi
-
-simctl_logged install 300 install "$simulator" "$app"
-simctl_logged installed-app 30 get_app_container "$simulator" "$bundle_id" app
-installed_app=$(cat "$evidence/installed-app.log")
 installed_sha=$(shasum -a 256 "$installed_app/$executable" | awk '{print $1}')
 if [[ "$installed_sha" != "$executable_sha" ]]; then
   checkpoint 'Installed simulator executable digest differs from the build'
@@ -171,74 +298,47 @@ if [[ "$installed_sha" != "$executable_sha" ]]; then
 fi
 checkpoint 'Verified the installed simulator executable digest'
 
-record_pid() {
-  local name=$1
-  simctl_logged "$name-processes" 15 spawn "$simulator" launchctl list
-  current_pid=$(awk -v id="$bundle_id" \
-    '$1 ~ /^[0-9]+$/ && index($3, "UIKitApplication:" id "[") == 1 { print $1 }' "$evidence/$name-processes.log")
-  checkpoint "$name app PID: ${current_pid:-absent}"
-}
-capture() {
-  local case_name=$1
-  local expected_screen=$2
-  local labels read_screen=false
-  for attempt in {1..12}; do
-    if ! simctl_logged "$case_name-screenshot-$attempt" 15 io "$simulator" screenshot --display="$simulator_display" "$qa/screen.png"; then
-      sleep 1
-      continue
-    fi
-    cp "$qa/screen.png" "$evidence/$case_name.png"
-    if ! "$qa/read-screen" "$evidence/$case_name.png" > "$evidence/$case_name.txt" 2> "$evidence/$case_name-ocr.log"; then
-      checkpoint "OCR failed for $case_name (attempt $attempt)"
-      sleep 1
-      continue
-    fi
-    read_screen=true
-    labels=$(tr '\n' ' ' < "$evidence/$case_name.txt" | tr '[:upper:]' '[:lower:]')
-    if [[ $expected_screen == form ]]; then
-      if [[ "$labels" == *"add environment"* && "$labels" == *"address"* && "$labels" == *"pairing code"* ]]; then
-        checkpoint "Observed $case_name form"
-        return 0
-      fi
-    elif [[ "$labels" == *"settings"* && "$labels" != *"pairing code"* ]]; then
-      checkpoint "Observed $case_name Settings baseline"
-      return 0
-    fi
-    sleep 1
-  done
-  if [[ "$read_screen" == true ]]; then
-    checkpoint "Screenshots and OCR succeeded but $case_name did not show the expected screen"
-    cat "$evidence/$case_name.txt" >&2
-  else
-    checkpoint "No screenshot could be read for $case_name"
-  fi
-  return 1
-}
-
+phase='cold-link'
 record_pid cold-before
-[[ -z "$current_pid" ]]
-simctl_logged cold-openurl 45 openurl "$simulator" "$href"
-capture cold-form form
+cold_before_pid=$current_pid
+cold_openurl_exit=0
+printf '%s\n' "$href" > "$evidence/cold-openurl.uri.txt"
+simctl_logged cold-openurl 100 openurl "$simulator" "$href" || cold_openurl_exit=$?
+if capture cold-form form; then cold_form=true; fi
 record_pid cold-after
-pid=$current_pid
-[[ "$pid" =~ ^[0-9]+$ ]]
-simctl_logged settings-openurl 45 openurl "$simulator" 't3code://settings'
-capture warm-baseline settings
-record_pid warm-before
-[[ "$current_pid" == "$pid" ]]
-simctl_logged warm-openurl 45 openurl "$simulator" "$href"
-capture warm-form form
-record_pid warm-after
-[[ "$current_pid" == "$pid" ]]
+cold_after_pid=$current_pid
 
-jq -n --arg commit "$source_commit" --arg tag "$source_tag" --arg release "$release" \
-  --arg packageSha "$package_sha" --arg href "$href" --arg executableSha "$executable_sha" \
-  --arg runtime "$runtime" --arg deviceType "$device_type" --argjson pid "$pid" \
-  '{
-    sourceCommit: $commit, productionSourceTag: $tag, sdkTarball: $release,
-    sdkTarballSha256: $packageSha, href: $href, simulatorExecutableSha256: $executableSha,
-    runtime: $runtime, simulatorDeviceType: $deviceType, coldAppAbsentBeforeDispatch: true,
-    warmSettingsBaselineObserved: true, samePidOnWarmDispatch: true, pid: $pid,
-    visibleFormLabels: ["Add environment", "Address", "Pairing code"],
-    appStoreBinaryInstalled: false, pairingAttempted: false
-  }' > "$evidence/proof.json"
+if [[ "$cold_form" != true ]]; then
+  checkpoint 'The first dispatch did not reach the form. There is no observed warm baseline to test.'
+  exit 1
+fi
+
+phase='warm-baseline'
+settings_openurl_exit=0
+printf '%s\n' 't3code://settings' > "$evidence/settings-openurl.uri.txt"
+simctl_logged settings-openurl 100 openurl "$simulator" 't3code://settings' || settings_openurl_exit=$?
+if capture warm-baseline settings; then settings_baseline=true; fi
+record_pid warm-before
+warm_before_pid=$current_pid
+if [[ "$settings_baseline" != true ]]; then
+  checkpoint 'The Settings baseline was not visible before the warm link'
+  exit 1
+fi
+
+phase='warm-link'
+warm_openurl_exit=0
+printf '%s\n' "$href" > "$evidence/warm-openurl.uri.txt"
+simctl_logged warm-openurl 100 openurl "$simulator" "$href" || warm_openurl_exit=$?
+if capture warm-form form; then warm_form=true; fi
+record_pid warm-after
+warm_after_pid=$current_pid
+
+if [[ "$cold_before_pid" == absent && "$cold_after_pid" =~ ^[0-9]+$ &&
+      "$cold_after_pid" == "$warm_before_pid" && "$warm_before_pid" == "$warm_after_pid" &&
+      "$cold_openurl_exit" == 0 && "$settings_openurl_exit" == 0 && "$warm_openurl_exit" == 0 &&
+      "$warm_form" == true ]]; then
+  phase=complete
+else
+  checkpoint 'One or more link, screen or process checkpoints remain incomplete'
+  exit 1
+fi
