@@ -1,0 +1,30 @@
+{
+  "checkedAtUtc": "2026-12-06T18:30:51Z",
+  "documentation": "https://hermes-agent.nousresearch.com/docs/user-guide/desktop#cli-reference-hermes-desktop",
+  "stable": {
+    "tag": "v0.23.6",
+    "commit": "a6d60eda2aa6d0bf59189a79647ca8e35600a141",
+    "source": "https://github.com/NousResearch/hermes-agent/blob/a6d60eda2aa6d0bf59189a79647ca8e35600a141/hermes_cli/linux_desktop_entry.py#L580-L595"
+  },
+  "canary": {
+    "tag": "canary.20261204T064749Z-v0.23.6",
+    "commit": "709cf161f6472271382f0a3e60c6e3e653af7314",
+    "source": "https://github.com/NousResearch/hermes-agent/blob/709cf161f6472271382f0a3e60c6e3e653af7314/hermes_cli/linux_desktop_entry.py#L580-L595"
+  },
+  "sourceDesktopEntry": {
+    "identicalSourceSha256": "e383213a5f424f7221ef63950316756dfe6a869a78cb20fbec3a865bec1cd73a",
+    "filename": "com.nousresearch.hermes.desktop",
+    "xdgLocation": "$XDG_DATA_HOME/applications/com.nousresearch.hermes.desktop",
+    "execArguments": "Absolute CLI launcher with desktop and optional --skip-build",
+    "urlFieldCodeProvided": false,
+    "schemeHandlerMimeTypeProvided": false
+  },
+  "packagedRegistration": {
+    "electronSource": "https://github.com/NousResearch/hermes-agent/blob/709cf161f6472271382f0a3e60c6e3e653af7314/apps/desktop/electron/deep-link-protocol.ts#L66-L89",
+    "electronSourceSha256": "f406c0ea94bf0ce5fd18582401903040b29f8d8e504d90b778b6f474e22b3ecf",
+    "checksRegistrationReturnValueBeforeLogging": false,
+    "previousAppImageRuntime": "../hermes-mcp-linux-x64/proof.json",
+    "previousRuntimeObservation": "GIO returned Operation not supported before launch and reported no default afterward. The stock app logged that it registered hermes://.",
+    "newRuntimeObservedInThisRecord": false
+  }
+}

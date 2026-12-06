@@ -522,6 +522,8 @@ A follow-up on the same ARM64 bundle matched the Hermes Gateway and the local mo
 
 Mobile test inventory showed locally available iOS 18.1 simulators, all shut down, and two paired but unavailable physical iPhones. Android Debug Bridge showed two live arm64 emulators. This records test environments, with native agent app installation and sign-in checked separately.
 
+Hermes’s source-installed `hermes desktop` command also uses a Linux menu entry. The launcher generator is byte-identical in v0.23.6 stable and the December 4 canary. Both write `com.nousresearch.hermes.desktop` with an absolute CLI launch command. The generated entry has neither a URI argument field code nor a `MimeType` association for `hermes://`. The Electron registration log is emitted regardless of the return value from its registration call. The earlier AppImage test observed that log while GIO still found no default handler. [Launch documentation](https://hermes-agent.nousresearch.com/docs/user-guide/desktop#cli-reference-hermes-desktop) · [Tagged source and prior runtime evidence](evidence/hermes-linux-xdg/stock-launcher-source.json)
+
 ## Brand assets
 
 | File | Source |
