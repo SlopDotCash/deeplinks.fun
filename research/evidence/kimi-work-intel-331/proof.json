@@ -7,10 +7,12 @@
     "environment": "GitHub-hosted"
   },
   "workflow": {
-    "runId": 47639619059,
-    "jobId": 146050772387,
-    "head": "da4141cd21b8ee0443cebb79a345475e6310ee9d",
-    "originalRuntimeProofSha256": "1d574802b58e5d9152a30ab1c03b6e1a6327ebd82e8b8c80539853dc2631db18"
+    "runId": 47640708041,
+    "jobId": 146054211732,
+    "head": "664bfda4d3bb447ce6e6f3a5cbc547a6c463fc28",
+    "originalRuntimeProofSha256": "b9449270741c2cc1edcd539773d4e0cef6448ca0b36384bd243cb84a00d90d0c",
+    "artifactId": 15984051691,
+    "artifactSha256": "321572e44c8d6b6ee774fc35015895667b29d0b32f39557a4762dd4abf7c1f77"
   },
   "desktop": {
     "publisherRelease": "https://www.kimi.com/en/help/kimi-work/release-notes#3231-2026-12-04",
@@ -39,8 +41,8 @@
   "cold": {
     "processAbsentBeforeDispatch": true,
     "stockOpenAccepted": true,
-    "pid": 9568,
-    "windowId": 134,
+    "pid": 13878,
+    "windowId": 135,
     "ui": {
       "workSurfaceVisible": true,
       "nativeSignInVisible": true,
@@ -50,15 +52,43 @@
     "screenshotSha256": "26727debc46a3f3eb6739a4705692595ab5e33bbc2fb9fb6328aae6624d40ea0"
   },
   "warm": {
-    "originalPid": 9568,
-    "originalWindowId": 134,
-    "minimizeAction": "Issued native Command-M",
-    "originalWindowGoneFromOnscreenList": false,
-    "originalProcessStillRunning": true
+    "originalPid": 13878,
+    "originalWindowId": 135,
+    "foregroundBeforeReplay": "com.apple.finder",
+    "originalProcessStillRunning": true,
+    "originalWindowStillOnScreen": true,
+    "stockOpenAccepted": true,
+    "originalWindowReactivated": true,
+    "pid": 13878,
+    "windowId": 135,
+    "ui": {
+      "workSurfaceVisible": true,
+      "nativeSignInVisible": true,
+      "agreementVisiblyUnchecked": true,
+      "conversationSidebarNotice": "Couldn't load conversations"
+    },
+    "screenshot": "warm.png",
+    "screenshotSha256": "33d5bdaeac8acd5e4f9b6d7d66d1e6a7cc8f038af6b373f0eb72903878631046"
   },
   "accountUsed": false,
   "agreementAccepted": false,
   "promptSubmitted": false,
-  "stage": "minimize the same foreground native window",
-  "harnessBoundary": "The foreground window did not disappear after native Command-M"
+  "stage": "complete",
+  "signInFormInput": false,
+  "minimizedWindowSetupChecks": [
+    {
+      "runId": 47639619059,
+      "jobId": 146050772387,
+      "input": "Command-M",
+      "originalWindowRemainedOnScreen": true,
+      "warmDispatchPerformed": false
+    },
+    {
+      "runId": 47640104366,
+      "jobId": 146052304403,
+      "input": "Pointer at the verified yellow title-bar control",
+      "originalWindowRemainedOnScreen": true,
+      "warmDispatchPerformed": false
+    }
+  ]
 }
