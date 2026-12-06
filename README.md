@@ -195,7 +195,7 @@ Choose **Codex → Add SSH host** and use an alias from `~/.ssh/config`. The lin
 getAgentLink("codex", "desktop", { action: "add-ssh-host", target: "build-box" })
 ```
 
-### Open a local file in Antigravity IDE
+### Download Antigravity and open IDE files
 
 Use **Antigravity → Download desktop app** under Web or Desktop to open Google’s Antigravity App download section. In the SDK, use `getAgentLink("antigravity", "desktop", { action: "install" })`. [Antigravity App downloads](https://antigravity.google/download/#antigravity-2)
 
