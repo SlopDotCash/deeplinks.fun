@@ -1,0 +1,58 @@
+{
+  "checkedAtUtc": "2026-12-06T21:20:12Z",
+  "workflow": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47697190639",
+  "job": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47697190639/job/146232736300",
+  "artifact": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47697190639/artifacts/16010510683",
+  "artifactBytes": 882058,
+  "artifactSha256": "c8797e7d55c96c6620c3d267bd9ba5456fbac8dfd9bfa1295312dbf3785c252e",
+  "workflowCommit": "f4503e27273d641900bd60453bee179c61bd88f1",
+  "productionSourceCommit": "276d1ee5fa90b8f0d46ef42049aca2ce6325aa91",
+  "sdkRelease": "0.1.103",
+  "href": "t3code://settings/environment-new",
+  "runner": {
+    "label": "xcode-27",
+    "imageVersion": "20261123.0387.2",
+    "macOS": "27.0.1 (26A434)",
+    "xcode": "27.1 (27A9275)",
+    "runtime": "iOS 27.1 (24A94425)",
+    "device": "iPhone Duo",
+    "architecture": "arm64"
+  },
+  "results": {
+    "releaseBuildSucceededAtUtc": "2026-12-06T21:12:55Z",
+    "releaseBuildElapsedSeconds": 2418,
+    "bootstatusExit": 0,
+    "lastBootStatus": "Status=3, isTerminal=YES",
+    "lastBootMessage": "Data Migration Failed",
+    "springBoardProbeCount": 5,
+    "springBoardProbeExitCodes": [
+      124,
+      124,
+      124,
+      124,
+      124
+    ],
+    "launchctlProbeTimeoutSeconds": 15,
+    "displayProbeAttempted": false,
+    "simulatorAppInstallAttempted": false,
+    "nativeDispatchAttempted": false,
+    "appStoreBinaryUsed": false,
+    "scriptExit": 1,
+    "shutdownExit": 0,
+    "artifactUploadSucceeded": true,
+    "jobConclusion": "cancelled",
+    "jobAnnotation": "The job has exceeded the maximum execution time of 55m0s."
+  },
+  "artifactFileSha256": {
+    "build.log": "8c363aa1d5acdfd5083412466ceaacfa6875d507cfdb2761a6a210bb0d421e83",
+    "boot.log": "03d9c15115a896097e77c03c0c21fdd2eb95a8188a68245827bfceb48dfbb379",
+    "checkpoints.log": "2e67a0fbf6e2abc341f46c7fb54520d1b1c46c79bb01b58e8884d16563d63098",
+    "boot-processes-1.log": "751a735efae3db4d155c860efe3125b5ccb928345a15dcfca2f9c9aecaafd849",
+    "boot-processes-2.log": "751a735efae3db4d155c860efe3125b5ccb928345a15dcfca2f9c9aecaafd849",
+    "boot-processes-3.log": "751a735efae3db4d155c860efe3125b5ccb928345a15dcfca2f9c9aecaafd849",
+    "boot-processes-4.log": "751a735efae3db4d155c860efe3125b5ccb928345a15dcfca2f9c9aecaafd849",
+    "boot-processes-5.log": "751a735efae3db4d155c860efe3125b5ccb928345a15dcfca2f9c9aecaafd849",
+    "runtimes.json": "a854cd2743d3b372d4a96e4b6d53d00e09d7421ecdbceeff265139298c736e23",
+    "sdk-url.txt": "89c8dcd97e97def275cefec1bf578efe2876c2cf05c6fd6e843d59aa68b7bc77"
+  }
+}
