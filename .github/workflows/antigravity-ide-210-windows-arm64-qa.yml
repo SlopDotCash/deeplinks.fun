@@ -1,0 +1,34 @@
+name: Antigravity IDE 2.10 Windows ARM64 cursor destinations
+on:
+  push:
+    branches: [codex/antigravity-ide-210-windows-arm64-qa]
+permissions:
+  contents: read
+jobs:
+  windows-arm64:
+    runs-on: windows-11-arm
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install OCR for owned editor snapshots
+        shell: pwsh
+        run: |
+          choco install tesseract --no-progress --limit-output -y
+          if ($LASTEXITCODE) { throw 'Tesseract install failed' }
+      - name: Verify installed IDE and exercise its stock Shell file cursor destinations
+        shell: pwsh
+        run: ./.github/qa/antigravity-ide-210-windows-arm64.ps1
+      - name: Upload signed Windows registration and native review evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: antigravity-ide-210-windows-arm64-cursor
+          path: ${{ runner.temp }}/antigravity-ide/evidence/
+          if-no-files-found: error
+          retention-days: 30
