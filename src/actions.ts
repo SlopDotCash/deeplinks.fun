@@ -61,7 +61,8 @@ const antigravityPlugins = "https://antigravity.google/docs/build-plugins#share-
 const antigravityMarketplaceDocs = "https://antigravity.google/docs/marketplace/#open-plugins-with-deep-links";
 const antigravityMarketplaceProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/antigravity-copied-marketplace/proof.json";
 const antigravityDesktopMarketplaceProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/antigravity-2380-signed-in/proof.json";
-const antigravityNativeEntry = /^antigravity:\/\/(?:plugin\/([a-z0-9-]+)(?:\?marketplace=([a-z0-9-]+))?|customizations\/marketplaces\/([a-z0-9-]+)\/(plugins|skills)\/([a-z0-9-]+))$/u;
+const antigravityItemId = /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/u;
+const antigravityNativeEntry = /^antigravity:\/\/(?:plugin\/([a-z0-9_-]+)(?:\?marketplace=([a-z0-9-]+))?|customizations\/marketplaces\/([a-z0-9-]+)\/(plugins|skills)\/([a-z0-9_-]+))$/u;
 const antigravitySessionDocs = "https://antigravity.google/docs/remote-control/#enable-remote-control-in-an-active-session-remote-control";
 const cursorCustomizationName = /^(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$)(?!.*\.\.)[a-z0-9_.-]{1,100}$/iu;
 const cursorDeeplinkDocs = "https://docs.grok.com/build/agents-window/reference/deeplinks";
@@ -685,7 +686,7 @@ function readAntigravityNativeEntry(href: string, kind: "plugins" | "skills") {
   const [, shortName, shortMarketplace, detailMarketplace, detailKind, detailName] = antigravityNativeEntry.exec(href) ?? [];
   const name = shortName ?? detailName;
   const marketplace = shortMarketplace ?? detailMarketplace;
-  if (!name || !slug.test(name) || (marketplace && !slug.test(marketplace)) || (detailKind ?? "plugins") !== kind) return null;
+  if (!name || !antigravityItemId.test(name) || (marketplace && !slug.test(marketplace)) || (detailKind ?? "plugins") !== kind) return null;
   return { name, marketplace, href };
 }
 
@@ -698,12 +699,12 @@ const antigravityWebPlugin: ActionDefinition = {
   prepare: ({ target }, url) => {
     if (!target || unsafeCharacters.test(target)) return null;
     const value = target.trim();
-    let name = slug.test(value) ? value : readAntigravityNativeEntry(value, "plugins")?.name;
+    let name = antigravityItemId.test(value) ? value : readAntigravityNativeEntry(value, "plugins")?.name;
     if (!name) {
       const link = readLink(value, url);
       if (!link || link.pathname.replace(/\/$/u, "") !== "/docs/marketplace") return null;
       const [plugin, duplicate] = link.searchParams.getAll("plugin");
-      if (!plugin || duplicate !== undefined || !slug.test(plugin)) return null;
+      if (!plugin || duplicate !== undefined || !antigravityItemId.test(plugin)) return null;
       name = plugin;
     }
     return `${url}?plugin=${name}#browse-marketplace-plugins`;
@@ -719,7 +720,7 @@ const antigravityPlugin: ActionDefinition = {
   prepare: ({ target, marketplace }, url) => {
     if (!target || unsafeCharacters.test(target) || (marketplace && !slug.test(marketplace))) return null;
     const value = target.trim();
-    if (slug.test(value)) return `${url}${value}${marketplace ? `?marketplace=${marketplace}` : ""}`;
+    if (antigravityItemId.test(value)) return `${url}${value}${marketplace ? `?marketplace=${marketplace}` : ""}`;
     const entry = readAntigravityNativeEntry(value, "plugins");
     return entry && (!marketplace || marketplace === entry.marketplace) ? entry.href : null;
   },
@@ -734,7 +735,7 @@ const antigravitySkill: ActionDefinition = {
   prepare: ({ target, marketplace }, url) => {
     if (!target || unsafeCharacters.test(target) || (marketplace && !slug.test(marketplace))) return null;
     const value = target.trim();
-    if (marketplace && slug.test(value)) return `${url}${marketplace}/skills/${value}`;
+    if (marketplace && antigravityItemId.test(value)) return `${url}${marketplace}/skills/${value}`;
     const entry = readAntigravityNativeEntry(value, "skills");
     return entry && (!marketplace || marketplace === entry.marketplace) ? entry.href : null;
   },

@@ -1684,6 +1684,26 @@ test("opens copied Antigravity Marketplace links on the selected surface", () =>
   }
 });
 
+test("opens the official Antigravity Google Maps Platform Marketplace item", () => {
+  const target = "google_maps_platform";
+  const short = `antigravity://plugin/${target}`;
+  const native = `antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/${target}`;
+  const web = `https://antigravity.google/docs/marketplace/?plugin=${target}#browse-marketplace-plugins`;
+  const plugin = (platform, value) => getAgentLink("antigravity", platform, { action: "plugin", target: value });
+
+  assert.equal(plugin("desktop", target), short);
+  assert.equal(plugin("desktop", short), short);
+  assert.equal(plugin("desktop", native), native);
+  for (const platform of ["web", "ios", "android"]) {
+    for (const value of [target, short, native, web]) assert.equal(plugin(platform, value), web);
+  }
+
+  for (const value of ["_google_maps_platform", "google__maps", "google_maps_", "google_maps/platform"]) {
+    assert.equal(plugin("desktop", value), null);
+    assert.equal(plugin("web", value), null);
+  }
+});
+
 test("opens Codex snapshots in the browser without treating them as local threads", () => {
   const target = "cx_00000000000080008000000000000000";
   const url = `https://chatgpt.com/s/${target}`;
