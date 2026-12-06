@@ -1,0 +1,84 @@
+{
+  "source": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47668669456/job/146142425142",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47668669456/artifacts/15995159332",
+    "artifactSha256": "e60d34058687da014eb26e732bf9bfa8c0285e2ea9fdb463ade60e1714728161",
+    "qaCommit": "0730a037807978eb99bb3702f5272ff2c14f5ef2"
+  },
+  "android": {
+    "os": "Android 15 (API 35) on native ARM64 ReDroid",
+    "translatedAbi": false,
+    "appPackage": "com.t3tools.t3code",
+    "appVersion": "2.5.0",
+    "build": 846,
+    "publisherRelease": "https://github.com/pingdotgg/t3code/releases/tag/android-beta-846",
+    "distribution": "Publisher universal APK mirror from Google Play closed testing",
+    "apkSha256": "e191151ab626a945b7017ea9f94bbc1c27c5d1f325fa274efe5da0e86d8abe20",
+    "playSigningCertificateSha256": "b9f51ed5a76cd186c95108f21991b7d53a58fda98312a9e353e21a59b24203b6",
+    "publicPlayStoreInstallationVerified": false
+  },
+  "sdk": {
+    "version": "0.1.95",
+    "sha256": "744b8c93f4dc174523be28b237449200f7657b1719aaa94b7b025bd1627db13d"
+  },
+  "backend": {
+    "version": "0.1.14",
+    "transport": "Official manual Add environment using a one-time scratch code and loopback-only ADB reverse",
+    "environmentId": "cca12dcf-7c63-4fbe-8549-e4d369e005c9",
+    "savedThreadId": "thread:project:f5e4b8da-9b46-45c2-b1b0-4417a7451b2e:86c8aabe-9bab-4da9-a512-b998ec79191e"
+  },
+  "domainVerification": {
+    "association": "https://app.t3.codes/.well-known/assetlinks.json",
+    "method": "Android system StatementService through pm verify-app-links --re-verify",
+    "before": "none",
+    "after": "verified",
+    "manualSelection": false,
+    "temporaryVerificationEndpoints": [
+      "app.t3.codes:443",
+      "connectivitycheck.gstatic.com:80",
+      "www.google.com:443"
+    ],
+    "publicEgressRemovedBeforeNativeAppLaunch": true
+  },
+  "nativeDispatch": {
+    "action": "android.intent.action.VIEW",
+    "category": "android.intent.category.BROWSABLE",
+    "explicitActivity": false,
+    "chooserVisible": false,
+    "blank": {
+      "url": "https://app.t3.codes/threads/cca12dcf-7c63-4fbe-8549-e4d369e005c9/thread%3Aproject%3Af5e4b8da-9b46-45c2-b1b0-4417a7451b2e%3A86c8aabe-9bab-4da9-a512-b998ec79191e",
+      "appStoppedBeforeDispatch": true,
+      "androidLaunchState": "COLD",
+      "newAppProcess": true,
+      "exactIdleThreadWithEmptyComposer": true,
+      "screenshot": {
+        "file": "cold-https-blank-editor.png",
+        "sha256": "8a494c37927f4b0daae41ad174ca5455ee8f1f4ee29818800d1b130df6f919fd"
+      }
+    },
+    "draft": {
+      "url": "https://app.t3.codes/threads/cca12dcf-7c63-4fbe-8549-e4d369e005c9/thread%3Aproject%3Af5e4b8da-9b46-45c2-b1b0-4417a7451b2e%3A86c8aabe-9bab-4da9-a512-b998ec79191e?prompt=T3%20Android%20HTTPS%20draft%20literal%20%252F%20%2B%20%26%20caf%C3%A9%20%F0%9F%A7%AA%0ASecond%20line%20stays%20unsent.",
+      "appStoppedBeforeDispatch": true,
+      "androidLaunchState": "COLD",
+      "newAppProcess": true,
+      "notice": "Prompt from a link",
+      "exactEditableDraft": "T3 Android HTTPS draft literal %2F + & café 🧪\nSecond line stays unsent.",
+      "noticeScreenshot": {
+        "file": "cold-https-draft-notice.png",
+        "sha256": "b88bafe08df961a539ffcdf843031f32b8ef0e45346251fe9276f0cf3194ff4e"
+      },
+      "editorScreenshot": {
+        "file": "cold-https-draft-editor.png",
+        "sha256": "e5c5588a456692f831d04118c4ae446c7d6247e3705f5738497daa28220f1386"
+      }
+    }
+  },
+  "accountUsed": false,
+  "promptSubmitted": false,
+  "databaseAudit": {
+    "orchestration_v2_projection_threads": 1,
+    "orchestration_v2_projection_runs": 0,
+    "orchestration_v2_projection_provider_sessions": 0,
+    "orchestration_v2_projection_provider_turns": 0
+  }
+}
