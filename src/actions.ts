@@ -105,6 +105,7 @@ const claudeCodeArtifactDocs = "https://code.claude.com/docs/en/artifacts#share-
 const claudeAppleAssociation = "https://claude.ai/.well-known/apple-app-site-association";
 const claudeArtifactProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-artifacts/proof.json";
 const claudeAndroidArtifactProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-android-artifacts/proof.json";
+const publicIosClaudeCodexProof = "https://github.com/SlopDotCash/deeplinks.fun/blob/main/research/evidence/claude-codex-public-physical-ios/proof.json";
 const claudeScheduledDocs = "https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork";
 const claudeScheduledAndProjectProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-scheduled-and-projects/proof.json";
 const claudeArtifactPath = /^\/(?:artifact|public\/artifacts)\/[A-Za-z0-9_-]+\/?$/u;
@@ -980,12 +981,13 @@ function claudeArtifact(kind: "claude" | "claude-code", platform: "web" | "ios" 
   return {
     id: "artifact", label: `Open a ${name} artifact`, url,
     behavior: platform === "web" ? "launch" : "handoff",
-    evidence: platform === "ios" ? "source" : "verified",
+    evidence: "verified",
     sources: [code ? claudeCodeArtifactDocs : claudeArtifactDocs, claudeAppleAssociation, claudeArtifactProof,
+      ...(platform === "ios" ? [publicIosClaudeCodexProof] : []),
       ...(platform === "android" ? [claudeAndroidArtifactProof] : [])],
     fields: { target: "" }, required: ["target"],
     inputs: [input("target", `Copied ${name} artifact URL`, url + (code ? "code/artifact/…" : "artifact/…"))],
-    note: platform === "ios" ? "Clean links match the installed app. Copied draft or view links can open in a browser."
+    note: platform === "ios" ? "Public samples rendered in installed Claude when tapped in iPhone Safari. Access depends on how the artifact was shared."
       : platform === "android" ? "Verified app links can open installed Claude. In a signed-out app they reached Claude sign-in."
       : "Preserves the copied view or version. On Android, the system may open installed Claude even with the browser-only fragment.",
     prepare: ({ target }) => {
@@ -1170,6 +1172,7 @@ const codexSharedChat = sharedChat({
     "https://learn.chatgpt.com/docs/use-chatgpt#share-a-read-only-snapshot-of-a-codex-thread",
     "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/codex-shared-snapshot/proof.json",
     "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/codex-shared-snapshot/public-browser-proof.json",
+    publicIosClaudeCodexProof,
   ],
   note: "Opens the read-only Codex snapshot in the browser. A working share link and its original access permissions are required to view the content.",
 }, "", { id: /^cx_[a-f0-9]{32}$/u, example: "cx_00000000000080008000000000000000" });
@@ -2022,7 +2025,9 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
       ...t3AddEnvironment,
       evidence: "verified",
       sources: [...t3AddEnvironment.sources,
-        "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/t3-mobile-add-environment/proof.json"],
+        "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/t3-mobile-add-environment/proof.json",
+        "https://github.com/SlopDotCash/deeplinks.fun/blob/main/research/evidence/t3-android-846-add-environment/proof.json"],
+      note: "Stock Android opened the blank Add environment form in Play-signed T3 Code 2.5.0, from both a cold and running app. Enter the address and pairing code in T3 Code.",
     }, googlePlayInstall("T3 Code", "com.t3tools.t3code", [t3Download, "https://play.google.com/store/apps/details?id=com.t3tools.t3code"])],
   },
   opencode: {
@@ -2062,9 +2067,9 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
       }, "#no_universal_links")],
     desktop: [claudePlugin, claudeCowork, claudeSavedDestination("chat", "desktop"), claudeSavedDestination("project", "desktop")],
     ios: [claudeArtifact("claude", "ios"), ...claudeScheduledActions("ios"), claudeSavedDestination("chat", "ios"), claudeSavedDestination("project", "ios"), claudeSavedDestination("cowork", "ios"), sharedChat({
-      url: claudeSharedChat, evidence: "source",
-      sources: ["https://claude.ai/.well-known/apple-app-site-association", sharedChatAppleChecks],
-      note: "Apple’s production association matches the clean share URL. Opening a shared snapshot in the installed iPhone app still needs a device check.",
+      url: claudeSharedChat, evidence: "verified",
+      sources: [claudeAppleAssociation, sharedChatAppleChecks, publicIosClaudeCodexProof],
+      note: "Safari on iPhone opened the public shared conversation in installed Claude. The creator controls who can view each snapshot.",
     }), claudeIosInstall],
     android: [claudeArtifact("claude", "android"), ...claudeScheduledActions("android"), claudeAndroidInstall, claudeSavedDestination("chat", "android"), claudeSavedDestination("project", "android"),
       claudeSavedDestination("cowork", "android"), sharedChat({

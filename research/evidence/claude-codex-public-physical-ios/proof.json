@@ -1,0 +1,54 @@
+{
+  "checkedOn": "2026-12-06",
+  "device": "iPhone 15 Pro",
+  "browser": "Stock Safari, observed through Apple iPhone Mirroring",
+  "sdk": {
+    "version": "0.1.101",
+    "tagCommit": "f48df8c77aa89ac703443ae713775097286ba9cd",
+    "tarballSha256": "41a6ccf83f8f111468e897496e510d782f594489b900e1275d1667a02c5eed6b"
+  },
+  "fixture": {
+    "url": "https://ffbaaf7f.agent-deeplinks.pages.dev/",
+    "htmlSha256": "e5a3725c66d3e33dead852e383a9e5af21be333c4fa52a6b87556fe0afa8d77a",
+    "method": "Rendered five exact iOS SDK results as external anchors using the Playground's target and rel attributes. Tapped each from stock Safari. Public examples were previously checked in the repository's browser evidence."
+  },
+  "cases": [
+    {
+      "agent": "claude",
+      "action": "shared-chat",
+      "href": "https://claude.ai/share/7b6b317b-bea4-4fa4-8463-d9265ad80a00",
+      "destination": "installed Claude",
+      "visibleContent": ["Object-oriented banking class", "class BaseAccount", "Instantiation & Methods"]
+    },
+    {
+      "agent": "claude",
+      "action": "artifact",
+      "href": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw",
+      "destination": "installed Claude",
+      "visibleContent": ["Create an essential project page", "Task card"]
+    },
+    {
+      "agent": "claude",
+      "action": "artifact",
+      "href": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611",
+      "destination": "installed Claude",
+      "visibleContent": ["Climate Change Impact Dashboard", "Arctic Sea Ice Extent", "Greenland Ice Mass Loss"],
+      "observation": "The first view stayed blank during the initial observation. A repeat tap opened the same viewer, then the artifact rendered after loading."
+    },
+    {
+      "agent": "claude-code",
+      "action": "artifact",
+      "href": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview",
+      "destination": "installed Claude",
+      "visibleContent": ["How a Claude Code agent fleet runs my SaaS", "Merge requests"]
+    },
+    {
+      "agent": "codex",
+      "action": "shared-chat",
+      "href": "https://chatgpt.com/s/cx_6aeab8561cfc8191b26133e89f99ac11",
+      "destination": "Safari",
+      "visibleContent": ["規劃有效樣本分析流程", "Edited outputs/income_108_112"]
+    }
+  ],
+  "scope": "Viewed existing public content. No sign-in, continuation, task, share, or edit controls were used. No personal device screenshots were published."
+}
