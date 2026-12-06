@@ -295,6 +295,8 @@ Use **ZCode → Remote Control computer** for a link copied from the desktop app
 
 Use `getAgentLink("zcode", platform, { action: "manage-shares" })` to open **My shares** on web, iOS, or Android. The page defaults to English. Set `target: "zh-CN"` for Simplified Chinese. Sign in with the account that created the shares. [ZCode share management](https://github.com/zai-org/ZCode/blob/a4b4445141eb7d3b3e99eada9292775383bfc44e/docs/conversation-share-v1.md#L555-L571)
 
+On the Playground’s **Web** tab, choose **Kimi → General Agent** or **Kimi → Agent Swarm**. In your app, use `getAgentLink("kimi", "web", { action: "agent-mode" })` for General Agent and `action: "agent-swarm"` for Agent Swarm. Both links open an empty browser composer. Swarm tasks require an eligible Kimi plan. [Kimi Agent overview](https://www.kimi.ai/help/getting-started/overview) · [Agent Swarm](https://www.kimi.ai/help/agent/agent-swarm)
+
 Use **Kimi Code → Remote Control device or session** for a link copied from Kimi Code Desktop, `kimi rc`, or the CLI’s `/remote-control` command. Pass it to `getAgentLink("kimi-code", platform, { action: "remote-computer", target: copiedUrl })` on web, iOS, or Android. Sign in with the same Kimi account and region as the host. [Kimi Code Remote Control](https://www.kimi.com/code/docs/en/kimi-code-cli/guides/remote-control.html)
 
 Use **Kimi Code → Saved session** for a local session link copied from Kimi Code Desktop 1.6.0 or later. Pass the link or its session ID to `getAgentLink("kimi-code", "desktop", { action: "existing-chat", target: copiedUrl })`. The app opens a session already present in its local store. [Kimi Code Desktop release](https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.0)

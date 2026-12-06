@@ -469,6 +469,14 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     },
   },
   kimi: {
+    "agent-mode": {
+      label: "General Agent",
+      options: () => ({}),
+    },
+    "agent-swarm": {
+      label: "Agent Swarm",
+      options: () => ({}),
+    },
     "shared-chat": {
       label: "Public chat example",
       options: () => ({ target: "https://www.kimi.com/share/d1qvs6d96bk3t9j9ble0" }),

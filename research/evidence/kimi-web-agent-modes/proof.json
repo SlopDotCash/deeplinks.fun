@@ -1,0 +1,588 @@
+{
+  "checkedAtUtc": "2026-12-06T05:50:35Z",
+  "vendor": "Moonshot AI",
+  "publisherOverview": "https://www.kimi.ai/help/getting-started/overview",
+  "publisherSwarmGuide": "https://www.kimi.ai/help/agent/agent-swarm",
+  "method": "Fresh signed-out Playwright contexts for each case, with isolated storage, service workers disabled, en-US locale, and emulated devices where named. The baseline directly loaded the blank homepage. Both mode cases activated the exact visible anchors in Moonshot’s overview and checked the visible composer, model and active tool selector after hydration. No account, prompt input, or send action was used.",
+  "browserProfiles": [
+    {
+      "profile": "desktop-chromium",
+      "version": "158.0.8127.18",
+      "cases": [
+        {
+          "mode": "blank",
+          "navigation": {
+            "method": "GET",
+            "url": "https://www.kimi.ai/",
+            "status": 200,
+            "urlAfterHydration": "https://www.kimi.ai/"
+          },
+          "emptyVisibleEditor": true,
+          "visibleModelSelection": "Instant High",
+          "viewportCssPixels": [
+            1280,
+            720
+          ],
+          "activeSwarm": null,
+          "screenshot": {
+            "file": "desktop-chromium-blank.png",
+            "sha256": "b7309eab7c2e107a1baaa6a29c6c43a5223baca053901d040d951843bf4027bd"
+          }
+        },
+        {
+          "mode": "general",
+          "navigation": {
+            "method": "GET",
+            "url": "https://www.kimi.ai/?agent=1",
+            "status": 200,
+            "urlAfterHydration": "https://www.kimi.ai/"
+          },
+          "emptyVisibleEditor": true,
+          "visibleModelSelection": "K3 High",
+          "viewportCssPixels": [
+            1280,
+            720
+          ],
+          "activeSwarm": null,
+          "publisherAnchor": {
+            "href": "https://www.kimi.ai/?agent=1",
+            "target": "",
+            "visibleLabel": "kimi.ai/?agent=1"
+          },
+          "trustedActivation": {
+            "trusted": true,
+            "userActive": true,
+            "href": "https://www.kimi.ai/?agent=1",
+            "pointerType": "mouse"
+          },
+          "nonblockingPageErrorCount": 2,
+          "screenshot": {
+            "file": "desktop-chromium-general.png",
+            "sha256": "53ffab3333a66f2c2eec743beef1a860ffce159f1a8475bc1991abf19cc227d4"
+          }
+        },
+        {
+          "mode": "swarm",
+          "navigation": {
+            "method": "GET",
+            "url": "https://www.kimi.ai/?agent=1&swarm=1",
+            "status": 200,
+            "urlAfterHydration": "https://www.kimi.ai/"
+          },
+          "emptyVisibleEditor": true,
+          "visibleModelSelection": "K3 High",
+          "viewportCssPixels": [
+            1280,
+            720
+          ],
+          "activeSwarm": {
+            "visibleLabel": "Swarm",
+            "iconPathArraySha256": "78d6691c36034c044364c6be4ff7d01b07e3e72c012a725afa4b7134bdbaaf48"
+          },
+          "publisherAnchor": {
+            "href": "https://www.kimi.ai/?agent=1&swarm=1",
+            "target": "",
+            "visibleLabel": "kimi.ai/?agent=1&swarm=1"
+          },
+          "trustedActivation": {
+            "trusted": true,
+            "userActive": true,
+            "href": "https://www.kimi.ai/?agent=1&swarm=1",
+            "pointerType": "mouse"
+          },
+          "nonblockingPageErrorCount": 2,
+          "screenshot": {
+            "file": "desktop-chromium-swarm.png",
+            "sha256": "576bc0840ffbc9b74d0b6ee494ff214cffa055bbd4e2b59b03b5315d31a7c6da"
+          }
+        }
+      ]
+    },
+    {
+      "profile": "android-pixel9-chromium",
+      "version": "158.0.8127.18",
+      "cases": [
+        {
+          "mode": "general",
+          "navigation": {
+            "method": "GET",
+            "url": "https://www.kimi.ai/?agent=1",
+            "status": 200,
+            "urlAfterHydration": "https://www.kimi.ai/"
+          },
+          "emptyVisibleEditor": true,
+          "visibleModelSelection": "K3 High",
+          "viewportCssPixels": [
+            376,
+            763
+          ],
+          "activeSwarm": null,
+          "publisherAnchor": {
+            "href": "https://www.kimi.ai/?agent=1",
+            "target": "",
+            "visibleLabel": "kimi.ai/?agent=1"
+          },
+          "trustedActivation": {
+            "trusted": true,
+            "userActive": true,
+            "href": "https://www.kimi.ai/?agent=1",
+            "pointerType": "touch"
+          },
+          "nonblockingPageErrorCount": 3
+        },
+        {
+          "mode": "swarm",
+          "navigation": {
+            "method": "GET",
+            "url": "https://www.kimi.ai/?agent=1&swarm=1",
+            "status": 200,
+            "urlAfterHydration": "https://www.kimi.ai/"
+          },
+          "emptyVisibleEditor": true,
+          "visibleModelSelection": "K3 High",
+          "viewportCssPixels": [
+            376,
+            763
+          ],
+          "activeSwarm": {
+            "visibleLabel": null,
+            "iconPathArraySha256": "78d6691c36034c044364c6be4ff7d01b07e3e72c012a725afa4b7134bdbaaf48"
+          },
+          "publisherAnchor": {
+            "href": "https://www.kimi.ai/?agent=1&swarm=1",
+            "target": "",
+            "visibleLabel": "kimi.ai/?agent=1&swarm=1"
+          },
+          "trustedActivation": {
+            "trusted": true,
+            "userActive": true,
+            "href": "https://www.kimi.ai/?agent=1&swarm=1",
+            "pointerType": "touch"
+          },
+          "nonblockingPageErrorCount": 2,
+          "screenshot": {
+            "file": "android-pixel9-chromium-swarm.png",
+            "sha256": "d7c93285a7a16fe1ca8c441f6b1740f95fd3d871b83ff829a911c2e0b47b35fa"
+          }
+        },
+        {
+          "mode": "blank",
+          "navigation": {
+            "method": "GET",
+            "url": "https://www.kimi.ai/",
+            "status": 200,
+            "urlAfterHydration": "https://www.kimi.ai/"
+          },
+          "emptyVisibleEditor": true,
+          "visibleModelSelection": "Instant High",
+          "viewportCssPixels": [
+            376,
+            763
+          ],
+          "activeSwarm": null
+        }
+      ]
+    },
+    {
+      "profile": "ios-iphone15-webkit",
+      "version": "27.2",
+      "cases": [
+        {
+          "mode": "swarm",
+          "navigation": {
+            "method": "GET",
+            "url": "https://www.kimi.ai/?agent=1&swarm=1",
+            "status": 200,
+            "urlAfterHydration": "https://www.kimi.ai/"
+          },
+          "emptyVisibleEditor": true,
+          "visibleModelSelection": "K3 High",
+          "viewportCssPixels": [
+            393,
+            659
+          ],
+          "activeSwarm": {
+            "visibleLabel": null,
+            "iconPathArraySha256": "78d6691c36034c044364c6be4ff7d01b07e3e72c012a725afa4b7134bdbaaf48"
+          },
+          "publisherAnchor": {
+            "href": "https://www.kimi.ai/?agent=1&swarm=1",
+            "target": "",
+            "visibleLabel": "kimi.ai/?agent=1&swarm=1"
+          },
+          "trustedActivation": {
+            "trusted": true,
+            "userActive": true,
+            "href": "https://www.kimi.ai/?agent=1&swarm=1",
+            "pointerType": "mouse"
+          },
+          "nonblockingPageErrorCount": 5,
+          "screenshot": {
+            "file": "ios-iphone15-webkit-swarm.png",
+            "sha256": "aebffc364ff78998c84cde986b39245a2b61f3458dacaf0f64ca8fe811422bd7"
+          }
+        },
+        {
+          "mode": "blank",
+          "navigation": {
+            "method": "GET",
+            "url": "https://www.kimi.ai/",
+            "status": 200,
+            "urlAfterHydration": "https://www.kimi.ai/"
+          },
+          "emptyVisibleEditor": true,
+          "visibleModelSelection": "Instant High",
+          "viewportCssPixels": [
+            393,
+            659
+          ],
+          "activeSwarm": null
+        },
+        {
+          "mode": "general",
+          "navigation": {
+            "method": "GET",
+            "url": "https://www.kimi.ai/?agent=1",
+            "status": 200,
+            "urlAfterHydration": "https://www.kimi.ai/"
+          },
+          "emptyVisibleEditor": true,
+          "visibleModelSelection": "K3 High",
+          "viewportCssPixels": [
+            393,
+            659
+          ],
+          "activeSwarm": null,
+          "publisherAnchor": {
+            "href": "https://www.kimi.ai/?agent=1",
+            "target": "",
+            "visibleLabel": "kimi.ai/?agent=1"
+          },
+          "trustedActivation": {
+            "trusted": true,
+            "userActive": true,
+            "href": "https://www.kimi.ai/?agent=1",
+            "pointerType": "mouse"
+          },
+          "nonblockingPageErrorCount": 1
+        }
+      ]
+    },
+    {
+      "profile": "desktop-webkit",
+      "version": "27.2",
+      "cases": [
+        {
+          "mode": "blank",
+          "navigation": {
+            "method": "GET",
+            "url": "https://www.kimi.ai/",
+            "status": 200,
+            "urlAfterHydration": "https://www.kimi.ai/"
+          },
+          "emptyVisibleEditor": true,
+          "visibleModelSelection": "Instant High",
+          "viewportCssPixels": [
+            1280,
+            720
+          ],
+          "activeSwarm": null
+        },
+        {
+          "mode": "general",
+          "navigation": {
+            "method": "GET",
+            "url": "https://www.kimi.ai/?agent=1",
+            "status": 200,
+            "urlAfterHydration": "https://www.kimi.ai/"
+          },
+          "emptyVisibleEditor": true,
+          "visibleModelSelection": "K3 High",
+          "viewportCssPixels": [
+            1280,
+            720
+          ],
+          "activeSwarm": null,
+          "publisherAnchor": {
+            "href": "https://www.kimi.ai/?agent=1",
+            "target": "",
+            "visibleLabel": "kimi.ai/?agent=1"
+          },
+          "trustedActivation": {
+            "trusted": true,
+            "userActive": true,
+            "href": "https://www.kimi.ai/?agent=1",
+            "pointerType": "mouse"
+          },
+          "nonblockingPageErrorCount": 15
+        },
+        {
+          "mode": "swarm",
+          "navigation": {
+            "method": "GET",
+            "url": "https://www.kimi.ai/?agent=1&swarm=1",
+            "status": 200,
+            "urlAfterHydration": "https://www.kimi.ai/"
+          },
+          "emptyVisibleEditor": true,
+          "visibleModelSelection": "K3 High",
+          "viewportCssPixels": [
+            1280,
+            720
+          ],
+          "activeSwarm": {
+            "visibleLabel": "Swarm",
+            "iconPathArraySha256": "78d6691c36034c044364c6be4ff7d01b07e3e72c012a725afa4b7134bdbaaf48"
+          },
+          "publisherAnchor": {
+            "href": "https://www.kimi.ai/?agent=1&swarm=1",
+            "target": "",
+            "visibleLabel": "kimi.ai/?agent=1&swarm=1"
+          },
+          "trustedActivation": {
+            "trusted": true,
+            "userActive": true,
+            "href": "https://www.kimi.ai/?agent=1&swarm=1",
+            "pointerType": "mouse"
+          },
+          "nonblockingPageErrorCount": 1
+        }
+      ]
+    }
+  ],
+  "platformAssociations": {
+    "ios": {
+      "origin": {
+        "url": "https://www.kimi.ai/.well-known/apple-app-site-association",
+        "status": 200
+      },
+      "appleCdn": {
+        "url": "https://app-site-association.cdn-apple.com/a/v1/www.kimi.ai",
+        "status": 200
+      },
+      "matchingResponseSha256": "e2bf65053b14d5ad7bb178129b4d44d1404833dfe240e2027c0f453b21856fd1",
+      "appIds": [
+        "2J9472RW75.com.moonshot.kimichat"
+      ],
+      "paths": [
+        "/wxShare/*",
+        "/app/*"
+      ]
+    },
+    "android": {
+      "url": "https://www.kimi.ai/.well-known/assetlinks.json",
+      "status": 302,
+      "location": "https://www.kimi.ai/"
+    }
+  },
+  "scope": "Public signed-out browser mode selection. Native app launch and authenticated task execution were not exercised.",
+  "localBuiltPlayground": {
+    "method": "Production Vite build served on loopback. Opened both styles in fresh desktop Chromium and iPhone WebKit profiles. Every Web button opened the actual publisher link in a new tab after trusted activation. The two mode buttons were absent on Desktop and Mobile tabs.",
+    "cases": [
+      {
+        "profile": "desktop-chromium",
+        "browserVersion": "158.0.8127.18",
+        "style": "Icons + names",
+        "mode": "agent-mode",
+        "accessibleLabel": "Kimi: General Agent",
+        "click": {
+          "href": "https://www.kimi.ai/?agent=1",
+          "trusted": true,
+          "userActive": true
+        },
+        "navigations": [
+          {
+            "url": "https://www.kimi.ai/?agent=1",
+            "status": 200
+          }
+        ],
+        "settled": {
+          "finalUrl": "https://www.kimi.ai/",
+          "model": "K3 High",
+          "editorEmpty": true,
+          "swarm": null
+        }
+      },
+      {
+        "profile": "desktop-chromium",
+        "browserVersion": "158.0.8127.18",
+        "style": "Icons + names",
+        "mode": "agent-swarm",
+        "accessibleLabel": "Kimi: Agent Swarm",
+        "click": {
+          "href": "https://www.kimi.ai/?agent=1&swarm=1",
+          "trusted": true,
+          "userActive": true
+        },
+        "navigations": [
+          {
+            "url": "https://www.kimi.ai/?agent=1&swarm=1",
+            "status": 200
+          }
+        ],
+        "settled": {
+          "finalUrl": "https://www.kimi.ai/",
+          "model": "K3 High",
+          "editorEmpty": true,
+          "swarm": {
+            "label": "Swarm",
+            "iconPathSha256": "78d6691c36034c044364c6be4ff7d01b07e3e72c012a725afa4b7134bdbaaf48"
+          }
+        }
+      },
+      {
+        "profile": "desktop-chromium",
+        "browserVersion": "158.0.8127.18",
+        "style": "Icons only",
+        "mode": "agent-mode",
+        "accessibleLabel": "Kimi: General Agent",
+        "click": {
+          "href": "https://www.kimi.ai/?agent=1",
+          "trusted": true,
+          "userActive": true
+        },
+        "navigations": [
+          {
+            "url": "https://www.kimi.ai/?agent=1",
+            "status": 200
+          }
+        ],
+        "settled": {
+          "finalUrl": "https://www.kimi.ai/",
+          "model": "K3 High",
+          "editorEmpty": true,
+          "swarm": null
+        }
+      },
+      {
+        "profile": "desktop-chromium",
+        "browserVersion": "158.0.8127.18",
+        "style": "Icons only",
+        "mode": "agent-swarm",
+        "accessibleLabel": "Kimi: Agent Swarm",
+        "click": {
+          "href": "https://www.kimi.ai/?agent=1&swarm=1",
+          "trusted": true,
+          "userActive": true
+        },
+        "navigations": [
+          {
+            "url": "https://www.kimi.ai/?agent=1&swarm=1",
+            "status": 200
+          }
+        ],
+        "settled": {
+          "finalUrl": "https://www.kimi.ai/",
+          "model": "K3 High",
+          "editorEmpty": true,
+          "swarm": {
+            "label": "Swarm",
+            "iconPathSha256": "78d6691c36034c044364c6be4ff7d01b07e3e72c012a725afa4b7134bdbaaf48"
+          }
+        }
+      },
+      {
+        "profile": "ios-iphone15-webkit",
+        "browserVersion": "27.2",
+        "style": "Icons + names",
+        "mode": "agent-mode",
+        "accessibleLabel": "Kimi: General Agent",
+        "click": {
+          "href": "https://www.kimi.ai/?agent=1",
+          "trusted": true,
+          "userActive": true
+        },
+        "navigations": [
+          {
+            "url": "https://www.kimi.ai/?agent=1",
+            "status": 200
+          }
+        ],
+        "settled": {
+          "finalUrl": "https://www.kimi.ai/",
+          "model": "K3 High",
+          "editorEmpty": true,
+          "swarm": null
+        }
+      },
+      {
+        "profile": "ios-iphone15-webkit",
+        "browserVersion": "27.2",
+        "style": "Icons + names",
+        "mode": "agent-swarm",
+        "accessibleLabel": "Kimi: Agent Swarm",
+        "click": {
+          "href": "https://www.kimi.ai/?agent=1&swarm=1",
+          "trusted": true,
+          "userActive": true
+        },
+        "navigations": [
+          {
+            "url": "https://www.kimi.ai/?agent=1&swarm=1",
+            "status": 200
+          }
+        ],
+        "settled": {
+          "finalUrl": "https://www.kimi.ai/",
+          "model": "K3 High",
+          "editorEmpty": true,
+          "swarm": {
+            "label": null,
+            "iconPathSha256": "78d6691c36034c044364c6be4ff7d01b07e3e72c012a725afa4b7134bdbaaf48"
+          }
+        }
+      },
+      {
+        "profile": "ios-iphone15-webkit",
+        "browserVersion": "27.2",
+        "style": "Icons only",
+        "mode": "agent-mode",
+        "accessibleLabel": "Kimi: General Agent",
+        "click": {
+          "href": "https://www.kimi.ai/?agent=1",
+          "trusted": true,
+          "userActive": true
+        },
+        "navigations": [
+          {
+            "url": "https://www.kimi.ai/?agent=1",
+            "status": 200
+          }
+        ],
+        "settled": {
+          "finalUrl": "https://www.kimi.ai/",
+          "model": "K3 High",
+          "editorEmpty": true,
+          "swarm": null
+        }
+      },
+      {
+        "profile": "ios-iphone15-webkit",
+        "browserVersion": "27.2",
+        "style": "Icons only",
+        "mode": "agent-swarm",
+        "accessibleLabel": "Kimi: Agent Swarm",
+        "click": {
+          "href": "https://www.kimi.ai/?agent=1&swarm=1",
+          "trusted": true,
+          "userActive": true
+        },
+        "navigations": [
+          {
+            "url": "https://www.kimi.ai/?agent=1&swarm=1",
+            "status": 200
+          }
+        ],
+        "settled": {
+          "finalUrl": "https://www.kimi.ai/",
+          "model": "K3 High",
+          "editorEmpty": true,
+          "swarm": {
+            "label": null,
+            "iconPathSha256": "78d6691c36034c044364c6be4ff7d01b07e3e72c012a725afa4b7134bdbaaf48"
+          }
+        }
+      }
+    ]
+  }
+}

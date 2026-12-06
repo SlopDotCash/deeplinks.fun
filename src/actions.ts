@@ -6,7 +6,7 @@ export type AgentActionId =
   | "custom-gpt" | "gem" | "project" | "shared-chat" | "team-bot" | "bot-template" | "bot-marketplace" | "bot-page" | "remote-session" | "server-pair"
   | "settings" | "add-ssh-host" | "skills" | "automations" | "command" | "rule" | "pull-request" | "marketplace" | "install" | "ide-open"
   | "cowork" | "add-environment" | "local-web" | "shared-canvas" | "imagine-post" | "published-app" | "remote-computer" | "manage-shares"
-  | "existing-chat" | "cowork-session" | "local-plugin" | "pet-install";
+  | "existing-chat" | "cowork-session" | "local-plugin" | "pet-install" | "agent-mode" | "agent-swarm";
 
 export type AgentActionField =
   | "target" | "tool" | "appPath" | "marketplace" | "marketplacePath" | "mode" | "config" | "prompt" | "content" | "folders" | "files"
@@ -1081,6 +1081,26 @@ const kimiCodeRemoteComputer: ActionDefinition = {
   },
 };
 
+const kimiAgentOverview = "https://www.kimi.ai/help/getting-started/overview";
+const kimiAgentSwarmDocs = "https://www.kimi.ai/help/agent/agent-swarm";
+const kimiAgentModeProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/kimi-web-agent-modes/proof.json";
+
+const kimiAgentMode: ActionDefinition = {
+  id: "agent-mode", label: "Open Kimi General Agent", url: "https://www.kimi.ai/?agent=1",
+  behavior: "launch", evidence: "verified", sources: [kimiAgentOverview, kimiAgentModeProof],
+  fields: {}, required: [], inputs: [],
+  note: "Opens the browser composer with K3 High selected for General Agent. The composer starts empty.",
+  prepare: (_fields, url) => url,
+};
+
+const kimiAgentSwarm: ActionDefinition = {
+  id: "agent-swarm", label: "Open Kimi Agent Swarm", url: "https://www.kimi.ai/?agent=1&swarm=1",
+  behavior: "launch", evidence: "verified", sources: [kimiAgentOverview, kimiAgentSwarmDocs, kimiAgentModeProof],
+  fields: {}, required: [], inputs: [],
+  note: "Opens the empty browser composer with Swarm selected. Running a Swarm task requires an eligible Kimi plan.",
+  prepare: (_fields, url) => url,
+};
+
 const kimiShareId = /^(?:[a-z0-9]{20}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/iu;
 const kimiShareLocales: Readonly<Record<string, readonly string[]>> = {
   "https://www.kimi.ai": ["ar", "zh-hans", "zh-hant", "en", "fr", "de", "id", "it", "ja", "ko", "pt-br", "ru", "es-419", "th", "tr", "vi"],
@@ -1415,7 +1435,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     ios: [zcodeSharedChat, zcodeManageShares, zcodeRemoteComputer],
     android: [zcodeSharedChat, zcodeManageShares, zcodeRemoteComputer],
   },
-  kimi: { web: [kimiSharedChat], ios: [kimiSharedChat], android: [kimiSharedChat] },
+  kimi: { web: [kimiAgentMode, kimiAgentSwarm, kimiSharedChat], ios: [kimiSharedChat], android: [kimiSharedChat] },
   "kimi-code": {
     desktop: [kimiCodeSavedSession],
     web: [kimiCodeRemoteComputer], ios: [kimiCodeRemoteComputer], android: [kimiCodeRemoteComputer],

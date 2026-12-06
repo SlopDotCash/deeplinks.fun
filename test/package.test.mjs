@@ -1683,6 +1683,27 @@ test("builds ZCode share viewers on web and mobile", () => {
   assert.equal(getAgentLink("zcode", "desktop", { action, target: code }), null);
 });
 
+test("opens Kimi web Agent modes with empty composers", () => {
+  const destinations = {
+    "agent-mode": "https://www.kimi.ai/?agent=1",
+    "agent-swarm": "https://www.kimi.ai/?agent=1&swarm=1",
+  };
+  assert.equal(getAgentLink("kimi", "web"), "https://www.kimi.ai/");
+  for (const [action, url] of Object.entries(destinations)) {
+    const options = { action };
+    assert.equal(getAgentLink("kimi", "web", options), url);
+    assert.equal(getAgentRoute("kimi", "web", action).behavior, "launch");
+    assert.equal(getAgentLink("kimi", "web", { ...options, prompt: "Unsent example" }), null);
+    for (const platform of ["desktop", "ios", "android"]) {
+      assert.equal(getAgentLink("kimi", platform, options), null);
+    }
+    for (const iconOnly of [true, false]) {
+      const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "kimi", platform: "web", options, iconOnly }));
+      assert.ok(markup.includes(`href="${url.replaceAll("&", "&amp;")}"`));
+    }
+  }
+});
+
 test("opens Kimi shares in both official regional browsers", () => {
   const action = "shared-chat";
   const ids = ["d1qvs6d96bk3t9j9ble0", "1a1c897b-3812-8e72-8000-0000e51328e4"];
