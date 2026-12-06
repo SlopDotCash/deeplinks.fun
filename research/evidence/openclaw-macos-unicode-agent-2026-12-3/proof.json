@@ -52,5 +52,62 @@
     ],
     "activatedButtons": [],
     "evidenceBoundary": "XCTest accessibility verified the exact body and native frames. The app-scoped screenshot attachment shows the OpenClaw menu bar without the dialog."
-  }
+  },
+  "displayCaptureAttempts": [
+    {
+      "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47671604495/job/146151774504",
+      "commit": "0abb9a6e12fe481af23fc5c87a308c39f2884f1a",
+      "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47671604495/artifacts/15996637805",
+      "artifactSha256": "12734013011c8ccc3bf8f819f092ff7e60fbe1ef052153523fa6f57368409dd9",
+      "conclusion": "failure",
+      "exactAccessibilityBodyMatchedOriginal": true,
+      "audit": {
+        "transcriptFiles": 0,
+        "userMessages": 0,
+        "assistantMessages": 0,
+        "loopbackModelRequests": 0
+      },
+      "captureFailure": "XCTest direct PNG export to the runner evidence directory failed with NSCocoaErrorDomain 513 and POSIX EPERM. This stopped both later system captures before execution."
+    },
+    {
+      "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47672163157/job/146153558854",
+      "commit": "c5c8de9cae11a35bf12969d3e62acfe47aba9e68",
+      "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47672163157/artifacts/15997505792",
+      "artifactSha256": "e3b47de710d95339338a28e56a83797ef27b17333b536386af03067367f42071",
+      "conclusion": "success",
+      "checkedAtUtc": "2026-12-06T16:21:09Z",
+      "exactAccessibilityBodyMatchedOriginal": true,
+      "controlsStillPresentAfterCaptures": true,
+      "frontmostBundleIdentifier": "ai.openclaw.mac",
+      "audit": {
+        "transcriptFiles": 0,
+        "userMessages": 0,
+        "assistantMessages": 0,
+        "loopbackModelRequests": 0
+      },
+      "systemCapture": {
+        "readyMarkerObserved": true,
+        "matchedWindow": "45",
+        "systemDesktop": {
+          "returnCode": 0,
+          "pngCreated": true
+        },
+        "systemWindow": {
+          "returnCode": 1,
+          "pngCreated": false
+        }
+      },
+      "desktopPngs": [
+        {
+          "fileInArtifact": "system-desktop.png",
+          "sha256": "ffc3f31d8f9acde85b768ebe03e1fa13b1915c280c5c15269ecb1b2f27be7f5e"
+        },
+        {
+          "fileInArtifact": "xctest-desktop.png",
+          "sha256": "9f6005cef3123274ae8a728fcec0f3aa59821f8f58a8f70e67ec9df7dc00fba6"
+        }
+      ],
+      "displayEvidenceBoundary": "Both desktop PNGs show the OpenClaw menu bar and Dock around a black desktop. The confirmation dialog does not appear in either image. The matched-window capture returned exit code 1 without producing a PNG."
+    }
+  ]
 }
