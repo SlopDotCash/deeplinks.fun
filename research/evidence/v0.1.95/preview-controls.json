@@ -1,0 +1,70 @@
+{
+  "site": "https://52bf38f1.agent-deeplinks.pages.dev/",
+  "controls": [
+    {
+      "profile": "Desktop Chromium",
+      "engineVersion": "158.0.8127.18",
+      "bundle": "/assets/index-Ca_B3v28.js",
+      "assetSha256": "624a62cfc0a7b07da9ea48a85b0b332e446a5a1de5fe072d507456b0be766e61",
+      "checks": [
+        {
+          "id": "hermes",
+          "href": "hermes://mcp/install?name=example&config=eyJ1cmwiOiJodHRwczovL2V4YW1wbGUuY29tL21jcCJ9",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "id": "openclaw",
+          "href": "openclaw://templates/install?name=%40jjjhenriksen%2Ftravel-copilot",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "id": "hermes",
+          "href": "hermes://mcp/install?name=example&config=eyJ1cmwiOiJodHRwczovL2V4YW1wbGUuY29tL21jcCJ9",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "id": "openclaw",
+          "href": "openclaw://templates/install?name=%40jjjhenriksen%2Ftravel-copilot",
+          "iconOnly": true,
+          "trustedClick": true
+        }
+      ]
+    },
+    {
+      "profile": "Desktop WebKit",
+      "engineVersion": "27.2",
+      "bundle": "/assets/index-Ca_B3v28.js",
+      "assetSha256": "624a62cfc0a7b07da9ea48a85b0b332e446a5a1de5fe072d507456b0be766e61",
+      "checks": [
+        {
+          "id": "hermes",
+          "href": "hermes://mcp/install?name=example&config=eyJ1cmwiOiJodHRwczovL2V4YW1wbGUuY29tL21jcCJ9",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "id": "openclaw",
+          "href": "openclaw://templates/install?name=%40jjjhenriksen%2Ftravel-copilot",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "id": "hermes",
+          "href": "hermes://mcp/install?name=example&config=eyJ1cmwiOiJodHRwczovL2V4YW1wbGUuY29tL21jcCJ9",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "id": "openclaw",
+          "href": "openclaw://templates/install?name=%40jjjhenriksen%2Ftravel-copilot",
+          "iconOnly": true,
+          "trustedClick": true
+        }
+      ]
+    }
+  ],
+  "navigationMode": "Trusted link clicks intercepted before native dispatch. Separate hosted signed clients tested their actual review screens."
+}
