@@ -56,7 +56,7 @@ jobs:
             if [[ "$key" = ios-* ]]; then
               grep -E "$app_rule.* matched\.$" "$evidence/$key.txt"
             else
-              grep -Ei "$app_rule.* (blocked|excluded)\.$" "$evidence/$key.txt"
+              grep -Ei "$app_rule.* blocked match\.$" "$evidence/$key.txt"
             fi
           done < "$evidence/links.tsv"
       - uses: actions/upload-artifact@v6
