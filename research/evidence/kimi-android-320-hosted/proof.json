@@ -1,0 +1,111 @@
+{
+  "checkedAtUtc": "2026-12-06T06:54:32Z",
+  "run": {
+    "commit": "465e43ed32eee004ce1d2bfb4b84b626936571fd",
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47620117796/job/145989067361",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47620117796/artifacts/15975640233",
+    "artifactDigest": "sha256:159d709e9c8d6a85110a4101044a62f8772c5f8f3c2b554ed7e7afa255c589d9"
+  },
+  "package": {
+    "version": "0.1.83",
+    "registryTarballSha256": "291506b06d5677fe084649f228b74066760c92a9be5148b1926beb73c7bbf664"
+  },
+  "publisherApk": {
+    "downloadEntry": "https://appsupport.moonshot.cn/api/app/pkg/latest/android/download",
+    "resolvedAsset": "https://kimi-img.moonshot.cn/app/download/android/kimi_3.2.0.apk",
+    "version": "3.2.0",
+    "build": 391,
+    "packageName": "com.moonshot.kimichat",
+    "sha256": "5f842f63736e515de0dd6837953a550b13bc5caab8e5a0c9a5a430b3e9cc2ba5",
+    "signingScheme": "APK Signature Scheme v2",
+    "signerSha256": "ffe237c0e032ca5d2ee217d685edf253382ac7c54316b5b7b7b099e40dbbec3b"
+  },
+  "runtime": {
+    "image": "ReDroid Android 15 API 35 on hosted ARM64 Linux",
+    "imageDigest": "sha256:dc2024a999dd0acb1112a23cddc9537ec8cb60a0dbe5a87ce9fbd75a2f5e94d2",
+    "nativeBridge": false,
+    "stockDomainAssociation": "kimi.onelink.me: verified",
+    "association": "https://kimi.onelink.me/.well-known/assetlinks.json",
+    "dispatch": "Untargeted ACTION_VIEW and BROWSABLE. Android activity start, foreground state, native UI tree, and screenshot verified.",
+    "network": "Only Android connectivity and OneLink verifier traffic allowed prior to dispatch. App starts used the isolated offline guest.",
+    "consentSelected": false,
+    "usedAccount": false,
+    "submittedPrompt": false
+  },
+  "cases": [
+    {
+      "name": "onelink-cold",
+      "href": "https://kimi.onelink.me/BZg1/",
+      "launch": "cold",
+      "stateReportedByActivityManager": "COLD",
+      "resolverInquiry": "android/com.android.internal.app.ResolverActivity",
+      "actualActivity": "com.moonshot.kimichat/.MainActivity",
+      "resumedActivity": "com.moonshot.kimichat/.MainActivity",
+      "pid": 1970,
+      "nativeText": [
+        "Welcome to Kimi",
+        "Disagree",
+        "Agree"
+      ],
+      "artifactScreenshot": "onelink-cold.png",
+      "screenshotSha256": "2df25669696c219636ea3186e829a6e84c3068d2f42b0c90190cf2c95fc11439",
+      "committedScreenshot": "onelink-cold.png"
+    },
+    {
+      "name": "onelink-warm",
+      "href": "https://kimi.onelink.me/BZg1/",
+      "launch": "warm",
+      "stateReportedByActivityManager": "UNKNOWN (0)",
+      "resolverInquiry": "android/com.android.internal.app.ResolverActivity",
+      "actualActivity": "com.moonshot.kimichat/.MainActivity",
+      "resumedActivity": "com.moonshot.kimichat/.MainActivity",
+      "pid": 1970,
+      "nativeText": [
+        "Welcome to Kimi",
+        "Disagree",
+        "Agree"
+      ],
+      "artifactScreenshot": "onelink-warm.png",
+      "screenshotSha256": "2df25669696c219636ea3186e829a6e84c3068d2f42b0c90190cf2c95fc11439",
+      "committedScreenshot": "onelink-warm.png",
+      "activityManagerOutcome": "The existing task was brought to the front",
+      "pidWhileBackgrounded": 1970,
+      "backgroundActivity": "com.android.launcher3/.uioverrides.QuickstepLauncher"
+    },
+    {
+      "name": "draft",
+      "href": "kimi://page/chat?prompt=Kimi%20Android%20QA%20%26%20caf%C3%A9%20%2B%20%252F&create_new=true&auto_send=false",
+      "launch": "cold",
+      "stateReportedByActivityManager": "COLD",
+      "resolverInquiry": "com.moonshot.kimichat/.route.ExternalLinkActivity",
+      "actualActivity": "com.moonshot.kimichat/.MainActivity",
+      "resumedActivity": "com.moonshot.kimichat/.MainActivity",
+      "pid": 2177,
+      "nativeText": [
+        "Welcome to Kimi",
+        "Disagree",
+        "Agree"
+      ],
+      "artifactScreenshot": "draft.png",
+      "screenshotSha256": "2df25669696c219636ea3186e829a6e84c3068d2f42b0c90190cf2c95fc11439"
+    },
+    {
+      "name": "remote-control",
+      "href": "kimi://action/open_remote_control",
+      "launch": "cold",
+      "stateReportedByActivityManager": "COLD",
+      "resolverInquiry": "com.moonshot.kimichat/.route.ExternalLinkActivity",
+      "actualActivity": "com.moonshot.kimichat/.MainActivity",
+      "resumedActivity": "com.moonshot.kimichat/.MainActivity",
+      "pid": 2317,
+      "nativeText": [
+        "Welcome to Kimi",
+        "Disagree",
+        "Agree"
+      ],
+      "artifactScreenshot": "remote-control.png",
+      "screenshotSha256": "2df25669696c219636ea3186e829a6e84c3068d2f42b0c90190cf2c95fc11439"
+    }
+  ],
+  "scope": "Clean native consent boundary for publisher 3.2.0. Draft prefill and Remote Control destinations after consent remain open. The Remote Control URI is a candidate outside the catalog."
+}
