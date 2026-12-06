@@ -2,7 +2,7 @@ name: Cursor command decline and rule approval QA
 
 on:
   push:
-    branches: [codex/cursor-native-command-rule-disposition-qa]
+    branches: [codex/cursor-os-only-rule-review]
 
 permissions:
   contents: read
