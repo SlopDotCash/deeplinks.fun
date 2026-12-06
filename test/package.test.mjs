@@ -1881,6 +1881,32 @@ test("offers a separate native Gemini launch for macOS", () => {
   }
 });
 
+test("opens copied Kimi Build sites in desktop and mobile browsers", () => {
+  const action = "published-app";
+  const target = "https://afmckjglo24bk.ok.kimi.link/";
+  const second = "https://sd5xj6umgmf2w.ok.kimi.link/";
+  const options = { action, target };
+  for (const platform of ["web", "ios", "android"]) {
+    assert.equal(getAgentLink("kimi", platform, options), target);
+    assert.equal(getAgentLink("kimi", platform, { action, target: second }), second);
+    assert.equal(getAgentLink("kimi", platform, { action, target: " https://AFMCKJGLO24BK.OK.KIMI.LINK?ref=copy#preview " }), target);
+    assert.equal(getAgentLink("kimi", platform, { ...options, prompt: "Unsent sample" }), null);
+    for (const invalid of [
+      "https://ok.kimi.link/", "https://afmckjglo24bk.kimi.link/", "https://example.ok.kimi.link.example.org/",
+      "https://nested.afmckjglo24bk.ok.kimi.link/", "http://afmckjglo24bk.ok.kimi.link/",
+      "https://user@afmckjglo24bk.ok.kimi.link/", "https://afmckjglo24bk.ok.kimi.link:443/",
+      "https://afmckjglo24bk.ok.kimi.link/account", "https://afmckjglo24bk.ok.kimi.link/\u0000",
+    ]) {
+      assert.equal(getAgentLink("kimi", platform, { action, target: invalid }), null, invalid);
+    }
+    for (const iconOnly of [true, false]) {
+      const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "kimi", platform, options, iconOnly }));
+      assert.ok(markup.includes(`href="${target}"`));
+    }
+  }
+  assert.equal(getAgentLink("kimi", "desktop", options), null);
+});
+
 test("opens Kimi shares in both official regional browsers", () => {
   const action = "shared-chat";
   const ids = ["d1qvs6d96bk3t9j9ble0", "1a1c897b-3812-8e72-8000-0000e51328e4"];

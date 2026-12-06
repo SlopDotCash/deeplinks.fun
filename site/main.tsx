@@ -222,6 +222,8 @@ const DESTINATION_EXAMPLES: readonly DestinationExample[] = [
     placeholder: "appearance", action: "settings", platform: "desktop" },
   { agent: "kimi", label: "Shared chat", inputLabel: "Kimi share link or ID",
     placeholder: "https://www.kimi.ai/share/…", action: "shared-chat" },
+  { agent: "kimi", label: "Published site", inputLabel: "Published Kimi site URL",
+    placeholder: "https://afmckjglo24bk.ok.kimi.link/", action: "published-app" },
   { agent: "kimi-code", label: "Remote Control device or session", inputLabel: "Copied Kimi Code Remote Control link",
     placeholder: "https://code-rc.kimi.ai/devices/…/", action: "remote-computer",
     note: "Copy a Remote Control link from Kimi Code Desktop or the CLI. Sign in with the same Kimi account and region as the host." },
@@ -526,6 +528,10 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     design: { label: "Design", options: () => ({}) },
     "deep-research": { label: "Deep Research", options: () => ({}) },
     "3d-make": { label: "3D Make", options: () => ({}) },
+    "published-app": {
+      label: "Published site",
+      options: () => ({ target: "https://afmckjglo24bk.ok.kimi.link/" }),
+    },
     "shared-chat": {
       label: "Public chat example",
       options: () => ({ target: "https://www.kimi.com/share/d1qvs6d96bk3t9j9ble0" }),

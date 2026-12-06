@@ -1211,6 +1211,21 @@ const kimiWebsiteBuilder: ActionDefinition = {
   prepare: (_fields, url) => url,
 };
 
+const kimiPublishedSite: ActionDefinition = {
+  id: "published-app", label: "Open published Kimi site", url: "https://ok.kimi.link/",
+  behavior: "launch", evidence: "verified",
+  sources: [
+    "https://www.kimi.ai/help/websites/websites-overview",
+    "https://www.kimi.ai/resources/saas-website-examples",
+    "https://www.kimi.ai/academy/3d-tutorial",
+    "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/kimi-published-sites/proof.json",
+  ],
+  fields: { target: "" }, required: ["target"],
+  inputs: [input("target", "Published Kimi site URL", "https://afmckjglo24bk.ok.kimi.link/")],
+  note: "Opens the hosted project in a browser. Use the site address copied from Kimi Build’s Share menu. Access follows the publisher’s settings.",
+  prepare: prepareHostedPage,
+};
+
 const kimiWebToolsProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/kimi-web-tools/proof.json";
 const kimiWebToolActions = ([
   {
@@ -1677,8 +1692,9 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     android: [zcodeSharedChat, zcodeManageShares, zcodeRemoteComputer],
   },
   kimi: {
-    web: [kimiAgentMode, kimiAgentSwarm, kimiWebsiteBuilder, ...kimiWebToolActions, kimiSharedChat],
-    ios: [kimiSharedChat], android: [kimiSharedChat],
+    web: [kimiAgentMode, kimiAgentSwarm, kimiWebsiteBuilder, ...kimiWebToolActions, kimiSharedChat, kimiPublishedSite],
+    ios: [kimiSharedChat, kimiPublishedSite],
+    android: [kimiSharedChat, kimiPublishedSite],
   },
   "kimi-code": {
     desktop: [kimiCodeSavedSession],

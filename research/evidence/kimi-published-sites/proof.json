@@ -1,0 +1,90 @@
+{
+  "checkedAtUtc": "2026-12-06T08:27:45.356Z",
+  "publishingGuide": "https://www.kimi.ai/help/websites/websites-overview",
+  "copiedLinkShape": "https://<name>.ok.kimi.link/",
+  "method": "Trusted clicks on HTTPS anchors with target=_blank and rel=noopener noreferrer in fresh browser contexts. Mobile browser profiles were emulated. All checks used public destinations and stopped after rendering.",
+  "usedAccount": false,
+  "sentPromptOrForm": false,
+  "profiles": {
+    "desktop-chromium": "Desktop Chromium 158.0.8127.18",
+    "pixel-chromium": "Pixel 9 Chromium 158.0.8127.18 profile",
+    "iphone-webkit": "iPhone 15 WebKit 27.2 profile"
+  },
+  "projects": {
+    "crewbench": {
+      "publisherSource": "https://www.kimi.ai/resources/saas-website-examples",
+      "visibleDestination": "Crewbench homepage with project navigation and job scheduling sections.",
+      "browserCases": [
+        {
+          "profile": "desktop-chromium",
+          "status": 200,
+          "finalUrl": "https://afmckjglo24bk.ok.kimi.link/",
+          "trustedClick": true,
+          "activeUserGesture": true
+        },
+        {
+          "profile": "pixel-chromium",
+          "status": 200,
+          "finalUrl": "https://afmckjglo24bk.ok.kimi.link/",
+          "trustedClick": true,
+          "activeUserGesture": true
+        },
+        {
+          "profile": "iphone-webkit",
+          "status": 200,
+          "finalUrl": "https://afmckjglo24bk.ok.kimi.link/",
+          "trustedClick": true,
+          "activeUserGesture": true
+        }
+      ],
+      "url": "https://afmckjglo24bk.ok.kimi.link/",
+      "title": "Crewbench — Run jobs, schedules, and daily logs from one shared bench",
+      "desktopScreenshot": {
+        "file": "crewbench.png",
+        "sha256": "aa61dd30f1a5c8595083b0d44760c08d55f1998f3da8a57340c75f53af8c8b46"
+      }
+    },
+    "harness-selection": {
+      "publisherSource": "https://www.kimi.ai/academy/3d-tutorial",
+      "visibleDestination": "Kimi Harnesses and Model Choices table covering Kimi.ai, Kimi Work, Kimi Code, and Kimi API.",
+      "browserCases": [
+        {
+          "profile": "desktop-chromium",
+          "status": 200,
+          "finalUrl": "https://sd5xj6umgmf2w.ok.kimi.link/",
+          "trustedClick": true,
+          "activeUserGesture": true
+        },
+        {
+          "profile": "pixel-chromium",
+          "status": 200,
+          "finalUrl": "https://sd5xj6umgmf2w.ok.kimi.link/",
+          "trustedClick": true,
+          "activeUserGesture": true
+        },
+        {
+          "profile": "iphone-webkit",
+          "status": 200,
+          "finalUrl": "https://sd5xj6umgmf2w.ok.kimi.link/",
+          "trustedClick": true,
+          "activeUserGesture": true
+        }
+      ],
+      "url": "https://sd5xj6umgmf2w.ok.kimi.link/",
+      "title": "Kimi Harnesses and Model Choices",
+      "desktopScreenshot": {
+        "file": "harness-selection.png",
+        "sha256": "ce227d9e03d8f995d33b5d45e5b503770ff11e2aa3a2bf7712b5ffadf486f592"
+      }
+    }
+  },
+  "publisherAnchor": {
+    "source": "https://www.kimi.ai/resources/saas-website-examples",
+    "profile": "iphone-webkit",
+    "finalUrl": "https://afmckjglo24bk.ok.kimi.link/",
+    "status": 200,
+    "trustedClick": true,
+    "activeUserGesture": true,
+    "visibleDestination": "Crewbench homepage with project navigation and job scheduling sections."
+  }
+}
