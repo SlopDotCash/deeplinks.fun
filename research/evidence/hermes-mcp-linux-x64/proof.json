@@ -1,0 +1,210 @@
+{
+  "sdkVersion": "0.1.97",
+  "appImageVersion": "0.23.6+canary.20261204T064749Z",
+  "platform": "linux",
+  "arch": "x64",
+  "distribution": "Publisher Linux AppImage canary",
+  "protocolRegistrationDisabled": false,
+  "launcherEdited": false,
+  "interactedWithAdd": false,
+  "cases": [
+    {
+      "name": "fixture.http",
+      "config": {
+        "url": "http://127.0.0.1:38699/mcp",
+        "headers": {
+          "X-Fixture": "Café + 🎉"
+        }
+      },
+      "transport": "http",
+      "href": "hermes://mcp/install?name=fixture.http&config=eyJ1cmwiOiJodHRwOi8vMTI3LjAuMC4xOjM4Njk5L21jcCIsImhlYWRlcnMiOnsiWC1GaXh0dXJlIjoiQ2Fmw6kgKyDwn46JIn19",
+      "dispatch": "stock AppImage cold argv",
+      "exactJson": true,
+      "confirmHitTestable": true,
+      "window": "0x00400003",
+      "owner": "_NET_WM_PID(CARDINAL) = 3728\n_NET_WM_NAME(UTF8_STRING) = \"Hermes\"\n",
+      "text": "Add MCP server?\n\nA link asked to add this MCP server to Hermes. Review the exact configuration below — it comes from the link, not from Hermes.\n\nName\nServer JSON\n{\n  \"url\": \"http://127.0.0.1:38699/mcp\",\n  \"headers\": {\n    \"X-Fixture\": \"Café + 🎉\"\n  }\n}\nCancel\nAdd server\nClose"
+    },
+    {
+      "name": "fixture.stdio",
+      "config": {
+        "command": "/usr/bin/touch",
+        "args": [
+          "/home/runner/work/_temp/hermes-linux-canary/stdio-was-launched"
+        ],
+        "env": {
+          "LABEL": "Café + 🎉"
+        }
+      },
+      "transport": "stdio",
+      "href": "hermes://mcp/install?name=fixture.stdio&config=eyJjb21tYW5kIjoiL3Vzci9iaW4vdG91Y2giLCJhcmdzIjpbIi9ob21lL3J1bm5lci93b3JrL190ZW1wL2hlcm1lcy1saW51eC1jYW5hcnkvc3RkaW8td2FzLWxhdW5jaGVkIl0sImVudiI6eyJMQUJFTCI6IkNhZsOpICsg8J-OiSJ9fQ",
+      "dispatch": "stock AppImage warm argv",
+      "exactJson": true,
+      "confirmHitTestable": true,
+      "window": "0x00400003",
+      "owner": "_NET_WM_PID(CARDINAL) = 3728\n_NET_WM_NAME(UTF8_STRING) = \"Hermes\"\n",
+      "text": "Add MCP server?\n\nA link asked to add this MCP server to Hermes. Review the exact configuration below — it comes from the link, not from Hermes.\n\nThis server runs a local process on your machine with the command shown below. Only continue if you trust its source.\nName\nServer JSON\n{\n  \"command\": \"/usr/bin/touch\",\n  \"args\": [\n    \"/home/runner/work/_temp/hermes-linux-canary/stdio-was-launched\"\n  ],\n  \"env\": {\n    \"LABEL\": \"Café + 🎉\"\n  }\n}\nCancel\nAdd server\nClose"
+    }
+  ],
+  "stage": "verified",
+  "associationBefore": {
+    "xdg": {
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "gio": {
+      "status": 0,
+      "stdout": "No default applications for “x-scheme-handler/hermes”",
+      "stderr": ""
+    }
+  },
+  "freshGioOpen": {
+    "status": 2,
+    "stdout": "",
+    "stderr": "gio: hermes://mcp/install?name=fixture.http&config=eyJ1cmwiOiJodHRwOi8vMTI3LjAuMC4xOjM4Njk5L21jcCIsImhlYWRlcnMiOnsiWC1GaXh0dXJlIjoiQ2Fmw6kgKyDwn46JIn19: Operation not supported"
+  },
+  "lastGatewayCredentialedStatus": 200,
+  "gatewayAuth": {
+    "credentialed": 200,
+    "anonymous": 401
+  },
+  "main": {
+    "pid": 3728,
+    "argv": [
+      "/home/runner/work/_temp/hermes-linux-canary/tmp/.mount_HermesLPPMKC/Hermes Agent Canary",
+      "--inspect=0",
+      "--remote-debugging-port=0",
+      "--no-sandbox",
+      "--disable-gpu",
+      "--lang=en-US",
+      "--user-data-dir=/home/runner/work/_temp/hermes-linux-canary/app-data",
+      "hermes://mcp/install?name=fixture.http&config=eyJ1cmwiOiJodHRwOi8vMTI3LjAuMC4xOjM4Njk5L21jcCIsImhlYWRlcnMiOnsiWC1GaXh0dXJlIjoiQ2Fmw6kgKyDwn46JIn19"
+    ],
+    "appImage": "/home/runner/work/_temp/hermes-linux-canary/HermesBundled-0.23.6+canary.20261204T064749Z-linux-x86_64.AppImage"
+  },
+  "liveExecutable": "/home/runner/work/_temp/hermes-linux-canary/tmp/.mount_HermesLPPMKC/Hermes Agent Canary",
+  "associationAfterFirstStart": {
+    "xdg": {
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "gio": {
+      "status": 0,
+      "stdout": "No default applications for “x-scheme-handler/hermes”",
+      "stderr": ""
+    }
+  },
+  "secondInstanceUris": [
+    "hermes://mcp/install?name=fixture.stdio&config=eyJjb21tYW5kIjoiL3Vzci9iaW4vdG91Y2giLCJhcmdzIjpbIi9ob21lL3J1bm5lci93b3JrL190ZW1wL2hlcm1lcy1saW51eC1jYW5hcnkvc3RkaW8td2FzLWxhdW5jaGVkIl0sImVudiI6eyJMQUJFTCI6IkNhZsOpICsg8J-OiSJ9fQ"
+  ],
+  "modelMetadataRequests": [
+    {
+      "method": "POST",
+      "path": "/api/show"
+    }
+  ],
+  "inferenceRequests": [],
+  "reviewsCancelled": true,
+  "configurationWritten": false,
+  "associationAfter": {
+    "xdg": {
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "gio": {
+      "status": 0,
+      "stdout": "No default applications for “x-scheme-handler/hermes”",
+      "stderr": ""
+    }
+  },
+  "mcpRequests": [],
+  "modelRequests": [
+    {
+      "method": "GET",
+      "path": "/api/v1/models"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tags"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/props"
+    },
+    {
+      "method": "GET",
+      "path": "/props"
+    },
+    {
+      "method": "GET",
+      "path": "/version"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "method": "POST",
+      "path": "/api/show"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models"
+    }
+  ],
+  "stdioMarkerCreated": false,
+  "sdkTarballSha256": "2ed7644c130453bb279ac896da352af517da090eb37e92af868b74fbb0a74058",
+  "publisherSha256": "279e6330d04d7e0ab8324e71f84ab22d2e97d462cfd7a725d1948bb3121b58e6",
+  "publisherSha512": "uWBS5k7A5VfAkue/jMZBs0KDdTrVlS/dXH3l4pgjudTrp1JMH0EY+KYgZC1/M+aBzS4Wb5Rux3CEcqsJxRHevg==",
+  "populatedElfSignatureSections": {
+    ".digest_md5": false,
+    ".sig_key": false,
+    ".sha256_sig": false
+  },
+  "embeddedDesktopEntry": [
+    "/home/runner/work/_temp/hermes-linux-canary/squashfs-root/com.nousresearch.hermes-bundled-canary.desktop",
+    "Name=Hermes Agent Canary",
+    "Exec=AppRun %U",
+    "MimeType=x-scheme-handler/hermes;"
+  ],
+  "appDeliveryLog": [
+    "2026-12-06 16:47:33,346 [hermes] [deeplink] registered hermes:// handler",
+    "2026-12-06 16:47:35,230 [hermes] [deeplink] delivered mcp/install"
+  ],
+  "networkInterfaces": [
+    "lo"
+  ],
+  "run": {
+    "id": 47675055293,
+    "job": 146162805806,
+    "conclusion": "cancelled",
+    "nativeReviewStep": "success",
+    "artifactUploadStep": "success",
+    "artifact": 15997334359,
+    "artifactSha256": "6da04b25dc945ce77a5b390ae91b2051329c912e0969c632cd956cad05bbed1e"
+  },
+  "firstRun": {
+    "job": 146161846530,
+    "conclusion": "failure",
+    "artifact": 15997819024,
+    "artifactSha256": "4792ecbe4346c018c395d84aaa8ac47cd27e0f8f1538ac7e90f1121a416b6f25",
+    "result": "Both reviews passed, then the final assertion incorrectly treated the Ollama model-details probe as inference."
+  },
+  "screenshots": [
+    {
+      "file": "http-desktop.png",
+      "sha256": "4a48551f38a9d3c07a319525b27688bde1a3bdcc9785653b0e229b58c2099662"
+    },
+    {
+      "file": "stdio-desktop.png",
+      "sha256": "9e2a7acbe72843371e0ecd5c7ea44e344bf0a9064f81cf83c1a9fd49edd4784c"
+    }
+  ]
+}
