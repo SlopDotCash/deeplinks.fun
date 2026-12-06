@@ -95,27 +95,13 @@ jobs:
           codesign -dv --verbose=4 "$app" 2>&1 | tee "$output/signature.txt"
           spctl --assess --type execute --verbose=4 "$app" 2>&1 | tee "$output/gatekeeper.txt"
           /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$app"
-      - name: Approve the disposable workspace and observe the selected folder
+      - name: Observe the native workspace link and follow the scratch approval
         shell: bash
         run: |
           set -euo pipefail
           root="$(cd "$RUNNER_TEMP" && pwd -P)/zcode-folder"
-          output="$root/evidence"
-          project="$root/project"
-          mkdir -p "$project/QAHost" "$project/NativeWorkspaceTests"
-          cp .github/qa/zcode-macos-workspace-selected/project.yml "$project/"
-          cp .github/qa/zcode-macos-workspace-selected/Host.swift "$project/QAHost/main.swift"
-          cp .github/qa/zcode-macos-workspace-selected/Workspace.swift "$project/NativeWorkspaceTests/"
-          python3 - "$root" "$project/NativeWorkspaceTests/NativeScope.swift" <<'PY'
-          import json, sys
-          with open(sys.argv[2], "w") as f:
-              f.write("enum NativeScope { static let directory = " + json.dumps(sys.argv[1]) + " }\n")
-          PY
-          if ! command -v xcodegen >/dev/null; then HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen; fi
-          xcodegen generate --spec "$project/project.yml"
-          xcodebuild test -project "$project/ZCodeNativeWorkspace.xcodeproj" -scheme NativeWorkspace \
-            -destination "platform=macOS,arch=$MACHINE" -derivedDataPath "$root/derived" \
-            -resultBundlePath "$root/NativeWorkspace.xcresult" -parallel-testing-enabled NO | tee "$output/xctest.log"
+          swiftc .github/qa/zcode-macos-workspace-selected/Observe.swift -o "$root/observe"
+          node .github/qa/zcode-macos-workspace-selected/observe.mjs "$root" | tee "$root/evidence/native.log"
       - name: Upload the scoped native evidence
         if: always()
         uses: actions/upload-artifact@v6
