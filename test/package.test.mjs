@@ -698,6 +698,33 @@ test("opens a copied OpenClaw public transcript without carrying credentials or 
   assert.equal(getAgentLink("openclaw", "desktop", { action, target }), null);
 });
 
+test("opens copied OpenClaw social previews and preserves catalog routing", () => {
+  const action = "session-preview";
+  const base = "https://gateway.example:18443/openclaw/share/";
+  const chat = `${base}chat/main/saved-01234567`;
+  const dashboard = `${base}dashboard/research/topic/with%20spaces`;
+  const catalog = `${base}chat/main?catalog=local&host=fixture%20host&thread=the%2Fthread`;
+  for (const platform of ["web", "ios", "android"]) {
+    for (const target of [chat, dashboard, catalog, "http://127.0.0.1:18789/share/chat/main"]) {
+      assert.equal(getAgentLink("openclaw", platform, { action, target }), target);
+    }
+    assert.equal(getAgentRoute("openclaw", platform, action).behavior, "launch");
+    assert.equal(getAgentLink("openclaw", platform, { action, target: chat, prompt: "A draft" }), null);
+    for (const target of [
+      `${base}card.png`, `${base}chat`, `${base}dashboard/main/%2e%2e/private`,
+      `${base}dashboard/main/%C0%80`, `${base}dashboard/main/%0A`,
+      chat.replace("/share", ""), chat.replace("https", "http"), chat.replace("gateway", "user:key@gateway"),
+      `${chat}?token=scratch`, `${chat}#token=scratch`, `${chat}?catalog=local`,
+      `${catalog}&thread=duplicate`, `${catalog}&token=scratch`, catalog.replace("the%2Fthread", "%00"),
+    ]) assert.equal(getAgentLink("openclaw", platform, { action, target }), null, target);
+    for (const iconOnly of [true, false]) {
+      const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "openclaw", platform, options: { action, target: chat }, iconOnly }));
+      assert.ok(markup.includes(`href="${chat}"`));
+    }
+  }
+  assert.equal(getAgentLink("openclaw", "desktop", { action, target: chat }), null);
+});
+
 test("opens OpenCode Desktop saved sessions from an ID or an unscoped native link", () => {
   const action = "existing-chat";
   const id = "ses_fixture-34.test";

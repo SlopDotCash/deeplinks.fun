@@ -258,6 +258,8 @@ Choose **Mobile → iOS → OpenCode → App Store** in the Playground, or use `
 
 Use **OpenClaw → Shared chat** in the web or mobile Playground with the URL from **Copy public link**. The link opens the transcript while public access is enabled on the Gateway. [OpenClaw public transcripts](https://docs.openclaw.ai/web/urls#public-session-transcripts)
 
+Use **OpenClaw → Session preview** with the URL from **Advanced → Copy details → Preview link**, or pass it as `target` with `action: "session-preview"`. The generic preview links to the underlying chat or dashboard with its existing access requirements. [OpenClaw social previews](https://docs.openclaw.ai/web/urls#social-previews)
+
 ### OpenCode on Android
 
 In the Android playground, choose **OpenCode → Server pairing** and enter a link from `opencode pair` or OpenCode's **Copy/Share** action. OpenCode shows a confirmation before pairing. [OpenCode pairing guide](https://opencode.ai/docs/cli/commands#pair)

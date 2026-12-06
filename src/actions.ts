@@ -8,7 +8,7 @@ export type AgentActionId =
   | "cowork" | "add-environment" | "local-web" | "shared-canvas" | "imagine-post" | "published-app" | "remote-computer" | "manage-shares"
   | "existing-chat" | "cowork-session" | "local-plugin" | "pet-install" | "agent-mode" | "agent-swarm" | "website-builder"
   | "slides" | "docs" | "sheets" | "design" | "deep-research" | "3d-make" | "launch-macos"
-  | "scheduled-tasks" | "shared-task" | "artifact";
+  | "scheduled-tasks" | "shared-task" | "artifact" | "session-preview";
 
 export type AgentActionField =
   | "target" | "tool" | "appPath" | "marketplace" | "marketplacePath" | "mode" | "config" | "prompt" | "content" | "folders" | "files"
@@ -738,6 +738,38 @@ const openClawSharedChat: ActionDefinition = {
     const loopback = link.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(link.hostname);
     if (!loopback && link.protocol !== "https:") return null;
     return /\/chat\/[A-Za-z0-9_-]+(?:\/[^/]+)*\/?$/u.test(link.pathname) ? link.href : null;
+  },
+};
+
+const openClawSessionPreview: ActionDefinition = {
+  id: "session-preview", label: "Open an OpenClaw session preview", url: "https://gateway.example.com/share/chat/",
+  behavior: "launch", evidence: "verified",
+  sources: [
+    "https://docs.openclaw.ai/web/urls#social-previews",
+    "https://github.com/openclaw/openclaw/blob/v2026.12.3/src/gateway/control-ui-share.ts",
+    "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/openclaw-session-preview/proof.json",
+  ],
+  fields: { target: "" }, required: ["target"],
+  inputs: [input("target", "Copied OpenClaw preview link", "https://gateway.example.com/share/chat/main/session-01234567")],
+  note: "Use Advanced → Copy details → Preview link in OpenClaw. The preview shows a generic card. Opening the underlying session requires its normal access.",
+  prepare: ({ target }) => {
+    if (!target || unsafeCharacters.test(target)) return null;
+    const value = target.trim();
+    if (!/^https?:\/\/[^/]/iu.test(value) || /[\\#]|\/(?:\.|%2e){1,2}(?=[/?]|$)/iu.test(value)) return null;
+    const link = parseUrl(value);
+    if (!link || link.username || link.password || link.port === "0" || link.href.length > 8192) return null;
+    const loopback = link.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(link.hostname);
+    if (!loopback && link.protocol !== "https:") return null;
+    if (!/\/share\/(?:chat|dashboard)\/[A-Za-z0-9_-]+(?:\/[^/]+)*\/?$/u.test(link.pathname)) return null;
+    const catalog = [...link.searchParams];
+    if (value.includes("?") && (catalog.length !== 3 || new Set(catalog.map(([key]) => key)).size !== 3 ||
+      catalog.some(([key, part]) => !["catalog", "host", "thread"].includes(key) ||
+        !part.trim() || /\ufffd/u.test(part) || unsafeCharacters.test(part)))) return null;
+    try {
+      return unsafeCharacters.test(decodeURIComponent(link.pathname)) ? null : link.href;
+    } catch {
+      return null;
+    }
   },
 };
 
@@ -1646,8 +1678,8 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
   },
   hermes: { desktop: [hermesSkill, hermesCatalogPlugin] },
   openclaw: {
-    web: [openClawSharedChat],
-    ios: [openClawSharedChat, {
+    web: [openClawSharedChat, openClawSessionPreview],
+    ios: [openClawSharedChat, openClawSessionPreview, {
       id: "install", label: "Get OpenClaw on the App Store", url: openClawIosStore,
       behavior: "handoff", evidence: "verified",
       sources: ["https://docs.openclaw.ai/platforms/ios", openClawIosStore, openClawMobileStoreProof],
@@ -1655,7 +1687,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
       note: "Opens the official App Store listing. OpenClaw requires iOS or iPadOS 26.2 or later and a reachable Gateway.",
       prepare: (_fields, url) => url,
     }],
-    android: [openClawSharedChat, openClawAndroidInstall],
+    android: [openClawSharedChat, openClawSessionPreview, openClawAndroidInstall],
     desktop: [openClawCatalogInstall("plugin"), openClawCatalogInstall("skill"), openClawCatalogInstall("template")],
   },
   "t3-code": {

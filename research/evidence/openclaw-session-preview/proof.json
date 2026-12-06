@@ -1,0 +1,220 @@
+{
+  "gatewayVersion": "2026.12.3",
+  "basePath": "/fixture",
+  "accountUsed": false,
+  "modelRequests": [],
+  "profiles": [
+    {
+      "name": "desktop Chromium",
+      "platform": "web",
+      "engine": "158.0.8127.18",
+      "javaScriptEnabled": false,
+      "checks": [
+        {
+          "route": "chat",
+          "previewPath": "/fixture/share/chat/main/63626dc3f73a49a3a0bb0bfcdbe42821",
+          "privateDestinationPath": "/fixture/chat/main/63626dc3f73a49a3a0bb0bfcdbe42821",
+          "previewStatus": 200,
+          "anonymousDestinationStatus": 404,
+          "heading": "OpenClaw session",
+          "imageDimensions": [
+            1200,
+            630
+          ],
+          "exactCta": true,
+          "transcriptExposed": false,
+          "videoAutoplay": false,
+          "webSockets": 0,
+          "screenshot": "web-chat-preview.png",
+          "screenshotSha256": "be616b1de8c689cf2cd9c6915c3ddeff624b8e085fa00092cb36ae9031e0b6a6"
+        },
+        {
+          "route": "dashboard",
+          "previewPath": "/fixture/share/dashboard/main/63626dc3f73a49a3a0bb0bfcdbe42821",
+          "privateDestinationPath": "/fixture/dashboard/main/63626dc3f73a49a3a0bb0bfcdbe42821",
+          "previewStatus": 200,
+          "anonymousDestinationStatus": 200,
+          "heading": "OpenClaw dashboard",
+          "imageDimensions": [
+            1200,
+            630
+          ],
+          "exactCta": true,
+          "transcriptExposed": false,
+          "videoAutoplay": false,
+          "webSockets": 0,
+          "screenshot": "web-dashboard-preview.png",
+          "screenshotSha256": "e6d8b7a8b9f53baa159b72e2c47ddb7f4d3dde9590589382d32dadd6d97249d4"
+        }
+      ]
+    },
+    {
+      "name": "Pixel 9 Chromium",
+      "platform": "android",
+      "engine": "158.0.8127.18",
+      "javaScriptEnabled": false,
+      "checks": [
+        {
+          "route": "chat",
+          "previewPath": "/fixture/share/chat/main/63626dc3f73a49a3a0bb0bfcdbe42821",
+          "privateDestinationPath": "/fixture/chat/main/63626dc3f73a49a3a0bb0bfcdbe42821",
+          "previewStatus": 200,
+          "anonymousDestinationStatus": 404,
+          "heading": "OpenClaw session",
+          "imageDimensions": [
+            1200,
+            630
+          ],
+          "exactCta": true,
+          "transcriptExposed": false,
+          "videoAutoplay": false,
+          "webSockets": 0,
+          "screenshot": "android-chat-preview.png",
+          "screenshotSha256": "b8b836605da34b31032cfa8565b49d0037aa55fb9fefd430f3103ab1d6967125"
+        },
+        {
+          "route": "dashboard",
+          "previewPath": "/fixture/share/dashboard/main/63626dc3f73a49a3a0bb0bfcdbe42821",
+          "privateDestinationPath": "/fixture/dashboard/main/63626dc3f73a49a3a0bb0bfcdbe42821",
+          "previewStatus": 200,
+          "anonymousDestinationStatus": 200,
+          "heading": "OpenClaw dashboard",
+          "imageDimensions": [
+            1200,
+            630
+          ],
+          "exactCta": true,
+          "transcriptExposed": false,
+          "videoAutoplay": false,
+          "webSockets": 0,
+          "screenshot": "android-dashboard-preview.png",
+          "screenshotSha256": "705fa3fe132fba7357c80af4fca786941dfff211b7ca37fe5b212c26df442966"
+        }
+      ]
+    },
+    {
+      "name": "iPhone 15 WebKit",
+      "platform": "ios",
+      "engine": "27.2",
+      "javaScriptEnabled": false,
+      "checks": [
+        {
+          "route": "chat",
+          "previewPath": "/fixture/share/chat/main/63626dc3f73a49a3a0bb0bfcdbe42821",
+          "privateDestinationPath": "/fixture/chat/main/63626dc3f73a49a3a0bb0bfcdbe42821",
+          "previewStatus": 200,
+          "anonymousDestinationStatus": 404,
+          "heading": "OpenClaw session",
+          "imageDimensions": [
+            1200,
+            630
+          ],
+          "exactCta": true,
+          "transcriptExposed": false,
+          "videoAutoplay": false,
+          "webSockets": 0,
+          "screenshot": "ios-chat-preview.png",
+          "screenshotSha256": "602478218a895649268af4b13daff7764703bf091cec540d2fa16b957deb1e8d"
+        },
+        {
+          "route": "dashboard",
+          "previewPath": "/fixture/share/dashboard/main/63626dc3f73a49a3a0bb0bfcdbe42821",
+          "privateDestinationPath": "/fixture/dashboard/main/63626dc3f73a49a3a0bb0bfcdbe42821",
+          "previewStatus": 200,
+          "anonymousDestinationStatus": 200,
+          "heading": "OpenClaw dashboard",
+          "imageDimensions": [
+            1200,
+            630
+          ],
+          "exactCta": true,
+          "transcriptExposed": false,
+          "videoAutoplay": false,
+          "webSockets": 0,
+          "screenshot": "ios-dashboard-preview.png",
+          "screenshotSha256": "dd75201da7198d40b2557fc3788426a0b1461a09fb53008d7871afe70be1e9f8"
+        }
+      ]
+    }
+  ],
+  "ephemeralGrantRetained": false,
+  "playground": [
+    {
+      "name": "desktop Chromium",
+      "platform": "web",
+      "bundle": "/assets/index-D3WnlCkO.js",
+      "checks": [
+        {
+          "style": "Icons + names",
+          "route": "chat",
+          "exactDestination": true,
+          "trustedClick": true,
+          "visibleHeading": "OpenClaw session"
+        },
+        {
+          "style": "Icons only",
+          "route": "dashboard",
+          "exactDestination": true,
+          "trustedClick": true,
+          "visibleHeading": "OpenClaw dashboard"
+        }
+      ]
+    },
+    {
+      "name": "Pixel 9 Chromium",
+      "platform": "android",
+      "bundle": "/assets/index-D3WnlCkO.js",
+      "checks": [
+        {
+          "style": "Icons + names",
+          "route": "chat",
+          "exactDestination": true,
+          "trustedClick": true,
+          "visibleHeading": "OpenClaw session"
+        },
+        {
+          "style": "Icons only",
+          "route": "dashboard",
+          "exactDestination": true,
+          "trustedClick": true,
+          "visibleHeading": "OpenClaw dashboard"
+        }
+      ]
+    },
+    {
+      "name": "iPhone 15 WebKit",
+      "platform": "ios",
+      "bundle": "/assets/index-D3WnlCkO.js",
+      "checks": [
+        {
+          "style": "Icons + names",
+          "route": "chat",
+          "exactDestination": true,
+          "trustedClick": true,
+          "visibleHeading": "OpenClaw session"
+        },
+        {
+          "style": "Icons only",
+          "route": "dashboard",
+          "exactDestination": true,
+          "trustedClick": true,
+          "visibleHeading": "OpenClaw dashboard"
+        }
+      ]
+    }
+  ],
+  "catalogPreview": {
+    "status": 200,
+    "routingKeysForwarded": [
+      "catalog",
+      "host",
+      "thread"
+    ],
+    "privateCatalogOpened": false
+  },
+  "absentSessionPreviewStatus": 200,
+  "passed": true,
+  "vendorArchive": "https://registry.npmjs.org/openclaw/-/openclaw-2026.12.3.tgz",
+  "vendorArchiveIntegrity": "sha512-ZEgIm5BgB2z74hJq8xYgOIGgSZLf3mn6nN1rcnNC4nu9nfxQKkO6njgT/zFBiLJ0Ancww/bB/rumvY7nN3DTgA==",
+  "fixtureMethod": "Stock Gateway 2026.12.3 on loopback with a synthetic private session seeded using its CLI. No account or external service was used. Generic previews were tested with JavaScript disabled. The unauthenticated chat CTA returned 404. The dashboard CTA served the stock app shell, without the private message in the response. Device names identify browser emulation profiles."
+}
