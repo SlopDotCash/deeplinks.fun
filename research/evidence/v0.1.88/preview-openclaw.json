@@ -1,0 +1,209 @@
+{
+  "gatewayVersion": "2026.12.3",
+  "basePath": "/fixture",
+  "accountUsed": false,
+  "modelRequests": [],
+  "profiles": [
+    {
+      "name": "desktop Chromium",
+      "platform": "web",
+      "engine": "158.0.8127.18",
+      "javaScriptEnabled": false,
+      "checks": [
+        {
+          "route": "chat",
+          "previewPath": "/fixture/share/chat/main/138b96e946a94e5cb605b300354cd744",
+          "privateDestinationPath": "/fixture/chat/main/138b96e946a94e5cb605b300354cd744",
+          "previewStatus": 200,
+          "anonymousDestinationStatus": 404,
+          "heading": "OpenClaw session",
+          "imageDimensions": [
+            1200,
+            630
+          ],
+          "exactCta": true,
+          "transcriptExposed": false,
+          "videoAutoplay": false,
+          "webSockets": 0
+        },
+        {
+          "route": "dashboard",
+          "previewPath": "/fixture/share/dashboard/main/138b96e946a94e5cb605b300354cd744",
+          "privateDestinationPath": "/fixture/dashboard/main/138b96e946a94e5cb605b300354cd744",
+          "previewStatus": 200,
+          "anonymousDestinationStatus": 200,
+          "heading": "OpenClaw dashboard",
+          "imageDimensions": [
+            1200,
+            630
+          ],
+          "exactCta": true,
+          "transcriptExposed": false,
+          "videoAutoplay": false,
+          "webSockets": 0
+        }
+      ]
+    },
+    {
+      "name": "Pixel 9 Chromium",
+      "platform": "android",
+      "engine": "158.0.8127.18",
+      "javaScriptEnabled": false,
+      "checks": [
+        {
+          "route": "chat",
+          "previewPath": "/fixture/share/chat/main/138b96e946a94e5cb605b300354cd744",
+          "privateDestinationPath": "/fixture/chat/main/138b96e946a94e5cb605b300354cd744",
+          "previewStatus": 200,
+          "anonymousDestinationStatus": 404,
+          "heading": "OpenClaw session",
+          "imageDimensions": [
+            1200,
+            630
+          ],
+          "exactCta": true,
+          "transcriptExposed": false,
+          "videoAutoplay": false,
+          "webSockets": 0
+        },
+        {
+          "route": "dashboard",
+          "previewPath": "/fixture/share/dashboard/main/138b96e946a94e5cb605b300354cd744",
+          "privateDestinationPath": "/fixture/dashboard/main/138b96e946a94e5cb605b300354cd744",
+          "previewStatus": 200,
+          "anonymousDestinationStatus": 200,
+          "heading": "OpenClaw dashboard",
+          "imageDimensions": [
+            1200,
+            630
+          ],
+          "exactCta": true,
+          "transcriptExposed": false,
+          "videoAutoplay": false,
+          "webSockets": 0
+        }
+      ]
+    },
+    {
+      "name": "iPhone 15 WebKit",
+      "platform": "ios",
+      "engine": "27.2",
+      "javaScriptEnabled": false,
+      "checks": [
+        {
+          "route": "chat",
+          "previewPath": "/fixture/share/chat/main/138b96e946a94e5cb605b300354cd744",
+          "privateDestinationPath": "/fixture/chat/main/138b96e946a94e5cb605b300354cd744",
+          "previewStatus": 200,
+          "anonymousDestinationStatus": 404,
+          "heading": "OpenClaw session",
+          "imageDimensions": [
+            1200,
+            630
+          ],
+          "exactCta": true,
+          "transcriptExposed": false,
+          "videoAutoplay": false,
+          "webSockets": 0
+        },
+        {
+          "route": "dashboard",
+          "previewPath": "/fixture/share/dashboard/main/138b96e946a94e5cb605b300354cd744",
+          "privateDestinationPath": "/fixture/dashboard/main/138b96e946a94e5cb605b300354cd744",
+          "previewStatus": 200,
+          "anonymousDestinationStatus": 200,
+          "heading": "OpenClaw dashboard",
+          "imageDimensions": [
+            1200,
+            630
+          ],
+          "exactCta": true,
+          "transcriptExposed": false,
+          "videoAutoplay": false,
+          "webSockets": 0
+        }
+      ]
+    }
+  ],
+  "ephemeralGrantRetained": false,
+  "playground": [
+    {
+      "name": "desktop Chromium",
+      "platform": "web",
+      "bundle": "/assets/index-BnXTqLlB.js",
+      "bundleSha256": "04ed4f3a246a1551295d5936f971486ba4d83bcbb7d8c0d3143635a18f96deb8",
+      "checks": [
+        {
+          "style": "Icons + names",
+          "route": "chat",
+          "exactDestination": true,
+          "trustedClick": true,
+          "visibleHeading": "OpenClaw session"
+        },
+        {
+          "style": "Icons only",
+          "route": "dashboard",
+          "exactDestination": true,
+          "trustedClick": true,
+          "visibleHeading": "OpenClaw dashboard"
+        }
+      ]
+    },
+    {
+      "name": "Pixel 9 Chromium",
+      "platform": "android",
+      "bundle": "/assets/index-BnXTqLlB.js",
+      "bundleSha256": "04ed4f3a246a1551295d5936f971486ba4d83bcbb7d8c0d3143635a18f96deb8",
+      "checks": [
+        {
+          "style": "Icons + names",
+          "route": "chat",
+          "exactDestination": true,
+          "trustedClick": true,
+          "visibleHeading": "OpenClaw session"
+        },
+        {
+          "style": "Icons only",
+          "route": "dashboard",
+          "exactDestination": true,
+          "trustedClick": true,
+          "visibleHeading": "OpenClaw dashboard"
+        }
+      ]
+    },
+    {
+      "name": "iPhone 15 WebKit",
+      "platform": "ios",
+      "bundle": "/assets/index-BnXTqLlB.js",
+      "bundleSha256": "04ed4f3a246a1551295d5936f971486ba4d83bcbb7d8c0d3143635a18f96deb8",
+      "checks": [
+        {
+          "style": "Icons + names",
+          "route": "chat",
+          "exactDestination": true,
+          "trustedClick": true,
+          "visibleHeading": "OpenClaw session"
+        },
+        {
+          "style": "Icons only",
+          "route": "dashboard",
+          "exactDestination": true,
+          "trustedClick": true,
+          "visibleHeading": "OpenClaw dashboard"
+        }
+      ]
+    }
+  ],
+  "catalogPreview": {
+    "status": 200,
+    "routingKeysForwarded": [
+      "catalog",
+      "host",
+      "thread"
+    ],
+    "privateCatalogOpened": false
+  },
+  "absentSessionPreviewStatus": 200,
+  "passed": true,
+  "exampleScreenshots": "../openclaw-session-preview/proof.json"
+}

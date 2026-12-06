@@ -1,0 +1,383 @@
+{
+  "site": "https://deeplinks.fun/",
+  "buttonChecks": 30,
+  "liveArtifactViews": 18,
+  "results": [
+    {
+      "profile": "desktop Chromium",
+      "browser": "158.0.8127.18",
+      "bundle": "/assets/index-BnXTqLlB.js",
+      "bundleSha256": "04ed4f3a246a1551295d5936f971486ba4d83bcbb7d8c0d3143635a18f96deb8",
+      "cases": [
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "variant": "legacy",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611#no_universal_links"
+          }
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "variant": "current",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw#no_universal_links"
+          }
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "variant": "code",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview"
+          }
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "variant": "legacy",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611#no_universal_links"
+          }
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "variant": "current",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw#no_universal_links"
+          }
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "variant": "code",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview"
+          }
+        }
+      ]
+    },
+    {
+      "profile": "desktop WebKit",
+      "browser": "27.2",
+      "bundle": "/assets/index-BnXTqLlB.js",
+      "bundleSha256": "04ed4f3a246a1551295d5936f971486ba4d83bcbb7d8c0d3143635a18f96deb8",
+      "cases": [
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "variant": "legacy",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611#no_universal_links"
+          },
+          "destination": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611#no_universal_links",
+          "visibleMarker": "Interactive Climate Change and Polar Ice Dashboard"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "variant": "current",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw#no_universal_links"
+          },
+          "destination": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw#no_universal_links",
+          "visibleMarker": "Create an essential project page"
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "variant": "code",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview"
+          },
+          "destination": "https://claude.ai/artifact/LmH8e52HVrHcSSsVgHMmx4#overview",
+          "visibleMarker": "How a Claude Code agent fleet runs my SaaS"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "variant": "legacy",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611#no_universal_links"
+          },
+          "destination": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611#no_universal_links",
+          "visibleMarker": "Interactive Climate Change and Polar Ice Dashboard"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "variant": "current",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw#no_universal_links"
+          },
+          "destination": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw#no_universal_links",
+          "visibleMarker": "Create an essential project page"
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "variant": "code",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview"
+          },
+          "destination": "https://claude.ai/artifact/LmH8e52HVrHcSSsVgHMmx4#overview",
+          "visibleMarker": "How a Claude Code agent fleet runs my SaaS"
+        }
+      ]
+    },
+    {
+      "profile": "Firefox 375px",
+      "browser": "159.0",
+      "bundle": "/assets/index-BnXTqLlB.js",
+      "bundleSha256": "04ed4f3a246a1551295d5936f971486ba4d83bcbb7d8c0d3143635a18f96deb8",
+      "cases": [
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "variant": "legacy",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611#no_universal_links"
+          }
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "variant": "current",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw#no_universal_links"
+          }
+        },
+        {
+          "platform": "web",
+          "style": "Icons + names",
+          "variant": "code",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview"
+          }
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "variant": "legacy",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611#no_universal_links"
+          }
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "variant": "current",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw#no_universal_links"
+          }
+        },
+        {
+          "platform": "web",
+          "style": "Icons only",
+          "variant": "code",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview"
+          }
+        }
+      ]
+    },
+    {
+      "profile": "iPhone WebKit",
+      "browser": "27.2",
+      "bundle": "/assets/index-BnXTqLlB.js",
+      "bundleSha256": "04ed4f3a246a1551295d5936f971486ba4d83bcbb7d8c0d3143635a18f96deb8",
+      "cases": [
+        {
+          "platform": "ios",
+          "style": "Icons + names",
+          "variant": "legacy",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611"
+          },
+          "destination": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611",
+          "visibleMarker": "Interactive Climate Change and Polar Ice Dashboard"
+        },
+        {
+          "platform": "ios",
+          "style": "Icons + names",
+          "variant": "current",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw"
+          },
+          "destination": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw",
+          "visibleMarker": "Create an essential project page"
+        },
+        {
+          "platform": "ios",
+          "style": "Icons + names",
+          "variant": "code",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview"
+          },
+          "destination": "https://claude.ai/artifact/LmH8e52HVrHcSSsVgHMmx4#overview",
+          "visibleMarker": "How a Claude Code agent fleet runs my SaaS"
+        },
+        {
+          "platform": "ios",
+          "style": "Icons only",
+          "variant": "legacy",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611"
+          },
+          "destination": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611",
+          "visibleMarker": "Interactive Climate Change and Polar Ice Dashboard"
+        },
+        {
+          "platform": "ios",
+          "style": "Icons only",
+          "variant": "current",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw"
+          },
+          "destination": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw",
+          "visibleMarker": "Create an essential project page"
+        },
+        {
+          "platform": "ios",
+          "style": "Icons only",
+          "variant": "code",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview"
+          },
+          "destination": "https://claude.ai/artifact/LmH8e52HVrHcSSsVgHMmx4#overview",
+          "visibleMarker": "How a Claude Code agent fleet runs my SaaS"
+        }
+      ]
+    },
+    {
+      "profile": "Pixel Chromium",
+      "browser": "158.0.8127.18",
+      "bundle": "/assets/index-BnXTqLlB.js",
+      "bundleSha256": "04ed4f3a246a1551295d5936f971486ba4d83bcbb7d8c0d3143635a18f96deb8",
+      "cases": [
+        {
+          "platform": "android",
+          "style": "Icons + names",
+          "variant": "legacy",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611"
+          },
+          "destination": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611",
+          "visibleMarker": "Interactive Climate Change and Polar Ice Dashboard"
+        },
+        {
+          "platform": "android",
+          "style": "Icons + names",
+          "variant": "current",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw"
+          },
+          "destination": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw",
+          "visibleMarker": "Create an essential project page"
+        },
+        {
+          "platform": "android",
+          "style": "Icons + names",
+          "variant": "code",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview"
+          },
+          "destination": "https://claude.ai/artifact/LmH8e52HVrHcSSsVgHMmx4#overview",
+          "visibleMarker": "How a Claude Code agent fleet runs my SaaS"
+        },
+        {
+          "platform": "android",
+          "style": "Icons only",
+          "variant": "legacy",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611"
+          },
+          "destination": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611",
+          "visibleMarker": "Interactive Climate Change and Polar Ice Dashboard"
+        },
+        {
+          "platform": "android",
+          "style": "Icons only",
+          "variant": "current",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw"
+          },
+          "destination": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw",
+          "visibleMarker": "Create an essential project page"
+        },
+        {
+          "platform": "android",
+          "style": "Icons only",
+          "variant": "code",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview"
+          },
+          "destination": "https://claude.ai/artifact/LmH8e52HVrHcSSsVgHMmx4#overview",
+          "visibleMarker": "How a Claude Code agent fleet runs my SaaS"
+        }
+      ]
+    }
+  ]
+}
