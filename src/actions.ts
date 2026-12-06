@@ -9,7 +9,7 @@ export type AgentActionId =
   | "existing-chat" | "cowork-session" | "local-plugin" | "pet-install" | "agent-mode" | "agent-swarm" | "website-builder"
   | "slides" | "docs" | "sheets" | "design" | "deep-research" | "3d-make" | "launch-macos"
   | "scheduled-tasks" | "scheduled-task" | "shared-task" | "artifact" | "session-preview"
-  | "assistant-gallery" | "assistant";
+  | "assistant-gallery" | "assistant" | "explore";
 
 export type AgentActionField =
   | "target" | "tool" | "appPath" | "marketplace" | "marketplacePath" | "mode" | "config" | "prompt" | "content" | "folders" | "files"
@@ -1008,6 +1008,38 @@ const customGpt = pathAction({
   note: "Legacy route. OpenAI lists December 11, 2026 as the standard retirement date for custom GPTs.",
 }, /^g-[a-z0-9]+(?:-[a-z0-9-]+)?$/iu);
 
+const chatgptProjectSlug = /^g-p-(?:[a-f0-9]{32}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})(?:-[\p{L}\p{M}\p{N}_-]+)?$/iu;
+
+function chatgptProject(platform: "web" | "ios" | "android"): ActionDefinition {
+  const ios = platform === "ios";
+  return {
+    id: "project", label: "Open ChatGPT project", url: "https://chatgpt.com/g/",
+    behavior: ios ? "handoff" : "launch", evidence: "source",
+    sources: [
+      "https://help.openai.com/en/articles/10169521-projects-in-chatgpt#share-a-project-with-a-link",
+      "https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/109308.8ed713e5ba.js",
+      "https://chatgpt.com/.well-known/apple-app-site-association",
+      "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/chatgpt-project-links/proof.json",
+    ],
+    fields: { target: "" }, required: ["target"],
+    inputs: [input("target", "ChatGPT project link or ID", "https://chatgpt.com/g/g-p-…/project")],
+    note: "Sign in to a ChatGPT account with access to the project. The iOS link can hand off to the app. The web link requests a browser on iOS.",
+    prepare: ({ target }, url) => {
+      if (!target || unsafeCharacters.test(target)) return null;
+      const value = target.trim();
+      const copiedSlug = readLink(value, url)?.pathname.match(/^\/g\/([^/]+)\/project\/?$/u)?.[1];
+      try {
+        const project = copiedSlug ? decodeURIComponent(copiedSlug) : value;
+        return chatgptProjectSlug.test(project)
+          ? `${url}${encodeURIComponent(project)}/project${platform === "web" ? "?no_universal_links=1" : ""}`
+          : null;
+      } catch {
+        return null;
+      }
+    },
+  };
+}
+
 function chatgptScheduledActions(platform: "web" | "ios" | "android"): readonly ActionDefinition[] {
   const ios = platform === "ios";
   const suffix = ios ? "" : "?no_universal_links=1";
@@ -1235,6 +1267,34 @@ const grokImaginePostAndroid = grokImaginePost({
   ],
   note: "Android 15 opened signed Grok with this post URL and reached Google Play license verification. In-app post viewing still needs a licensed install.",
 });
+
+const grokExploreSections = [
+  { value: "", label: "Templates" },
+  { value: "imagine", label: "Image & Video" },
+  { value: "apps", label: "Apps" },
+  { value: "docs", label: "Docs" },
+  { value: "slides", label: "Slides" },
+  { value: "sheets", label: "Sheets" },
+  { value: "pdf", label: "PDF" },
+  { value: "bots", label: "Bots" },
+  { value: "plugins", label: "Plugins" },
+];
+
+const grokExplore: ActionDefinition = {
+  id: "explore", label: "Open Grok Explore", url: "https://grok.com/explore",
+  behavior: "launch", evidence: "verified",
+  sources: [
+    "https://grok.com/explore",
+    "https://grok.com/.well-known/apple-app-site-association",
+    "https://grok.com/.well-known/assetlinks.json",
+    "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/grok-explore-browser/proof.json",
+  ],
+  fields: { target: "" }, required: [],
+  inputs: [{ field: "target", label: "Explore category", choices: grokExploreSections }],
+  note: "Opens the public Grok Explore gallery. The browser flag requires support for Android dynamic link rules when Grok is installed.",
+  prepare: ({ target = "" }, url) => grokExploreSections.some(({ value }) => value === target)
+    ? `${url}${target ? `/${target}` : ""}?stay_in_browser=true` : null,
+};
 
 const grokPublishedApp: ActionDefinition = {
   id: "published-app", label: "Open published Grok app", url: "https://grok.me/",
@@ -1796,7 +1856,7 @@ const cursorActions = {
 
 const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly ActionDefinition[]>>>> = {
   chatgpt: {
-    web: [chatgptApp(chatgptPlugins, false), chatgptPlugin, chatgptPluginInstall, chatgptPluginChat, customGpt, ...chatgptScheduledActions("web"),
+    web: [chatgptApp(chatgptPlugins, false), chatgptPlugin, chatgptPluginInstall, chatgptPluginChat, customGpt, chatgptProject("web"), ...chatgptScheduledActions("web"),
       sharedChat({
         url: chatgptSharedChat, evidence: "verified", sources: [chatgptShareDocs, sharedChatBrowserChecks],
         note: "The public conversation rendered in desktop Chromium and iPhone WebKit. The web query excludes iOS handoff. Android may still open ChatGPT.",
@@ -1806,13 +1866,13 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
       ...chatgptApp("chatgpt://plugins/", true),
       sources: [appSpec, "https://github.com/openai/mcp-extensions/issues/56"],
       note: "Opens the global app entrypoint in ChatGPT for iOS 1.2026.307 or newer. Leave marketplace blank for plugins published to ChatGPT.",
-    }, ...chatgptScheduledActions("ios"), sharedChat({
+    }, chatgptProject("ios"), ...chatgptScheduledActions("ios"), sharedChat({
       url: chatgptSharedChat, evidence: "verified",
       sources: ["https://chatgpt.com/.well-known/apple-app-site-association", sharedChatAppleChecks,
         "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/openai-claude-physical-ios/proof.json"],
       note: "The exact public share opened its matching transcript in ChatGPT 1.2026.321 after a Safari tap on a physical iPhone.",
     })],
-    android: [...chatgptScheduledActions("android"), sharedChat({
+    android: [chatgptProject("android"), ...chatgptScheduledActions("android"), sharedChat({
       url: chatgptSharedChat, evidence: "source",
       sources: ["https://github.com/lalalune/agent-deeplinks/actions/runs/45686687701/artifacts/15056028598", chatgptShareDocs],
       note: "The signed Android app accepted the share link. The offline test reached the splash screen, and in-app conversation rendering still needs a connected run.",
@@ -1825,15 +1885,15 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     web: [sharedChat({
       url: grokSharedChat, evidence: "verified", sources: [grokShareDocs, grokShareChecks, grokShareAndroidChecks, grokShareAndroid14Checks],
       note: "The public conversation rendered in signed-out desktop and iPhone browsers. With Grok installed, the browser flag kept the link in the tested Android 15 browser. The tested Android 14 build still opened Grok.",
-    }, "?stay_in_browser=true", grokShareFormat), grokImaginePostWeb, grokPublishedApp],
+    }, "?stay_in_browser=true", grokShareFormat), grokExplore, grokImaginePostWeb, grokPublishedApp],
     ios: [sharedChat({
       url: grokSharedChat, evidence: "source", sources: ["https://grok.com/.well-known/apple-app-site-association", "https://github.com/lalalune/agent-deeplinks/actions/runs/45693328012/artifacts/15057684811"],
       note: "The clean share link matches Grok’s production Universal Link. In-app conversation rendering still needs a device check.",
-    }, "", grokShareFormat), grokImaginePostIos, grokPublishedApp, grokIosInstall],
+    }, "", grokShareFormat), grokExplore, grokImaginePostIos, grokPublishedApp, grokIosInstall],
     android: [sharedChat({
       url: grokSharedChat, evidence: "source", sources: ["https://grok.com/.well-known/assetlinks.json", grokShareAndroidChecks, grokShareAndroid14Checks],
       note: "Stock Android 14 and 15 opened the signed Grok app with the clean share link. Both checks reached Google Play license verification. Opening the conversation requires a licensed install.",
-    }, "", grokShareFormat), grokImaginePostAndroid, grokPublishedApp, grokAndroidInstall],
+    }, "", grokShareFormat), grokExplore, grokImaginePostAndroid, grokPublishedApp, grokAndroidInstall],
   },
   "grok-bot": {
     web: [grokPlugin, grokTeamBot.web, grokBotTemplate.web, grokBotMarketplace, grokBotPage],

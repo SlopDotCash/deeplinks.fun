@@ -2399,7 +2399,7 @@ test("opens the correct Google Play listing for Grok and Grok Bot", () => {
 });
 
 test("discovers supported actions without replacing default routes and uses them through React", () => {
-  assert.deepEqual(getAgentActions("chatgpt", "android").map(({ id }) => id), ["scheduled-tasks", "shared-task", "shared-chat"]);
+  assert.deepEqual(getAgentActions("chatgpt", "android").map(({ id }) => id), ["project", "scheduled-tasks", "shared-task", "shared-chat"]);
   assert.equal(getAgentLink("chatgpt", "android"), "https://chatgpt.com/open-app");
   assert.deepEqual(getAgentActions("claude", "android").map(({ id }) => id), ["artifact", "scheduled-tasks", "scheduled-task", "install", "existing-chat", "project", "cowork-session", "shared-chat"]);
   assert.equal(getAgentLink("claude", "android"), "https://claude.ai/new");
@@ -2447,6 +2447,52 @@ test("builds a single-encoded Antigravity desktop draft and preserves blank laun
       agent: "antigravity", platform: "desktop", options: { prompt }, iconOnly,
     }));
     assert.ok(markup.includes(`href="${url}"`));
+  }
+});
+
+test("opens copied ChatGPT project links on web and mobile", () => {
+  const id = "g-p-12345678123442349234123456789abc";
+  const uuid = "g-p-12345678-1234-4234-9234-123456789abc";
+  const link = `https://chatgpt.com/g/${id}-caf%C3%A9/project`;
+  const route = (platform, target) => getAgentLink("chatgpt", platform, { action: "project", target });
+
+  assert.equal(route("web", id), `https://chatgpt.com/g/${id}/project?no_universal_links=1`);
+  assert.equal(route("web", link + "?utm_source=chatgpt"), link + "?no_universal_links=1");
+  assert.equal(route("ios", link + "?no_universal_links=1"), link);
+  assert.equal(route("android", uuid), `https://chatgpt.com/g/${uuid}/project`);
+  assert.equal(getAgentRoute("chatgpt", "ios", "project").behavior, "handoff");
+  assert.equal(getAgentRoute("chatgpt", "desktop", "project"), null);
+  for (const target of [
+    "g-12345678123442349234123456789abc", "g-p-1234", `${id}--%ZZ`, `${id}\n`,
+    `https://chatgpt.com/g/${id}/shared/c/1234`, `https://chatgpt.com/g/${id}/project/extra`,
+    `https://chatgpt.com/g/${id}-%2F/project`, `https://example.com/g/${id}/project`,
+    `https://username@chatgpt.com/g/${id}/project`, `http://chatgpt.com/g/${id}/project`,
+  ]) assert.equal(route("web", target), null);
+  for (const iconOnly of [true, false]) {
+    const options = { action: "project", target: link };
+    const html = renderToStaticMarkup(createElement(AgentLink, { agent: "chatgpt", platform: "ios", options, iconOnly }));
+    assert.ok(html.includes(`href="${link}"`));
+  }
+});
+
+test("opens Grok Explore and its public categories in the browser", () => {
+  const origin = "https://grok.com/explore";
+  const flag = "?stay_in_browser=true";
+  const route = (platform, target) => getAgentLink("grok", platform, { action: "explore", target });
+  for (const platform of ["web", "ios", "android"]) {
+    assert.equal(route(platform), origin + flag);
+    for (const category of ["imagine", "apps", "docs", "slides", "sheets", "pdf", "bots", "plugins"]) {
+      assert.equal(route(platform, category), `${origin}/${category}${flag}`);
+    }
+    assert.equal(route(platform, "../settings"), null);
+    assert.equal(route(platform, "apps?foo=bar"), null);
+    assert.equal(getAgentRoute("grok", platform, "explore").behavior, "launch");
+  }
+  assert.equal(route("desktop", "apps"), null);
+  for (const iconOnly of [true, false]) {
+    const options = { action: "explore", target: "apps" };
+    const html = renderToStaticMarkup(createElement(AgentLink, { agent: "grok", platform: "web", options, iconOnly }));
+    assert.ok(html.includes(`href="${origin}/apps${flag}"`));
   }
 });
 

@@ -1,0 +1,157 @@
+{
+  "checkedOn": "2026-12-06",
+  "providerDocs": "https://help.openai.com/en/articles/10169521-projects-in-chatgpt#share-a-project-with-a-link",
+  "sourcePage": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project",
+  "shippedAssets": [
+    {
+      "url": "https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/109308.8ed713e5ba.js",
+      "bytes": 2536483,
+      "sha256": "714ea9213151cb862159b5ebdf97cc36e19b481eec34dec729bae9a25216579b",
+      "byteOffset": 1498387,
+      "observation": "Emits the copied project link from the provider project slug or ID."
+    },
+    {
+      "url": "https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/878089.c2282cae36.js",
+      "bytes": 1793954,
+      "sha256": "1aa44d104b3ba8fc2791ae0f7638ef0b1ff402d47bf114eb54e2e0c38302137a",
+      "byteOffset": 988372,
+      "observation": "Declares the project route and a separate shared-conversation route."
+    },
+    {
+      "url": "https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/344106.909707258c.js",
+      "bytes": 2746004,
+      "sha256": "8cfaec367e6dbdcdb21fe568fcefe4b3cdf2eedfb2e79752150b611a9914a130",
+      "byteOffset": 955413,
+      "observation": "Recognizes both compact and UUID-shaped project IDs in project URLs."
+    }
+  ],
+  "association": {
+    "url": "https://app-site-association.cdn-apple.com/a/v1/chatgpt.com",
+    "sha256": "bae7786f2b3c7568511a1f8b62a7040d9e0585089517adb2a48b26df556f040b",
+    "appId": "2DC432GLL2.com.openai.chat",
+    "path": "/g/*",
+    "browserExclusion": "no_universal_links=1"
+  },
+  "browsers": [
+    {
+      "name": "Desktop Chromium",
+      "version": "158.0.8127.18",
+      "url": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project?no_universal_links=1",
+      "landing": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project?no_universal_links=1",
+      "status": 403,
+      "requests": [
+        {
+          "url": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project?no_universal_links=1",
+          "status": 307
+        },
+        {
+          "url": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project?no_universal_links=1",
+          "status": 403
+        },
+        {
+          "url": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project?no_universal_links=1",
+          "status": 403
+        },
+        {
+          "url": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project?no_universal_links=1",
+          "status": 403
+        }
+      ],
+      "visible": "",
+      "errors": [],
+      "blockedMethods": [
+        "POST",
+        "POST",
+        "POST",
+        "POST",
+        "POST",
+        "POST",
+        "POST",
+        "POST"
+      ]
+    },
+    {
+      "name": "iPhone WebKit",
+      "version": "27.2",
+      "url": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project",
+      "landing": "https://chatgpt.com/auth/login?next=%2Fg%2Fg-p-00000000000000000000000000000000%2Fproject",
+      "status": 200,
+      "requests": [
+        {
+          "url": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project",
+          "status": 200
+        }
+      ],
+      "visible": "ChatGPT\nLog in or sign up\nContinue with Google\nContinue with Apple\nContinue with phone\nOR\nEmail address\nContinue\nTerms of use\nPrivacy policy\nCookie preferences",
+      "errors": [],
+      "blockedMethods": [
+        "POST",
+        "POST"
+      ],
+      "exactAuthReturn": "/g/g-p-00000000000000000000000000000000/project"
+    },
+    {
+      "name": "iPhone WebKit",
+      "version": "27.2",
+      "url": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project?no_universal_links=1",
+      "landing": "https://chatgpt.com/auth/login?next=%2Fg%2Fg-p-00000000000000000000000000000000%2Fproject%3Fno_universal_links%3D1",
+      "status": 200,
+      "requests": [
+        {
+          "url": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project?no_universal_links=1",
+          "status": 200
+        }
+      ],
+      "visible": "ChatGPT\nLog in or sign up\n\nLoading remembered accounts…\n\nUse another account\nTerms of use\nPrivacy policy\nCookie preferences",
+      "errors": [],
+      "blockedMethods": [
+        "POST",
+        "POST"
+      ],
+      "exactAuthReturn": "/g/g-p-00000000000000000000000000000000/project?no_universal_links=1"
+    },
+    {
+      "name": "Pixel Chromium",
+      "version": "158.0.8127.18",
+      "url": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project",
+      "landing": "https://chatgpt.com/auth/login?next=%2Fg%2Fg-p-00000000000000000000000000000000%2Fproject",
+      "status": 200,
+      "requests": [
+        {
+          "url": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project",
+          "status": 200
+        }
+      ],
+      "visible": "ChatGPT\nLog in or sign up\n\nLoading remembered accounts…\n\nUse another account\nTerms of use\nPrivacy policy\nCookie preferences",
+      "errors": [],
+      "blockedMethods": [
+        "POST",
+        "POST",
+        "POST"
+      ],
+      "exactAuthReturn": "/g/g-p-00000000000000000000000000000000/project"
+    },
+    {
+      "name": "Desktop WebKit",
+      "version": "27.2",
+      "url": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project?no_universal_links=1",
+      "landing": "https://chatgpt.com/auth/login?next=%2Fg%2Fg-p-00000000000000000000000000000000%2Fproject%3Fno_universal_links%3D1",
+      "status": 200,
+      "requests": [
+        {
+          "url": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project?no_universal_links=1",
+          "status": 200
+        }
+      ],
+      "visible": "ChatGPT\nLog in or sign up\nContinue with Google\nContinue with Apple\nContinue with phone\nOR\nEmail address\nContinue\nTerms of use\nPrivacy policy",
+      "errors": [],
+      "blockedMethods": [
+        "POST",
+        "POST"
+      ],
+      "exactAuthReturn": "/g/g-p-00000000000000000000000000000000/project?no_universal_links=1"
+    }
+  ],
+  "scope": "This uses a synthetic ID and fresh signed-out browser profiles. Browser writes were blocked. No account was used, project access was not granted, and no installed client was observed.",
+  "staticMethod": "Located the route, copy-link builder, and accepted ID forms at recorded byte offsets in the published JavaScript. Full REA analysis reached its per-source deadline before returning a route."
+}

@@ -89,6 +89,22 @@ getAgentLink("claude", "desktop", { action: "project", target: projectUrl })
 getAgentLink("claude", "ios", { action: "cowork-session", target: coworkUrl })
 ```
 
+### Open a ChatGPT project
+
+Choose **ChatGPT project** on Web or Mobile and paste the project URL or `g-p-…` ID. Web requests that the link stay in the browser on iOS. The recipient needs a ChatGPT account with access to the project. [ChatGPT projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
+
+```ts
+getAgentLink("chatgpt", "ios", { action: "project", target: projectUrl })
+```
+
+### Open Grok Explore
+
+Choose **Grok Explore** on Web or Mobile. Select Templates for the full gallery or a category such as Apps, Docs, or Plugins. [Grok Explore](https://grok.com/explore)
+
+```ts
+getAgentLink("grok", "web", { action: "explore", target: "apps" })
+```
+
 ### Open an existing cloud task or session
 
 Choose **Codex → Cloud task** or **Claude Code → Cloud session** on Web, iOS, or Android. Use the Codex task ID or URL, or the Claude Code session ID. Sign in to the account that can access the task or session. On Web, the playground requests that the link stay in the browser. [Codex cloud](https://chatgpt.com/codex) · [Claude mobile deep links](https://support.claude.com/en/articles/14898120-open-the-claude-mobile-app-with-a-link)
