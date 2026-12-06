@@ -1126,6 +1126,27 @@ test("opens Kimi Code workspaces and configured browser clients", () => {
   }
 });
 
+test("opens an existing local Kimi Code Desktop session from an ID or copied link", () => {
+  const action = "existing-chat";
+  const id = "QA_session-0123";
+  const href = `kimi-code://sessions/${id}`;
+  for (const target of [id, href, `KIMI-CODE://SESSIONS/${id}`, "A".repeat(128)]) {
+    const expected = target.length === 128 ? `kimi-code://sessions/${target}` : href;
+    assert.equal(getAgentLink("kimi-code", "desktop", { action, target }), expected);
+  }
+  for (const target of [
+    "", "A".repeat(129), "session id", "séance", "../session", "id\n", "id\u200b",
+    href + "/", href + "?extra=1", href + "?", href + "#", href + "#extra",
+    "kimi-code://sessions/%51A", "kimi-code://other/" + id, "kimi-code://user@sessions/" + id,
+    "https://code-rc.kimi.ai/sessions/" + id,
+  ]) assert.equal(getAgentLink("kimi-code", "desktop", { action, target }), null, target);
+  for (const platform of ["web", "ios", "android"]) {
+    assert.equal(getAgentLink("kimi-code", platform, { action, target: id }), null);
+  }
+  assert.equal(getAgentLink("kimi-code", "desktop", { action, target: id, prompt: special }), null);
+  assert.equal(getAgentLink("kimi-code", "desktop", { action, target: id, directory: "/tmp/project" }), null);
+});
+
 test("builds ChatGPT sidebar app links for the documented surfaces", () => {
   const id = "plugin_asdk_app_6abadab6e7d881919e7491d52c7846e8";
   const target = `https://chatgpt.com/plugins/${id}?open_in_app`;

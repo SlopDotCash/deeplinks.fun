@@ -297,6 +297,8 @@ Use `getAgentLink("zcode", platform, { action: "manage-shares" })` to open **My 
 
 Use **Kimi Code → Remote Control device or session** for a link copied from Kimi Code Desktop, `kimi rc`, or the CLI’s `/remote-control` command. Pass it to `getAgentLink("kimi-code", platform, { action: "remote-computer", target: copiedUrl })` on web, iOS, or Android. Sign in with the same Kimi account and region as the host. [Kimi Code Remote Control](https://www.kimi.com/code/docs/en/kimi-code-cli/guides/remote-control.html)
 
+Use **Kimi Code → Saved session** for a local session link copied from Kimi Code Desktop 1.6.0 or later. Pass the link or its session ID to `getAgentLink("kimi-code", "desktop", { action: "existing-chat", target: copiedUrl })`. The app opens a session already present in its local store. [Kimi Code Desktop release](https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.0)
+
 Use **Grok Bot → Public Page** to open a shared Page in a desktop or mobile browser. In your code, call `getAgentLink("grok-bot", "web", { action: "bot-page", target: copiedPageUrl })` with the full `https://<name>.pages.grok.bot/` address from Grok Bot’s share menu. [Grok Bot Page sharing](https://docs.x.ai/grok-bot/files-and-results#share-a-page)
 
 Use **Grok Bot → Settings** on desktop to open a pane such as Appearance. Pass a supported Settings ID or the app’s copied link to `getAgentLink("grok-bot", "desktop", { action: "settings", target: "appearance" })`. [Grok Bot settings](https://docs.x.ai/grok-bot/settings-and-notifications)

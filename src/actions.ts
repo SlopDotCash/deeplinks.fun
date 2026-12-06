@@ -1034,6 +1034,23 @@ const zcodeRemoteComputer: ActionDefinition = {
   },
 };
 
+const kimiCodeSavedSession: ActionDefinition = {
+  id: "existing-chat", label: "Open a saved Kimi Code session", url: "kimi-code://sessions/",
+  behavior: "launch", evidence: "documented", sources: [
+    "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.0",
+    "https://github.com/MoonshotAI/kimi-code/blob/kimi-code-desktop%401.6.0/apps/desktop/src/main/app/deep-link.ts",
+  ],
+  fields: { target: "" }, required: ["target"],
+  inputs: [input("target", "Session ID or copied Kimi Code link", "kimi-code://sessions/session-id")],
+  note: "Use Copy session link in Kimi Code Desktop 1.6.0 or later. The session must exist in the desktop app’s local store.",
+  prepare: ({ target }, url) => {
+    if (!target || unsafeCharacters.test(target)) return null;
+    const value = target.trim();
+    const id = value.toLowerCase().startsWith(url) ? value.slice(url.length) : value;
+    return /^[A-Za-z0-9_-]{1,128}$/u.test(id) ? url + id : null;
+  },
+};
+
 const kimiCodeRemoteComputer: ActionDefinition = {
   id: "remote-computer", label: "Open Remote Control device or session", url: "https://code-rc.kimi.ai/",
   behavior: "launch", evidence: "verified",
@@ -1399,7 +1416,10 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     android: [zcodeSharedChat, zcodeManageShares, zcodeRemoteComputer],
   },
   kimi: { web: [kimiSharedChat], ios: [kimiSharedChat], android: [kimiSharedChat] },
-  "kimi-code": { web: [kimiCodeRemoteComputer], ios: [kimiCodeRemoteComputer], android: [kimiCodeRemoteComputer] },
+  "kimi-code": {
+    desktop: [kimiCodeSavedSession],
+    web: [kimiCodeRemoteComputer], ios: [kimiCodeRemoteComputer], android: [kimiCodeRemoteComputer],
+  },
   gemini: { web: [geminiGem] },
   perplexity: { web: [perplexityProject], ios: [perplexityProject] },
 };
