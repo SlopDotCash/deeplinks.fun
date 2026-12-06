@@ -1,0 +1,139 @@
+{
+  "checkedOn": "2026-12-06",
+  "source": "https://code.claude.com/docs/en/claude-code-on-the-web#output",
+  "scope": "Static Playground build. Trusted clicks were intercepted before provider navigation or native dispatch.",
+  "results": [
+    {
+      "profile": "Desktop Chromium",
+      "browserVersion": "158.0.8127.18",
+      "platform": "web",
+      "rejectedLookalikeHost": true,
+      "controls": [
+        {
+          "session": "session_01HJKLMNOPQRSTUVWXYZ",
+          "iconOnly": false,
+          "expected": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ#no_universal_links",
+          "trustedClick": true
+        },
+        {
+          "session": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ?from=cli&m=0",
+          "iconOnly": false,
+          "expected": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ#no_universal_links",
+          "trustedClick": true
+        },
+        {
+          "session": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+          "iconOnly": false,
+          "expected": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ#no_universal_links",
+          "trustedClick": true
+        },
+        {
+          "session": "session_01HJKLMNOPQRSTUVWXYZ",
+          "iconOnly": true,
+          "expected": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ#no_universal_links",
+          "trustedClick": true
+        },
+        {
+          "session": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ?from=cli&m=0",
+          "iconOnly": true,
+          "expected": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ#no_universal_links",
+          "trustedClick": true
+        },
+        {
+          "session": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+          "iconOnly": true,
+          "expected": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ#no_universal_links",
+          "trustedClick": true
+        }
+      ]
+    },
+    {
+      "profile": "iPhone WebKit",
+      "browserVersion": "27.2",
+      "platform": "ios",
+      "rejectedLookalikeHost": true,
+      "controls": [
+        {
+          "session": "session_01HJKLMNOPQRSTUVWXYZ",
+          "iconOnly": false,
+          "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+          "trustedClick": true
+        },
+        {
+          "session": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ?from=cli&m=0",
+          "iconOnly": false,
+          "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+          "trustedClick": true
+        },
+        {
+          "session": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+          "iconOnly": false,
+          "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+          "trustedClick": true
+        },
+        {
+          "session": "session_01HJKLMNOPQRSTUVWXYZ",
+          "iconOnly": true,
+          "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+          "trustedClick": true
+        },
+        {
+          "session": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ?from=cli&m=0",
+          "iconOnly": true,
+          "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+          "trustedClick": true
+        },
+        {
+          "session": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+          "iconOnly": true,
+          "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+          "trustedClick": true
+        }
+      ]
+    },
+    {
+      "profile": "Pixel Chromium",
+      "browserVersion": "158.0.8127.18",
+      "platform": "android",
+      "rejectedLookalikeHost": true,
+      "controls": [
+        {
+          "session": "session_01HJKLMNOPQRSTUVWXYZ",
+          "iconOnly": false,
+          "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+          "trustedClick": true
+        },
+        {
+          "session": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ?from=cli&m=0",
+          "iconOnly": false,
+          "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+          "trustedClick": true
+        },
+        {
+          "session": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+          "iconOnly": false,
+          "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+          "trustedClick": true
+        },
+        {
+          "session": "session_01HJKLMNOPQRSTUVWXYZ",
+          "iconOnly": true,
+          "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+          "trustedClick": true
+        },
+        {
+          "session": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ?from=cli&m=0",
+          "iconOnly": true,
+          "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+          "trustedClick": true
+        },
+        {
+          "session": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+          "iconOnly": true,
+          "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+          "trustedClick": true
+        }
+      ]
+    }
+  ]
+}

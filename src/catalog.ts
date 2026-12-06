@@ -190,7 +190,7 @@ const claudeCodeMobileRoute = {
   sources: [claudeMobileDocs],
   fields: { prompt: "q", mode: "mode", repo: "repo", branch: "branch", session: "" },
   modes: ["plan", "code"],
-  note: "Requires Claude Code access. An empty link opens the session list, and a session ID opens that cloud session.",
+  note: "Requires Claude Code access. An empty link opens the session list. Use a session ID or a copied Claude Code URL to open an existing session.",
 } as const satisfies AgentRoute;
 
 const zcodeRemoteRoute = {
