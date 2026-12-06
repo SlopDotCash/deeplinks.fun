@@ -1,0 +1,77 @@
+{
+  "checkedAtUtc": "2026-12-06",
+  "host": {
+    "version": "macOS 26.6.1 (25G76)",
+    "architecture": "x86_64",
+    "environment": "GitHub-hosted"
+  },
+  "workflow": {
+    "runId": 47634162693,
+    "commit": "969d95beb216e0068f9cbb4241c748a356a5e5e9",
+    "runtimeJsonSha256": "a8ceffcbf5aeb19e0a2bd0fd4d30662dd63c31d955403b0bb11cf94b48bd92b5"
+  },
+  "desktop": {
+    "version": "1.6.0",
+    "release": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.0",
+    "x64DmgSha256": "df8c99e5acbb6ba848bf7ae1ffbe947dcb629fcf60a3ba70a3b07a62b6ebc9c6",
+    "bundleId": "com.kimi.code.desktop",
+    "signingAuthority": "Beijing Moonshot Technology Co., Ltd (2J9472RW75)",
+    "strictCodeSignatureVerified": true,
+    "gatekeeperSource": "Notarized Developer ID",
+    "launchServicesDefaultHandler": "/Users/runner/work/_temp/kimi-code-mac-qa/apps/Kimi Code.app"
+  },
+  "cli": {
+    "version": "2.9.0",
+    "release": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.9.0",
+    "x64ArchiveSha256": "3cb6d81fa19a0417d591f6952d89ea4cd7830b2639ca639157f986bd499a71c2",
+    "strictCodeSignatureVerified": true,
+    "seededAndAuditedThroughLoopbackApi": true
+  },
+  "sdk": {
+    "version": "0.1.89",
+    "tarball": "https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.89.tgz",
+    "tarballSha256": "46f01b40169b801c097cc6df710bd2949005b9c683df431b2c1aab13962a04f0",
+    "agent": "kimi-code",
+    "platform": "desktop",
+    "action": "existing-chat"
+  },
+  "setup": {
+    "exactEmptyWorkspaceLink": "kimi-code://open?root=%2FUsers%2Frunner%2Fwork%2F_temp%2Fkimi-code-mac-qa%2FEmpty%20Kimi%20QA%20Project&new=1",
+    "trustedThroughVisibleUi": true,
+    "skippedAppearanceSetup": true,
+    "appStoppedBeforeColdDispatch": true,
+    "workspaceStayedEmpty": true
+  },
+  "nativeChecks": {
+    "cold": {
+      "input": "bare local session ID",
+      "stockDispatchUrl": "kimi-code://sessions/session_03aaa961-a105-4301-90a6-822c667267b4",
+      "pid": 26557,
+      "windowId": 145,
+      "selectedRow": "North Loom Session",
+      "selectionVisuallyConfirmed": true,
+      "blankComposer": true,
+      "accountState": "Not signed in",
+      "turnsBefore": 0,
+      "turnsAfter": 0,
+      "screenshot": "cold-session.png",
+      "screenshotSha256": "c3510dd6cc1fe915da7cf3a1a90a737c8e0c62431a11e16df13bc949d43825b4"
+    },
+    "warm": {
+      "input": "copied-format URI",
+      "stockDispatchUrl": "kimi-code://sessions/session_ac92ec6b-2517-4627-8a9c-1984a3ee3519",
+      "pid": 26557,
+      "windowId": 145,
+      "selectedRow": "Quartz Hill Session",
+      "selectionVisuallyConfirmed": true,
+      "blankComposer": true,
+      "accountState": "Not signed in",
+      "turnsBefore": 0,
+      "turnsAfter": 0,
+      "screenshot": "warm-session.png",
+      "screenshotSha256": "c19f953dc1254af1bf9eb0dfdf95ec9095628c54550f294db2a77d7c2942a106"
+    }
+  },
+  "accountUsed": false,
+  "promptSubmitted": false
+}
