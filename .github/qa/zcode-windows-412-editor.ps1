@@ -410,13 +410,16 @@ try {
   $record.stage = 'official installer'
   $base = 'https://cdn-zcode.z.ai/zcode/electron/releases/4.1.2/windows-x64'
   $sha512 = 'Ex4biyO+U9WYwkbRhJu8l/d0Hl6cXn/WtHbzEj/2vG4nuoT9+7V6qIua02OMaBWfNMPw+1RYadpCDHvrOyeDmA=='
-  $record.manifestUrl = 'https://zcode.z.ai/api/v1/releases/electron/manifest?platform=windows-x86_64&channel=1'
+  $record.stableManifestUrl = 'https://zcode.z.ai/api/v1/releases/electron/manifest?platform=windows-x86_64&channel=1'
+  $record.manifestUrl = "$base/latest.yml"
   $record.downloadUrl = "$base/ZCode-4.1.2-win-x64.exe"
   $descriptor = Join-Path $scratch 'latest.yml'
   & curl.exe --fail --silent --show-error --location --proto '=https' --max-time 18 --max-filesize 30000 --output $descriptor $record.manifestUrl
   if ($LASTEXITCODE -ne 0) { throw 'Official updater descriptor fetch failed.' }
   $metadata = Get-Content -LiteralPath $descriptor -Raw
-  if ($metadata -notmatch '(?m)^version:\s*4\.1\.2\s*$' -or !$metadata.Contains($record.downloadUrl) -or !$metadata.Contains($sha512)) { throw 'Vendor stable updater does not pin the documented 4.1.2 installer.' }
+  if ($metadata -notmatch '(?m)^version:\s*4\.1\.2\s*$' -or
+      $metadata -notmatch '(?m)^\s*-\s*url:\s*ZCode-4\.1\.2-win-x64\.exe\s*$' -or
+      !$metadata.Contains($sha512)) { throw 'Vendor updater does not pin the documented 4.1.2 installer.' }
   & curl.exe --fail --silent --show-error --location --proto '=https' --connect-timeout 20 --max-time 120 --max-filesize 239000000 --output $installer $record.downloadUrl
   if ($LASTEXITCODE -ne 0) { throw 'Official ZCode artifact download failed.' }
   $record.installerBytes = (Get-Item -LiteralPath $installer).Length
