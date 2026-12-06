@@ -109,5 +109,10 @@
     "kimiAndroidNativeBannerHandoff": "../kimi-android-320-public-links/open-app-banner.json"
   },
   "previewCatalogMatrix": "preview-matrix.json",
-  "productionCatalogMatrix": "production-matrix.json"
+  "productionCatalogMatrix": "production-matrix.json",
+  "registryCoreInstall": {
+    "version": "0.1.95",
+    "reactInstalled": false,
+    "exactHermesMcpHref": true
+  }
 }

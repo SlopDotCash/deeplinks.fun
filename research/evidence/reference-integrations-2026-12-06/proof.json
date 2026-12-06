@@ -1,0 +1,182 @@
+{
+  "checkedOn": "2026-12-06",
+  "scope": "Current first-party response bytes and emitted link shapes. The check did not execute any agent route.",
+  "slopCash": {
+    "url": "https://slop.cash/assets/index-C9Ub0K1d.js",
+    "sha256": "19a0b3851801a5470a94c8b2aa60aea8cb55360d95d7e32ddb88e7eee413d9dc",
+    "method": "Current homepage JavaScript link definitions",
+    "routes": [
+      {
+        "label": "Claude Code",
+        "url": "claude://code/new",
+        "query": [
+          "q"
+        ]
+      },
+      {
+        "label": "Codex",
+        "url": "codex://new",
+        "query": [
+          "prompt"
+        ]
+      },
+      {
+        "label": "Cursor",
+        "url": "cursor://anysphere.cursor-deeplink/prompt",
+        "query": [
+          "text"
+        ]
+      },
+      {
+        "label": "Antigravity",
+        "url": "antigravity://open",
+        "query": [
+          "prompt"
+        ]
+      },
+      {
+        "label": "OpenClaw",
+        "url": "openclaw://agent",
+        "query": [
+          "message"
+        ]
+      },
+      {
+        "label": "Hermes Agent",
+        "url": "hermes://skill/install",
+        "query": [
+          "identifier"
+        ]
+      },
+      {
+        "label": "GitHub Copilot",
+        "url": "ghapp://session/new",
+        "query": [
+          "prompt"
+        ]
+      },
+      {
+        "label": "Grok Bot",
+        "url": "grokbot://app/v1/prompt",
+        "query": [
+          "text"
+        ]
+      },
+      {
+        "label": "Meta Muse",
+        "url": "https://agent.meta.ai/chat",
+        "query": []
+      },
+      {
+        "label": "OpenCode",
+        "url": "opencode://",
+        "query": []
+      }
+    ]
+  },
+  "slopDate": {
+    "url": "https://slop.date/",
+    "sha256": "ad8b4ba77d04d3b6673aeb3f8237df858d3fb25155838f1432704d9c378c0d3e",
+    "method": "Current server-rendered Open in anchors",
+    "routes": [
+      {
+        "label": "Open in ChatGPT",
+        "url": "https://chatgpt.com/",
+        "query": [
+          "q"
+        ]
+      },
+      {
+        "label": "Open in Claude",
+        "url": "https://claude.ai/new",
+        "query": [
+          "q"
+        ]
+      },
+      {
+        "label": "Open in Grok",
+        "url": "https://grok.com/",
+        "query": [
+          "q"
+        ]
+      },
+      {
+        "label": "Open in Gemini",
+        "url": "https://gemini.google.com/app",
+        "query": [
+          "q"
+        ]
+      },
+      {
+        "label": "Open in Perplexity",
+        "url": "https://www.perplexity.ai/search",
+        "query": [
+          "q"
+        ]
+      },
+      {
+        "label": "Open in Cursor",
+        "url": "https://cursor.com/link/prompt",
+        "query": [
+          "text"
+        ]
+      },
+      {
+        "label": "Open in OpenClaw",
+        "url": "openclaw://agent",
+        "query": [
+          "message"
+        ]
+      },
+      {
+        "label": "Open in Hermes",
+        "url": "hermes://skill/install",
+        "query": [
+          "identifier"
+        ]
+      }
+    ]
+  },
+  "vibestack": {
+    "url": "https://vibestack.fun/",
+    "sha256": "4b7781b8e19ee2fcc37a3099c4fac393b0ae11731b6e7de7da7bbf5fdfff9afa",
+    "method": "Current server-rendered Open in anchors",
+    "routes": [
+      {
+        "label": "Open in ChatGPT (Codex)",
+        "url": "codex://new",
+        "query": [
+          "prompt"
+        ]
+      },
+      {
+        "label": "Open in Claude Code",
+        "url": "claude://code/new",
+        "query": [
+          "q"
+        ]
+      },
+      {
+        "label": "Open in Grok Bot",
+        "url": "grokbot://app/v1/prompt",
+        "query": [
+          "text"
+        ]
+      },
+      {
+        "label": "Open in Cursor",
+        "url": "cursor://anysphere.cursor-deeplink/prompt",
+        "query": [
+          "text"
+        ]
+      },
+      {
+        "label": "Open in Muse",
+        "url": "https://www.meta.ai/",
+        "query": [
+          "prompt"
+        ]
+      }
+    ]
+  }
+}

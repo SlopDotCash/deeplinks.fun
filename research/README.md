@@ -10,9 +10,9 @@ Investigation started November 24, 2026. The [package catalog](../src/catalog.ts
 
 ## Reference integrations
 
-- [Slop Cash](https://slop.cash/) publishes Cursor's HTTPS handoff, Claude's `/new?q=`, ChatGPT and Grok's `?q=`, Meta AI's `?prompt=`, OpenClaw's `openclaw://agent?message=`, and Hermes' `hermes://skill/install?identifier=`. The Hermes button passes a skill URL. The November 27 app bundle retained those URL forms. [Shipped app bundle](https://slop.cash/assets/App-mv2_HYzx.js)
-- [Slop Date](https://slop.date/) published those Cursor, Claude, ChatGPT, Grok, OpenClaw, and Hermes forms in its page HTML. It also lists Gemini and Perplexity links.
-- [Vibestack](https://vibestack.fun/) published desktop links for Codex, Claude Code, Grok Bot, and Cursor. Its button labeled **Muse** builds `https://www.meta.ai/?prompt=…` for the Meta AI chat product. [Shipped bundle](https://vibestack.fun/assets/index-zW0Je-nk.js)
+- The December 6 Slop Cash bundle defines native links for Claude Code, Codex, Cursor, Antigravity, OpenClaw, Hermes, GitHub Copilot, Grok Bot, and OpenCode. Its Meta Muse link opens `https://agent.meta.ai/chat`. [Slop Cash](https://slop.cash/) · [Shipped bundle](https://slop.cash/assets/index-C9Ub0K1d.js)
+- The December 6 Slop Date HTML lists HTTPS links for Cursor, Claude, ChatGPT, Grok, Gemini, and Perplexity. Its OpenClaw link passes a message and its Hermes link passes the skill URL. [Slop Date](https://slop.date/)
+- The December 6 Vibestack HTML lists native links for Codex, Claude Code, Grok Bot, and Cursor. Its **Muse** button opens `https://www.meta.ai/?prompt=…` in Meta AI chat. [Vibestack](https://vibestack.fun/) · [Exact route shapes for all three sites](evidence/reference-integrations-2026-12-06/proof.json)
 - The [Flavio Copes deep links glossary](https://flaviocopes.com/ai-glossary/deep-links/) indexed Cursor, Claude Code, and Codex on November 3. xAI subsequently documented Grok Bot deeplinks on November 19.
 
 ## Evidence levels
