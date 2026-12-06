@@ -12,10 +12,39 @@ qa=$(mktemp -d "${RUNNER_TEMP}/t3-ios-250.XXXXXX")
 evidence="${RUNNER_TEMP}/t3-ios-250-evidence"
 mkdir -p "$evidence" "$qa/sdk"
 simulator=""
-cleanup() {
-  if [[ -n "$simulator" ]]; then
-    xcrun simctl shutdown "$simulator" || true
+checkpoint() {
+  printf '%s %s\n' "$(date -u +%FT%TZ)" "$*" | tee -a "$evidence/checkpoints.log"
+}
+
+simctl_logged() {
+  local name=$1 limit=$2 result=0
+  shift 2
+  checkpoint "Start $name"
+  python3 - "$limit" "$@" > "$evidence/$name.log" 2>&1 <<'PY' || result=$?
+import subprocess
+import sys
+
+try:
+    result = subprocess.run(['xcrun', 'simctl', *sys.argv[2:]], timeout=int(sys.argv[1]))
+except subprocess.TimeoutExpired:
+    print(f'simctl did not return within {sys.argv[1]} seconds', file=sys.stderr)
+    sys.exit(124)
+sys.exit(result.returncode)
+PY
+  checkpoint "Finish $name (exit $result)"
+  if (( result != 0 )); then
+    tail -15 "$evidence/$name.log" >&2
   fi
+  return "$result"
+}
+
+cleanup() {
+  local result=$?
+  checkpoint "Finished QA script (exit $result)"
+  if [[ -n "$simulator" ]]; then
+    simctl_logged shutdown 30 shutdown "$simulator" || true
+  fi
+  return "$result"
 }
 trap cleanup EXIT
 
@@ -71,10 +100,18 @@ pod install 2>&1 | tee "$evidence/pods.log"
 xcodebuild -workspace T3Code.xcworkspace -scheme T3Code -showdestinations \
   -derivedDataPath "$qa/build" 2>&1 | tee "$evidence/destinations.log"
 grep -Fq "$simulator" "$evidence/destinations.log"
-xcodebuild -workspace T3Code.xcworkspace -scheme T3Code -configuration Release \
+checkpoint 'Start Release simulator build'
+if xcodebuild -workspace T3Code.xcworkspace -scheme T3Code -configuration Release \
   -destination "id=$simulator" -derivedDataPath "$qa/build" -jobs 2 -hideShellScriptEnvironment \
   ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO \
-  build 2>&1 | tee "$evidence/build.log"
+  build > "$evidence/build.log" 2>&1; then
+  checkpoint 'Release simulator build succeeded'
+else
+  build_result=$?
+  checkpoint "Release simulator build failed (exit $build_result)"
+  tail -40 "$evidence/build.log" >&2
+  exit "$build_result"
+fi
 git -C "$qa/t3code" diff --exit-code
 
 app="$qa/build/Build/Products/Release-iphonesimulator/T3Code.app"
@@ -101,45 +138,96 @@ for result in request.results ?? [] {
 SWIFT
 swiftc -O "$qa/ReadScreen.swift" -o "$qa/read-screen"
 
-xcrun simctl bootstatus "$simulator" -b 2>&1 | tee "$evidence/boot.log"
-xcrun simctl install "$simulator" "$app"
+simctl_logged boot 300 bootstatus "$simulator" -b
 
-app_pid() {
-  xcrun simctl spawn "$simulator" launchctl list | awk -v id="$bundle_id" \
-    '$1 ~ /^[0-9]+$/ && index($3, "UIKitApplication:" id "[") == 1 { print $1 }'
+# Completion of bootstatus does not establish that SpringBoard and the simulator
+# display can answer a request. Probe both before installing or delivering links.
+ready=false
+for attempt in {1..5}; do
+  if simctl_logged "boot-processes-$attempt" 15 spawn "$simulator" launchctl list &&
+     awk '$1 ~ /^[0-9]+$/ && $3 == "com.apple.SpringBoard" { found = 1 } END { exit !found }' "$evidence/boot-processes-$attempt.log" &&
+     simctl_logged "boot-display-$attempt" 15 io "$simulator" screenshot --display=internal "$evidence/pre-install.png" &&
+     [[ -s "$evidence/pre-install.png" ]]; then
+    ready=true
+    break
+  fi
+  checkpoint 'Simulator readiness pending (SpringBoard or display unavailable)'
+  sleep 2
+done
+if [[ "$ready" != true ]]; then
+  checkpoint 'Simulator booted but did not report a ready SpringBoard and display'
+  exit 1
+fi
+
+simctl_logged install 300 install "$simulator" "$app"
+simctl_logged installed-app 30 get_app_container "$simulator" "$bundle_id" app
+installed_app=$(cat "$evidence/installed-app.log")
+installed_sha=$(shasum -a 256 "$installed_app/$executable" | awk '{print $1}')
+if [[ "$installed_sha" != "$executable_sha" ]]; then
+  checkpoint 'Installed simulator executable digest differs from the build'
+  exit 1
+fi
+checkpoint 'Verified the installed simulator executable digest'
+
+record_pid() {
+  local name=$1
+  simctl_logged "$name-processes" 15 spawn "$simulator" launchctl list
+  current_pid=$(awk -v id="$bundle_id" \
+    '$1 ~ /^[0-9]+$/ && index($3, "UIKitApplication:" id "[") == 1 { print $1 }' "$evidence/$name-processes.log")
+  checkpoint "$name app PID: ${current_pid:-absent}"
 }
 capture() {
   local case_name=$1
   local expected_screen=$2
-  local labels
-  for _ in {1..20}; do
-    xcrun simctl io "$simulator" screenshot "$evidence/$case_name.png" >/dev/null 2>&1
-    "$qa/read-screen" "$evidence/$case_name.png" > "$evidence/$case_name.txt"
+  local labels read_screen=false
+  for attempt in {1..12}; do
+    if ! simctl_logged "$case_name-screenshot-$attempt" 15 io "$simulator" screenshot --display=internal "$qa/screen.png"; then
+      sleep 1
+      continue
+    fi
+    cp "$qa/screen.png" "$evidence/$case_name.png"
+    if ! "$qa/read-screen" "$evidence/$case_name.png" > "$evidence/$case_name.txt" 2> "$evidence/$case_name-ocr.log"; then
+      checkpoint "OCR failed for $case_name (attempt $attempt)"
+      sleep 1
+      continue
+    fi
+    read_screen=true
     labels=$(tr '\n' ' ' < "$evidence/$case_name.txt" | tr '[:upper:]' '[:lower:]')
     if [[ $expected_screen == form ]]; then
       if [[ "$labels" == *"add environment"* && "$labels" == *"address"* && "$labels" == *"pairing code"* ]]; then
+        checkpoint "Observed $case_name form"
         return 0
       fi
     elif [[ "$labels" == *"settings"* && "$labels" != *"pairing code"* ]]; then
+      checkpoint "Observed $case_name Settings baseline"
       return 0
     fi
     sleep 1
   done
-  cat "$evidence/$case_name.txt" >&2
+  if [[ "$read_screen" == true ]]; then
+    checkpoint "Screenshots and OCR succeeded but $case_name did not show the expected screen"
+    cat "$evidence/$case_name.txt" >&2
+  else
+    checkpoint "No screenshot could be read for $case_name"
+  fi
   return 1
 }
 
-[[ -z $(app_pid) ]]
-xcrun simctl openurl "$simulator" "$href"
+record_pid cold-before
+[[ -z "$current_pid" ]]
+simctl_logged cold-openurl 45 openurl "$simulator" "$href"
 capture cold-form form
-pid=$(app_pid)
+record_pid cold-after
+pid=$current_pid
 [[ "$pid" =~ ^[0-9]+$ ]]
-xcrun simctl openurl "$simulator" 't3code://settings'
+simctl_logged settings-openurl 45 openurl "$simulator" 't3code://settings'
 capture warm-baseline settings
-[[ $(app_pid) == "$pid" ]]
-xcrun simctl openurl "$simulator" "$href"
+record_pid warm-before
+[[ "$current_pid" == "$pid" ]]
+simctl_logged warm-openurl 45 openurl "$simulator" "$href"
 capture warm-form form
-[[ $(app_pid) == "$pid" ]]
+record_pid warm-after
+[[ "$current_pid" == "$pid" ]]
 
 jq -n --arg commit "$source_commit" --arg tag "$source_tag" --arg release "$release" \
   --arg packageSha "$package_sha" --arg href "$href" --arg executableSha "$executable_sha" \
