@@ -7,6 +7,8 @@ package_version=0.1.103
 package_sha=ed663216ecd5c313914caad165fa2962388a03e481d64c35010bc896428c8b01
 runtime=com.apple.CoreSimulator.SimRuntime.iOS-27-1
 bundle_id=com.t3tools.t3code
+# iPhone Duo exposes two internal displays. Display 1 is the primary LCD.
+simulator_display=1
 
 qa=$(mktemp -d "${RUNNER_TEMP}/t3-ios-250.XXXXXX")
 evidence="${RUNNER_TEMP}/t3-ios-250-evidence"
@@ -146,7 +148,7 @@ ready=false
 for attempt in {1..5}; do
   if simctl_logged "boot-processes-$attempt" 15 spawn "$simulator" launchctl list &&
      awk '$1 ~ /^[0-9]+$/ && $3 == "com.apple.SpringBoard" { found = 1 } END { exit !found }' "$evidence/boot-processes-$attempt.log" &&
-     simctl_logged "boot-display-$attempt" 15 io "$simulator" screenshot --display=internal "$evidence/pre-install.png" &&
+     simctl_logged "boot-display-$attempt" 15 io "$simulator" screenshot --display="$simulator_display" "$evidence/pre-install.png" &&
      [[ -s "$evidence/pre-install.png" ]]; then
     ready=true
     break
@@ -181,7 +183,7 @@ capture() {
   local expected_screen=$2
   local labels read_screen=false
   for attempt in {1..12}; do
-    if ! simctl_logged "$case_name-screenshot-$attempt" 15 io "$simulator" screenshot --display=internal "$qa/screen.png"; then
+    if ! simctl_logged "$case_name-screenshot-$attempt" 15 io "$simulator" screenshot --display="$simulator_display" "$qa/screen.png"; then
       sleep 1
       continue
     fi
