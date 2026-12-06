@@ -452,9 +452,11 @@ Mobile test inventory showed locally available iOS 18.1 simulators, all shut dow
 | File | Source |
 | --- | --- |
 | `grok.svg` | [Grok's site favicon](https://grok.com/images/favicon.svg), with its HTML backdrop-blur container removed for SVG embedding. Branding paths, fills and masks are preserved. |
-| `grok-bot.svg` | Brand geometry from the `grok-bot-mark` hero SVG on the [Grok Bot product page](https://x.ai/bot), with standalone monochrome fills. |
+| `grok-bot.svg` | Earlier `grok-bot-mark` hero export from the [Grok Bot product page](https://x.ai/bot), with standalone monochrome fills. The current redirect leads to a page with multiple animated hero vectors. |
 | `meta-muse.svg` | [Official Muse app icon](https://muse.ai/images/landing/brand/muse-app-icon.svg). |
 | `meta-ai.svg` | [Official Meta AI orbital logo](https://meta.ai/images/meta-ai-orbit-logo-gradient-3d_light.svg). |
 | `kimi.svg` | The small Kimi product mark from the header of the [Kimi Help Center](https://www.kimi.ai/help/getting-started/overview). |
 | `hermes.svg` | [Official Nous girl SVG](https://github.com/NousResearch/hermes-agent/blob/main/assets/nous-girl-black.svg). |
 | `openclaw.svg` | [Official OpenClaw mascot SVG](https://openclaw.ai/brand/openclaw-mascot.svg). |
+
+The December 6 follow-up matched 16 packaged icons to publisher SVG bytes or drawing geometry, then checked their hashes against the public npm v0.1.91 tarball. The Hermes export preserves the publisher’s path, transform, fill, and viewBox. [Publisher asset checks](evidence/icon-sources-2026-12-06/proof.json)

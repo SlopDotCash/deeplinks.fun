@@ -1,0 +1,134 @@
+{
+  "checkedOnUtc": "2026-12-06",
+  "packageVersion": "0.1.91",
+  "assetBase": "icons/",
+  "assets": [
+    {
+      "icon": "antigravity",
+      "source": "https://antigravity.google/assets/image/brand/antigravity-icon__full-color.svg",
+      "match": "exact SVG bytes",
+      "packageSha256": "d775965ea1f8060538c15f758a3e22487317211fcb6051333b5e023f35aa726f",
+      "publisherSvgSha256": "d775965ea1f8060538c15f758a3e22487317211fcb6051333b5e023f35aa726f"
+    },
+    {
+      "icon": "meta-muse",
+      "source": "https://muse.ai/images/landing/brand/muse-app-icon.svg",
+      "match": "exact SVG bytes",
+      "packageSha256": "ec2614991da567f9149bde336472e5fefacb4d06842574584537649f4ac61fab",
+      "publisherSvgSha256": "ec2614991da567f9149bde336472e5fefacb4d06842574584537649f4ac61fab"
+    },
+    {
+      "icon": "meta-ai",
+      "source": "https://meta.ai/images/meta-ai-orbit-logo-gradient-3d_light.svg",
+      "match": "exact SVG bytes",
+      "packageSha256": "80612133d7ccfd51cbdcd4e1625a7f0df642a5b1465deddfa8ec7c2969dcf6e8",
+      "publisherSvgSha256": "80612133d7ccfd51cbdcd4e1625a7f0df642a5b1465deddfa8ec7c2969dcf6e8"
+    },
+    {
+      "icon": "openclaw",
+      "source": "https://openclaw.ai/brand/openclaw-mascot.svg",
+      "match": "exact vector XML after formatting",
+      "packageSha256": "77279b75e2fc1c88ff6f96570134cf3298a6a8d4398641ffe9832d2ac16f7583",
+      "publisherSvgSha256": "87d87ee7bb4e6fb868bf5ac1a873fb3669dc5c14cdf71ec8ded97f1869a12ce3"
+    },
+    {
+      "icon": "opencode",
+      "source": "https://opencode.ai/brand/files/opencode-logo-light.svg",
+      "match": "exact SVG bytes",
+      "packageSha256": "0192e1384d474d2d2d4fef81c02bf6aa0d75d2d47b28a529e86c01a1664c842a",
+      "publisherSvgSha256": "0192e1384d474d2d2d4fef81c02bf6aa0d75d2d47b28a529e86c01a1664c842a"
+    },
+    {
+      "icon": "t3-code",
+      "source": "https://raw.githubusercontent.com/pingdotgg/t3code/v0.1.11/assets/prod/logo.svg",
+      "match": "exact SVG bytes",
+      "packageSha256": "fbceddbceeb75136fb8e2c702cf0fe459d153b629abbda6262a63d7c4c65e673",
+      "publisherSvgSha256": "fbceddbceeb75136fb8e2c702cf0fe459d153b629abbda6262a63d7c4c65e673"
+    },
+    {
+      "icon": "hermes",
+      "source": "https://raw.githubusercontent.com/NousResearch/hermes-agent/main/assets/nous-girl-black.svg",
+      "match": "same rendered vector path, transform, fill, and viewBox after removing editor metadata",
+      "packageSha256": "9a04db481015d34f2b135ff81f0cab673e613c679cee61e8e8499c7bd8dc814e",
+      "publisherSvgSha256": "d105c5357560610b0d5357b0311e89f814ea7b5e86203d922a3386572c8e66ef"
+    },
+    {
+      "icon": "github-copilot",
+      "source": "https://raw.githubusercontent.com/primer/octicons/ab786838f7ec93523b82c2905e37b9e0c8639e43/icons/copilot-24.svg",
+      "match": "exact SVG bytes",
+      "packageSha256": "eeafb3c2f333e04ccf7d031ae215f7adafaed4c6352556b0bf79496e048bcdd7",
+      "publisherSvgSha256": "eeafb3c2f333e04ccf7d031ae215f7adafaed4c6352556b0bf79496e048bcdd7"
+    },
+    {
+      "icon": "kimi-code",
+      "source": "https://raw.githubusercontent.com/MoonshotAI/kimi-code/kimi-code-desktop%401.4.3/KIMI%20CODE%20LOGO/Original%20Logo.svg",
+      "match": "exact SVG bytes",
+      "packageSha256": "065fcf81c1920fe9c20edc847392d6b6bb419804975e97076d0e3524fe72930c",
+      "publisherSvgSha256": "065fcf81c1920fe9c20edc847392d6b6bb419804975e97076d0e3524fe72930c"
+    },
+    {
+      "icon": "chatgpt",
+      "source": "https://cdn.openai.com/brand/openai-logos.zip",
+      "match": "exact SVG bytes",
+      "packageSha256": "75c1e9fffa5e8c437bec1d67197a73992bca45d166c6ff23215185dea8fae92a",
+      "publisherSvgSha256": "75c1e9fffa5e8c437bec1d67197a73992bca45d166c6ff23215185dea8fae92a",
+      "zipMember": "OpenAI-logos/SVGs/OAI_OpenAI-Blossom_Black.svg"
+    },
+    {
+      "icon": "claude",
+      "source": "https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-button#logo-file",
+      "match": "same publisher drawing paths and fill",
+      "packageSha256": "29922da24828238991d3c786d67dbe7264fb0a5840d3027d58414e7b83984a8a",
+      "publisherSvgSha256": "7ae59719d765b34ad36d86cbe574a243a27a9e2a417471d74ec55016d23acc0d",
+      "providerSample": "claude-logo.svg in the Logo file section"
+    },
+    {
+      "icon": "cursor",
+      "source": "https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/brand/cursor-brand-assets.zip",
+      "zipMember": "General Logos/Cube/SVG/CUBE_2D_LIGHT.svg",
+      "match": "exact SVG bytes",
+      "packageSha256": "c483c02f78eb2619778fdd959e72a9adfac4844854472cd2653d4cbfd60e4d71",
+      "publisherSvgSha256": "c483c02f78eb2619778fdd959e72a9adfac4844854472cd2653d4cbfd60e4d71"
+    },
+    {
+      "icon": "grok-build",
+      "source": "https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/brand/cursor-brand-assets.zip",
+      "zipMember": "General Logos/Cube/SVG/CUBE_2D_LIGHT.svg",
+      "match": "exact SVG bytes",
+      "packageSha256": "c483c02f78eb2619778fdd959e72a9adfac4844854472cd2653d4cbfd60e4d71",
+      "publisherSvgSha256": "c483c02f78eb2619778fdd959e72a9adfac4844854472cd2653d4cbfd60e4d71"
+    },
+    {
+      "icon": "grok",
+      "source": "https://grok.com/images/favicon.svg",
+      "match": "all bundled SVG drawing paths found in the publisher vector",
+      "matchedPaths": 8,
+      "packageSha256": "1cba91592be1921bde6c1fd5984e789a6077def2bd23ed5d7b595d15e70f2137"
+    },
+    {
+      "icon": "kimi",
+      "source": "https://www.kimi.ai/help/getting-started/overview",
+      "match": "all bundled SVG drawing paths found in the publisher vector",
+      "matchedPaths": 1,
+      "packageSha256": "96e67a4ce82cbccf08e999212fcdc85d7072ce550cf329183aa25b80f1f18cdc"
+    },
+    {
+      "icon": "zcode",
+      "source": "https://zcode.z.ai/en",
+      "match": "all bundled SVG drawing paths found in the publisher vector",
+      "matchedPaths": 3,
+      "packageSha256": "44bb3b6780e40fe23b6f7f1aeaa5a87aad9964851b69b10211533e35ea459e10"
+    }
+  ],
+  "otherObservations": [
+    {
+      "icon": "grok-bot",
+      "source": "https://x.ai/bot",
+      "redirectedTo": "https://grok.com/product/bot",
+      "publisherHeroMarksInspected": 37,
+      "exactArchivedDrawingPathsFound": 0,
+      "note": "The shipped icon retains the earlier first-party hero export. The current product page publishes a set of different animated hero vectors."
+    }
+  ],
+  "scope": "Exact bytes, normalized XML, or drawing-path match as recorded per asset. All checked bundled hashes also match the published v0.1.91 npm tarball."
+}
