@@ -1,0 +1,28 @@
+{
+  "checkedOnUtc": "2026-12-06",
+  "storefront": "US App Store",
+  "lookup": "https://itunes.apple.com/lookup?id=6787819824&country=us",
+  "listing": "https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824",
+  "trackId": 6787819824,
+  "seller": "T3 Tools, Inc.",
+  "bundleId": "com.t3tools.t3code",
+  "version": "2.5.0",
+  "currentVersionReleaseDate": "2026-12-05T18:03:15Z",
+  "minimumOsVersion": "18.0",
+  "publisherReleaseRun": "https://github.com/pingdotgg/t3code/actions/runs/47451907818",
+  "publisherIosSubmission": "https://github.com/pingdotgg/t3code/actions/runs/47451907818/job/145456289318",
+  "publisherBuildRecord": "https://github.com/pingdotgg/t3code/actions/runs/47451907818/job/145461329014",
+  "appStoreConnectSubmission": "success",
+  "productionSourceTag": "mobile-ios-build/production/2.5.0/405429817d1117ad1248c5de64afe1b917f9ebb9",
+  "productionSourceCommit": "276d1ee5fa90b8f0d46ef42049aca2ce6325aa91",
+  "publicArtifacts": [
+    {
+      "name": "android-store-aab-47451907818-1",
+      "id": 15901984793,
+      "bytes": 105561145,
+      "sha256": "304929c7a81bae1c3eff007948c4683aa28d88798ba4f9f274943c956af9bfa3"
+    }
+  ],
+  "appStoreInstallVerified": false,
+  "appStoreDeepLinkDispatchVerified": false
+}
