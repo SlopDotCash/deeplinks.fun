@@ -55,6 +55,8 @@ const desktopPlugins = "https://learn.chatgpt.com/docs/reference/commands";
 const grokPlugins = "https://docs.x.ai/grok-bot/deep-links#add-a-plugin";
 const grokAndroidPluginCheck = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/grok-bot-android-plugin/proof.json";
 const grokMobileAssociation = "https://app-site-association.cdn-apple.com/a/v1/x.ai";
+const grokMarketplaceLegacy = "https://x.ai/bot/marketplace";
+const grokMarketplaceProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/grok-bot-marketplace-cutover/proof.json";
 const antigravityPlugins = "https://antigravity.google/docs/build-plugins#share-deep-links-to-your-plugin";
 const antigravityMarketplaceDocs = "https://antigravity.google/docs/marketplace/#open-plugins-with-deep-links";
 const antigravityMarketplaceProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/antigravity-copied-marketplace/proof.json";
@@ -367,26 +369,29 @@ const grokBotTemplate = grokBotShare({
 }, "grokbot://app/v1/bot-template", /^[a-z0-9_-]{21}(?:\/[a-z0-9_-]+)?$/iu, "confirm");
 
 const grokBotMarketplace: ActionDefinition = {
-  id: "bot-marketplace", label: "Open Bot Marketplace", url: "https://x.ai/bot/marketplace",
+  id: "bot-marketplace", label: "Open Bot Marketplace", url: "https://grok.com/marketplace",
   behavior: "launch", evidence: "verified",
   sources: [
-    "https://x.ai/bot/marketplace",
-    "https://x.ai/bot/marketplace/bots/projects-manager",
-    "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/grok-bot-marketplace/proof.json",
+    "https://docs.grok.com/grok-bot/get-started",
+    "https://grok.com/marketplace",
+    "https://grok.com/.well-known/assetlinks.json",
+    grokMarketplaceProof,
   ],
   fields: { target: "" }, required: [],
   inputs: [input("target", "Marketplace URL or path (optional)", "bots/projects-manager")],
-  note: "Opens the public catalog, a category, or a template in the browser. Import Bot is a separate action on the template page.",
+  query: { stay_in_browser: "true" },
+  note: "Opens the public gallery, a category, or a template preview. Accepts copied Grok.com links and older x.ai Marketplace links.",
   prepare: ({ target }, url) => {
     if (unsafeCharacters.test(target ?? "")) return null;
     const value = target?.trim();
     if (!value) return url;
-    const basePath = new URL(url).pathname;
-    const link = readLink(value, url);
-    const pathname = link?.pathname.replace(/\/$/u, "");
+    const current = readLink(value, url);
+    const legacy = current ? null : readLink(value, grokMarketplaceLegacy);
+    const pathname = (current ?? legacy)?.pathname.replace(/\/$/u, "");
+    const basePath = legacy ? "/bot/marketplace" : "/marketplace";
     if (pathname === basePath) return url;
-    if (pathname && !pathname.startsWith(`${basePath}/`)) return null;
-    const path = pathname ? pathname.slice(basePath.length + 1) : value.replace(/\/$/u, "");
+    if (pathname !== undefined && !pathname.startsWith(`${basePath}/`)) return null;
+    const path = pathname === undefined ? value.replace(/\/$/u, "") : pathname.slice(basePath.length + 1);
     return (path !== "bots" && slug.test(path)) || (path.startsWith("bots/") && slug.test(path.slice(5)))
       ? `${url}/${path}` : null;
   },
@@ -1094,9 +1099,17 @@ const grokAndroidInstall = googlePlayInstall("Grok", "ai.x.grok", [
   "https://play.google.com/store/apps/details?id=ai.x.grok",
 ]);
 const grokBotAndroidInstall = googlePlayInstall("Grok Bot", "ai.x.grok.bot", [
-  "https://docs.x.ai/grok-bot/mobile#requirements",
+  "https://docs.grok.com/grok-bot/mobile#requirements",
   "https://play.google.com/store/apps/details?id=ai.x.grok.bot",
 ]);
+const grokBotIosStore = "https://apps.apple.com/us/app/grok-bot/id6794501026";
+const grokBotIosInstall: ActionDefinition = {
+  id: "install", label: "Get Grok Bot on the App Store", url: grokBotIosStore,
+  behavior: "handoff", evidence: "verified", sources: ["https://docs.grok.com/grok-bot/mobile#requirements", grokBotIosStore],
+  fields: {}, required: [], inputs: [],
+  note: "Opens the official Grok Bot listing for iPhone and iPad. Requires iOS or iPadOS 18 or later.",
+  prepare: (_fields, url) => url,
+};
 const openClawAndroidInstall = googlePlayInstall("OpenClaw", "ai.openclaw.app", [
   "https://docs.openclaw.ai/platforms/android",
   "https://play.google.com/store/apps/details?id=ai.openclaw.app",
@@ -1684,11 +1697,12 @@ const codexDesktopActions = [codexPlugin, codexLocalPlugin, codexInstall, codexP
   codexAutomations, codexPetInstall];
 const claudeCowork: ActionDefinition = {
   id: "cowork", label: "Open Claude Cowork", url: "claude://cowork/new",
-  behavior: "draft", evidence: "documented", sources: [
+  behavior: "draft", evidence: "verified", sources: [
     claudeDesktopLinkDocs,
     "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-cowork-native/proof.json",
+    "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-cowork-macos-signed-in/proof.json",
   ],
-  note: "Prefills a Cowork draft in Claude Desktop. Claude asks for confirmation before adopting linked folders. Stock macOS opened both exact links to Claude sign-in. The composer requires an eligible account.",
+  note: "Signed-in Claude Desktop on macOS showed the exact unsent draft, both file attachments, and a folder group. Review the linked paths before sending.",
   fields: { prompt: "q", folders: "folder", files: "file" }, required: [], promptLimit: claudeCoworkPromptLimit,
   inputs: [input("prompt", "Draft prompt"), input("folders", "Absolute folders"), input("files", "Absolute files")],
   prepare: ({ prompt }, url) => (prompt?.length ?? 0) <= claudeCoworkPromptLimit ? url : null,
@@ -1745,7 +1759,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
   "grok-bot": {
     web: [grokPlugin, grokTeamBot.web, grokBotTemplate.web, grokBotMarketplace, grokBotPage],
     desktop: [grokPlugin, grokTeamPlugin, grokTeamBot.desktop, grokBotTemplate.desktop, grokBotSettings],
-    ios: [...grokMobileActions, grokBotMarketplace, grokBotPage],
+    ios: [...grokMobileActions, grokBotMarketplace, grokBotPage, grokBotIosInstall],
     android: [
       {
         ...grokPlugin, sources: [...grokPlugin.sources, grokAndroidPluginCheck],

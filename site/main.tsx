@@ -55,7 +55,7 @@ const DESKTOP_TOOL_EXAMPLES: readonly DesktopToolExample[] = [
       { key: "folders", label: "Absolute folders (optional, one per line)", placeholder: "/absolute/path/to/folder" },
       { key: "files", label: "Absolute files (optional, one per line)", placeholder: "/absolute/path/to/notes.md" },
     ],
-    note: "Claude asks you to confirm linked folders. The draft stays unsent.",
+    note: "Review the linked files and folders in Claude before sending.",
     invalidInput: "Enter one absolute local path per line and check the draft length.",
   },
   {
@@ -227,6 +227,8 @@ const DESTINATION_EXAMPLES: readonly DestinationExample[] = [
     placeholder: "https://tiny-city.grok.me/", action: "published-app" },
   { agent: "grok-bot", label: "Public Page", inputLabel: "Public Grok Bot Page link",
     placeholder: "https://bot-team-kanban-example-2ncd.pages.grok.bot/", action: "bot-page" },
+  { agent: "grok-bot", label: "Marketplace", inputLabel: "Grok Bot Marketplace URL or path",
+    placeholder: "https://grok.com/marketplace/bots/projects-manager", action: "bot-marketplace" },
   { agent: "grok-bot", label: "Settings", inputLabel: "Settings ID or copied Grok Bot link",
     placeholder: "appearance", action: "settings", platform: "desktop" },
   { agent: "antigravity", label: "Marketplace plugin", inputLabel: "Antigravity plugin name or copied link",
@@ -435,7 +437,7 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
   },
   "grok-bot": {
     install: {
-      label: "Google Play",
+      label: "Install",
       options: () => ({}),
     },
     settings: {
@@ -460,7 +462,7 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     },
     "bot-marketplace": {
       label: "Bot Marketplace",
-      options: () => ({ target: "bots/projects-manager" }),
+      options: () => ({}),
     },
     "bot-page": {
       label: "Public Page",

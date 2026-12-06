@@ -1525,27 +1525,47 @@ test("builds provider-specific plugin, skill and shared-assistant destinations",
 });
 
 test("opens Grok Bot Marketplace pages without invoking template import", () => {
-  const base = "https://x.ai/bot/marketplace";
+  const base = "https://grok.com/marketplace";
+  const legacy = "https://x.ai/bot/marketplace";
+  const query = "?stay_in_browser=true";
   const action = "bot-marketplace";
   for (const platform of ["web", "ios", "android"]) {
-    assert.equal(getAgentLink("grok-bot", platform, { action }), base);
-    assert.equal(getAgentLink("grok-bot", platform, { action, target: `${base}/?ref=inert#drop` }), base);
+    assert.equal(getAgentLink("grok-bot", platform, { action }), `${base}${query}`);
+    for (const origin of [base, legacy]) {
+      assert.equal(getAgentLink("grok-bot", platform, { action, target: `${origin}/?ref=inert#drop` }), `${base}${query}`);
+    }
     for (const page of ["engineering", "bots/projects-manager"]) {
-      assert.equal(getAgentLink("grok-bot", platform, { action, target: page }), `${base}/${page}`);
-      const options = { action, target: `${base}/${page}/?ref=inert#drop` };
-      assert.equal(getAgentLink("grok-bot", platform, options), `${base}/${page}`);
-      for (const iconOnly of [true, false]) {
-        const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "grok-bot", platform, options, iconOnly }));
-        assert.ok(markup.includes(`href="${base}/${page}"`));
+      const expected = `${base}/${page}${query}`;
+      for (const target of [page, `${base}/${page}/?ref=inert#drop`, `${legacy}/${page}?stay_in_browser=false`]) {
+        const options = { action, target };
+        assert.equal(getAgentLink("grok-bot", platform, options), expected);
+        for (const iconOnly of [true, false]) {
+          const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "grok-bot", platform, options, iconOnly }));
+          assert.ok(markup.includes(`href="${expected}"`));
+        }
+        assert.equal(getAgentLink("grok-bot", platform, { ...options, prompt: special }), null);
       }
-      assert.equal(getAgentLink("grok-bot", platform, { ...options, prompt: special }), null);
     }
     for (const target of ["bots", "bots/../engineering", "bots/has%2Fslash", "https://x.ai/bot/AZKaQOsjrAa51Nb4xvTur",
-      "https://unrelated@example.com/bot/marketplace/engineering", "https://x.ai.example/bot/marketplace/engineering"]) {
+      "https://unrelated@example.com/bot/marketplace/engineering", "https://x.ai.example/bot/marketplace/engineering",
+      "https://grok.com/bot/marketplace/engineering", "https://grok.com.example/marketplace/engineering",
+      "https://elsewhere@grok.com/marketplace/engineering", `${base}/bots/has%2Fslash`]) {
       assert.equal(getAgentLink("grok-bot", platform, { action, target }), null);
     }
   }
   assert.equal(getAgentRoute("grok-bot", "desktop", action), null);
+});
+
+test("opens the official Grok Bot App Store listing", () => {
+  const options = { action: "install" };
+  const href = "https://apps.apple.com/us/app/grok-bot/id6794501026";
+  assert.equal(getAgentLink("grok-bot", "ios", options), href);
+  assert.equal(getAgentRoute("grok-bot", "ios", options.action).behavior, "handoff");
+  assert.equal(getAgentLink("grok-bot", "ios", { ...options, target: "other" }), null);
+  for (const iconOnly of [true, false]) {
+    const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "grok-bot", platform: "ios", options, iconOnly }));
+    assert.ok(markup.includes(`href="${href}"`));
+  }
 });
 
 test("opens the Kimi+ gallery and copied assistant links in desktop and mobile browsers", () => {
@@ -2300,7 +2320,7 @@ test("opens the correct Google Play listing for Grok and Grok Bot", () => {
     assert.notEqual(getAgentLink(agent, "android"), href);
     assert.equal(getAgentLink(agent, "android", { ...options, prompt: special }), null);
     assert.equal(getAgentLink(agent, "android", { ...options, target: "com.anthropic.claude" }), null);
-    for (const platform of ["web", "desktop", "ios"]) {
+    for (const platform of ["web", "desktop"]) {
       assert.equal(getAgentLink(agent, platform, options), null);
     }
     for (const iconOnly of [true, false]) {

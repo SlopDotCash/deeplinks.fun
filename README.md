@@ -340,6 +340,8 @@ Use **Kimi Code → Saved session** for a local session link copied from Kimi Co
 
 Use **Grok Bot → Public Page** to open a shared Page in a desktop or mobile browser. In your code, call `getAgentLink("grok-bot", "web", { action: "bot-page", target: copiedPageUrl })` with the full `https://<name>.pages.grok.bot/` address from Grok Bot’s share menu. [Grok Bot Page sharing](https://docs.x.ai/grok-bot/files-and-results#share-a-page)
 
+Use **Grok Bot → Marketplace** with a copied Marketplace URL or path. Set `action: "bot-marketplace"` and pass it as `target` on Web, iOS, or Android. Omit `target` for the gallery. The SDK accepts current Grok.com links and legacy x.ai Marketplace links. For the official App Store or Google Play listing, select iOS or Android and use `action: "install"`. [Bot Marketplace](https://grok.com/marketplace) · [Grok Bot mobile setup](https://docs.grok.com/grok-bot/mobile#requirements)
+
 Use **Grok Bot → Settings** on desktop to open a pane such as Appearance. Pass a supported Settings ID or the app’s copied link to `getAgentLink("grok-bot", "desktop", { action: "settings", target: "appearance" })`. [Grok Bot settings](https://docs.x.ai/grok-bot/settings-and-notifications)
 
 Use **Grok → Imagine post** to open a shared creation. Pass the copied Imagine post link or its UUID to `getAgentLink("grok", "web", { action: "imagine-post", target: copiedPostUrl })`. Use `"ios"` or `"android"` to request a handoff to the installed app. [Public Imagine example](https://grok.com/imagine/post/8d29841d-c4d9-4029-88e0-341a1c7dc019)

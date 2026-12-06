@@ -1,0 +1,147 @@
+{
+  "checkedOn": "2026-12-06",
+  "sources": [
+    "https://docs.grok.com/grok-bot/get-started",
+    "https://docs.grok.com/grok-bot/mobile#requirements"
+  ],
+  "legacyRedirects": [
+    {
+      "url": "https://x.ai/bot/marketplace?stay_in_browser=true",
+      "status": 308,
+      "target": "https://grok.com/marketplace?stay_in_browser=true"
+    },
+    {
+      "url": "https://x.ai/bot/marketplace/engineering?stay_in_browser=true",
+      "status": 308,
+      "target": "https://grok.com/marketplace/engineering?stay_in_browser=true"
+    },
+    {
+      "url": "https://x.ai/bot/marketplace/bots/projects-manager?stay_in_browser=true",
+      "status": 308,
+      "target": "https://grok.com/marketplace/bots/projects-manager?stay_in_browser=true"
+    }
+  ],
+  "directSignedOutBrowserNavigation": [
+    {
+      "profile": "Desktop Chromium",
+      "browser": "158.0.8127.18",
+      "results": [
+        {
+          "url": "https://grok.com/marketplace?stay_in_browser=true",
+          "status": 200,
+          "title": "Bot Marketplace | Grok",
+          "heading": "Bot Marketplace"
+        },
+        {
+          "url": "https://grok.com/marketplace/engineering?stay_in_browser=true",
+          "status": 200,
+          "title": "Engineering · Bot Marketplace | Grok",
+          "heading": "Bot Marketplace"
+        },
+        {
+          "url": "https://grok.com/marketplace/bots/projects-manager?stay_in_browser=true",
+          "status": 200,
+          "title": "Projects Manager · Bot Marketplace | Grok",
+          "heading": "Projects Manager"
+        }
+      ]
+    },
+    {
+      "profile": "iPhone 15 WebKit",
+      "browser": "27.2",
+      "results": [
+        {
+          "url": "https://grok.com/marketplace?stay_in_browser=true",
+          "status": 200,
+          "title": "Bot Marketplace | Grok",
+          "heading": "Bot Marketplace"
+        },
+        {
+          "url": "https://grok.com/marketplace/engineering?stay_in_browser=true",
+          "status": 200,
+          "title": "Engineering · Bot Marketplace | Grok",
+          "heading": "Bot Marketplace"
+        },
+        {
+          "url": "https://grok.com/marketplace/bots/projects-manager?stay_in_browser=true",
+          "status": 200,
+          "title": "Projects Manager · Bot Marketplace | Grok",
+          "heading": "Projects Manager"
+        }
+      ]
+    },
+    {
+      "profile": "Pixel 9 Chromium",
+      "browser": "158.0.8127.18",
+      "results": [
+        {
+          "url": "https://grok.com/marketplace?stay_in_browser=true",
+          "status": 200,
+          "title": "Bot Marketplace | Grok",
+          "heading": "Bot Marketplace"
+        },
+        {
+          "url": "https://grok.com/marketplace/engineering?stay_in_browser=true",
+          "status": 200,
+          "title": "Engineering · Bot Marketplace | Grok",
+          "heading": "Bot Marketplace"
+        },
+        {
+          "url": "https://grok.com/marketplace/bots/projects-manager?stay_in_browser=true",
+          "status": 200,
+          "title": "Projects Manager · Bot Marketplace | Grok",
+          "heading": "Projects Manager"
+        }
+      ]
+    }
+  ],
+  "apple": {
+    "source": "https://app-site-association.cdn-apple.com/a/v1/grok.com",
+    "origin": "https://grok.com/.well-known/apple-app-site-association",
+    "originAndAppleCdnSha256": "e9f20d5e26ee060f78bc92d37e62e9446c17b6f465f5b7fc6587a1db6b3de753",
+    "consumerAppIDs": [
+      "N66CZ3Y3BX.ai.x.GrokApp"
+    ],
+    "marketplaceRules": [
+      {
+        "/": "/marketplace",
+        "exclude": true,
+        "comment": "Open in browser, not app (grok.com serves it from grok-marketing-site)"
+      },
+      {
+        "/": "/marketplace/*",
+        "exclude": true,
+        "comment": "Open in browser, not app (grok.com serves it from grok-marketing-site)"
+      }
+    ]
+  },
+  "android": {
+    "source": "https://grok.com/.well-known/assetlinks.json",
+    "consumerPackage": "ai.x.grok",
+    "orderedRules": [
+      {
+        "index": 23,
+        "/": "/*",
+        "?": {
+          "stay_in_browser": "true"
+        },
+        "exclude": true
+      },
+      {
+        "index": 25,
+        "/": "/*"
+      }
+    ],
+    "appliesTo": "Android 15 and later with Dynamic App Links"
+  },
+  "appStore": {
+    "listing": "https://apps.apple.com/us/app/grok-bot/id6794501026",
+    "lookup": "https://itunes.apple.com/lookup?id=6794501026&country=us",
+    "trackId": 6794501026,
+    "trackName": "Grok Bot",
+    "bundleId": "co.anysphere.sand",
+    "version": "1.30.0",
+    "minimumOsVersion": "18.0"
+  },
+  "scope": "Legacy HTTP redirects, signed-out destination content in desktop and emulated mobile browsers, provider association and public store metadata. Provider mutations were blocked. Installed mobile handling and template import were outside this check."
+}
