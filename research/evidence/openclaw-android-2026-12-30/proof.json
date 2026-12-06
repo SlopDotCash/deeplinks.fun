@@ -234,6 +234,33 @@
     "launcherScreenshot": {
       "file": "launcher.png",
       "sha256": "b3431e44ef97c898c16f4d234722547abc0f3f2421e860d5ad7f760ff8bac89b"
+    },
+    "gatewayPairing": {
+      "gatewayVersion": "2026.12.3",
+      "endpointTransport": "HTTP over isolated loopback",
+      "stockManualSetupCode": true,
+      "gatewayReviewTitle": "Connect to this Gateway?",
+      "reviewedProxyAuthentication": "None",
+      "plainHttpBasicDisabled": true,
+      "pairedScreenTitle": "Gateway paired",
+      "confirmedRoles": [
+        "node",
+        "operator"
+      ],
+      "pendingPairingRequests": 0,
+      "modelRequestsObserved": 0,
+      "stoppedAtOptionalPermissions": true,
+      "postPairSharesheetDraftVerified": false,
+      "images": [
+        {
+          "file": "gateway-confirmation.png",
+          "sha256": "56c11028da1d6d4786ea3bba27fb6f8cc2fe17b670b8b9c140c0fa9b4b97632e"
+        },
+        {
+          "file": "paired-gateway.png",
+          "sha256": "14b934abafb36c51efb4cae002332b5b0e0292b1a0d16d9bcb06dd909dc64c27"
+        }
+      ]
     }
   }
 }

@@ -60,6 +60,21 @@
     "workflowStatusWhenChecked": "queued",
     "observedLatest": "0.1.97",
     "exactVersionHttpStatus": 404,
-    "publicationConfirmed": false
+    "publicationConfirmed": false,
+    "followUp": {
+      "checkedAt": "2026-12-06T17:12:17Z",
+      "workflowStatus": "completed",
+      "workflowConclusion": "failure",
+      "repositoryMetadataCheck": "success",
+      "packageBuildAndTest": "success",
+      "registryResult": "E404 on publish PUT",
+      "job": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47675755922/job/146165047556",
+      "publicLatestAfterRun": "0.1.97"
+    }
+  },
+  "ciCloudflareDeployJob": {
+    "url": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47675755793",
+    "deployStep": "skipped",
+    "productionVerifiedFromDirectDeployment": true
   }
 }
