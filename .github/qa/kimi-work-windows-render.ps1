@@ -112,8 +112,8 @@ function Wait-WorkSurface([string]$name, [int]$expectedPid = 0) {
     foreach ($surface in $owned) {
       $text = ($surface.labels | ForEach-Object text) -join ' | '
       $record[$name + 'LastLabels'] = $text
-      if ($text -match '\bWork\b' -and $text -match '\bDashboard\b' -and $text -match '\bProjects\b' -and
-          $text -match 'Sign in|Log in') {
+      if ($text -match '\bKIMI Work\b' -and $text -match '\bSelect project\b' -and
+          $text -match 'Log in' -and $text -match 'Phone number' -and $text -match 'Verification code') {
         if (Save-KimiScreen ($name + '.png')) {
           return [ordered]@{pid = $surface.pid; handle = $surface.handle; title = $surface.title; visibleLabels = $text; screenshot = $name + '.png'}
         }
