@@ -1,0 +1,98 @@
+name: Kimi Code 1.6.0 Linux native copy and replay
+
+on:
+  push:
+    branches: [codex/kimi-code-160-linux-copy-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  stock-uri:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Install the official checksum-pinned 1.6.0 package
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(dpkg --print-architecture)" = amd64
+          mkdir "$RUNNER_TEMP/kimi-code-qa-results"
+          package="$RUNNER_TEMP/KimiCode-1.6.0-linux-amd64.deb"
+          url='https://github.com/MoonshotAI/kimi-code/releases/download/kimi-code-desktop%401.6.0/KimiCode-1.6.0-linux-amd64.deb'
+          curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location --retry 1 --max-time 90 --max-filesize 118000000 --output "$package" "$url"
+          test "$(stat --format=%s "$package")" = 117164856
+          printf '%s  %s\n' 784c262e026657ccfa818016c3bbb5d025a0964af44f3b248d68657fd8d078b7 "$package" | sha256sum --check
+          test "$(openssl dgst -sha512 -binary "$package" | openssl base64 -A)" = 'ldsJQhLSCg4gDfRqcwUK0a754iU6j9xiVTmNQfLYdKynN8EYk/Xp08woaZOQMMYNi4+cUAwro7+RgTmDaOIBQQ=='
+          test "$(dpkg-deb --field "$package" Version)" = 1.6.0
+          test "$(dpkg-deb --field "$package" Architecture)" = amd64
+          updater='https://github.com/MoonshotAI/kimi-code/releases/download/kimi-code-desktop%401.6.0/latest-linux.yml'
+          curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location --retry 1 --max-time 30 "$updater" > "$RUNNER_TEMP/kimi-code-qa-results/latest-linux.yml"
+          printf '%s  %s\n' 8d52ad95e0d24f37df25e8f572fed8e7c689ce798ff6abc0096daad25cdcc6d1 "$RUNNER_TEMP/kimi-code-qa-results/latest-linux.yml" | sha256sum --check
+          . /etc/os-release
+          printf '%s\n' "$PRETTY_NAME" "$(uname -m)" > "$RUNNER_TEMP/kimi-code-qa-results/os.txt"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb xauth dbus-x11 libglib2.0-bin desktop-file-utils xdg-utils xdotool xclip scrot tesseract-ocr imagemagick openbox "$package"
+          binary_package="$(dpkg-deb --field "$package" Package)"
+          desktop_file="$(dpkg-query -L "$binary_package" | awk '/\/applications\/[^/]+\.desktop$/ { print; exit }')"
+          binary="$(dpkg-query -L "$binary_package" | awk '/^\/opt\/.*\/kimi-code$/ { print; exit }')"
+          test -n "$desktop_file"
+          test -x "$binary"
+          grep -E '^(Name|Exec|MimeType)=' "$desktop_file" | tee "$RUNNER_TEMP/kimi-code-qa-results/desktop-entry.txt"
+          grep -Fq 'x-scheme-handler/kimi-code' "$desktop_file"
+          grep -Eq '^Exec=.*%[Uu]' "$desktop_file"
+          printf '%s\n' "$desktop_file" "$binary" > "$RUNNER_TEMP/kimi-code-installed"
+      - name: Verify the published CLI and SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/kimi-code-cli"
+          cli="$RUNNER_TEMP/kimi-code-cli/kimi.tgz"
+          curl -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 20 --retry 1 --max-time 80 --max-filesize 68000000 \
+            "https://github.com/MoonshotAI/kimi-code/releases/download/%40moonshot-ai/kimi-code%402.9.0/kimi-code-linux-x64.tar.gz" -o "$cli"
+          test "$(stat --format=%s "$cli")" = 65285530
+          printf '%s  %s\n' ceded3b294c2a7a7d2ae5d18e09020925286e96b3debb4ab3e70618261e10d92 "$cli" | sha256sum -c
+          tar -xzf "$cli" -C "$RUNNER_TEMP/kimi-code-cli"
+          find "$RUNNER_TEMP/kimi-code-cli" -type f -name kimi -print > "$RUNNER_TEMP/kimi-code-cli/path.txt"
+          test "$(wc -l < "$RUNNER_TEMP/kimi-code-cli/path.txt")" = 1
+          library="$RUNNER_TEMP/kimi-code-library"
+          mkdir "$library"
+          curl -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 15 --retry 1 --max-time 50 --max-filesize 240000 \
+            "https://github.com/SlopDotCash/deeplinks.fun/releases/download/v0.1.105/agent-deeplinks.tgz" -o "$library/agent-deeplinks.tgz"
+          test "$(stat --format=%s "$library/agent-deeplinks.tgz")" = 215385
+          printf '%s  %s\n' 08948d7da825cb647152952e2d8f783802eae0ccc109de6ef2dcde84818395a1 "$library/agent-deeplinks.tgz" | sha256sum -c
+          tar -xzf "$library/agent-deeplinks.tgz" -C "$library"
+          test "$(node -p 'require(process.argv[1]).version' "$library/package/package.json")" = 0.1.105
+          git rev-parse HEAD > "$RUNNER_TEMP/kimi-code-qa-results/qa-commit.txt"
+      - name: Copy a real session link and replay it in a loopback-only desktop
+        shell: bash
+        run: |
+          scratch="$(mktemp -d "$RUNNER_TEMP/kimi-code-linux-XXXXXX")"
+          mkdir -m 700 "$scratch/home" "$scratch/config" "$scratch/data" "$scratch/cache" "$scratch/state" "$scratch/runtime"
+          sudo unshare --net -- bash -c '
+            ip link set lo up
+            test "$(ip -o link show | wc -l)" -eq 1
+            ip -o link show > "$4/kimi-code-qa-results/network.txt"
+            exec runuser -u "$1" -- env -i \
+              PATH="$2:/usr/local/bin:/usr/bin:/bin" HOME="$3/home" \
+              XDG_CONFIG_HOME="$3/config" XDG_DATA_HOME="$3/data" XDG_CACHE_HOME="$3/cache" \
+              XDG_STATE_HOME="$3/state" XDG_RUNTIME_DIR="$3/runtime" XDG_CURRENT_DESKTOP=GNOME \
+              XDG_DATA_DIRS=/usr/local/share:/usr/share KIMI_CODE_HOME="$3/state/kimi-code" \
+              LANG=en_US.UTF-8 BROWSER=false RUNNER_TEMP="$4" KIMI_QA_SCRATCH="$3" \
+              xvfb-run -a --server-args="-screen 0 1366x900x24" dbus-run-session -- \
+              "$2/node" .github/qa/kimi-code-linux-copy-session.mjs
+          ' kimi-code-qa "$(id -un)" "$(dirname "$(command -v node)")" "$scratch" "$RUNNER_TEMP"
+      - name: Save native evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: kimi-code-1.6.0-linux-native-copy-evidence
+          path: ${{ runner.temp }}/kimi-code-qa-results
+          if-no-files-found: warn
+          retention-days: 21
