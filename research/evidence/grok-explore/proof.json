@@ -1,0 +1,203 @@
+{
+  "date": "2026-12-06",
+  "providerNavigation": "https://grok.com/product/download",
+  "sdkBaseline": {
+    "version": "0.1.95",
+    "tarballSha256": "744b8c93f4dc174523be28b237449200f7657b1719aaa94b7b025bd1627db13d",
+    "webLaunch": "https://grok.com/?stay_in_browser=true",
+    "iosAndAndroidLaunch": "https://grok.com/",
+    "exploreAction": null
+  },
+  "routes": [
+    {
+      "label": "For you",
+      "path": "/explore",
+      "officialUrl": "https://grok.com/explore",
+      "browserUrl": "https://grok.com/explore?stay_in_browser=true",
+      "title": "Explore | Grok",
+      "categoryHeading": "Suggested"
+    },
+    {
+      "label": "Image & Video",
+      "path": "/explore/imagine",
+      "officialUrl": "https://grok.com/explore/imagine",
+      "browserUrl": "https://grok.com/explore/imagine?stay_in_browser=true",
+      "title": "Image & Video | Explore | Grok",
+      "categoryHeading": "Image & Video templates"
+    },
+    {
+      "label": "Apps",
+      "path": "/explore/apps",
+      "officialUrl": "https://grok.com/explore/apps",
+      "browserUrl": "https://grok.com/explore/apps?stay_in_browser=true",
+      "title": "Apps | Explore | Grok",
+      "categoryHeading": "Apps templates"
+    },
+    {
+      "label": "Docs",
+      "path": "/explore/docs",
+      "officialUrl": "https://grok.com/explore/docs",
+      "browserUrl": "https://grok.com/explore/docs?stay_in_browser=true",
+      "title": "Docs | Explore | Grok",
+      "categoryHeading": "Docs templates"
+    },
+    {
+      "label": "Slides",
+      "path": "/explore/slides",
+      "officialUrl": "https://grok.com/explore/slides",
+      "browserUrl": "https://grok.com/explore/slides?stay_in_browser=true",
+      "title": "Slides | Explore | Grok",
+      "categoryHeading": "Slides templates"
+    },
+    {
+      "label": "Sheets",
+      "path": "/explore/sheets",
+      "officialUrl": "https://grok.com/explore/sheets",
+      "browserUrl": "https://grok.com/explore/sheets?stay_in_browser=true",
+      "title": "Sheets | Explore | Grok",
+      "categoryHeading": "Sheets templates"
+    },
+    {
+      "label": "PDF",
+      "path": "/explore/pdf",
+      "officialUrl": "https://grok.com/explore/pdf",
+      "browserUrl": "https://grok.com/explore/pdf?stay_in_browser=true",
+      "title": "PDF | Explore | Grok",
+      "categoryHeading": "PDF templates"
+    },
+    {
+      "label": "Bots",
+      "path": "/explore/bots",
+      "officialUrl": "https://grok.com/explore/bots",
+      "browserUrl": "https://grok.com/explore/bots?stay_in_browser=true",
+      "title": "Bots | Explore | Grok",
+      "categoryHeading": "Ready-made Bots"
+    },
+    {
+      "label": "Plugins",
+      "path": "/explore/plugins",
+      "officialUrl": "https://grok.com/explore/plugins",
+      "browserUrl": "https://grok.com/explore/plugins?stay_in_browser=true",
+      "title": "Plugins | Explore | Grok",
+      "categoryHeading": "Plugins and connectors"
+    }
+  ],
+  "browserProfiles": [
+    {
+      "profile": "desktop-chromium",
+      "version": "158.0.8127.18",
+      "openedOfficialNavigation": "https://grok.com/explore",
+      "confirmedPaths": [
+        "/explore",
+        "/explore/imagine",
+        "/explore/apps",
+        "/explore/docs",
+        "/explore/slides",
+        "/explore/sheets",
+        "/explore/pdf",
+        "/explore/bots",
+        "/explore/plugins"
+      ]
+    },
+    {
+      "profile": "pixel-9-chromium",
+      "version": "158.0.8127.18",
+      "openedOfficialNavigation": "https://grok.com/explore",
+      "confirmedPaths": [
+        "/explore",
+        "/explore/imagine",
+        "/explore/apps",
+        "/explore/docs",
+        "/explore/slides",
+        "/explore/sheets",
+        "/explore/pdf",
+        "/explore/bots",
+        "/explore/plugins"
+      ]
+    },
+    {
+      "profile": "iphone-15-webkit",
+      "version": "27.2",
+      "openedOfficialNavigation": "https://grok.com/explore",
+      "confirmedPaths": [
+        "/explore",
+        "/explore/imagine",
+        "/explore/apps",
+        "/explore/docs",
+        "/explore/slides",
+        "/explore/sheets",
+        "/explore/pdf",
+        "/explore/bots",
+        "/explore/plugins"
+      ]
+    }
+  ],
+  "browserMethod": "Fresh signed-out Chromium and WebKit contexts. Followed the publisher’s actual Explore entry with a user click or touch, read its category anchors, then opened every candidate with the browser query flag. Restricted requests to publisher reads. No templates, sign-in or Add controls opened. An initial concurrent run showed a verification page for Docs in iPhone WebKit; the sequential run passed all 27.",
+  "androidStockBrowser": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47668789640/job/146142809481",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47668789640/artifacts/15996365236",
+    "artifactSha256": "a32836089aeea6f0e23b86b7be7c3cbbe25cd8d091cd70892fa11152cdba19bd",
+    "android": 15,
+    "api": 35,
+    "abi": "arm64-v8a",
+    "browser": "WebView Browser Tester 128.0.6613.88",
+    "grokInstalled": false,
+    "cases": [
+      {
+        "url": "https://grok.com/explore?stay_in_browser=true",
+        "visibleDestinationText": "Templates, apps, and Bots to start from.",
+        "exactAddressPreserved": true,
+        "activity": "org.chromium.webview_shell/.WebViewBrowserActivity"
+      },
+      {
+        "url": "https://grok.com/explore/apps?stay_in_browser=true",
+        "visibleDestinationText": "Apps templates",
+        "exactAddressPreserved": true,
+        "activity": "org.chromium.webview_shell/.WebViewBrowserActivity"
+      },
+      {
+        "url": "https://grok.com/explore/plugins?stay_in_browser=true",
+        "visibleDestinationText": "Plugins and connectors",
+        "exactAddressPreserved": true,
+        "activity": "org.chromium.webview_shell/.WebViewBrowserActivity"
+      }
+    ]
+  },
+  "appleMatcher": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47668998684/job/146143469427",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47668998684/artifacts/15996325630",
+    "artifactSha256": "6b9f235286bb7738554f8e2e7fc31485b6249b66ecaf9eaa0c70083b3b83ecc7",
+    "origin": "https://grok.com/.well-known/apple-app-site-association",
+    "appleCdn": "https://app-site-association.cdn-apple.com/a/v1/grok.com",
+    "byteMatchingSha256": "e9f20d5e26ee060f78bc92d37e62e9446c17b6f465f5b7fc6587a1db6b3de753",
+    "matcher": "macOS 26.7.2 swcutil verify",
+    "appId": "N66CZ3Y3BX.ai.x.GrokApp",
+    "positiveControl": "https://grok.com/ matched for applinks",
+    "exactAndSubtreeExclusions": [
+      "/explore",
+      "/explore/*"
+    ],
+    "cleanAndBrowserCaseCount": 18,
+    "allApplinksBlocked": true
+  },
+  "androidAssociation": {
+    "origin": "https://grok.com/.well-known/assetlinks.json",
+    "sha256": "5e07a890c80ef5953ef525a568fe5f2fe6524d5532f38f2bd9359ac891fcedcc",
+    "package": "ai.x.grok",
+    "cleanRule": {
+      "/": "/*"
+    },
+    "exclusionBeforeCatchAll": {
+      "/": "/*",
+      "?": {
+        "stay_in_browser": "true"
+      },
+      "exclude": true
+    },
+    "boundary": "Public Dynamic App Links declaration. Android 15+ supports these query rules. No installed-client delivery check for Explore in this run."
+  },
+  "reviewedScreenshotSha256": {
+    "stock-android-apps.png": "4efe331d0c47c434c6f728b7088aa21ab7738169e11c714480501f200a782f38",
+    "iphone-webkit-plugins.png": "976e9ff05ae86350aee1a17f6e3cce77ebbe63c8b25435680b785037d6e29847"
+  }
+}
