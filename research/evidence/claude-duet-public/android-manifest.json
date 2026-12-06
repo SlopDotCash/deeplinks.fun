@@ -1,0 +1,66 @@
+{
+  "checkedOnUtc": "2026-12-06",
+  "package": "com.anthropic.aibo",
+  "versionName": "1.261201.8",
+  "versionCode": 26120108,
+  "minimumAndroidApi": 32,
+  "targetAndroidApi": 37,
+  "publicStore": "https://play.google.com/store/apps/details?id=com.anthropic.aibo",
+  "mirror": {
+    "listing": "https://apkpure.net/claude-duet/com.anthropic.aibo/download",
+    "artifact": "https://d.apkpure.net/b/XAPK/com.anthropic.aibo?nc=arm64-v8a&sv=32&versionCode=26120108",
+    "sha256": "3a1e8fdf098ff6ba07042c53628d539c82e0c1b2d28f59d0bbf19a2410c768fc",
+    "matchesPublishedMirrorSha256": true,
+    "apkMembers": {
+      "com.anthropic.aibo.apk": {
+        "size": 56129684,
+        "sha256": "c817d0ad589b6cb1ad29fdb62132aabfff90a91382d3bc06106d3778ef3668f2"
+      },
+      "config.arm64_v8a.apk": {
+        "size": 5313379,
+        "sha256": "bd8f6a746f9a0a8424c11a9a615188945c02fb5e78f05267315d6f029ffd9fdc"
+      },
+      "config.hdpi.apk": {
+        "size": 45462,
+        "sha256": "63cd1ce55dc041bef7f4acf59cdbbcb296b788798591c213f849feedf2df3849"
+      }
+    }
+  },
+  "signature": {
+    "verifier": "Android SDK Build Tools 36.0.0 apksigner verify --verbose --print-certs",
+    "verifiedV3": true,
+    "verifiedSourceStamp": true,
+    "allThreeApkSignersIdentical": true,
+    "appSignerSha256": "de0f4cd467c36b12f3f77bec39695f14829893f7d0d55e992a80a4b166d51498",
+    "matchesClaudeProductionDigitalAssetLinks": true,
+    "sourceStampSignerSha256": "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+    "reaStructuralCheck": {
+      "declaredV2AndV3DigestSelfConsistency": true,
+      "sameSignerInBothDeclaredSchemes": true
+    }
+  },
+  "manifest": {
+    "decoder": "Android SDK Build Tools 36.0.0 aapt2 dump xmltree",
+    "activity": "com.anthropic.claude.aibo.app.AiboMessagesLinkActivity",
+    "exported": true,
+    "autoVerify": true,
+    "action": "android.intent.action.VIEW",
+    "categories": [
+      "android.intent.category.DEFAULT",
+      "android.intent.category.BROWSABLE"
+    ],
+    "scheme": "https",
+    "productionHost": "claude.ai",
+    "exactLaunchPaths": [
+      "/duet",
+      "/duet/"
+    ],
+    "channelPathAdvancedPatterns": [
+      "/duet/chan_[^/]+",
+      "/duet/chan_[^/]+/",
+      "/duet/chan_[^/]+/cmsg_[^/]+",
+      "/duet/chan_[^/]+/cmsg_[^/]+/"
+    ]
+  },
+  "scope": "Static inspection of production-signed APK bytes. Android App Link dispatch and the in-app destination were not checked in this run."
+}
