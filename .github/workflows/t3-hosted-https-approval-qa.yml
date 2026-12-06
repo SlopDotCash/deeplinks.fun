@@ -1,0 +1,67 @@
+name: T3 hosted HTTPS pairing approval QA
+on:
+  push:
+    branches: [codex/t3-hosted-https-approval-qa]
+permissions:
+  contents: read
+jobs:
+  pairing:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Build the exact candidate link generator
+        run: npm ci && npm run build:package
+      - name: Pin the stock T3 CLI and prepare a fresh HTTPS test profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/t3-hosted-https"
+          mkdir -m 700 -p "$scratch" "$scratch/home" "$scratch/cli" "$scratch/backend" "$scratch/evidence"
+          curl -fsSL --proto '=https' --retry 1 --max-time 110 --max-filesize 200000000 \
+            https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-linux-arm64.tar.gz -o "$scratch/cli.tgz"
+          test "$(wc -c < "$scratch/cli.tgz" | tr -d ' ')" = 171777516
+          printf '%s  %s\n' 33044030a98677fd09fc47eb2ad01eea166c53416be25fe46269c97fe27c82af "$scratch/cli.tgz" | sha256sum -c
+          sha256sum "$scratch/cli.tgz" > "$scratch/evidence/cli-sha256.txt"
+          tar -xzf "$scratch/cli.tgz" -C "$scratch/cli" --strip-components 1
+          test -x "$scratch/cli/t3"
+          npm install --ignore-scripts --no-audit --no-fund --prefix "$scratch" playwright-core@1.65.0
+          PLAYWRIGHT_BROWSERS_PATH="$scratch/browsers" node "$scratch/node_modules/playwright-core/cli.js" install chromium
+          sudo apt-get update -o Acquire::Retries=2
+          sudo apt-get install -y --no-install-recommends libnss3-tools
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=T3 pairing isolated QA CA' \
+            -addext 'basicConstraints=critical,CA:TRUE' -addext 'keyUsage=critical,keyCertSign,cRLSign' \
+            -keyout "$scratch/ca.key" -out "$scratch/ca.pem" 2>/dev/null
+          openssl req -new -newkey rsa:2048 -nodes -subj '/CN=t3-pairing.qa.test' \
+            -keyout "$scratch/leaf.key" -out "$scratch/leaf.csr" 2>/dev/null
+          printf '%s\n' 'subjectAltName=DNS:t3-pairing.qa.test' 'extendedKeyUsage=serverAuth' > "$scratch/leaf-extensions"
+          openssl x509 -req -in "$scratch/leaf.csr" -CA "$scratch/ca.pem" -CAkey "$scratch/ca.key" \
+            -CAcreateserial -days 1 -extfile "$scratch/leaf-extensions" -out "$scratch/leaf.pem"
+          openssl verify -CAfile "$scratch/ca.pem" -verify_hostname t3-pairing.qa.test "$scratch/leaf.pem" > "$scratch/evidence/cert-verification.txt"
+          for nss in "$scratch/home/.pki/nssdb" "$scratch/home/.local/share/pki/nssdb"; do
+            mkdir -m 700 -p "$nss"
+            certutil -N -d "sql:$nss" --empty-password
+            certutil -A -d "sql:$nss" -n 'T3 pairing isolated QA CA' -t 'C,,' -a -i "$scratch/ca.pem"
+          done
+      - name: Open the hosted review and approve the isolated HTTPS backend
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/t3-hosted-https"
+          env -i PATH="/usr/bin:/bin" HOME="$scratch/home" LANG=C.UTF-8 \
+            PLAYWRIGHT_BROWSERS_PATH="$scratch/browsers" T3CODE_DISABLE_AUTO_UPDATE=true T3CODE_TELEMETRY_ENABLED=false \
+            "$(command -v node)" .github/qa/t3-hosted-https-approval.mjs "$scratch"
+      - name: Publish redacted runtime evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: t3-hosted-https-approval-redacted
+          path: ${{ runner.temp }}/t3-hosted-https/evidence
+          if-no-files-found: error
+          retention-days: 14
