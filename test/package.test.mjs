@@ -1817,6 +1817,23 @@ test("opens Kimi web Agent modes and dedicated tools with empty composers", () =
   }
 });
 
+test("offers a separate native Gemini launch for macOS", () => {
+  const action = "launch-macos";
+  const options = { action };
+  const url = "googlegemini://";
+  assert.equal(getAgentLink("gemini", "desktop", options), url);
+  assert.equal(getAgentRoute("gemini", "desktop", action).behavior, "launch");
+  assert.equal(getAgentLink("gemini", "desktop", { ...options, prompt: "Unsent example" }), null);
+  assert.equal(getAgentLink("gemini", "desktop"), null);
+  for (const platform of ["web", "ios", "android"]) {
+    assert.equal(getAgentLink("gemini", platform, options), null);
+  }
+  for (const iconOnly of [true, false]) {
+    const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "gemini", platform: "desktop", options, iconOnly }));
+    assert.ok(markup.includes(`href="${url}"`));
+  }
+});
+
 test("opens Kimi shares in both official regional browsers", () => {
   const action = "shared-chat";
   const ids = ["d1qvs6d96bk3t9j9ble0", "1a1c897b-3812-8e72-8000-0000e51328e4"];

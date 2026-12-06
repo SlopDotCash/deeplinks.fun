@@ -383,7 +383,7 @@ import cursorIcon from "agent-deeplinks/icons/cursor.svg"
 | Claude Code | `claude-code` | `web`, `desktop`, `ios`, `android`, `cli`, `vscode` | `claude://code/new`, `claude-cli://open`, `vscode://anthropic.claude-code/open` |
 | Codex | `codex` | `web`, `desktop`, `ios`, `android` | `codex://new` |
 | GitHub Copilot | `github-copilot` | `web`, `desktop`, `vscode` | `ghapp://session/new`, `vscode://agents/new` |
-| Gemini | `gemini` | `web`, `ios`, `android` | Universal / App Links |
+| Gemini | `gemini` | `web`, `desktop` (macOS action), `ios`, `android` | `googlegemini://`, Universal / App Links |
 | Perplexity | `perplexity` | `web`, `ios` | Universal Link (`/search`) |
 | Grok | `grok` | `web`, `ios`, `android` | Universal / App Links |
 | Grok Build | `grok-build` | `web`, `desktop`, `ios`, `android` | `cursor://anysphere.cursor-deeplink/prompt` and the Cloud Agents inbox |
@@ -400,6 +400,8 @@ import cursorIcon from "agent-deeplinks/icons/cursor.svg"
 | Hermes Agent | `hermes` | `web`, `desktop`, `ios`, `android` | `hermes://launch`, `hermes://skill/install` |
 
 See [research/README.md](research/README.md) for per-platform parameters, limits, and evidence notes, and [icons/README.md](icons/README.md) for SVG sources and trademark info.
+
+Use `getAgentLink("gemini", "desktop", { action: "launch-macos" })` to open the installed Gemini Mac app. The Playground labels this action **Gemini → Mac app**. [Native verification](research/evidence/gemini-macos-native-open/proof.json)
 
 ## Develop
 

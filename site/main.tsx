@@ -376,6 +376,10 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
       label: "Gem",
       options: () => ({ target: "gem-id" }),
     },
+    "launch-macos": {
+      label: "Mac app",
+      options: () => ({}),
+    },
   },
   perplexity: {
     project: {

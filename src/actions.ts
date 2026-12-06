@@ -7,7 +7,7 @@ export type AgentActionId =
   | "settings" | "add-ssh-host" | "skills" | "automations" | "command" | "rule" | "pull-request" | "marketplace" | "install" | "ide-open"
   | "cowork" | "add-environment" | "local-web" | "shared-canvas" | "imagine-post" | "published-app" | "remote-computer" | "manage-shares"
   | "existing-chat" | "cowork-session" | "local-plugin" | "pet-install" | "agent-mode" | "agent-swarm" | "website-builder"
-  | "slides" | "docs" | "sheets" | "design" | "deep-research" | "3d-make";
+  | "slides" | "docs" | "sheets" | "design" | "deep-research" | "3d-make" | "launch-macos";
 
 export type AgentActionField =
   | "target" | "tool" | "appPath" | "marketplace" | "marketplacePath" | "mode" | "config" | "prompt" | "content" | "folders" | "files"
@@ -831,6 +831,18 @@ const geminiGem = pathAction({
   note: "Opens a shared Gem for an eligible signed-in recipient. Google is transitioning Gems to Skills.",
 }, simpleId);
 
+const geminiMacLaunch: ActionDefinition = {
+  id: "launch-macos", label: "Open Gemini for macOS", url: "googlegemini://",
+  behavior: "launch", evidence: "verified",
+  sources: [
+    "https://gemini.google/desktop/",
+    "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/gemini-macos-native-open/proof.json",
+  ],
+  fields: {}, required: [], inputs: [],
+  note: "Requires Gemini for macOS. The signed Apple Silicon app opened its Welcome screen when signed out and returned to the same window from Finder.",
+  prepare: (_fields, url) => url,
+};
+
 const perplexityProject: ActionDefinition = {
   id: "project", label: "Open shared project", url: "https://www.perplexity.ai/projects/",
   behavior: "launch", evidence: "source",
@@ -1624,7 +1636,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     desktop: [kimiCodeSavedSession],
     web: [kimiCodeRemoteComputer], ios: [kimiCodeRemoteComputer], android: [kimiCodeRemoteComputer],
   },
-  gemini: { web: [geminiGem] },
+  gemini: { web: [geminiGem], desktop: [geminiMacLaunch] },
   perplexity: { web: [perplexityProject], ios: [perplexityProject] },
 };
 

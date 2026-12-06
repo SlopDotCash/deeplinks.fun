@@ -1,0 +1,52 @@
+{
+  "observedOn": "2026-12-06",
+  "run": {
+    "commit": "dd7c26bc9ad208ed20e169bcbfee6aa81b0493e4",
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47625889251/job/146007122951",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47625889251/artifacts/15978185054",
+    "artifactSha256": "fc3746194941f766323269ab46c7dcea9544b12450c6a35163dd64dc2dc750b9"
+  },
+  "client": {
+    "version": "1.153.4.1690",
+    "platform": "macOS 15.8.2 (24H232) arm64",
+    "bundleIdentifier": "com.google.GeminiMacOS",
+    "developerTeamIdentifier": "EQHXZ8M8AV",
+    "strictSignatureVerified": true,
+    "gatekeeper": "Notarized Developer ID",
+    "downloadEntry": "https://gemini.google/download/mac/",
+    "resolvedDownload": "https://dl.google.com/release2/j33ro/release/Gemini.dmg",
+    "downloadBytes": 177129156,
+    "downloadSha256": "37390237e38e4bbb56549d5fef4a76bca9d992ede247e3cdb0e28a3eba6fb506"
+  },
+  "method": "Stock Launch Services with an official signed app on a disposable Apple Silicon runner, followed by native window capture.",
+  "href": "googlegemini://",
+  "handlerApp": "/Users/runner/work/_temp/gemini-native-open/Gemini.app",
+  "cold": {
+    "pidBeforeDispatch": null,
+    "pid": "3374",
+    "frontmostBundle": "com.google.GeminiMacOS",
+    "ownedVisibleWindow": "29"
+  },
+  "warm": {
+    "frontmostBundleBeforeDispatch": "com.apple.finder",
+    "pid": "3374",
+    "frontmostBundle": "com.google.GeminiMacOS",
+    "ownedVisibleWindow": "29",
+    "samePid": "true"
+  },
+  "ordinaryControl": {
+    "pid": "3458",
+    "frontmostBundle": "com.google.GeminiMacOS",
+    "ownedVisibleWindow": "40"
+  },
+  "nativeText": [
+    "Welcome to Gemini",
+    "Sign in",
+    "Create account"
+  ],
+  "accountUsed": false,
+  "termsAccepted": false,
+  "promptEntered": false,
+  "identicalCaptureForAllPhases": "welcome.png",
+  "screenshotSha256": "e62c99a4d0c690d1a38473383ef91e4484b1379f6016363099f3a8ff29b70e95"
+}
