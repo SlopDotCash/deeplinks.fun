@@ -538,8 +538,9 @@ try {
   & node .github/qa/zcode-windows-download.mjs $scratch
   if ($LASTEXITCODE -ne 0) { throw 'The pinned vendor files could not be downloaded over verified HTTPS.' }
   $metadata = Get-Content -LiteralPath $descriptor -Raw
+  $manifestInstaller = '(?m)^\s*-\s*url:\s*' + [regex]::Escape([IO.Path]::GetFileName($installer)) + '\s*$'
   if ($metadata -notmatch '(?m)^version:\s*4\.1\.2\s*$' -or
-      $metadata -notmatch '(?m)^\s*-\s*url:\s*ZCode-4\.1\.2-win-x64\.exe\s*$' -or
+      $metadata -notmatch $manifestInstaller -or
       !$metadata.Contains($sha512)) { throw 'Vendor updater does not pin the documented 4.1.2 installer.' }
   $record.installerBytes = (Get-Item -LiteralPath $installer).Length
   $inputStream = [IO.File]::OpenRead($installer)

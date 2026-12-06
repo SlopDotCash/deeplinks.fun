@@ -32,7 +32,7 @@ async function fetchReleaseFile(filename, limit, timeout) {
 await fetchReleaseFile("latest.yml", 30_000, 30_000);
 const manifest = await readFile(join(scratch, "latest.yml"), "utf8");
 assert.match(manifest, /^version: 4\.1\.2\s*$/m);
-assert.match(manifest, /^\s*- url: ZCode-4\.1\.2-win-x64\.exe\s*$/m);
+assert.ok(manifest.split(/\r?\n/u).some(line => line.trim() === `- url: ${installer}`));
 assert.ok(manifest.includes(expected));
 const download = await fetchReleaseFile(installer, 229_040_920, 125_000);
 assert.equal(download.size, 229_040_920);
