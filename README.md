@@ -334,6 +334,8 @@ Use **T3 Code → Pull request** or pass `{ action: "pull-request", target: "own
 
 Use **T3 Code → Existing thread** to open a URL from T3 Code's **Copy → Thread** menu or the mobile **Copy thread** action. Pass the same URL as `session` to `getAgentLink("t3-code", platform, options)` in your app. You can add a draft through `prompt` or use the draft already in the pasted URL. Opening the thread requires the connected environment that owns it. [T3 Code's Copy thread implementation](https://github.com/pingdotgg/t3code/pull/26290)
 
+Use **T3 Code → Server pairing** on Desktop or Web with the **Pairing URL** or **App link** printed by `t3 pair`. In code, pass `{ action: "server-pair", target: copiedPairingLink }` to `getAgentLink("t3-code", platform, options)`. Desktop asks you to confirm the backend address. Opening the direct Web link in a signed-out browser automatically uses the one-time token. Keep issued links private. [T3 Code remote access guide](https://github.com/pingdotgg/t3code/blob/v0.1.14/docs/user/remote-access.md#pair-over-a-lan-or-private-network)
+
 ## React & shadcn/ui
 
 Compose `<AgentLink>` with your existing [shadcn/ui Button](https://ui.shadcn.com/docs/components/radix/button) via `asChild`:

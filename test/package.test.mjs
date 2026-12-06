@@ -23,6 +23,35 @@ test("opens the blank mobile T3 Code environment setup form", () => {
   assert.equal(getAgentLink("t3-code", "desktop", options), null);
 });
 
+test("keeps issued T3 pairing credentials in a browser fragment or native wrapper", () => {
+  const direct = "http://127.0.0.1:43981/pair#token=fixture-token_%2B%26%25";
+  const desktop = "t3code://pair?pairingUrl=http%3A%2F%2F127.0.0.1%3A43981%2Fpair%23token%3Dfixture-token_%252B%2526%2525";
+  const options = { action: "server-pair" };
+  for (const target of [direct, desktop, direct.replace("#token=", "?token=")]) {
+    assert.equal(getAgentLink("t3-code", "web", { ...options, target }), direct);
+    assert.equal(getAgentLink("t3-code", "desktop", { ...options, target }), desktop);
+    assert.equal(getAgentLink("t3-code", "ios", { ...options, target }), null);
+    assert.equal(getAgentLink("t3-code", "android", { ...options, target }), null);
+  }
+  assert.equal(getAgentRoute("t3-code", "desktop", options.action).behavior, "confirm");
+  assert.equal(getAgentRoute("t3-code", "web", options.action).behavior, "launch");
+  assert.equal(getAgentLink("t3-code", "web", { ...options, target: direct, prompt: "Draft" }), null);
+  assert.equal(getAgentLink("t3-code", "web", { ...options, target: "https://[fd00::1]:1234/pair#token=local-fixture" }),
+    "https://[fd00::1]:1234/pair#token=local-fixture");
+  for (const target of [
+    "https://t3.example.com/pair", "https://t3.example.com/pair#token=", "https://t3.example.com/a/../pair#token=x",
+    "https://user:password@t3.example.com/pair#token=x", "https://t3.example.com:0/pair#token=x",
+    "https://t3.example.com\\@unexpected.example/pair#token=x", "https://t3.example.com/pair#token=%00",
+    "https://t3.example.com/pair#token=%A8", "https://t3.example.com/pair#token=%ZZ",
+    "https://t3.example.com/pair#token=x&token=y", "https://t3.example.com/pair?token=a#token=b",
+    "https://app.t3.codes/pair?host=https%3A%2F%2Ft3.example.com#token=x",
+    desktop + "&pairingUrl=duplicate", desktop + "#extra", "t3code://pair/path?pairingUrl=" + encodeURIComponent(direct),
+  ]) {
+    assert.equal(getAgentLink("t3-code", "web", { ...options, target }), null);
+    assert.equal(getAgentLink("t3-code", "desktop", { ...options, target }), null);
+  }
+});
+
 test("opens an OpenCode pairing review from an issued connect link", () => {
   const source = "http://10.0.2.2:18443/auth/connect/qa_Code-123";
   const android = "opencode://pair?code=qa_Code-123&url=http%3A%2F%2F10.0.2.2%3A18443";

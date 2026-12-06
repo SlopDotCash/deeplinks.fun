@@ -1,0 +1,39 @@
+{
+  "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47623406996/job/145999356798",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47623406996/artifacts/15976746773",
+  "artifactSha256": "3e95f7cddae1f634c408577b583f7ba95d12d2b95307bfef5a1cc9d9923ae0a1",
+  "qaCommit": "4521621eb75ff33732555e3d15ccc13cc7823555",
+  "platform": "Ubuntu 24.04.5 LTS ARM64",
+  "installerSha256": "491e9c95c2fc222f7e4f66a8100609326aa3fafa40c300744d3beebfc6546105",
+  "updaterSha512Base64": "AE3kp8JlyNy1x8VgWGr27QdVgiLiM9S25eHN3fbTENIBanPlj9HEgF6jeTTwmjLVC9DwkyymqutHnTvFCddfGA==",
+  "issuerCliSha256": "33044030a98677fd09fc47eb2ad01eea166c53416be25fe46269c97fe27c82af",
+  "credentialHandling": "The harness compared real fixture links in memory. Grants and grant-bearing URLs were excluded from logs, screenshots, and artifacts.",
+  "desktopVersion": "0.1.14",
+  "loopbackOnly": true,
+  "realUserAccountUsed": false,
+  "cliIssuedBothLinkForms": true,
+  "desktop": {
+    "handler": "com.t3tools.T3Code.desktop",
+    "sdkMatchedIssuer": true,
+    "exactIssuerLinkArrived": true,
+    "appPid": 4050,
+    "window": "4194307",
+    "confirmationText": "Add the backend at http://127.0.0.1:43981?",
+    "canceled": true,
+    "grantConsumed": false,
+    "screenshot": "desktop-review.png",
+    "screenshotSha256": "030a4243deabd716ce5be1bba7a9c82afce028b98be7374a29d7ed910ef2da8c"
+  },
+  "browser": {
+    "profile": "fresh Chromium, 390×844, touch emulation",
+    "directOrigin": "http://127.0.0.1:43981",
+    "sdkMatchedIssuer": true,
+    "exactIssuerLinkNavigated": true,
+    "grantRedeemedOnOpen": true,
+    "sameOriginRootAfterAuthentication": true,
+    "fragmentRemoved": true,
+    "screenshot": "browser-paired.png",
+    "screenshotSha256": "34872a49fd9103408a507357bcd2cc3266295967d801f67fe132092f2e18d230"
+  },
+  "passed": true
+}
