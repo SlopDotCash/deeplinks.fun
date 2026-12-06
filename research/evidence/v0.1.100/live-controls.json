@@ -1,0 +1,368 @@
+[
+  {
+    "platform": "web",
+    "build": "production",
+    "browser": "158.0.8127.18",
+    "asset": "/assets/index-B1B1E8lx.js",
+    "stores": [],
+    "sessions": [
+      {
+        "iconOnly": false,
+        "value": "session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ#no_universal_links"
+      },
+      {
+        "iconOnly": false,
+        "value": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ?from=cli&m=0",
+        "expected": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ#no_universal_links"
+      },
+      {
+        "iconOnly": false,
+        "value": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ#no_universal_links"
+      },
+      {
+        "iconOnly": true,
+        "value": "session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ#no_universal_links"
+      },
+      {
+        "iconOnly": true,
+        "value": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ?from=cli&m=0",
+        "expected": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ#no_universal_links"
+      },
+      {
+        "iconOnly": true,
+        "value": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ#no_universal_links"
+      }
+    ]
+  },
+  {
+    "platform": "web",
+    "build": "preview",
+    "browser": "158.0.8127.18",
+    "asset": "/assets/index-B1B1E8lx.js",
+    "stores": [],
+    "sessions": [
+      {
+        "iconOnly": false,
+        "value": "session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ#no_universal_links"
+      },
+      {
+        "iconOnly": false,
+        "value": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ?from=cli&m=0",
+        "expected": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ#no_universal_links"
+      },
+      {
+        "iconOnly": false,
+        "value": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ#no_universal_links"
+      },
+      {
+        "iconOnly": true,
+        "value": "session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ#no_universal_links"
+      },
+      {
+        "iconOnly": true,
+        "value": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ?from=cli&m=0",
+        "expected": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ#no_universal_links"
+      },
+      {
+        "iconOnly": true,
+        "value": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ#no_universal_links"
+      }
+    ]
+  },
+  {
+    "platform": "android",
+    "build": "production",
+    "browser": "158.0.8127.18",
+    "asset": "/assets/index-B1B1E8lx.js",
+    "stores": [
+      {
+        "expected": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+        "count": 1,
+        "iconOnly": false,
+        "labels": [
+          "ChatGPT: Install"
+        ]
+      },
+      {
+        "expected": "https://play.google.com/store/apps/details?id=com.anthropic.claude",
+        "count": 1,
+        "iconOnly": false,
+        "labels": [
+          "Claude: Install"
+        ]
+      },
+      {
+        "expected": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+        "count": 1,
+        "iconOnly": true,
+        "labels": [
+          "ChatGPT: Install"
+        ]
+      },
+      {
+        "expected": "https://play.google.com/store/apps/details?id=com.anthropic.claude",
+        "count": 1,
+        "iconOnly": true,
+        "labels": [
+          "Claude: Install"
+        ]
+      }
+    ],
+    "sessions": [
+      {
+        "iconOnly": false,
+        "value": "session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      },
+      {
+        "iconOnly": false,
+        "value": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ?from=cli&m=0",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      },
+      {
+        "iconOnly": false,
+        "value": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      },
+      {
+        "iconOnly": true,
+        "value": "session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      },
+      {
+        "iconOnly": true,
+        "value": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ?from=cli&m=0",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      },
+      {
+        "iconOnly": true,
+        "value": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      }
+    ]
+  },
+  {
+    "platform": "android",
+    "build": "preview",
+    "browser": "158.0.8127.18",
+    "asset": "/assets/index-B1B1E8lx.js",
+    "stores": [
+      {
+        "expected": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+        "count": 1,
+        "iconOnly": false,
+        "labels": [
+          "ChatGPT: Install"
+        ]
+      },
+      {
+        "expected": "https://play.google.com/store/apps/details?id=com.anthropic.claude",
+        "count": 1,
+        "iconOnly": false,
+        "labels": [
+          "Claude: Install"
+        ]
+      },
+      {
+        "expected": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+        "count": 1,
+        "iconOnly": true,
+        "labels": [
+          "ChatGPT: Install"
+        ]
+      },
+      {
+        "expected": "https://play.google.com/store/apps/details?id=com.anthropic.claude",
+        "count": 1,
+        "iconOnly": true,
+        "labels": [
+          "Claude: Install"
+        ]
+      }
+    ],
+    "sessions": [
+      {
+        "iconOnly": false,
+        "value": "session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      },
+      {
+        "iconOnly": false,
+        "value": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ?from=cli&m=0",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      },
+      {
+        "iconOnly": false,
+        "value": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      },
+      {
+        "iconOnly": true,
+        "value": "session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      },
+      {
+        "iconOnly": true,
+        "value": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ?from=cli&m=0",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      },
+      {
+        "iconOnly": true,
+        "value": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      }
+    ]
+  },
+  {
+    "platform": "ios",
+    "build": "production",
+    "browser": "27.2",
+    "asset": "/assets/index-B1B1E8lx.js",
+    "stores": [
+      {
+        "expected": "https://apps.apple.com/us/app/chatgpt/id6448311069",
+        "count": 1,
+        "iconOnly": false,
+        "labels": [
+          "ChatGPT: Install"
+        ]
+      },
+      {
+        "expected": "https://apps.apple.com/us/app/claude-by-anthropic/id6473753684",
+        "count": 1,
+        "iconOnly": false,
+        "labels": [
+          "Claude: Install"
+        ]
+      },
+      {
+        "expected": "https://apps.apple.com/us/app/chatgpt/id6448311069",
+        "count": 1,
+        "iconOnly": true,
+        "labels": [
+          "ChatGPT: Install"
+        ]
+      },
+      {
+        "expected": "https://apps.apple.com/us/app/claude-by-anthropic/id6473753684",
+        "count": 1,
+        "iconOnly": true,
+        "labels": [
+          "Claude: Install"
+        ]
+      }
+    ],
+    "sessions": [
+      {
+        "iconOnly": false,
+        "value": "session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      },
+      {
+        "iconOnly": false,
+        "value": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ?from=cli&m=0",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      },
+      {
+        "iconOnly": false,
+        "value": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      },
+      {
+        "iconOnly": true,
+        "value": "session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      },
+      {
+        "iconOnly": true,
+        "value": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ?from=cli&m=0",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      },
+      {
+        "iconOnly": true,
+        "value": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      }
+    ]
+  },
+  {
+    "platform": "ios",
+    "build": "preview",
+    "browser": "27.2",
+    "asset": "/assets/index-B1B1E8lx.js",
+    "stores": [
+      {
+        "expected": "https://apps.apple.com/us/app/chatgpt/id6448311069",
+        "count": 1,
+        "iconOnly": false,
+        "labels": [
+          "ChatGPT: Install"
+        ]
+      },
+      {
+        "expected": "https://apps.apple.com/us/app/claude-by-anthropic/id6473753684",
+        "count": 1,
+        "iconOnly": false,
+        "labels": [
+          "Claude: Install"
+        ]
+      },
+      {
+        "expected": "https://apps.apple.com/us/app/chatgpt/id6448311069",
+        "count": 1,
+        "iconOnly": true,
+        "labels": [
+          "ChatGPT: Install"
+        ]
+      },
+      {
+        "expected": "https://apps.apple.com/us/app/claude-by-anthropic/id6473753684",
+        "count": 1,
+        "iconOnly": true,
+        "labels": [
+          "Claude: Install"
+        ]
+      }
+    ],
+    "sessions": [
+      {
+        "iconOnly": false,
+        "value": "session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      },
+      {
+        "iconOnly": false,
+        "value": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ?from=cli&m=0",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      },
+      {
+        "iconOnly": false,
+        "value": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      },
+      {
+        "iconOnly": true,
+        "value": "session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      },
+      {
+        "iconOnly": true,
+        "value": "https://claude.ai/code/session_01HJKLMNOPQRSTUVWXYZ?from=cli&m=0",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      },
+      {
+        "iconOnly": true,
+        "value": "claude://code/session_01HJKLMNOPQRSTUVWXYZ",
+        "expected": "claude://code/session_01HJKLMNOPQRSTUVWXYZ"
+      }
+    ]
+  }
+]

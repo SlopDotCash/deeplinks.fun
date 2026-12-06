@@ -1,0 +1,47 @@
+{
+  "version": "0.1.100",
+  "observedAt": "2026-12-06T17:42:10Z",
+  "tagCommit": "c555705156bd063f063b6eac01936b3bf0b2e103",
+  "githubRelease": "https://github.com/SlopDotCash/deeplinks.fun/releases/tag/v0.1.100",
+  "githubReleaseJob": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47680065557/job/146178796386",
+  "ciBuildJob": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47680066030/job/146178797456",
+  "githubZipSha256": "30b8f04e8dc5257d3b07e4c1bf01e14cefe62a87f63c71913564374428b83dff",
+  "githubTarballAndZipTarballSha256": "649d3acee33a7d0b347d68f2558d707da3aca45840c047309959ca1d552ba1ce",
+  "freshInstalls": {
+    "artifacts": ["standalone GitHub tarball", "tarball extracted from the GitHub ZIP"],
+    "reactVersions": ["18.3.1", "19.3.1"],
+    "testsPassedPerInstall": 103,
+    "destinationsCheckedPerInstall": 238,
+    "buttonRendersCheckedPerInstall": 476,
+    "svgExportsCheckedPerInstall": 21
+  },
+  "sitesMatchingGitHubZipDemo": [
+    "https://deeplinks.fun/",
+    "https://agent-deeplinks.pages.dev/",
+    "https://7695ef8e.agent-deeplinks.pages.dev/",
+    "https://playground.agent-deeplinks.pages.dev/",
+    "https://c24bfc3a.agent-deeplinks.pages.dev/",
+    "https://286c556f.agent-deeplinks.pages.dev/",
+    "https://mobile-store-actions-validat.agent-deeplinks.pages.dev/"
+  ],
+  "assetSha256": {
+    "index.html": "c56b3308fbdedfadc5b2937719923084229301c9e73da7e6063e8fc20847f46a",
+    "assets/index-B1B1E8lx.js": "0b4f2910f75b76ce65ec1f9154b9d63cf84e291058daf2521390384d7ea8c5b9",
+    "assets/index-BZLJ_uRx.css": "a7f9c3d3799edfcd276a86530e6d5cfe8dc7dc8f0ea4e94419a5b356f210bbcf"
+  },
+  "browserCatalogProfilesPerBuild": 5,
+  "targetedTrustedClicksPerBuild": {
+    "appStoreAndPlayInstall": 8,
+    "claudeCodeCloudSession": 18
+  },
+  "browserResults": ["production-matrix.json", "preview-matrix.json", "live-controls.json"],
+  "physicalIPhoneResults": ["../grok-build-bot-physical-ios/proof.json", "../openai-anthropic-mobile-store-links/proof.json"],
+  "npmRegistry": {
+    "publishJob": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47680065580/job/146178796337",
+    "metadataAndPackageChecks": "success",
+    "registryResult": "E404 on publish PUT",
+    "exactVersionHttpStatus": 404,
+    "observedLatest": "0.1.97",
+    "publicationConfirmed": false
+  }
+}
