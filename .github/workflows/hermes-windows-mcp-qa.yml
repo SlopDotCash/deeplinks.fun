@@ -1,0 +1,52 @@
+name: Hermes Windows ARM64 signed MCP review QA
+
+on:
+  push:
+    branches: [codex/hermes-windows-mcp-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  windows-native:
+    runs-on: windows-11-arm
+    timeout-minutes: 27
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Build the exact candidate SDK
+        shell: pwsh
+        run: |
+          npm ci --ignore-scripts
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run build:package
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Compile the native window observer before downloading the MSIX
+        shell: powershell
+        run: |
+          $errors = $null
+          $ast = [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path .github/qa/hermes-windows-mcp.ps1), [ref]$null, [ref]$errors)
+          if ($errors.Count) { throw 'PowerShell parse failed.' }
+          $source = @($ast.FindAll({
+            param($node)
+            $node -is [System.Management.Automation.Language.StringConstantExpressionAst] -and
+              $node.Value -match 'public static class HermesQAWnd'
+          }, $true))
+          if ($source.Count -ne 1) { throw 'Exactly one native window observer is required.' }
+          Add-Type -TypeDefinition $source[0].Value -ErrorAction Stop
+      - name: Open exact candidate MCP review in the signed canary
+        shell: powershell
+        run: ./.github/qa/hermes-windows-mcp.ps1
+      - name: Preserve owned-window and confirmation results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: hermes-windows-mcp
+          path: ${{ runner.temp }}/hermes-windows-mcp/evidence
+          if-no-files-found: warn
+          retention-days: 14
