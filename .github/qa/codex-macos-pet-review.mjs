@@ -49,12 +49,16 @@ function witnessed(stage, details = {}) {
   }
 }
 
+function visibleLines(screen) {
+  return screen.navigationText.map(line => line.text);
+}
+
 function windowState(screen) {
   if (!screen) return null;
   return {
     pid: screen.pid,
     windowId: screen.windowId,
-    lines: screen.recognizedLines,
+    lines: visibleLines(screen),
     workPreferencePage: screen.archivedPreferenceMatch,
     taskOfferPage: screen.archivedTaskOfferMatch,
     skipConfirmation: screen.archivedSkipConfirmationMatch,
@@ -320,7 +324,7 @@ try {
   run('/usr/bin/open', [petUri]);
   proof.dispatch.exactStockDispatch = true;
   const hasReview = screen => {
-    const text = screen.recognizedLines.join(' ');
+    const text = visibleLines(screen).join(' ');
     return text.includes(label) && /Official sprite for an isolated review/iu.test(text)
       && /\b(?:Install|Add pet)\b/iu.test(text);
   };
@@ -333,7 +337,7 @@ try {
   if (!reviewed) {
     checkpoint('observe general Settings for publicly documented Pets availability');
     run('/usr/bin/open', ['codex://settings']);
-    const settings = await screenUntil(screen => screen.recognizedLines.some(line => /^(?:General|Settings)$/iu.test(line)), Date.now() + 13000);
+    const settings = await screenUntil(screen => visibleLines(screen).some(line => /^(?:General|Settings)$/iu.test(line)), Date.now() + 13000);
     proof.settingsAfter = windowState(settings ?? proof.window);
     if (existsSync(candidate)) copyFileSync(candidate, join(evidence, 'settings-after-pet-link.png'));
   }
