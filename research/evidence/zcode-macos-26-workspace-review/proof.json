@@ -1,0 +1,57 @@
+{
+  "observedOn": "2026-12-06",
+  "qaCommit": "e4acca75143ee6e4db74a4fc250b8124a4bf58e8",
+  "sdk": {
+    "version": "0.1.83",
+    "sha256": "291506b06d5677fe084649f228b74066760c92a9be5148b1926beb73c7bbf664"
+  },
+  "bundleIdentifier": "dev.zcode.app",
+  "bundleVersion": "4.0.0",
+  "build": "4.0.0.10870",
+  "signer": "Developer ID Application: Beijing Knowledge Atlas Technology Joint Stock Company Limited (8A5X4JJ39T)",
+  "method": "The dedicated hosted runners verified the updater SHA-512, strict code signing, and Gatekeeper for each publisher CDN disk image. Default Launch Services resolved the exact public SDK URI to the freshly registered signed bundle. Each profile used an isolated scratch workspace with one inert text file.",
+  "cases": [
+    {
+      "architecture": "arm64",
+      "macOS": "26.7.2",
+      "macOSBuild": "25G332",
+      "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47621045521/job/145991963606",
+      "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47621045521/artifacts/15975686111",
+      "artifactSha256": "6459985f3fe96741c04f9265e75defce54fee3758163679c7e7861df03fc68f1",
+      "installer": "https://cdn-zcode.z.ai/zcode/electron/releases/4.0.0/macos-arm64/ZCode-4.0.0-mac-arm64.dmg",
+      "installerSha256": "a55661770402f80b1d69fd4fc66a2fa3b483810fe3337c636245e1cabf5cd918",
+      "updaterSha512Base64": "O2WSxGcLfGZW1li1gIxm+zeepEB7zc2JUrgQdGSMYn3d6ZA+bUlFMZ+VvxqF2H2PEotaqf5dG6azd1/CXp2/mg==",
+      "exactUri": "zcode://workspace/open?path=%2FUsers%2Frunner%2Fwork%2F_temp%2Fzcode-folder%2Fworkspace%2FQA%20workspace%20%2B%20%26%20caf%C3%A9",
+      "decodedWorkspacePath": "/Users/runner/work/_temp/zcode-folder/workspace/QA workspace + & café",
+      "screenshot": "apple-silicon-review.png",
+      "approvalClicked": false,
+      "accountUsed": false,
+      "promptSubmitted": false,
+      "visibleWindow": "Open this folder in ZCode?",
+      "visibleControls": [
+        "Cancel",
+        "Open folder"
+      ],
+      "screenshotSha256": "c1d206002214f5189d47167b6230b18037a07b1886a33044452cb6b82cbd4b3f",
+      "observation": "The actual dialog showed the entire path. Vision omitted the slash between folder and workspace at the line wrap, so the automated observer left the confirmation untouched. The screenshot visually confirms the slash and full path."
+    },
+    {
+      "architecture": "x86_64",
+      "macOS": "26.6.1",
+      "macOSBuild": "25G76",
+      "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47621045521/job/145991963749",
+      "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47621045521/artifacts/15975637198",
+      "artifactSha256": "1345463582a98d87b644eb7bb37018de2503de2f7e446c1f0b002ac9964e60a6",
+      "installer": "https://cdn-zcode.z.ai/zcode/electron/releases/4.0.0/macos-x64/ZCode-4.0.0-mac-x64.dmg",
+      "installerSha256": "ab5a44862752a910151c6900d15aab47505e08ee88b1e16a01baedc4caeee244",
+      "updaterSha512Base64": "EGgHUBa11IR6A3FWuhXhLn+aDbAko2XVH3c18/pQYnS9coL2L1RgbPkjaVz/n/GzjG/3gBehGjpKQXeG8x8wIg==",
+      "exactUri": "zcode://workspace/open?path=%2FUsers%2Frunner%2Fwork%2F_temp%2Fzcode-folder%2Fworkspace%2FQA%20workspace%20%2B%20%26%20caf%C3%A9",
+      "decodedWorkspacePath": "/Users/runner/work/_temp/zcode-folder/workspace/QA workspace + & café",
+      "screenshot": null,
+      "approvalClicked": false,
+      "accountUsed": false,
+      "promptSubmitted": false,
+      "observation": "Stock Launch Services accepted dispatch after resolver and signature checks. The full-screen Vision process timed out on the first capture, which showed Finder during launch. The native dialog and later destination remained unobserved on this Intel run."
+    }
+  ]
+}
