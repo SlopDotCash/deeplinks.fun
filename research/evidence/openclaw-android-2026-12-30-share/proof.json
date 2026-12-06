@@ -1,0 +1,89 @@
+{
+  "checkedAtUtc": "2026-12-06T23:29:29Z",
+  "app": {
+    "appId": "ai.openclaw.app",
+    "version": "2026.12.30",
+    "versionCode": 2026090614,
+    "publisherBundle": "https://github.com/openclaw/openclaw/actions/runs/47664483938/artifacts/15994143096",
+    "publisherBundleSha256": "8601443d9b3a237e1bf107b1abe3480f638e467cc4c2607c2af58607939cf353",
+    "installedByBundletoolAndLabSigned": true,
+    "installedApkSha256": "f39c773a8817560c2283634ace6fca8b8fe362a232b5a9f46e2eafa465ccbf48",
+    "productionPlayBinaryUsed": false,
+    "earlierDistributionProof": "../openclaw-android-2026-12-30/proof.json"
+  },
+  "environment": {
+    "platform": "Android 16 ARM64 emulator",
+    "androidBuild": "BE2A.250530.026.D1 (13818094)",
+    "gatewayVersion": "2026.12.3",
+    "gatewayLocation": "Isolated host loopback",
+    "pairedRoles": [
+      "node",
+      "operator"
+    ],
+    "optionalPermissionsGranted": false,
+    "playStoreOrCloudAccountUsed": false
+  },
+  "route": {
+    "action": "android.intent.action.SEND",
+    "type": "text/plain",
+    "packageScope": "ai.openclaw.app",
+    "activity": "ai.openclaw.app/.MainActivity",
+    "browserUrlUsed": false,
+    "osSharesheetPickerUsed": false,
+    "handlerSource": "https://github.com/openclaw/openclaw/blob/637f72bbfb9def5c2f1173cd210c54fb8a518665/apps/android/app/src/main/java/ai/openclaw/app/MainActivity.kt"
+  },
+  "warm": {
+    "visibleExactEditableDraft": "OpenClaw Android share draft QA + & %2F café ☃ [warm]",
+    "deliveredToExistingTopActivity": true,
+    "samePid": true,
+    "transcriptUserAndAssistantMessages": 0,
+    "modelConnections": 0
+  },
+  "initialCold": {
+    "newProcess": true,
+    "exactDifferentDraftObserved": false,
+    "screenshot": "cold-check.png",
+    "visibleScreen": "Offline Overview",
+    "notes": "The original run started with a previous unsent draft. It did not present the new input within the observation window. A later check saw the old draft. The guest also showed an application-not-responding dialog during attempted input."
+  },
+  "coldFromEmptyComposer": {
+    "stage": "complete",
+    "baselineEditableText": "",
+    "previousDraftAbsentAtBaseline": true,
+    "baselinePid": 29110,
+    "testText": "OpenClaw Android share draft QA + & %2F café ☃ [cold empty baseline]",
+    "coldPid": 29568,
+    "osReportedCold": true,
+    "attempts": [
+      {
+        "attempt": 0,
+        "exactDraft": false,
+        "overview": false,
+        "offline": false,
+        "priorDraftRestored": false,
+        "otherEditableText": false
+      },
+      {
+        "attempt": 1,
+        "exactDraft": true,
+        "overview": false,
+        "offline": false,
+        "priorDraftRestored": false,
+        "otherEditableText": false
+      }
+    ],
+    "exactEditableDraftObserved": true,
+    "transcriptUserAndAssistantMessages": 0,
+    "modelConnections": 0,
+    "screenshotSha256": {
+      "cold-retry-empty-baseline.png": "047a9d66f02a38eaf6957022b8a468532eac156ba32436c7db79f3deea80d9b5",
+      "cold-empty-retry-observed.png": "faeddd4b55d4b49ca401fe699fb4be444e7561b7eb0286a3ee4071a6098f67cb"
+    }
+  },
+  "screenshotsSha256": {
+    "warm-share-draft.png": "097212d52059f301daaf40353091110a54d1ff38bc860dc4a130217d60dc246f",
+    "cold-check.png": "0aa659197f8eb2bb87b7d529d73a2859754c06cd8d39d6073a3c8011e67275a5",
+    "cold-retry-empty-baseline.png": "047a9d66f02a38eaf6957022b8a468532eac156ba32436c7db79f3deea80d9b5",
+    "cold-empty-retry-observed.png": "faeddd4b55d4b49ca401fe699fb4be444e7561b7eb0286a3ee4071a6098f67cb"
+  }
+}
