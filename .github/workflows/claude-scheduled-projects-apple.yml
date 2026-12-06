@@ -1,0 +1,69 @@
+name: Claude Scheduled and projects in Apple's production matcher
+
+on:
+  push:
+    branches: [codex/claude-scheduled-projects-apple]
+
+permissions:
+  contents: read
+
+jobs:
+  apple-association:
+    runs-on: macos-26
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Build the exact link library
+        run: |
+          npm ci
+          npm run build:package
+      - name: Verify project, task, and browser variants
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/claude-scheduled-projects-matcher"
+          mkdir -p "$evidence"
+          sw_vers > "$evidence/macos.txt"
+          curl -fsSL --proto '=https' --max-time 20 --max-filesize 200000 https://claude.ai/.well-known/apple-app-site-association -o "$evidence/origin.json"
+          curl -fsSL --proto '=https' --max-time 20 --max-filesize 200000 https://app-site-association.cdn-apple.com/a/v1/claude.ai -o "$evidence/apple.json"
+          cmp "$evidence/origin.json" "$evidence/apple.json"
+          node --input-type=module > "$evidence/links.tsv" <<'JS'
+          import assert from "node:assert/strict";
+          import { getAgentLink } from "./dist/index.js";
+          const base = "https://claude.ai";
+          const variants = [
+            ["project", "project", "/project/00000000-0000-4000-8000-000000000080"],
+            ["task-detail", "scheduled-task", "/scheduled-task/trig_agent_deeplinks_fixture_00000083"],
+          ];
+          function write(key, platform, options, expected, match) {
+            const href = getAgentLink("claude", platform, options);
+            assert.equal(href, expected);
+            console.log([key, href, match].join("\t"));
+          }
+          for (const [name, action, path] of variants) {
+            const target = base + path;
+            write("ios-" + name, "ios", {action,target}, target, "matched");
+            write("web-" + name, "web", {action,target}, target + "#no_universal_links", "blocked match");
+          }
+          for (const platform of ["ios","web"]) {
+            write(platform + "-scheduled", platform, {action:"scheduled-tasks"},
+              base + "/scheduled-task#no_universal_links", "blocked match");
+          }
+          JS
+          while IFS=$'\t' read -r key url expected; do
+            printf '%s\n' "$url" > "$evidence/$key.txt"
+            sudo -n /usr/bin/swcutil verify -d claude.ai -j "$evidence/apple.json" -u "$url" >> "$evidence/$key.txt" 2>&1
+            cat "$evidence/$key.txt"
+            grep -E "s = applinks, a = Q6L2SF6YDW\.com\.anthropic\.claude, d = claude\.ai.* $expected\.$" "$evidence/$key.txt"
+          done < "$evidence/links.tsv"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: claude-scheduled-projects-ios-associations
+          path: ${{ runner.temp }}/claude-scheduled-projects-matcher
+          if-no-files-found: error
