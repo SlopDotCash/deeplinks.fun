@@ -103,14 +103,14 @@ try {
   proof.warm = {
     originalPid: pid,
     originalWindowId: windowId,
-    minimizeAction: run(observer, ["minimize", String(pid), String(windowId)]),
+    minimizeAction: run(observer, ["minimize", String(pid), String(windowId), join(evidence, proof.cold.window.screenshot)]),
   };
-  assert.equal(proof.warm.minimizeAction, "Issued native Command-M");
+  assert.equal(proof.warm.minimizeAction, "Clicked verified yellow title-bar control");
   for (let attempt = 0; visibleWindowIds(pid).includes(windowId) && attempt < 16; attempt++) await wait(290);
   proof.warm.originalWindowGoneFromOnscreenList = !visibleWindowIds(pid).includes(windowId);
   proof.warm.originalProcessStillRunning = ownAppPids().includes(pid);
   assert.ok(proof.warm.originalWindowGoneFromOnscreenList && proof.warm.originalProcessStillRunning,
-    "The foreground window did not disappear after native Command-M");
+    "The foreground window did not disappear after clicking its verified yellow title-bar control");
 
   proof.stage = "warm LaunchServices restoration";
   run("/usr/bin/open", [exact]);
