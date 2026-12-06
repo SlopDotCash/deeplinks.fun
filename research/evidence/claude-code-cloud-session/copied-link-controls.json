@@ -1,7 +1,7 @@
 {
   "checkedOn": "2026-12-06",
   "source": "https://code.claude.com/docs/en/claude-code-on-the-web#output",
-  "scope": "Static Playground build. Trusted clicks were intercepted before provider navigation or native dispatch.",
+  "scope": "Local and Cloudflare preview builds returned the same results. Trusted clicks were intercepted before provider navigation or native dispatch.",
   "results": [
     {
       "profile": "Desktop Chromium",
@@ -135,5 +135,7 @@
         }
       ]
     }
-  ]
+  ],
+  "preview": "https://faea3feb.agent-deeplinks.pages.dev/",
+  "build": "index-BpRA24TR.js"
 }
