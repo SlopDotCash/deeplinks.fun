@@ -1,0 +1,35 @@
+{
+  "platform": "Windows Server 2025 Datacenter x64, build 26100",
+  "appVersion": "26.1201.5006.0",
+  "modeMenuObservation": {
+    "visibleDestination": "Initialized ChatGPT Work Home with the native mode menu open",
+    "visibleOption": "Codex",
+    "optionSubtitle": "Build, debug, and ship",
+    "pid": 7616,
+    "windowHandle": "262262",
+    "modeSelected": false,
+    "skillsDispatched": false,
+    "gatewayRequests": [],
+    "screenshot": "codex-mode-menu.png",
+    "screenshotSha256": "a27177c04acbdffba55a538b1de03bf8ec1ec1dd6ff043a71f9bf0d1adcee52a",
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47630936188/job/146023070077",
+    "qaCommit": "676e490762ce2bd8876af1816755c3cae8585c86",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47630936188/artifacts/15980295109",
+    "artifactSha256": "8a7134458cb61ad5736e9aace4fc98143f68460e7f515a442080cf43bd6d5282"
+  },
+  "followUpObservation": {
+    "visibleDestination": "Initialized ChatGPT Work Home with an empty composer",
+    "pid": 5780,
+    "windowHandle": "197134",
+    "terminalBoundary": "The accessibility check stopped before opening the foreground mode switcher",
+    "modeSelected": false,
+    "skillsDispatched": false,
+    "gatewayRequests": [],
+    "archivedScreenshot": "initialized-workspace.png",
+    "screenshotSha256": "e3e8193be1a45aff3724e580eb17939ba281fc80e1542d5de6943ffc3f52b144",
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47631548502/job/146025025271",
+    "qaCommit": "737c1d89fd360214b0b3b1ab72657fba8d56510c",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47631548502/artifacts/15980246869",
+    "artifactSha256": "d04e894e561b3ab3a0c88660b36f9c912476cc47626dc1b3e949ec82c96acc4c"
+  }
+}
