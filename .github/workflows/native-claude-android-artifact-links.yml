@@ -1,0 +1,95 @@
+name: Signed Claude Android public artifact handoffs
+on:
+  push:
+    branches: [codex/claude-android-artifacts-qa]
+permissions:
+  contents: read
+jobs:
+  signed-native:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify pinned publisher-signed splits and SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          qa="$RUNNER_TEMP/claude-android-artifacts"
+          mkdir -p "$qa"/{evidence,claude}
+          test "$(uname -m)" = aarch64
+          printf '%s\n' "$(uname -m)" "$(uname -r)" > "$qa/evidence/host.txt"
+          image='docker.io/redroid/redroid@sha256:dc2024a999dd0acb1112a23cddc9537ec8cb60a0dbe5a87ce9fbd75a2f5e94d2'
+          timeout 240 docker pull --platform linux/arm64 "$image" > "$qa/evidence/image-pull.txt" 2>&1 &
+          image_pid=$!
+          base=https://dl.androidpot.net/apk/com.anthropic.claude/26120319/388861de/files
+          pids=()
+          for part in '' '-config.arm64_v8a' '-config.xxhdpi'; do
+            artifact="com.anthropic.claude-26120319${part}.apk"
+            curl -fsSL --proto '=https' --connect-timeout 16 --retry 1 --max-time 140 --max-filesize 90000000 \
+              "$base/$artifact" -o "$qa/claude/$artifact" &
+            pids+=("$!")
+          done
+          sudo apt-get update -qq > "$qa/apt-update.log" 2>&1
+          sudo apt-get install -y --no-install-recommends adb apksigner dnsmasq-base > "$qa/apt-tools.log" 2>&1
+          sudo modprobe binder_linux devices=binder,hwbinder,vndbinder
+          for mod in iptable_filter ip6table_filter iptable_raw ip6table_raw iptable_mangle ip6table_mangle iptable_nat ip6table_nat; do
+            sudo modprobe "$mod"
+          done
+          for pid in "${pids[@]}"; do wait "$pid"; done
+          wait "$image_pid"
+          test "$(docker image inspect --format '{{.Architecture}}' "$image")" = arm64
+          cd "$qa"
+          sha256sum --check <<'HASH' | tee evidence/artifact-digests.txt
+          95e06798b3544360847ddd9ae3639b71b73bb71457b0c1cf3563e91a69acf25a  claude/com.anthropic.claude-26120319.apk
+          674941e791163a8ea8b8b15d73dbaff3760b141ef2a704add640fc8ffad15f90  claude/com.anthropic.claude-26120319-config.arm64_v8a.apk
+          62917253f23e55f5b9b1584f0bbfd097170bc913ac97930cb2def060cf9e9dda  claude/com.anthropic.claude-26120319-config.xxhdpi.apk
+          HASH
+          curl -fsSL --proto '=https' --max-time 20 https://claude.ai/.well-known/assetlinks.json -o evidence/claude-dal.json
+          for apk in claude/*.apk; do
+            signature=$(apksigner verify --min-sdk-version 35 --max-sdk-version 35 --verbose --print-certs "$apk")
+            printf '%s\n' "$signature" > "evidence/$(basename "$apk")-signature.txt"
+            signer=$(awk '/^Signer #1 certificate SHA-256 digest:/{print $NF;exit}' <<<"$signature")
+            test "$signer" = 305a1e8a432e5ec0c612b2465359c3b88e3c95d6253599ac6088562b818b64a0
+            jq -r '.[]|select(.target.package_name=="com.anthropic.claude" and (.relation | index("delegate_permission/common.handle_all_urls")))|.target.sha256_cert_fingerprints[]|gsub(":";"")|ascii_downcase' \
+              evidence/claude-dal.json | grep -Fx "$signer"
+          done
+          curl -fsSL --proto '=https' --max-time 35 --max-filesize 2000000 https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.96.tgz -o agent-deeplinks.tgz
+          printf '%s  %s\n' 95cad6d85cbb1e8918d15e02d11199a3b8b983ad8ae7fd8e6367555148bb8e5e agent-deeplinks.tgz | sha256sum --check | tee evidence/library-digest.txt
+          tar -xzf agent-deeplinks.tgz
+          node --input-type=module > evidence/links.tsv <<'NODE'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          import { getAgentLink } from './package/dist/index.js';
+          assert.equal(JSON.parse(readFileSync('package/package.json')).version, '0.1.96');
+          const legacy = 'https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611';
+          const modern = 'https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw';
+          const code = 'https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview';
+          const cases = [
+            ['native-new-control', 'claude', 'android', undefined, 'https://claude.ai/new'],
+            ['native-legacy-artifact', 'claude', 'android', legacy, legacy],
+            ['native-modern-artifact', 'claude', 'android', modern, modern],
+            ['native-code-view', 'claude-code', 'android', code, code],
+            ['web-modern-flag', 'claude', 'web', modern, modern + '#no_universal_links'],
+          ];
+          for (const [label, agent, platform, target, expected] of cases) {
+            const href = getAgentLink(agent, platform, target && { action: 'artifact', target });
+            assert.equal(href, expected);
+            console.log(label + '\t' + href);
+          }
+          NODE
+      - name: Observe unforced Android artifact handoffs
+        run: bash .github/qa/native-claude-android-artifact-links.sh "$RUNNER_TEMP/claude-android-artifacts"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: signed-claude-android-artifact-handoffs
+          path: ${{ runner.temp }}/claude-android-artifacts/evidence/
+          if-no-files-found: error
+          retention-days: 30
