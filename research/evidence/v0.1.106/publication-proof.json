@@ -22,7 +22,7 @@
   "installs": {
     "latestNpmRegistryVersion": "0.1.97",
     "publishRun": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47717625241",
-    "publishResponse": "Tagged publish queued at the time of verification. The registry serves v0.1.97.",
+    "publishResponse": "HTTP 404 on PUT https://registry.npmjs.org/agent-deeplinks",
     "githubReleaseReact": [
       {
         "react": "18.3.1",
