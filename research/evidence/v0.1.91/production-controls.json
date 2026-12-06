@@ -1,0 +1,283 @@
+{
+  "site": "https://deeplinks.fun/",
+  "checkedButtons": 42,
+  "nativeDispatchPreventedInHeadlessTest": true,
+  "results": [
+    {
+      "profile": "Desktop Chromium",
+      "browser": "158.0.8127.18",
+      "bundleSha256": "6ec45a5700f7dd3de498b4b33127e1800c88847b3792db2129e3ddc12d4c75d0",
+      "brokenExampleAbsent": true,
+      "checks": [
+        {
+          "label": "Open Antigravity",
+          "iconOnly": false,
+          "href": "antigravity://open?prompt=tell%20me%20about%20deeplinks.fun",
+          "trusted": true
+        },
+        {
+          "label": "Antigravity: Marketplace",
+          "iconOnly": false,
+          "href": "antigravity://customizations/marketplaces",
+          "trusted": true
+        },
+        {
+          "label": "Antigravity: Marketplace plugin",
+          "iconOnly": false,
+          "href": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "trusted": true
+        },
+        {
+          "label": "Open an Antigravity Marketplace plugin",
+          "iconOnly": false,
+          "href": "antigravity://plugin/firebase",
+          "trusted": true
+        },
+        {
+          "label": "Open an Antigravity Marketplace skill",
+          "iconOnly": false,
+          "href": "antigravity://customizations/marketplaces/qa-marketplace/skills/standalone-sample",
+          "trusted": true
+        },
+        {
+          "label": "Open Claude Code workspace",
+          "iconOnly": false,
+          "href": "claude://code/new?q=Native%20link%20test%20%2B%20caf%C3%A9%20%26%20%252F.%0ALeave%20this%20draft%20unsent.&folder=%2Ftmp%2FClaude%20Code%20QA%20Caf%C3%A9%20%2B%20%26",
+          "trusted": true
+        },
+        {
+          "label": "Open Claude Code workspace",
+          "iconOnly": false,
+          "href": "claude://code/new?q=Review%20this%20local-only%20SSH%20fixture.&ssh_host=127.0.0.1&ssh_port=49717&ssh_folder=%2Ftmp%2Fclaude-link-qa",
+          "trusted": true
+        },
+        {
+          "label": "Open Antigravity",
+          "iconOnly": true,
+          "href": "antigravity://open?prompt=tell%20me%20about%20deeplinks.fun",
+          "trusted": true
+        },
+        {
+          "label": "Antigravity: Marketplace",
+          "iconOnly": true,
+          "href": "antigravity://customizations/marketplaces",
+          "trusted": true
+        },
+        {
+          "label": "Antigravity: Marketplace plugin",
+          "iconOnly": true,
+          "href": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "trusted": true
+        },
+        {
+          "label": "Open an Antigravity Marketplace plugin",
+          "iconOnly": true,
+          "href": "antigravity://plugin/firebase",
+          "trusted": true
+        },
+        {
+          "label": "Open an Antigravity Marketplace skill",
+          "iconOnly": true,
+          "href": "antigravity://customizations/marketplaces/qa-marketplace/skills/standalone-sample",
+          "trusted": true
+        },
+        {
+          "label": "Open Claude Code workspace",
+          "iconOnly": true,
+          "href": "claude://code/new?q=Native%20link%20test%20%2B%20caf%C3%A9%20%26%20%252F.%0ALeave%20this%20draft%20unsent.&folder=%2Ftmp%2FClaude%20Code%20QA%20Caf%C3%A9%20%2B%20%26",
+          "trusted": true
+        },
+        {
+          "label": "Open Claude Code workspace",
+          "iconOnly": true,
+          "href": "claude://code/new?q=Review%20this%20local-only%20SSH%20fixture.&ssh_host=127.0.0.1&ssh_port=49717&ssh_folder=%2Ftmp%2Fclaude-link-qa",
+          "trusted": true
+        }
+      ]
+    },
+    {
+      "profile": "Desktop WebKit",
+      "browser": "27.2",
+      "bundleSha256": "6ec45a5700f7dd3de498b4b33127e1800c88847b3792db2129e3ddc12d4c75d0",
+      "brokenExampleAbsent": true,
+      "checks": [
+        {
+          "label": "Open Antigravity",
+          "iconOnly": false,
+          "href": "antigravity://open?prompt=tell%20me%20about%20deeplinks.fun",
+          "trusted": true
+        },
+        {
+          "label": "Antigravity: Marketplace",
+          "iconOnly": false,
+          "href": "antigravity://customizations/marketplaces",
+          "trusted": true
+        },
+        {
+          "label": "Antigravity: Marketplace plugin",
+          "iconOnly": false,
+          "href": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "trusted": true
+        },
+        {
+          "label": "Open an Antigravity Marketplace plugin",
+          "iconOnly": false,
+          "href": "antigravity://plugin/firebase",
+          "trusted": true
+        },
+        {
+          "label": "Open an Antigravity Marketplace skill",
+          "iconOnly": false,
+          "href": "antigravity://customizations/marketplaces/qa-marketplace/skills/standalone-sample",
+          "trusted": true
+        },
+        {
+          "label": "Open Claude Code workspace",
+          "iconOnly": false,
+          "href": "claude://code/new?q=Native%20link%20test%20%2B%20caf%C3%A9%20%26%20%252F.%0ALeave%20this%20draft%20unsent.&folder=%2Ftmp%2FClaude%20Code%20QA%20Caf%C3%A9%20%2B%20%26",
+          "trusted": true
+        },
+        {
+          "label": "Open Claude Code workspace",
+          "iconOnly": false,
+          "href": "claude://code/new?q=Review%20this%20local-only%20SSH%20fixture.&ssh_host=127.0.0.1&ssh_port=49717&ssh_folder=%2Ftmp%2Fclaude-link-qa",
+          "trusted": true
+        },
+        {
+          "label": "Open Antigravity",
+          "iconOnly": true,
+          "href": "antigravity://open?prompt=tell%20me%20about%20deeplinks.fun",
+          "trusted": true
+        },
+        {
+          "label": "Antigravity: Marketplace",
+          "iconOnly": true,
+          "href": "antigravity://customizations/marketplaces",
+          "trusted": true
+        },
+        {
+          "label": "Antigravity: Marketplace plugin",
+          "iconOnly": true,
+          "href": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "trusted": true
+        },
+        {
+          "label": "Open an Antigravity Marketplace plugin",
+          "iconOnly": true,
+          "href": "antigravity://plugin/firebase",
+          "trusted": true
+        },
+        {
+          "label": "Open an Antigravity Marketplace skill",
+          "iconOnly": true,
+          "href": "antigravity://customizations/marketplaces/qa-marketplace/skills/standalone-sample",
+          "trusted": true
+        },
+        {
+          "label": "Open Claude Code workspace",
+          "iconOnly": true,
+          "href": "claude://code/new?q=Native%20link%20test%20%2B%20caf%C3%A9%20%26%20%252F.%0ALeave%20this%20draft%20unsent.&folder=%2Ftmp%2FClaude%20Code%20QA%20Caf%C3%A9%20%2B%20%26",
+          "trusted": true
+        },
+        {
+          "label": "Open Claude Code workspace",
+          "iconOnly": true,
+          "href": "claude://code/new?q=Review%20this%20local-only%20SSH%20fixture.&ssh_host=127.0.0.1&ssh_port=49717&ssh_folder=%2Ftmp%2Fclaude-link-qa",
+          "trusted": true
+        }
+      ]
+    },
+    {
+      "profile": "Firefox 375px",
+      "browser": "159.0",
+      "bundleSha256": "6ec45a5700f7dd3de498b4b33127e1800c88847b3792db2129e3ddc12d4c75d0",
+      "brokenExampleAbsent": true,
+      "checks": [
+        {
+          "label": "Open Antigravity",
+          "iconOnly": false,
+          "href": "antigravity://open?prompt=tell%20me%20about%20deeplinks.fun",
+          "trusted": true
+        },
+        {
+          "label": "Antigravity: Marketplace",
+          "iconOnly": false,
+          "href": "antigravity://customizations/marketplaces",
+          "trusted": true
+        },
+        {
+          "label": "Antigravity: Marketplace plugin",
+          "iconOnly": false,
+          "href": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "trusted": true
+        },
+        {
+          "label": "Open an Antigravity Marketplace plugin",
+          "iconOnly": false,
+          "href": "antigravity://plugin/firebase",
+          "trusted": true
+        },
+        {
+          "label": "Open an Antigravity Marketplace skill",
+          "iconOnly": false,
+          "href": "antigravity://customizations/marketplaces/qa-marketplace/skills/standalone-sample",
+          "trusted": true
+        },
+        {
+          "label": "Open Claude Code workspace",
+          "iconOnly": false,
+          "href": "claude://code/new?q=Native%20link%20test%20%2B%20caf%C3%A9%20%26%20%252F.%0ALeave%20this%20draft%20unsent.&folder=%2Ftmp%2FClaude%20Code%20QA%20Caf%C3%A9%20%2B%20%26",
+          "trusted": true
+        },
+        {
+          "label": "Open Claude Code workspace",
+          "iconOnly": false,
+          "href": "claude://code/new?q=Review%20this%20local-only%20SSH%20fixture.&ssh_host=127.0.0.1&ssh_port=49717&ssh_folder=%2Ftmp%2Fclaude-link-qa",
+          "trusted": true
+        },
+        {
+          "label": "Open Antigravity",
+          "iconOnly": true,
+          "href": "antigravity://open?prompt=tell%20me%20about%20deeplinks.fun",
+          "trusted": true
+        },
+        {
+          "label": "Antigravity: Marketplace",
+          "iconOnly": true,
+          "href": "antigravity://customizations/marketplaces",
+          "trusted": true
+        },
+        {
+          "label": "Antigravity: Marketplace plugin",
+          "iconOnly": true,
+          "href": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "trusted": true
+        },
+        {
+          "label": "Open an Antigravity Marketplace plugin",
+          "iconOnly": true,
+          "href": "antigravity://plugin/firebase",
+          "trusted": true
+        },
+        {
+          "label": "Open an Antigravity Marketplace skill",
+          "iconOnly": true,
+          "href": "antigravity://customizations/marketplaces/qa-marketplace/skills/standalone-sample",
+          "trusted": true
+        },
+        {
+          "label": "Open Claude Code workspace",
+          "iconOnly": true,
+          "href": "claude://code/new?q=Native%20link%20test%20%2B%20caf%C3%A9%20%26%20%252F.%0ALeave%20this%20draft%20unsent.&folder=%2Ftmp%2FClaude%20Code%20QA%20Caf%C3%A9%20%2B%20%26",
+          "trusted": true
+        },
+        {
+          "label": "Open Claude Code workspace",
+          "iconOnly": true,
+          "href": "claude://code/new?q=Review%20this%20local-only%20SSH%20fixture.&ssh_host=127.0.0.1&ssh_port=49717&ssh_folder=%2Ftmp%2Fclaude-link-qa",
+          "trusted": true
+        }
+      ]
+    }
+  ]
+}
