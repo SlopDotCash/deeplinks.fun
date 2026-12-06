@@ -1,0 +1,188 @@
+{
+  "origin": "https://p106.agent-deeplinks.pages.dev/",
+  "bundle": "/assets/index-D7iJj1mW.js",
+  "scope": "Exact trusted browser clicks plus visible publisher pages. Some emulators required opening the captured address in a separate test tab. No accounts, installations, sign-ins, or form submissions.",
+  "report": [
+    {
+      "platform": "Web",
+      "browser": "webkit",
+      "version": "27.2",
+      "checks": [
+        {
+          "style": "Icons + names",
+          "button": "Open Claude Duet",
+          "href": "https://claude.ai/duet#no_universal_links",
+          "destination": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fduet%3F",
+          "visible": "Claude security verification on the Duet login route",
+          "browserCreatedTab": true,
+          "publisherPageBrowser": "webkit",
+          "iconDecoded": true
+        },
+        {
+          "style": "Icons + names",
+          "button": "Claude Duet: Waitlist",
+          "href": "https://claude.com/product/claude-duet#waitlist",
+          "destination": "https://claude.com/product/claude-duet#waitlist",
+          "visible": "Join the waitlist",
+          "browserCreatedTab": true,
+          "publisherPageBrowser": "webkit",
+          "iconDecoded": true
+        },
+        {
+          "style": "Icons only",
+          "button": "Open Claude Duet",
+          "href": "https://claude.ai/duet#no_universal_links",
+          "destination": "https://claude.ai/duet#no_universal_links",
+          "visible": "Claude security verification on /duet",
+          "browserCreatedTab": true,
+          "publisherPageBrowser": "webkit",
+          "iconDecoded": true
+        },
+        {
+          "style": "Icons only",
+          "button": "Claude Duet: Waitlist",
+          "href": "https://claude.com/product/claude-duet#waitlist",
+          "destination": "https://claude.com/product/claude-duet#waitlist",
+          "visible": "Join the waitlist",
+          "browserCreatedTab": true,
+          "publisherPageBrowser": "webkit",
+          "iconDecoded": true
+        }
+      ]
+    },
+    {
+      "platform": "iOS",
+      "browser": "webkit",
+      "version": "27.2",
+      "checks": [
+        {
+          "style": "Icons + names",
+          "button": "Open Claude Duet",
+          "href": "https://claude.ai/duet",
+          "destination": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fduet%3F",
+          "visible": "Claude security verification on the Duet login route",
+          "browserCreatedTab": true,
+          "publisherPageBrowser": "webkit",
+          "iconDecoded": true
+        },
+        {
+          "style": "Icons + names",
+          "button": "Claude Duet: Waitlist",
+          "href": "https://claude.com/product/claude-duet#waitlist",
+          "destination": "https://claude.com/product/claude-duet#waitlist",
+          "visible": "Join the waitlist",
+          "browserCreatedTab": true,
+          "publisherPageBrowser": "webkit",
+          "iconDecoded": true
+        },
+        {
+          "style": "Icons + names",
+          "button": "Claude Duet: Install",
+          "href": "https://apps.apple.com/us/app/claude-duet-by-anthropic/id6803276000",
+          "destination": "https://apps.apple.com/us/app/claude-duet-by-anthropic/id6803276000",
+          "visible": "Claude Duet by Anthropic",
+          "browserCreatedTab": false,
+          "publisherPageBrowser": "Desktop Chromium",
+          "iconDecoded": true
+        },
+        {
+          "style": "Icons only",
+          "button": "Open Claude Duet",
+          "href": "https://claude.ai/duet",
+          "destination": "https://claude.ai/duet",
+          "visible": "Claude security verification on /duet",
+          "browserCreatedTab": true,
+          "publisherPageBrowser": "webkit",
+          "iconDecoded": true
+        },
+        {
+          "style": "Icons only",
+          "button": "Claude Duet: Waitlist",
+          "href": "https://claude.com/product/claude-duet#waitlist",
+          "destination": "https://claude.com/product/claude-duet#waitlist",
+          "visible": "Join the waitlist",
+          "browserCreatedTab": true,
+          "publisherPageBrowser": "webkit",
+          "iconDecoded": true
+        },
+        {
+          "style": "Icons only",
+          "button": "Claude Duet: Install",
+          "href": "https://apps.apple.com/us/app/claude-duet-by-anthropic/id6803276000",
+          "destination": "https://apps.apple.com/us/app/claude-duet-by-anthropic/id6803276000",
+          "visible": "Claude Duet by Anthropic",
+          "browserCreatedTab": false,
+          "publisherPageBrowser": "Desktop Chromium",
+          "iconDecoded": true
+        }
+      ]
+    },
+    {
+      "platform": "Android",
+      "browser": "chromium",
+      "version": "158.0.8127.108",
+      "checks": [
+        {
+          "style": "Icons + names",
+          "button": "Open Claude Duet",
+          "href": "https://claude.ai/duet",
+          "destination": "https://claude.ai/api/challenge_redirect?to=https%3A%2F%2Fclaude.ai%2Flogin%3Ffrom%3Dlogout%26reauth%3D1%26returnTo%3D",
+          "visible": "Claude login security verification redirect",
+          "browserCreatedTab": true,
+          "publisherPageBrowser": "chromium",
+          "iconDecoded": true
+        },
+        {
+          "style": "Icons + names",
+          "button": "Claude Duet: Waitlist",
+          "href": "https://claude.com/product/claude-duet#waitlist",
+          "destination": "https://claude.com/product/claude-duet#waitlist",
+          "visible": "Join the waitlist",
+          "browserCreatedTab": true,
+          "publisherPageBrowser": "chromium",
+          "iconDecoded": true
+        },
+        {
+          "style": "Icons + names",
+          "button": "Claude Duet: Install",
+          "href": "https://play.google.com/store/apps/details?id=com.anthropic.aibo",
+          "destination": "https://play.google.com/store/apps/details?id=com.anthropic.aibo",
+          "visible": "Claude Duet",
+          "browserCreatedTab": true,
+          "publisherPageBrowser": "chromium",
+          "iconDecoded": true
+        },
+        {
+          "style": "Icons only",
+          "button": "Open Claude Duet",
+          "href": "https://claude.ai/duet",
+          "destination": "https://claude.ai/duet",
+          "visible": "Claude security verification on /duet",
+          "browserCreatedTab": true,
+          "publisherPageBrowser": "chromium",
+          "iconDecoded": true
+        },
+        {
+          "style": "Icons only",
+          "button": "Claude Duet: Waitlist",
+          "href": "https://claude.com/product/claude-duet#waitlist",
+          "destination": "https://claude.com/product/claude-duet#waitlist",
+          "visible": "Join the waitlist",
+          "browserCreatedTab": true,
+          "publisherPageBrowser": "chromium",
+          "iconDecoded": true
+        },
+        {
+          "style": "Icons only",
+          "button": "Claude Duet: Install",
+          "href": "https://play.google.com/store/apps/details?id=com.anthropic.aibo",
+          "destination": "https://play.google.com/store/apps/details?id=com.anthropic.aibo",
+          "visible": "Claude Duet",
+          "browserCreatedTab": true,
+          "publisherPageBrowser": "chromium",
+          "iconDecoded": true
+        }
+      ]
+    }
+  ]
+}
