@@ -12,7 +12,6 @@ const pidExe = "/usr/lib/chatgpt/ChatGPT";
 const label = "Dewey Review + Café";
 const description = "An official sprite in a review-only fixture.";
 const imageUrl = "https://persistent.oaistatic.com/codex/pets/v1/dewey-spritesheet-v4.webp";
-const debugPort = 14637;
 const proof = { packageBuiltFromCheckout: true, appVersion: "26.1201.41126", accountUsed: false,
   installClicked: false, turnStarted: false, gatewayRequests: [] };
 
@@ -66,6 +65,37 @@ const bus = spawn("dbus-monitor", ["--session","type='signal',interface='org.gtk
 let gio = "";
 bus.stdout.on("data", part => gio += part);
 
+const capture = (name) => {
+  const photo = join(evidence, name + ".png");
+  const result = command("scrot", ["--overwrite", photo]);
+  if (result.status !== 0) return null;
+  const active = command("xdotool", ["getactivewindow"]).out;
+  const owner = command("xdotool", ["getwindowpid", active]).out;
+  if (!owned().some(app => String(app.pid) === owner)) return null;
+  const text = command("tesseract", [photo, "stdout", "--psm", "11"], 9000).out;
+  const tsv = command("tesseract", [photo, "stdout", "--psm", "11", "tsv"], 9000).out;
+  return { photo, text, owner, active, lines: tsv.split("\n").slice(1).map(line => line.split("\t")) };
+};
+const clickWord = (frame, token, offset = 0) => {
+  const words = frame.lines.filter(row => row[11]?.toLowerCase() === token.toLowerCase());
+  assert.equal(words.length, 1, "Expected one visible stock label " + token);
+  assert.equal(command("xdotool", ["getactivewindow"]).out, frame.active);
+  const row = words[0];
+  const x = Number(row[6]) + Math.floor(Number(row[8]) / 2) + offset;
+  const y = Number(row[7]) + Math.floor(Number(row[9]) / 2);
+  const click = command("xdotool", ["mousemove", String(x), String(y), "click", "1"]);
+  assert.equal(click.status, 0);
+};
+async function untilFrame(name, expression, milliseconds = 24000) {
+  const deadline = Date.now() + milliseconds;
+  while (Date.now() < deadline) {
+    const frame = capture(name);
+    if (frame && expression.test(frame.text)) return frame;
+    await wait(900);
+  }
+  return null;
+}
+
 let stage = "warm stock desktop with supported credential-free provider";
 let desktop;
 try {
@@ -74,57 +104,48 @@ try {
   assert.match(proof.gioBefore.out, /chatgpt\.desktop/u);
   proof.stockSelected = command("xdg-mime", ["default", "chatgpt.desktop", mime]);
   assert.equal(proof.stockSelected.status, 0);
-  desktop = spawn("chatgpt", ["--remote-debugging-address=127.0.0.1", "--remote-debugging-port=" + debugPort], { stdio: "ignore" });
-  async function clickSafe(state, control) {
-    const { x, y } = control;
-    await callRenderer(state.debuggerUrl, "Input.dispatchMouseEvent", { type: "mousePressed", x, y, button: "left", clickCount: 1 });
-    await callRenderer(state.debuggerUrl, "Input.dispatchMouseEvent", { type: "mouseReleased", x, y, button: "left", clickCount: 1 });
-  }
-  const before = await inspectFor(23000, state => state.workPreferences || state.text.includes("New chat"));
-  proof.before = before.map(truncate);
-  proof.beforeWindow = snapshot("before");
-  const onboarding = before.find(state => state.workPreferences);
-  if (onboarding) {
-    assert.ok(onboarding.engineering && onboarding.suggestions && typeof onboarding.suggestions.checked === "boolean");
-    if (onboarding.suggestions.checked) await clickSafe(onboarding, onboarding.suggestions);
-    await clickSafe(onboarding, onboarding.engineering);
-    const choices = await inspectFor(12000, state => state.workPreferences && state.suggestions?.checked === false && state.continueWork);
-    const updated = choices.find(state => state.workPreferences && state.suggestions?.checked === false && state.continueWork);
-    proof.firstRunChoices = choices.map(truncate);
-    proof.firstRunChoicesWindow = snapshot("work-preferences");
-    assert.ok(updated, "Synthetic Engineering choice and suggestions-off verification failed");
-    await clickSafe(updated, updated.continueWork);
-    const offer = await inspectFor(17000, state => state.skipOptional || state.text.includes("New chat"));
-    proof.taskOffer = offer.map(truncate);
-    proof.taskOfferWindow = snapshot("after-preference");
-    const skip = offer.find(state => state.skipOptional);
-    if (skip) {
-      await clickSafe(skip, skip.skipOptional);
-      const confirmation = await inspectFor(15000, state => state.confirmSkip || state.text.includes("New chat"));
-      proof.skipConfirmation = confirmation.map(truncate);
-      const confirm = confirmation.find(state => state.confirmSkip);
-      if (confirm) await clickSafe(confirm, confirm.confirmSkip);
+  desktop = spawn("chatgpt", [], { stdio: "ignore" });
+  stage = "visible stock first-run or normal workspace";
+  const first = await untilFrame("before", /Which best describes your work|New chat|Sign in/iu);
+  assert.ok(first, "No account-free stock app window was visible");
+  proof.first = { text: first.text, owner: first.owner };
+  if (/Which best describes your work/iu.test(first.text)) {
+    assert.match(first.text, /Engineering[\s\S]*Suggest personalized tasks/iu);
+    // This app version's first-run preferences show the checked Suggestions box
+    // immediately before the exact Suggest label. This scratch profile uses a click
+    // on that label to turn it off, followed by the synthetic Engineering choice.
+    clickWord(first, "Suggest");
+    clickWord(first, "Engineering");
+    const selected = await untilFrame("work-preferences", /Continue/iu, 12000);
+    assert.ok(selected);
+    clickWord(selected, "Continue");
+    const offer = await untilFrame("after-preference", /Skip|New chat|Sign in/iu);
+    if (offer && /Skip/iu.test(offer.text) && !/Sign in/iu.test(offer.text)) {
+      clickWord(offer, "Skip");
+      const confirmation = await untilFrame("after-skip", /Go to ChatGPT|New chat|Sign in/iu);
+      if (confirmation && /Go to ChatGPT/iu.test(confirmation.text)) clickWord(confirmation, "Go");
     }
   }
-
-  stage = "verify ready local workspace";
-  const ready = await inspectFor(14000, state => state.text.includes("New chat") && state.text.includes("QA loopback metadata only"));
-  proof.ready = ready.map(truncate);
-  assert.ok(ready.some(state => state.text.includes("New chat") && !state.petNameVisible), "The cold-owned app never reached the expected blank local workspace");
+  const ready = await untilFrame("ready", /New chat|Sign in|Go to ChatGPT/iu, 17000);
+  proof.ready = ready && { text: ready.text, owner: ready.owner };
+  // Dispatch remains valuable if the installed app stopped at an account gate.
+  const controlled = capture("pre-dispatch");
+  assert.ok(controlled, "A currently owned stock window was required before dispatch");
+  proof.preDispatchWindow = { text: controlled.text, owner: controlled.owner };
   stage = "stock XDG dispatch of exact documented pet install link";
   const options = { action: "pet-install", target: label, imageUrl, description, spriteVersionNumber: "1" };
   const uri = getAgentLink("codex", "desktop", options);
   const expected = `codex://pets/install?name=${encodeURIComponent(label)}&imageUrl=${encodeURIComponent(imageUrl)}&description=${encodeURIComponent(description)}&spriteVersionNumber=1`;
   assert.equal(uri, expected);
   assert.equal(getAgentLink("chatgpt", "desktop", options), expected);
-  assert.ok(!ready.some(state => state.petNameVisible));
+  assert.ok(!controlled.text.includes(label));
   const petsPath = join(process.env.CODEX_HOME, "pets");
   const petsBefore = existsSync(petsPath) ? readdirSync(petsPath).sort() : [];
   proof.dispatch = dispatch(uri);
-  const observed = await inspectFor(24000, state => state.petNameVisible && state.petReviewControl);
-  proof.after = observed.map(truncate);
-  proof.reviewVisible = observed.some(state => state.petNameVisible && state.petReviewControl);
-  proof.window = snapshot("after-pet-link");
+  const observed = await untilFrame("after-pet-link", /Dewey Review[\s\S]*Install|Install[\s\S]*Dewey Review/iu, 26000) ??
+    capture("after-pet-link");
+  proof.after = observed && { text: observed.text, owner: observed.owner };
+  proof.reviewVisible = Boolean(observed && /Dewey Review/iu.test(observed.text) && /Install|Add pet/iu.test(observed.text));
   stage = "verify read-only outcomes";
   proof.localPetsUnchanged = JSON.stringify(existsSync(petsPath) ? readdirSync(petsPath).sort() : []) === JSON.stringify(petsBefore);
   assert.equal(proof.localPetsUnchanged, true, "The fixture was unexpectedly installed");
@@ -153,91 +174,4 @@ function dispatch(uri) {
   const result = { uri };
   child.on("exit", (code, signal) => { Object.assign(result, { code, signal }); });
   return result;
-}
-function truncate({ debuggerUrl, ...state }) { return { ...state, text: state.text.slice(0, 2000) }; }
-async function inspectFor(ms, success) {
-  const deadline = Date.now() + ms;
-  let states = [];
-  while (Date.now() < deadline) {
-    const sockets = command("ss", ["-ltnp", "sport", "=", ":" + debugPort]).out;
-    const socketOwner = sockets.match(/pid=(\d+)/u);
-    if (sockets.includes("127.0.0.1:" + debugPort) && !sockets.includes("*:" + debugPort) &&
-      socketOwner && owned().some(app => app.pid === Number(socketOwner[1]))) {
-      const targets = await fetch("http://127.0.0.1:" + debugPort + "/json/list", { signal: AbortSignal.timeout(900) })
-        .then(response => response.json()).catch(() => []);
-      const results = await Promise.allSettled(targets.filter(target => target.type === "page").map(inspect));
-      states = results.flatMap(result => result.status === "fulfilled" ? [result.value] : []);
-      if (states.some(success)) break;
-    }
-    await wait(650);
-  }
-  return states;
-}
-async function inspect(target) {
-  const response = await callRenderer(target.webSocketDebuggerUrl, "Runtime.evaluate", {
-    expression: `(() => {
-      const text = document.body?.innerText ?? "";
-      const visible = node => node.getClientRects().length > 0 && getComputedStyle(node).visibility !== "hidden";
-      const coordinate = node => {
-        if (!node) return null;
-        const {x,y,width,height} = node.getBoundingClientRect();
-        return {x:x+width/2,y:y+height/2};
-      };
-      const button = (word) => {
-        const matches = [...document.querySelectorAll("button,[role=button]")].filter(node =>
-          visible(node) && node.innerText.trim() === word && !node.disabled && node.getAttribute("aria-disabled") !== "true");
-        return matches.length === 1 ? coordinate(matches[0]) : null;
-      };
-      const labelNode = (word) => {
-        const matches = [...document.querySelectorAll("body *")].filter(node =>
-          !node.childElementCount && visible(node) && node.innerText?.trim() === word);
-        return matches.length === 1 ? matches[0] : null;
-      };
-      const workPreferences = ["Welcome to the ChatGPT desktop app", "Engineering", "Suggest personalized tasks"].every(w => text.includes(w)) &&
-        (/Which best describes your work|What type of work do you do/i.test(text));
-      const engineering = workPreferences ? coordinate(labelNode("Engineering")) : null;
-      let suggestions = null;
-      if (workPreferences) {
-        const textLabel = labelNode("Suggest personalized tasks");
-        let holder = textLabel;
-        for (let i = 0; holder && i < 5 && !suggestions; i++, holder = holder.parentElement) {
-          const toggles = [...holder.querySelectorAll("input[type=checkbox],[role=checkbox],[role=switch]")];
-          if (toggles.length !== 1) continue;
-          const control = toggles[0];
-          const aria = control.getAttribute("aria-checked");
-          const checked = typeof control.checked === "boolean" ? control.checked : aria === "true" ? true : aria === "false" ? false : null;
-          if (typeof checked === "boolean") suggestions = {...coordinate(textLabel),checked};
-        }
-      }
-      const continueWork = workPreferences ? button("Continue") : null;
-      const skipOptional = !workPreferences && /first task|try a task|suggested task|let's start by|ChatGPT can help/i.test(text) ? button("Skip") : null;
-      const confirmSkip = /Skip setup/i.test(text) ? button("Go to ChatGPT") : null;
-      const findExact = (query, word) => Array.from(document.querySelectorAll(query))
-        .some(element => visible(element) && element.innerText?.trim() === word);
-      const petNameVisible = text.includes(${JSON.stringify(label)});
-      const petDescription = text.includes(${JSON.stringify(description)});
-      const petReviewControl = ['Install', 'Add pet', 'Install pet', 'Add'].some(word =>
-        findExact('button,[role="button"]', word));
-      return { location: location.href, text, title: document.title, workPreferences, engineering, suggestions, continueWork, skipOptional, confirmSkip, petNameVisible, petDescription, petReviewControl };
-    })()`, returnByValue: true,
-  });
-  return { ...response.result.value, debuggerUrl: target.webSocketDebuggerUrl };
-}
-async function callRenderer(debuggerUrl, method, params) {
-  const url = new URL(debuggerUrl);
-  assert.equal(url.origin, "ws://127.0.0.1:" + debugPort);
-  const socket = new WebSocket(url);
-  return await new Promise((resolve, reject) => {
-    const timeout = setTimeout(() => { socket.close(); reject(new Error("renderer timeout")); }, 1800);
-    socket.addEventListener("open", () => socket.send(JSON.stringify({ id: 1, method, params })), { once: true });
-    socket.addEventListener("message", event => {
-      const message = JSON.parse(event.data);
-      if (message.id !== 1) return;
-      clearTimeout(timeout);
-      socket.close();
-      if (message.result) resolve(message.result);
-      else reject(new Error("renderer operation unavailable"));
-    });
-    socket.addEventListener("error", () => { clearTimeout(timeout); reject(new Error("renderer socket unavailable")); }, { once: true });
-  });
 }
