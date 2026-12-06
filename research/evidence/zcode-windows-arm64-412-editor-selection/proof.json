@@ -1,0 +1,91 @@
+{
+  "source": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47674592651/job/146161328450",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47674592651/artifacts/15998467671",
+    "artifactSha256": "9677476db4fa05f398fd1017e70732d820b2c42087f1bd6763e8c832ef7d1dfb",
+    "qaCommit": "e0fb996726bee53baca780e1fd56ab5fecd02c4a"
+  },
+  "desktop": {
+    "host": "Microsoft Windows 11 Enterprise ARM64",
+    "installedVersion": "4.1.2.11125",
+    "installedPeMachine": "0xAA64",
+    "installerPeMachine": "0x014C",
+    "installerUrl": "https://cdn-zcode.z.ai/zcode/electron/releases/4.1.2/windows-arm64/ZCode-4.1.2-win-arm64.exe",
+    "stableUpdater": "https://zcode.z.ai/api/v1/releases/electron/manifest?platform=windows-aarch64&channel=1",
+    "installerBytes": 229040920,
+    "installerSha512Base64": "kaAVbQNn/Q4tDCaqog5ks1LSadrLlCyEcL+UfQRbH4owqlyebvRp23X7snAt8y7WvQGvAx1AJGFkOedJ9DEh3Q==",
+    "publisher": "Zhipu, registration 91110108MA01KP2T5U",
+    "installerAuthenticode": "Valid",
+    "executableAuthenticode": "Valid"
+  },
+  "sdk": {
+    "version": "0.1.97",
+    "sha256": "2ed7644c130453bb279ac896da352af517da090eb37e92af868b74fbb0a74058",
+    "acceptsPrompt": false
+  },
+  "baseline": {
+    "firstWorkspace": "D:\\a\\_temp\\ZCodeFirst412",
+    "firstWorkspaceUrl": "zcode://workspace/open?path=D%3A%5Ca%5C_temp%5CZCodeFirst412",
+    "pid": 9252,
+    "windowHandle": 589930,
+    "optionalSetup": [
+      "Open the local Use API key panel without entering a value",
+      "Skip for now",
+      "Exit onboarding"
+    ],
+    "visibleComposerWorkspace": "Select project"
+  },
+  "review": {
+    "secondWorkspace": "D:\\a\\_temp\\ZCodeWarm412",
+    "url": "zcode://workspace/open?path=D%3A%5Ca%5C_temp%5CZCodeWarm412",
+    "stockWindowsShell": true,
+    "exactSignedRelayArguments": true,
+    "buttons": [
+      "Cancel",
+      "Open folder"
+    ],
+    "actionMethod": "Windows UI Automation InvokePattern in the exact owned modal",
+    "nativeCaptureMethod": "owned PrintWindow",
+    "repeatedReviewScreenshotsMatch": true,
+    "screenshot": {
+      "file": "native-review.png",
+      "sha256": "8b2e1cdca57ca24c6bce965782a703425cecba8c7e17576e6b98ff363c282483"
+    }
+  },
+  "cancel": {
+    "relayPid": 9636,
+    "invoked": true,
+    "pid": 9252,
+    "windowHandle": 589930,
+    "secondWorkspaceRegistered": false,
+    "visibleComposerWorkspace": "Select project",
+    "emptyComposer": true,
+    "screenshot": {
+      "file": "cancelled-editor.png",
+      "sha256": "5b17c6cfde8d23324bdf7881d49f69d24b67ee96f5600dc4c1970f1c63f6571e"
+    }
+  },
+  "approve": {
+    "relayPid": 3008,
+    "invoked": true,
+    "pid": 9252,
+    "windowHandle": 589930,
+    "secondWorkspaceRegistered": true,
+    "visibleComposerWorkspace": "ZCodeWarm412",
+    "accessibilitySelectorName": "Choose workspace",
+    "accessibilitySelectionControl": "Remove current project selection",
+    "emptyComposer": true,
+    "workspaceSelectionEvidence": "The exact selected project name is visible in the owned editor screenshot.",
+    "screenshot": {
+      "file": "selected-editor.png",
+      "sha256": "e0ea5e033c43fa123fd7e0efe34f1e0dea0412c9807db2a6cc161b60b83fa9b0"
+    }
+  },
+  "taskList": "No tasks yet",
+  "modelState": "No model available",
+  "scratchFolderEntriesAfter": 0,
+  "manualWorkspaceSelection": false,
+  "accountUsed": false,
+  "credentialsEntered": false,
+  "promptSubmitted": false
+}
