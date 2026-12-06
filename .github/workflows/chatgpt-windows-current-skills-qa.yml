@@ -1,0 +1,53 @@
+name: Stock Windows Codex Skills destination QA
+
+on:
+  push:
+    branches: [codex/codex-windows-current-skills-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  stock-msix-uri:
+    runs-on: windows-2025
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Prepare the public package fixture
+        shell: powershell
+        run: |
+          $scratch = Join-Path $env:RUNNER_TEMP 'chatgpt-windows-msix-qa'
+          New-Item -ItemType Directory -Path $scratch -Force | Out-Null
+          $asset = Join-Path $scratch 'agent-deeplinks.tgz'
+          & curl.exe -fsSL --proto '=https' --max-time 40 --max-filesize 320000 https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.87.tgz -o $asset
+          if ($LASTEXITCODE -ne 0) { throw 'Exact library asset download failed' }
+          $sha = (Get-FileHash -Algorithm SHA256 -LiteralPath $asset).Hash.ToLowerInvariant()
+          if ($sha -cne '162f605cc9e097f4c65b27cf71b7aeef4c043890db2427c0da0ae7a7ed9a3a30') { throw 'Exact library tarball digest changed' }
+          npm install --prefix $scratch --ignore-scripts --no-audit --no-fund $asset
+          if ($LASTEXITCODE -ne 0) { throw 'Exact package installation failed' }
+      - name: Parse QA scripts with Windows PowerShell before provisioning
+        shell: powershell
+        run: |
+          foreach ($file in Get-ChildItem .github/qa/openai-windows-*.ps1) {
+            $tokens = $null
+            $parseErrors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$tokens, [ref]$parseErrors)
+            if ($parseErrors) { throw ($parseErrors | Out-String) }
+          }
+      - name: Verify the offline MSIX and observe stock Windows Shell routes
+        shell: powershell
+        run: ./.github/qa/openai-windows-current-skills.ps1
+      - name: Save isolated Windows evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: stock-windows-codex-skills-evidence
+          path: ${{ runner.temp }}/chatgpt-windows-msix-qa/evidence
+          if-no-files-found: warn
+          retention-days: 30
