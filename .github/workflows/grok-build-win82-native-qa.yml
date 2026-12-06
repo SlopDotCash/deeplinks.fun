@@ -1,0 +1,39 @@
+name: Signed current Grok Build stock Windows prompt
+on:
+  push:
+    branches: [codex/dec6-grok-build-win82-native-qa]
+permissions:
+  contents: read
+jobs:
+  stock-shell:
+    runs-on: windows-2025
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [warm, cold]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install OCR for owned window screenshots
+        shell: pwsh
+        run: |
+          choco install tesseract --no-progress --limit-output -y
+          if ($LASTEXITCODE) { throw 'Tesseract install failed' }
+      - name: Verify the signed app and observe the stock Shell destination
+        shell: powershell
+        env:
+          QA_SCENARIO: ${{ matrix.scenario }}
+        run: ./.github/qa/grok-build-windows-prompt.ps1 -Scenario $env:QA_SCENARIO
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: grok-build-win82-${{ matrix.scenario }}
+          path: ${{ runner.temp }}/grok-build-win82/evidence/
+          if-no-files-found: error
+          retention-days: 30
