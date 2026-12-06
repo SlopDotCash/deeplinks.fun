@@ -121,7 +121,7 @@ final class Workspace: XCTestCase {
         for _ in 0..<7 {
             Thread.sleep(forTimeInterval: 2)
             let panel = try frame("api-key-loading", save: false)
-            if panel.contains(where: { $0.localizedCaseInsensitiveContains("API key") })
+            if panel.contains("Continue") && panel.contains("Cancel")
                 && panel.contains(where: { $0.caseInsensitiveCompare(skipTitle) == .orderedSame }) {
                 optionalSkip = [skipButton, skipLink].first { $0.exists && $0.isHittable }
                 if optionalSkip != nil { break }
