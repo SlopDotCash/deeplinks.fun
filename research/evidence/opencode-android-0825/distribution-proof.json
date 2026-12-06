@@ -29,5 +29,22 @@
     "apkSignerSha256": "20f14410393ac82a006493a4d3f2deaf4b348d391ab174b240c1ab1efec29441",
     "googlePlaySourceStampVerified": false,
     "archivedPlaySignerSha256": "0aafd2181b878d49e25fb9cf6b2b4f291b51fefbc971db890fabab1f422d268c"
+  },
+  "publicStorefront": {
+    "checkedAtUtc": "2026-12-06T13:55:43Z",
+    "publisherMobilePage": "https://opencode.ai/mobile",
+    "publisherDownloadHref": "https://play.google.com/store/apps/details?id=ai.opencode.mobilecode",
+    "signedOutUsListing": "https://play.google.com/store/apps/details?id=ai.opencode.mobilecode&hl=en_US&gl=US",
+    "listingHttpStatus": 200,
+    "listedDeveloper": "Anomaly Innovations, Inc.",
+    "package": "ai.opencode.mobilecode",
+    "versionInAppDetailsMetadata": "0.8.21",
+    "listedUpdatedDate": "2026-12-03",
+    "minSdkInAppDetailsMetadata": 33,
+    "targetSdkInAppDetailsMetadata": 37,
+    "publisherJobConfirmedPlayTracksForVersionCode1070": ["internal", "beta"],
+    "signedOutGeneratedApksEndpoint": "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/ai.opencode.mobilecode/generatedApks/1070",
+    "signedOutGeneratedApksHttpStatus": 401,
+    "installedCurrentPlayArtifactAsPartOfThisCheck": false
   }
 }
