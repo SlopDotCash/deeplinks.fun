@@ -1,0 +1,86 @@
+name: Signed Claude Duet Android App Link
+on:
+  push:
+    branches: [codex/claude-duet-android-hosted-qa]
+permissions:
+  contents: read
+jobs:
+  signed-native:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 16
+    env:
+      GUEST_IMAGE: docker.io/redroid/redroid@sha256:dc2024a999dd0acb1112a23cddc9537ec8cb60a0dbe5a87ce9fbd75a2f5e94d2
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Prepare and authenticate the exact published inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          QA_DIR="$RUNNER_TEMP/claude-duet-android"
+          mkdir -p "$QA_DIR"/{evidence,apk}
+          cd "$QA_DIR"
+          test "$(uname -m)" = aarch64
+          printf 'runner_arch=%s\nkernel=%s\n' "$(uname -m)" "$(uname -r)" > evidence/host.txt
+          printf '%s\n' "$GUEST_IMAGE" > evidence/guest-image.txt
+          timeout 240 docker pull --platform linux/arm64 "$GUEST_IMAGE" > evidence/image-pull.txt 2>&1 &
+          image_pid=$!
+          curl -fsSL --proto '=https' --connect-timeout 16 --retry 2 --max-time 100 --max-filesize 70000000 \
+            'https://d.apkpure.net/b/XAPK/com.anthropic.aibo?nc=arm64-v8a&sv=32&versionCode=26120108' -o duet.xapk &
+          apk_pid=$!
+          curl -fsSL --proto '=https' --connect-timeout 16 --retry 2 --max-time 35 --max-filesize 1000000 \
+            https://github.com/SlopDotCash/deeplinks.fun/releases/download/v0.1.106/agent-deeplinks.tgz -o agent-deeplinks.tgz
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends adb apksigner dnsmasq-base
+          sudo modprobe binder_linux devices=binder,hwbinder,vndbinder
+          for module in iptable_filter ip6table_filter iptable_raw ip6table_raw iptable_mangle ip6table_mangle iptable_nat ip6table_nat; do
+            sudo modprobe "$module"
+          done
+          wait "$apk_pid"
+          wait "$image_pid"
+          test "$(docker image inspect --format '{{.Architecture}}' "$GUEST_IMAGE")" = arm64
+          sha256sum --check <<'HASH' | tee evidence/source-digests.txt
+          3a1e8fdf098ff6ba07042c53628d539c82e0c1b2d28f59d0bbf19a2410c768fc  duet.xapk
+          c7b32be7ff9400b22ae1da16ca536318282159adc055d5bfd2b02d9505b41384  agent-deeplinks.tgz
+          HASH
+          unzip -q -j duet.xapk com.anthropic.aibo.apk config.arm64_v8a.apk config.hdpi.apk -d apk
+          sha256sum --check <<'HASH' | tee evidence/split-digests.txt
+          c817d0ad589b6cb1ad29fdb62132aabfff90a91382d3bc06106d3778ef3668f2  apk/com.anthropic.aibo.apk
+          bd8f6a746f9a0a8424c11a9a615188945c02fb5e78f05267315d6f029ffd9fdc  apk/config.arm64_v8a.apk
+          63cd1ce55dc041bef7f4acf59cdbbcb296b788798591c213f849feedf2df3849  apk/config.hdpi.apk
+          HASH
+          curl -fsSL --proto '=https' --max-time 20 https://claude.ai/.well-known/assetlinks.json -o evidence/claude-dal.json
+          for apk in apk/*.apk; do
+            signature=$(apksigner verify --min-sdk-version 35 --max-sdk-version 35 --verbose --print-certs "$apk")
+            printf '%s\n' "$signature" > "evidence/$(basename "$apk")-signature.txt"
+            signer=$(awk '/^Signer #1 certificate SHA-256 digest:/{print $NF;exit}' <<<"$signature")
+            test "$signer" = de0f4cd467c36b12f3f77bec39695f14829893f7d0d55e992a80a4b166d51498
+            jq -r '.[]|select(.target.package_name=="com.anthropic.aibo" and (.relation | index("delegate_permission/common.handle_all_urls")))|.target.sha256_cert_fingerprints[]|gsub(":";"")|ascii_downcase' \
+              evidence/claude-dal.json | grep -Fx "$signer"
+          done
+          tar -xzf agent-deeplinks.tgz
+          node --input-type=module > evidence/request.txt <<'NODE'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          import { getAgentLink } from './package/dist/index.js';
+
+          assert.equal(JSON.parse(readFileSync('package/package.json', 'utf8')).version, '0.1.106');
+          const href = getAgentLink('claude-duet', 'android');
+          assert.equal(href, 'https://claude.ai/duet');
+          console.log(href);
+          NODE
+      - name: Observe the exact untargeted Android App Link
+        run: bash .github/qa/claude-duet-android-hosted.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: signed-claude-duet-android-app-link
+          path: ${{ runner.temp }}/claude-duet-android/evidence/
+          if-no-files-found: error
+          retention-days: 14
