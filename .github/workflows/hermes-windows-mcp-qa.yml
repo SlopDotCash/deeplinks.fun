@@ -46,7 +46,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: hermes-windows-mcp
+          name: hermes-windows-mcp-foreground
           path: ${{ runner.temp }}/hermes-windows-mcp/evidence
           if-no-files-found: warn
           retention-days: 14

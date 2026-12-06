@@ -94,7 +94,7 @@ function Get-HitTestedControl([IntPtr]$Handle, [string]$Name, [string]$ExpectedT
   } catch {}
 }
 
-function Save-OwnedWindow([IntPtr]$Handle, [string]$Filename) {
+function Save-OwnedWindow([IntPtr]$Handle, [string]$Filename, [switch]$ForegroundPixels) {
   if ($Handle -eq [IntPtr]::Zero) { return $false }
   Add-Type -AssemblyName System.Drawing
   if (-not ('HermesQAWnd' -as [type])) {
@@ -119,9 +119,18 @@ public static class HermesQAWnd {
   $bitmap = New-Object Drawing.Bitmap($width, $height)
   $graphics = [Drawing.Graphics]::FromImage($bitmap)
   try {
-    $dc = $graphics.GetHdc()
-    try { $saved = [HermesQAWnd]::PrintWindow($Handle, $dc, 2) }
-    finally { $graphics.ReleaseHdc($dc) }
+    if ($ForegroundPixels) {
+      if ([HermesQAWnd]::GetForegroundWindow() -ne $Handle) {
+        $null = [HermesQAWnd]::SetForegroundWindow($Handle)
+      }
+      if ([HermesQAWnd]::GetForegroundWindow() -ne $Handle) { return $false }
+      $graphics.CopyFromScreen($bounds.Left, $bounds.Top, 0, 0, $bitmap.Size)
+      $saved = $true
+    } else {
+      $dc = $graphics.GetHdc()
+      try { $saved = [HermesQAWnd]::PrintWindow($Handle, $dc, 2) }
+      finally { $graphics.ReleaseHdc($dc) }
+    }
     if ($saved) { $bitmap.Save((Join-Path $evidence $Filename), [Drawing.Imaging.ImageFormat]::Png) }
     return $saved
   } finally {
@@ -306,6 +315,8 @@ console.log(href);
   $reviewButton = 'Add server'
   $tourButton = "Let's get to work"
   $chooseLater = "I'll choose a provider later"
+  $initialReviewRecorded = $false
+  $record.gatewayReady = $false
   do {
     $main = @(Get-OwnedProcesses | ForEach-Object { Get-Process -Id $_.ProcessId -ErrorAction SilentlyContinue } |
       Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero } | Select-Object -First 1)
@@ -334,13 +345,24 @@ console.log(href);
       $record.confirmVisible = $reviewButton -in $view
       $record.cancelVisible = 'Cancel' -in $view
       $record.reviewJsonVisible = 'Server JSON' -in $view
+      if (!$initialReviewRecorded) {
+        $record.elapsedToReviewUia = [Math]::Round($clock.Elapsed.TotalSeconds, 1)
+        $null = Save-OwnedWindow $handle 'initial-owned-surface.png'
+        $initialReviewRecorded = $true
+      }
+      $record.gatewayReady = @(Get-DesktopLog @($homePath) | Where-Object { $_ -match '\[backend\] Hermes gateway is ready' }).Count -gt 0
       $record.cancelHitTested = [bool](Get-HitTestedControl $handle 'Cancel' '^ControlType\.Button$')
-      if ($record.reviewEndpointVisible -and $record.exactServerName -and $record.confirmVisible -and
+      if ($record.gatewayReady -and $record.reviewEndpointVisible -and $record.exactServerName -and $record.confirmVisible -and
           $record.cancelVisible -and $record.reviewJsonVisible -and $record.cancelHitTested -and
-          (Save-OwnedWindow $handle 'review.png')) {
-        $record.reviewCaptured = $true
-        $record.reviewPixelSha256 = (Get-FileHash -LiteralPath (Join-Path $evidence 'review.png') -Algorithm SHA256).Hash.ToLowerInvariant()
-        break
+          (Save-OwnedWindow $handle 'foreground-candidate.png' -ForegroundPixels)) {
+        $foregroundImage = Join-Path $evidence 'foreground-candidate.png'
+        if ((Get-Item -LiteralPath $foregroundImage).Length -ge 19000) {
+          Move-Item -LiteralPath $foregroundImage -Destination (Join-Path $evidence 'review.png')
+          $record.reviewCaptureMethod = 'CopyFromScreen with Hermes HWND in the foreground'
+          $record.reviewCaptured = $true
+          $record.reviewPixelSha256 = (Get-FileHash -LiteralPath (Join-Path $evidence 'review.png') -Algorithm SHA256).Hash.ToLowerInvariant()
+          break
+        }
       }
     }
 
@@ -367,7 +389,7 @@ console.log(href);
       }
     }
     Start-Sleep -Seconds 2
-  } while ($clock.Elapsed.TotalSeconds -lt 200)
+  } while ($clock.Elapsed.TotalSeconds -lt 250)
 
   if (!$record.reviewCaptured) {
     $record.lastWindow = $view | Select-Object -First 100
