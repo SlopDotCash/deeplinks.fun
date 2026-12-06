@@ -52,10 +52,11 @@ jobs:
             printf '%s\n' "$url" > "$evidence/$key.txt"
             sudo -n /usr/bin/swcutil verify -d chatgpt.com -j "$evidence/apple.json" -u "$url" >> "$evidence/$key.txt" 2>&1
             cat "$evidence/$key.txt"
+            app_rule='s = applinks, a = 2DC432GLL2\.com\.openai\.chat, d = chatgpt\.com'
             if [[ "$key" = ios-* ]]; then
-              grep -E 'matched.*2DC432GLL2\.com\.openai\.chat$|matches.*2DC432GLL2\.com\.openai\.chat$' "$evidence/$key.txt"
+              grep -E "$app_rule.* matched\.$" "$evidence/$key.txt"
             else
-              grep -Ei 'blocked|exclude' "$evidence/$key.txt"
+              grep -Ei "$app_rule.* (blocked|excluded)\.$" "$evidence/$key.txt"
             fi
           done < "$evidence/links.tsv"
       - uses: actions/upload-artifact@v6
