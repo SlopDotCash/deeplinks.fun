@@ -19,5 +19,11 @@
   },
   "appInstalledDuringCheck": false,
   "linksDispatched": 0,
-  "uiObservation": "iPhone Mirroring reported the phone was in use and requested the owner lock the phone before connecting."
+  "uiObservation": "iPhone Mirroring reported the phone was in use and requested the owner lock the phone before connecting.",
+  "followUp": {
+    "observedOn": "2026-12-06",
+    "mirroringPrompt": "Unlock Your iPhone",
+    "physicalLinksDispatched": false,
+    "appInstalledDuringCheck": false
+  }
 }
