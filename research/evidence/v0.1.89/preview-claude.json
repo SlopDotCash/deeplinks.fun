@@ -1,0 +1,411 @@
+{
+  "site": "https://859bdbea.agent-deeplinks.pages.dev/",
+  "checked": 30,
+  "signInNavigations": 18,
+  "syntheticRecords": true,
+  "results": [
+    {
+      "profile": "desktop Chromium",
+      "platform": "web",
+      "browser": "158.0.8127.18",
+      "bundle": "/assets/index-C6n4bAic.js",
+      "bundleSha256": "80bb70effb20a65510b91e1adba36dd2953df866a34031f5af92e906eec3d216",
+      "checks": [
+        {
+          "style": "Icons + names",
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/scheduled-task#no_universal_links"
+          }
+        },
+        {
+          "style": "Icons + names",
+          "action": "scheduled-task",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083#no_universal_links"
+          }
+        },
+        {
+          "style": "Icons + names",
+          "action": "project",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080#no_universal_links"
+          }
+        },
+        {
+          "style": "Icons only",
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/scheduled-task#no_universal_links"
+          }
+        },
+        {
+          "style": "Icons only",
+          "action": "scheduled-task",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083#no_universal_links"
+          }
+        },
+        {
+          "style": "Icons only",
+          "action": "project",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080#no_universal_links"
+          }
+        }
+      ]
+    },
+    {
+      "profile": "desktop WebKit",
+      "platform": "web",
+      "browser": "27.2",
+      "bundle": "/assets/index-C6n4bAic.js",
+      "bundleSha256": "80bb70effb20a65510b91e1adba36dd2953df866a34031f5af92e906eec3d216",
+      "checks": [
+        {
+          "style": "Icons + names",
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/scheduled-task#no_universal_links"
+          },
+          "signInReturn": "/scheduled-task",
+          "authenticationPath": [
+            "/logout",
+            "/login"
+          ]
+        },
+        {
+          "style": "Icons + names",
+          "action": "scheduled-task",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083#no_universal_links"
+          },
+          "signInReturn": "/scheduled-task/trig_agent_deeplinks_fixture_00000083",
+          "authenticationPath": [
+            "/logout",
+            "/login"
+          ]
+        },
+        {
+          "style": "Icons + names",
+          "action": "project",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080#no_universal_links"
+          },
+          "signInReturn": "/project/00000000-0000-4000-8000-000000000080",
+          "authenticationPath": [
+            "/logout",
+            "/login"
+          ]
+        },
+        {
+          "style": "Icons only",
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/scheduled-task#no_universal_links"
+          },
+          "signInReturn": "/scheduled-task",
+          "authenticationPath": [
+            "/logout",
+            "/login"
+          ]
+        },
+        {
+          "style": "Icons only",
+          "action": "scheduled-task",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083#no_universal_links"
+          },
+          "signInReturn": "/scheduled-task/trig_agent_deeplinks_fixture_00000083",
+          "authenticationPath": [
+            "/logout",
+            "/login"
+          ]
+        },
+        {
+          "style": "Icons only",
+          "action": "project",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080#no_universal_links"
+          },
+          "signInReturn": "/project/00000000-0000-4000-8000-000000000080",
+          "authenticationPath": [
+            "/logout",
+            "/login"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "Firefox 375px",
+      "platform": "web",
+      "browser": "159.0",
+      "bundle": "/assets/index-C6n4bAic.js",
+      "bundleSha256": "80bb70effb20a65510b91e1adba36dd2953df866a34031f5af92e906eec3d216",
+      "checks": [
+        {
+          "style": "Icons + names",
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/scheduled-task#no_universal_links"
+          }
+        },
+        {
+          "style": "Icons + names",
+          "action": "scheduled-task",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083#no_universal_links"
+          }
+        },
+        {
+          "style": "Icons + names",
+          "action": "project",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080#no_universal_links"
+          }
+        },
+        {
+          "style": "Icons only",
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/scheduled-task#no_universal_links"
+          }
+        },
+        {
+          "style": "Icons only",
+          "action": "scheduled-task",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083#no_universal_links"
+          }
+        },
+        {
+          "style": "Icons only",
+          "action": "project",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080#no_universal_links"
+          }
+        }
+      ]
+    },
+    {
+      "profile": "iPhone WebKit",
+      "platform": "ios",
+      "browser": "27.2",
+      "bundle": "/assets/index-C6n4bAic.js",
+      "bundleSha256": "80bb70effb20a65510b91e1adba36dd2953df866a34031f5af92e906eec3d216",
+      "checks": [
+        {
+          "style": "Icons + names",
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/scheduled-task#no_universal_links"
+          },
+          "signInReturn": "/scheduled-task",
+          "authenticationPath": [
+            "/logout",
+            "/login"
+          ]
+        },
+        {
+          "style": "Icons + names",
+          "action": "scheduled-task",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083"
+          },
+          "signInReturn": "/scheduled-task/trig_agent_deeplinks_fixture_00000083",
+          "authenticationPath": [
+            "/logout",
+            "/login"
+          ]
+        },
+        {
+          "style": "Icons + names",
+          "action": "project",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080"
+          },
+          "signInReturn": "/project/00000000-0000-4000-8000-000000000080",
+          "authenticationPath": [
+            "/login"
+          ]
+        },
+        {
+          "style": "Icons only",
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/scheduled-task#no_universal_links"
+          },
+          "signInReturn": "/scheduled-task",
+          "authenticationPath": [
+            "/logout",
+            "/login"
+          ]
+        },
+        {
+          "style": "Icons only",
+          "action": "scheduled-task",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083"
+          },
+          "signInReturn": "/scheduled-task/trig_agent_deeplinks_fixture_00000083",
+          "authenticationPath": [
+            "/logout",
+            "/login"
+          ]
+        },
+        {
+          "style": "Icons only",
+          "action": "project",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080"
+          },
+          "signInReturn": "/project/00000000-0000-4000-8000-000000000080",
+          "authenticationPath": [
+            "/logout",
+            "/login"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "Pixel Chromium",
+      "platform": "android",
+      "browser": "158.0.8127.18",
+      "bundle": "/assets/index-C6n4bAic.js",
+      "bundleSha256": "80bb70effb20a65510b91e1adba36dd2953df866a34031f5af92e906eec3d216",
+      "checks": [
+        {
+          "style": "Icons + names",
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/scheduled-task#no_universal_links"
+          },
+          "signInReturn": "/scheduled-task",
+          "authenticationPath": [
+            "/logout",
+            "/login"
+          ]
+        },
+        {
+          "style": "Icons + names",
+          "action": "scheduled-task",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083"
+          },
+          "signInReturn": "/scheduled-task/trig_agent_deeplinks_fixture_00000083",
+          "authenticationPath": [
+            "/logout",
+            "/login"
+          ]
+        },
+        {
+          "style": "Icons + names",
+          "action": "project",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080"
+          },
+          "signInReturn": "/project/00000000-0000-4000-8000-000000000080",
+          "authenticationPath": [
+            "/login"
+          ]
+        },
+        {
+          "style": "Icons only",
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/scheduled-task#no_universal_links"
+          },
+          "signInReturn": "/scheduled-task",
+          "authenticationPath": [
+            "/logout",
+            "/login"
+          ]
+        },
+        {
+          "style": "Icons only",
+          "action": "scheduled-task",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083"
+          },
+          "signInReturn": "/scheduled-task/trig_agent_deeplinks_fixture_00000083",
+          "authenticationPath": [
+            "/logout",
+            "/login"
+          ]
+        },
+        {
+          "style": "Icons only",
+          "action": "project",
+          "click": {
+            "trusted": true,
+            "active": true,
+            "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080"
+          },
+          "signInReturn": "/project/00000000-0000-4000-8000-000000000080",
+          "authenticationPath": [
+            "/logout",
+            "/login"
+          ]
+        }
+      ]
+    }
+  ]
+}
