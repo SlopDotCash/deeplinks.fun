@@ -1,5 +1,7 @@
 # Retail iPhone verification prerequisites
 
+The versions below are the November 29 storefront snapshot. The [December 6 storefront and Apple matcher evidence](../grok-build-rename-2026-12-06/proof.json) records newer builds, including the renamed Grok Build app for the same Cursor bundle.
+
 On November 29, 2026, Apple's US storefront returned the following free iPhone and iPad apps. The public compatibility sections did not list macOS for these mobile products.
 
 | App Store product | Version | Minimum iOS | Bundle ID |
