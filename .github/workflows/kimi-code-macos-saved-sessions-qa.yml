@@ -1,0 +1,84 @@
+name: Kimi Code 1.6.0 Intel macOS stock saved-session handoff
+
+on:
+  push:
+    branches: [codex/kimi-code-160-intel-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  launchservices:
+    runs-on: macos-26-intel
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify the npm release and the official CLI
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/kimi-code-mac-qa"
+          mkdir -p "$scratch/evidence"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 400000 'https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.89.tgz' --output "$scratch/agent-deeplinks.tgz"
+          printf '%s  %s\n' '46f01b40169b801c097cc6df710bd2949005b9c683df431b2c1aab13962a04f0' "$scratch/agent-deeplinks.tgz" | shasum -a 256 -c | tee "$scratch/evidence/npm-sha256.txt"
+          tar -xf "$scratch/agent-deeplinks.tgz" -C "$scratch"
+          mkdir "$scratch/cli"
+          curl -fsSL --proto '=https' --connect-timeout 20 --retry 1 --max-time 90 --max-filesize 64000000 \
+            'https://github.com/MoonshotAI/kimi-code/releases/download/%40moonshot-ai/kimi-code%402.9.0/kimi-code-darwin-x64.tar.gz' -o "$scratch/kimi.tgz"
+          printf '%s  %s\n' '3cb6d81fa19a0417d591f6952d89ea4cd7830b2639ca639157f986bd499a71c2' "$scratch/kimi.tgz" | shasum -a 256 -c | tee "$scratch/evidence/cli-sha256.txt"
+          tar -xzf "$scratch/kimi.tgz" -C "$scratch/cli"
+          find "$scratch/cli" -type f -name kimi -print > "$scratch/cli-path.txt"
+          test "$(wc -l < "$scratch/cli-path.txt" | tr -d ' ')" = 1
+          cli="$(cat "$scratch/cli-path.txt")"
+          test -x "$cli"
+          test "$(lipo -archs "$cli")" = x86_64
+          codesign --verify --strict "$cli"
+          codesign -dv --verbose=4 "$cli" 2>&1 | tee "$scratch/evidence/cli-signature.txt"
+          git rev-parse HEAD > "$scratch/evidence/qa-commit.txt"
+      - name: Verify and register Moonshot's signed Intel app
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/kimi-code-mac-qa"
+          output="$scratch/evidence"
+          sw_vers | tee "$output/system.txt"
+          uname -m | tee -a "$output/system.txt"
+          test "$(uname -m)" = x86_64
+          url='https://github.com/MoonshotAI/kimi-code/releases/download/kimi-code-desktop%401.6.0/KimiCode-1.6.0-mac-x64.dmg'
+          curl --fail --silent --show-error --location --proto '=https' --connect-timeout 20 --max-time 125 --max-filesize 600000000 --output "$scratch/KimiCode.dmg" "$url"
+          printf '%s  %s\n' 'df8c99e5acbb6ba848bf7ae1ffbe947dcb629fcf60a3ba70a3b07a62b6ebc9c6' "$scratch/KimiCode.dmg" | shasum -a 256 -c | tee "$output/installer-sha256.txt"
+          hdiutil verify "$scratch/KimiCode.dmg"
+          mkdir -p "$scratch/mount" "$scratch/apps"
+          hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$scratch/mount" "$scratch/KimiCode.dmg"
+          trap 'hdiutil detach "$scratch/mount" >/dev/null' EXIT
+          source=$(find "$scratch/mount" -mindepth 1 -maxdepth 1 -type d -name '*.app' -print -quit)
+          test -n "$source"
+          app="$scratch/apps/$(basename "$source")"
+          ditto "$source" "$app"
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = '1.6.0'
+          plutil -extract CFBundleURLTypes json -o "$output/schemes.json" "$app/Contents/Info.plist"
+          node -e 'if (!require(process.argv[1]).some(e=>e.CFBundleURLSchemes?.includes("kimi-code"))) process.exit(1)' "$output/schemes.json"
+          name="$(plutil -extract CFBundleExecutable raw "$app/Contents/Info.plist")"
+          test "$(lipo -archs "$app/Contents/MacOS/$name")" = x86_64
+          codesign --verify --deep --strict "$app"
+          codesign -dv --verbose=4 "$app" 2>&1 | tee "$output/signature.txt"
+          grep -Fx 'TeamIdentifier=2J9472RW75' "$output/signature.txt"
+          grep -Fx 'Identifier=com.kimi.code.desktop' "$output/signature.txt"
+          spctl --assess --type execute --verbose=4 "$app" 2>&1 | tee "$output/gatekeeper.txt"
+          grep -Fx 'source=Notarized Developer ID' "$output/gatekeeper.txt"
+          /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$app"
+          printf '%s\n' "$app" > "$scratch/app-path.txt"
+      - name: Open two exact saved sessions with stock LaunchServices
+        run: node .github/qa/kimi-code-macos-saved-sessions.mjs
+      - name: Save native saved-session proof
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: kimi-code-1.6.0-intel-saved-sessions-evidence
+          path: ${{ runner.temp }}/kimi-code-mac-qa/evidence
+          if-no-files-found: warn
+          retention-days: 7
