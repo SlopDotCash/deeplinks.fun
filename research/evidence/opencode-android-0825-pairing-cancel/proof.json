@@ -1,0 +1,48 @@
+{
+  "checkedOn": "2026-12-06",
+  "publisherApk": {
+    "url": "https://github.com/anomalyco/opencode-android/releases/download/v0.8.25/opencode-android.apk",
+    "version": "0.8.25",
+    "build": 1070,
+    "digestSha256": "655c4680508e0e9aba6c871ad80f5c4e8a450fdf9f9d4354ca7d9bf15d7d2254",
+    "signerSha256": "20f14410393ac82a006493a4d3f2deaf4b348d391ab174b240c1ab1efec29441",
+    "distribution": "Official GitHub sideload APK",
+    "playSourceStamp": false
+  },
+  "sdk": {
+    "release": "https://github.com/SlopDotCash/deeplinks.fun/releases/tag/v0.1.102",
+    "tarballSha256": "73dbfc1d94afa5dc655e2b9863bb6705e9be6132c21aa5204380c3d209104d04",
+    "platform": "android",
+    "action": "server-pair",
+    "input": "http://10.0.2.2:52208/auth/connect/inert_fixture",
+    "nativeUri": "opencode://pair?code=inert_fixture&url=http%3A%2F%2F10.0.2.2%3A52208"
+  },
+  "emulator": {
+    "version": "16",
+    "api": 36,
+    "abi": "arm64-v8a",
+    "profile": "Disposable Android SDK emulator"
+  },
+  "review": {
+    "protocol": "Untargeted Android ACTION_VIEW / BROWSABLE",
+    "activity": "ai.opencode.mobilecode/ai.opencode.app.MainActivity",
+    "coldStart": true,
+    "labels": [
+      "Pair with 10.0.2.2:52208?",
+      "Pair",
+      "Cancel"
+    ],
+    "actionChosen": "Cancel",
+    "afterLabels": [
+      "Pair with your computer",
+      "Add Server Manually",
+      "Scan Code"
+    ],
+    "loopbackHttpRequests": 0
+  },
+  "screenshots": {
+    "loopback-review-cancel.png": "e671b19b4fe66f427d2400032f31aa095c786882786076f678b68b12aa51c44e",
+    "loopback-after-cancel.png": "111ec74ef0b234d2052e4206151bd70c04a98f76af395ed709d3e4bda390b8fd"
+  },
+  "scope": "The fixture used an inert code and a private loopback test listener. No account, production server, or actual pairing was used."
+}
