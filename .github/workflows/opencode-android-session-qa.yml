@@ -1,0 +1,104 @@
+name: OpenCode Android 0.8.25 signed release pairing and scoped session QA
+
+on:
+  push:
+    branches: [codex/opencode-android-0825-signed-qa]
+    paths: [.github/workflows/opencode-android-session-qa.yml, .github/qa/opencode-android-*]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  release-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - name: Check hosted Android hardware acceleration
+        shell: bash
+        run: |
+          uname -m
+          test -c /dev/kvm
+          stat --format='KVM inode %F, group %G, permissions %a' /dev/kvm
+          sudo /usr/bin/python3 - <<'PYKVM'
+          import fcntl
+          with open('/dev/kvm', 'rb') as device:
+              version = fcntl.ioctl(device, 0xAE00, 0)
+          print('KVM_GET_API_VERSION:', version)
+          assert version == 12
+          PYKVM
+      - name: Download the exact official publisher-signed GitHub APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="$RUNNER_TEMP/opencode-android-0.8.25.apk"
+          curl -fsSL --proto '=https' --retry 2 --connect-timeout 12 --max-time 90 --max-filesize 75000000 \
+            https://github.com/anomalyco/opencode-android/releases/download/v0.8.25/opencode-android.apk -o "$apk"
+          test "$(stat -c %s "$apk")" = 71066838
+          printf '%s  %s\n' 655c4680508e0e9aba6c871ad80f5c4e8a450fdf9f9d4354ca7d9bf15d7d2254 "$apk" | sha256sum --check
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Prepare stock Android SDK and verified Linux server
+        shell: bash
+        run: |
+          set -euo pipefail
+          qa="$RUNNER_TEMP/opencode-android-qa"
+          mkdir -p "$qa/evidence" "$qa/cli"
+          curl -sS --proto '=https' --max-time 12 --output /dev/null --write-out 'public pairing page %{http_code}\n' \
+            'https://opencode.ai/pair' > "$qa/evidence/public-web-paths.txt"
+          curl -sS --proto '=https' --max-time 12 --output /dev/null --write-out 'Android assetlinks %{http_code}\n' \
+            'https://opencode.ai/.well-known/assetlinks.json' >> "$qa/evidence/public-web-paths.txt"
+          mkdir -p "$qa/library"
+          curl -fsS --proto '=https' --max-time 25 --max-filesize 300000 \
+            https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.80.tgz -o "$qa/library.tgz"
+          printf '%s  %s\n' 48efd0848e91421c81348163cc7c4bd725870ccfc9fcff300601bcdd6dbdb3de "$qa/library.tgz" \
+            | sha256sum --check | tee "$qa/evidence/npm-digest.txt"
+          tar -xzf "$qa/library.tgz" -C "$qa/library"
+          test "$(node -p 'require(process.argv[1]).version' "$qa/library/package/package.json")" = 0.1.80
+          sdk="$qa/sdk"
+          curl --fail --silent --show-error --location --proto '=https' --connect-timeout 15 --max-time 120 --max-filesize 210000000 \
+            https://dl.google.com/android/repository/commandlinetools-linux-15859902_latest.zip -o "$qa/android-command-line-tools.zip"
+          printf '%s  %s\n' 4e4c464f145a7512b57d088ac6c278c03c9eea610886b35a5e0804e74eedf583 "$qa/android-command-line-tools.zip" | sha256sum --check | tee "$qa/evidence/android-cmdline-tools-digest.txt"
+          unzip -q "$qa/android-command-line-tools.zip" -d "$qa/cmdline-unpacked"
+          mkdir -p "$sdk/cmdline-tools"
+          mv "$qa/cmdline-unpacked/cmdline-tools" "$sdk/cmdline-tools/latest"
+          manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          printf 'ANDROID_SDK_ROOT=%s\nANDROID_HOME=%s\n' "$sdk" "$sdk" >> "$GITHUB_ENV"
+          printf '%s\n' "$sdk/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          sudo chown "$(id -un):kvm" /dev/kvm
+          set +o pipefail
+          yes | "$manager" --sdk_root="$sdk" --licenses > "$qa/sdk-license.log"
+          set -o pipefail
+          "$manager" --sdk_root="$sdk" 'emulator' 'platform-tools' 'build-tools;36.0.0' 'system-images;android-36;default;x86_64' > "$qa/evidence/sdk-install.log" 2>&1
+          "$sdk/emulator/emulator" -accel-check | tee "$qa/evidence/kvm.txt"
+          curl --fail --silent --show-error --location --proto '=https' --connect-timeout 15 --max-time 100 --max-filesize 135000000 \
+            https://github.com/anomalyco/opencode/releases/download/v2.4.5/opencode-linux-x64.tar.gz -o "$qa/opencode-linux-x64.tar.gz"
+          printf '%s  %s\n' 51a439e5522d4dd05c2ac8e97cf3cfddeffdc3d4116f644acb901741d940fdff "$qa/opencode-linux-x64.tar.gz" | sha256sum --check | tee "$qa/evidence/cli-digest.txt"
+          tar -xzf "$qa/opencode-linux-x64.tar.gz" -C "$qa/cli"
+      - name: Exercise stock dispatch and scratch pairing in an isolated network
+        shell: bash
+        run: |
+          set -euo pipefail
+          qa="$RUNNER_TEMP/opencode-android-qa"
+          sdk="$qa/sdk"
+          sdk_path="$(dirname "$(command -v node)"):$sdk/cmdline-tools/latest/bin:/usr/bin:/bin"
+          sudo unshare --net --fork bash -euc '
+            ip link set lo up
+            test "$(ip -o link show | wc -l)" -eq 1
+            test -z "$(ip route show default)"
+            ip -j link show > "$2/evidence/network.json"
+            exec runuser -u "$1" -- env -i PATH="$3" LANG=C.UTF-8 JAVA_HOME="$4" \
+              HOME="$2" ANDROID_SDK_ROOT="$2/sdk" ANDROID_HOME="$2/sdk" \
+              bash .github/qa/opencode-android-hosted.sh "$2" "$5"
+          ' qa "$(id -un)" "$qa" "$sdk_path" "$JAVA_HOME" "$RUNNER_TEMP/opencode-android-0.8.25.apk"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: opencode-android-0.8.25-publisher-signed-evidence
+          path: ${{ runner.temp }}/opencode-android-qa/evidence/
+          if-no-files-found: ignore
+          retention-days: 30
