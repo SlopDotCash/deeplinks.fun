@@ -75,24 +75,36 @@ try {
   proof.stockSelected = command("xdg-mime", ["default", "chatgpt.desktop", mime]);
   assert.equal(proof.stockSelected.status, 0);
   desktop = spawn("chatgpt", ["--remote-debugging-address=127.0.0.1", "--remote-debugging-port=" + debugPort], { stdio: "ignore" });
-  const before = await inspectFor(15000, state => state.text.includes("Sign in") || state.text.includes("New chat") || state.skipWorkSetup);
+  async function clickSafe(state, control) {
+    const { x, y } = control;
+    await callRenderer(state.debuggerUrl, "Input.dispatchMouseEvent", { type: "mousePressed", x, y, button: "left", clickCount: 1 });
+    await callRenderer(state.debuggerUrl, "Input.dispatchMouseEvent", { type: "mouseReleased", x, y, button: "left", clickCount: 1 });
+  }
+  const before = await inspectFor(23000, state => state.workPreferences || state.text.includes("New chat"));
   proof.before = before.map(truncate);
   proof.beforeWindow = snapshot("before");
-  const onboarding = before.find(state => state.skipWorkSetup);
+  const onboarding = before.find(state => state.workPreferences);
   if (onboarding) {
-    const { x, y } = onboarding.skipWorkSetup;
-    proof.skippedExactWorkPreference = true;
-    await callRenderer(onboarding.debuggerUrl, "Input.dispatchMouseEvent",
-      { type: "mousePressed", x, y, button: "left", clickCount: 1 });
-    await callRenderer(onboarding.debuggerUrl, "Input.dispatchMouseEvent",
-      { type: "mouseReleased", x, y, button: "left", clickCount: 1 });
-    const afterSetup = await inspectFor(18000, state => !state.skipWorkSetup && state.text.trim());
-    proof.afterSetup = afterSetup.map(truncate);
-    proof.afterSetupWindow = snapshot("after-optional-setup");
-    assert.ok(afterSetup.some(state => !state.skipWorkSetup && state.text.trim()),
-      "The native preference screen remained visible");
-    assert.ok(!afterSetup.some(state => /^(Welcome to ChatGPT[\s\S]*Sign in|Sign in to ChatGPT|Sign in to continue|Continue to sign in)/iu.test(state.text.trim())),
-      "The stock desktop stopped at account sign-in after skipping optional preferences");
+    assert.ok(onboarding.engineering && onboarding.suggestions && typeof onboarding.suggestions.checked === "boolean");
+    if (onboarding.suggestions.checked) await clickSafe(onboarding, onboarding.suggestions);
+    await clickSafe(onboarding, onboarding.engineering);
+    const choices = await inspectFor(12000, state => state.workPreferences && state.suggestions?.checked === false && state.continueWork);
+    const updated = choices.find(state => state.workPreferences && state.suggestions?.checked === false && state.continueWork);
+    proof.firstRunChoices = choices.map(truncate);
+    proof.firstRunChoicesWindow = snapshot("work-preferences");
+    assert.ok(updated, "Synthetic Engineering choice and suggestions-off verification failed");
+    await clickSafe(updated, updated.continueWork);
+    const offer = await inspectFor(17000, state => state.skipOptional || state.text.includes("New chat"));
+    proof.taskOffer = offer.map(truncate);
+    proof.taskOfferWindow = snapshot("after-preference");
+    const skip = offer.find(state => state.skipOptional);
+    if (skip) {
+      await clickSafe(skip, skip.skipOptional);
+      const confirmation = await inspectFor(15000, state => state.confirmSkip || state.text.includes("New chat"));
+      proof.skipConfirmation = confirmation.map(truncate);
+      const confirm = confirmation.find(state => state.confirmSkip);
+      if (confirm) await clickSafe(confirm, confirm.confirmSkip);
+    }
   }
 
   stage = "verify ready local workspace";
@@ -106,14 +118,16 @@ try {
   assert.equal(uri, expected);
   assert.equal(getAgentLink("chatgpt", "desktop", options), expected);
   assert.ok(!ready.some(state => state.petNameVisible));
+  const petsPath = join(process.env.CODEX_HOME, "pets");
+  const petsBefore = existsSync(petsPath) ? readdirSync(petsPath).sort() : [];
   proof.dispatch = dispatch(uri);
   const observed = await inspectFor(24000, state => state.petNameVisible && state.petReviewControl);
   proof.after = observed.map(truncate);
   proof.reviewVisible = observed.some(state => state.petNameVisible && state.petReviewControl);
   proof.window = snapshot("after-pet-link");
   stage = "verify read-only outcomes";
-  proof.localPetsWritten = existsSync(join(process.env.CODEX_HOME, "pets"));
-  assert.equal(proof.localPetsWritten, false, "The fixture was unexpectedly installed");
+  proof.localPetsUnchanged = JSON.stringify(existsSync(petsPath) ? readdirSync(petsPath).sort() : []) === JSON.stringify(petsBefore);
+  assert.equal(proof.localPetsUnchanged, true, "The fixture was unexpectedly installed");
   assert.ok(proof.gatewayRequests.every(r => r.method === "GET" && r.route === "/v1/models"));
   assert.equal(proof.dispatch.code, 0);
   assert.ok(gio.includes(uri), "GIO did not record the exact URL");
@@ -163,25 +177,48 @@ async function inspect(target) {
   const response = await callRenderer(target.webSocketDebuggerUrl, "Runtime.evaluate", {
     expression: `(() => {
       const text = document.body?.innerText ?? "";
-      const expected = ["What type of work do you do?", "Customize ChatGPT to fit the way you work", "Suggest personalized tasks"];
-      let skipWorkSetup = null;
-      if (expected.every(value => text.includes(value))) {
-        const skips = Array.from(document.querySelectorAll("button,[role=button]"))
-          .filter(button => button.innerText.trim() === "Skip" && button.getClientRects().length);
-        if (skips.length === 1) {
-          const bounds = skips[0].getBoundingClientRect();
-          skipWorkSetup = { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 };
+      const visible = node => node.getClientRects().length > 0 && getComputedStyle(node).visibility !== "hidden";
+      const coordinate = node => {
+        if (!node) return null;
+        const {x,y,width,height} = node.getBoundingClientRect();
+        return {x:x+width/2,y:y+height/2};
+      };
+      const button = (word) => {
+        const matches = [...document.querySelectorAll("button,[role=button]")].filter(node =>
+          visible(node) && node.innerText.trim() === word && !node.disabled && node.getAttribute("aria-disabled") !== "true");
+        return matches.length === 1 ? coordinate(matches[0]) : null;
+      };
+      const labelNode = (word) => {
+        const matches = [...document.querySelectorAll("body *")].filter(node =>
+          !node.childElementCount && visible(node) && node.innerText?.trim() === word);
+        return matches.length === 1 ? matches[0] : null;
+      };
+      const workPreferences = ["Welcome to the ChatGPT desktop app", "Engineering", "Suggest personalized tasks"].every(w => text.includes(w)) &&
+        (/Which best describes your work|What type of work do you do/i.test(text));
+      const engineering = workPreferences ? coordinate(labelNode("Engineering")) : null;
+      let suggestions = null;
+      if (workPreferences) {
+        const textLabel = labelNode("Suggest personalized tasks");
+        let holder = textLabel;
+        for (let i = 0; holder && i < 5 && !suggestions; i++, holder = holder.parentElement) {
+          const toggles = [...holder.querySelectorAll("input[type=checkbox],[role=checkbox],[role=switch]")];
+          if (toggles.length !== 1) continue;
+          const control = toggles[0];
+          const aria = control.getAttribute("aria-checked");
+          const checked = typeof control.checked === "boolean" ? control.checked : aria === "true" ? true : aria === "false" ? false : null;
+          if (typeof checked === "boolean") suggestions = {...coordinate(textLabel),checked};
         }
       }
-      const visible = element => element.getClientRects().length > 0 &&
-        getComputedStyle(element).visibility !== "hidden";
+      const continueWork = workPreferences ? button("Continue") : null;
+      const skipOptional = !workPreferences && /first task|try a task|suggested task|let's start by|ChatGPT can help/i.test(text) ? button("Skip") : null;
+      const confirmSkip = /Skip setup/i.test(text) ? button("Go to ChatGPT") : null;
       const findExact = (query, word) => Array.from(document.querySelectorAll(query))
         .some(element => visible(element) && element.innerText?.trim() === word);
       const petNameVisible = text.includes(${JSON.stringify(label)});
       const petDescription = text.includes(${JSON.stringify(description)});
       const petReviewControl = ['Install', 'Add pet', 'Install pet', 'Add'].some(word =>
         findExact('button,[role="button"]', word));
-      return { location: location.href, text, title: document.title, skipWorkSetup, petNameVisible, petDescription, petReviewControl };
+      return { location: location.href, text, title: document.title, workPreferences, engineering, suggestions, continueWork, skipOptional, confirmSkip, petNameVisible, petDescription, petReviewControl };
     })()`, returnByValue: true,
   });
   return { ...response.result.value, debuggerUrl: target.webSocketDebuggerUrl };
