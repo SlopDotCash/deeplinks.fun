@@ -133,9 +133,9 @@ function link(target) {
   return getAgentLink("kimi-code", "desktop", { action: "existing-chat", target });
 }
 
-function tapStockControl(frame, label) {
+function ocrLines(file) {
   const lines = new Map();
-  const geometry = shell("tesseract", [frame.file, "stdout", "--psm", "11", "tsv"], 6500);
+  const geometry = shell("tesseract", [file, "stdout", "--psm", "11", "tsv"], 6500);
   for (const row of geometry.split("\n").slice(1)) {
     const cells = row.split("\t");
     if (cells[0] !== "5" || !cells[11]?.trim()) continue;
@@ -145,7 +145,11 @@ function tapStockControl(frame, label) {
       width: Number(cells[8]), height: Number(cells[9]) });
     lines.set(key, line);
   }
-  const matches = [...lines.values()].filter(line => label.test(line.map(entry => entry.word).join(" ")));
+  return [...lines.values()];
+}
+
+function tapStockControl(frame, label) {
+  const matches = ocrLines(frame.file).filter(line => label.test(line.map(entry => entry.word).join(" ")));
   if (matches.length !== 1) return false;
   const word = matches[0].find(entry => /^[a-z]{3,}$/iu.test(entry.word));
   if (!word) return false;
@@ -178,8 +182,25 @@ function watchWindow(pid, expected, other, label) {
       if (tapStockControl(frame, /^Skip$/iu)) proof.skippedWelcome = true;
       return null;
     }
-    return mainPane.includes(expected) && !mainPane.includes(other)
-      ? { windowId: frame.id, activeMainPane: expected, screenshot: basename(frame.file), mainPane } : null;
+    if (!/Empty Kimi QA Project/i.test(mainPane) || !/reference files/i.test(mainPane)) return null;
+    const sidebar = join(process.env.KIMI_QA_SCRATCH, label + "-sidebar.png");
+    shell("convert", [frame.file, "-gravity", "West", "-crop", "22%x100%+0+0", "+repage", sidebar], 6500);
+    const projectRows = ocrLines(sidebar);
+    const exactRow = projectRows.find(line => {
+      const text = line.map(entry => entry.word).join(" ");
+      return text === expected || text.startsWith(expected + " ");
+    });
+    if (!exactRow) return null;
+    const titleWord = exactRow[0];
+    const y = Math.round(titleWord.top + titleWord.height / 2);
+    const pixel = (row) => Number(shell("convert", [
+      sidebar, "-format", "%[fx:round(255*p{18," + row + "}.r)]", "info:",
+    ], 6500));
+    const activeRowShade = pixel(y);
+    const adjacentShade = pixel(y + 16);
+    if (!(adjacentShade - activeRowShade >= 5)) return null;
+    return { windowId: frame.id, activeSidebarRow: expected, previousSession: other,
+      activeRowShade, adjacentShade, screenshot: basename(frame.file), mainPane };
   }, 45000);
 }
 
