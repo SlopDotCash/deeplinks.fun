@@ -26,6 +26,8 @@ Claude Duet is a separate app and an invitation-only research preview for eligib
 
 Apple’s public catalog and Google Play list the production Duet app as `com.anthropic.aibo`. The US iOS listing reported build 1.261202.19 and requires iOS 26. Apple’s CDN and Claude’s origin published identical association rules for `Q6L2SF6YDW.com.anthropic.aibo`, including clean `/duet`, `/duet/`, and `/duet/chan_*`. The rules exclude `#no_universal_links` and links with `step` or `task` parameters. The Android 1.261201.8 manifest explicitly assigns `/duet` and `/duet/` to its verified HTTPS activity. The APK signer matched Claude’s production Digital Asset Links and all three split artifacts passed signature and source-stamp verification. Installed-app dispatch still needs a check on both platforms. [App Store](https://apps.apple.com/us/app/claude-duet-by-anthropic/id6803276000) · [Google Play](https://play.google.com/store/apps/details?id=com.anthropic.aibo) · [Apple CDN association](https://app-site-association.cdn-apple.com/a/v1/claude.ai) · [Public association evidence](evidence/claude-duet-public/proof.json) · [Android manifest evidence](evidence/claude-duet-public/android-manifest.json)
 
+Two isolated Android 16 ARM64 guests stayed ADB offline during their boot checks. Neither reached APK installation or link dispatch. [Emulator boot evidence](evidence/claude-duet-public/android-emulator-boot.json)
+
 Anthropic’s product page loads both its full and flat Duet icon SVGs. Both show the peach circle and black loop used in the App Store artwork. The exact flat SVG is a standalone, parseable vector. [Flat SVG](https://claude.com/static/claude-duet/app-icon-flat.svg) · [Full SVG](https://claude.com/static/claude-duet/app-icon.svg)
 
 ## Physical iPhone handoff

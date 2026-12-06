@@ -1,0 +1,40 @@
+{
+  "observedAt": "2026-12-06",
+  "requestedUrl": "https://claude.ai/duet",
+  "intendedPackage": "com.anthropic.aibo",
+  "signedFixtureVersion": "1.261201.8",
+  "host": {
+    "platform": "macOS 26.2 arm64",
+    "emulator": "37.2.12.0 (build 16428233)",
+    "adb": "36.0.2-14143358"
+  },
+  "readiness": {
+    "method": "Poll adb shell getprop sys.boot_completed through the fixture's private ADB server and require value 1. The AOSP harness allowed 180 attempts with two seconds between checks.",
+    "lastResult": "Both ADB transports reported device offline before guest package inspection."
+  },
+  "attempts": [
+    {
+      "image": "system-images;android-36;google_apis;arm64-v8a",
+      "imageRevision": 7,
+      "consolePort": 5682,
+      "transportPort": 5683,
+      "privateAdbServerPort": 5071,
+      "hostLogWindowUtc": ["2026-12-06T23:30:15Z", "2026-12-06T23:34:22Z"],
+      "lastBootPhase": "Full startup announced. Emulator returned a 0x0 display when asked for a screenshot.",
+      "hostWarning": "The transport port was outside the emulator's recommended 5555–5586 range."
+    },
+    {
+      "image": "system-images;android-36;default;arm64-v8a",
+      "imageRevision": 2,
+      "consolePort": 5576,
+      "transportPort": 5577,
+      "privateAdbServerPort": 5075,
+      "hostLogWindowUtc": ["2026-12-06T23:34:24Z", "2026-12-06T23:45:51Z"],
+      "lastBootPhase": "Kernel and APEX initialization progressed through the NetBpfLoad handoff at 603.194309 guest seconds. UprobeStatsBpfLoad was still loading GenericInstrumentation at 604.035987 guest seconds when the fixture was stopped."
+    }
+  ],
+  "apkInstalled": false,
+  "viewIntentDispatched": false,
+  "fixtureCleanup": "Both owned emulators stopped and private ADB servers closed.",
+  "nativeRuntime": "Unverified. See android-manifest.json for the signed package and domain association."
+}
