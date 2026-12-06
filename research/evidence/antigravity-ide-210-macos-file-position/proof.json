@@ -1,0 +1,74 @@
+{
+  "source": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47666974388/job/146137079024",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47666974388/artifacts/15995630798",
+    "artifactSha256": "3bf4be2c35a549b568fbf590080e31646faf9c1c706bd168fe872db3439bbebe",
+    "qaCommit": "5b31cfaba2b7085b8e70f5e289abf566137f00dd"
+  },
+  "desktop": {
+    "product": "Standalone Google Antigravity IDE",
+    "host": "macOS 26.7.2 (25G332) ARM64",
+    "version": "2.10.0",
+    "officialPage": "https://antigravity.google/download/?app=antigravity-ide",
+    "officialDmg": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/2.10.0-5643617398816768/darwin-arm/Antigravity%20IDE.dmg",
+    "dmgBytes": 174453682,
+    "dmgSha256": "567d707eab46ac554effe2aaa316a62294d41c185afec6ea342dc00ad87cd832",
+    "installedArchitecture": "arm64",
+    "bundleId": "com.google.antigravity-ide",
+    "signer": "Developer ID Application: Google LLC (EQHXZ8M8AV)",
+    "gatekeeper": "Notarized Developer ID"
+  },
+  "sdk": {
+    "version": "0.1.95",
+    "sha256": "744b8c93f4dc174523be28b237449200f7657b1719aaa94b7b025bd1627db13d"
+  },
+  "fixture": "/Users/runner/work/_temp/antigravity-ide-cursor/QA exact Antigravity IDE position 7812.txt",
+  "dispatch": "Default LaunchServices handler via /usr/bin/open.",
+  "editorMode": "Restricted Mode",
+  "cases": [
+    {
+      "startup": "cold",
+      "url": "antigravity-ide://file/Users/runner/work/_temp/antigravity-ide-cursor/QA%20exact%20Antigravity%20IDE%20position%207812.txt%3A12%3A8",
+      "pid": 3530,
+      "oneTimeReviewApproved": true,
+      "visibleFixtureText": "Cold cursor target twelve",
+      "visiblePosition": "Ln 12, Col 8",
+      "reviewScreenshot": {
+        "file": "cold-file-review.png",
+        "sha256": "55a509ff9af1aba48c01f118d89aa3877d033e6e859a442e4f519f7b791d208f"
+      },
+      "editorScreenshot": {
+        "file": "cold-editor.png",
+        "sha256": "6a9d20a498079a7506df94ffcada390f5808c7aedb870ebc2924cd799f60eea3"
+      }
+    },
+    {
+      "startup": "warm",
+      "url": "antigravity-ide://file/Users/runner/work/_temp/antigravity-ide-cursor/QA%20exact%20Antigravity%20IDE%20position%207812.txt%3A20%3A4",
+      "pid": 3530,
+      "oneTimeReviewApproved": true,
+      "visibleFixtureText": "Warm cursor target twenty",
+      "visiblePosition": "Ln 20, Col 4",
+      "reviewScreenshot": {
+        "file": "warm-file-review.png",
+        "sha256": "4e60832d4906e5f5c0f0de4069a830d3baa61aaa48fae2225791efaf73ebfd56"
+      },
+      "editorScreenshot": {
+        "file": "warm-editor.png",
+        "sha256": "26e8f097a9aba7e62e1040346a727c7a08863f7b982b7a7c4be349655b0d731b"
+      }
+    }
+  ],
+  "accountUsed": false,
+  "termsAccepted": false,
+  "workspaceTrustGranted": false,
+  "permanentConfirmationChanged": false,
+  "terminalActionExecuted": false,
+  "appSettingsChangedManually": false,
+  "localActions": [
+    "Approve the two exact synthetic-file reviews once each",
+    "Click Get Started on the cold welcome screen"
+  ],
+  "startupNotice": "The disposable app showed its own terminal auto-execution setting migration to Default. The settings control stayed untouched.",
+  "updaterObservation": "The same signed process remained active while the warm editor showed Downloading Update."
+}
