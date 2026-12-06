@@ -147,7 +147,7 @@ a shell pm path com.android.statementservice | tee "$qa/evidence/stock-verifier.
 grep -Eq '^package:/system(_ext)?/' "$qa/evidence/stock-verifier.txt"
 
 {
-  for target in 'claude.ai 443' 'claude.com 443' 'api.anthropic.com 443' 'connectivitycheck.gstatic.com 80' 'www.google.com 443' 'www.gstatic.com 443'; do
+  for target in 'claude.ai 443' 'claude.com 443' 'api.anthropic.com 443' 'assets-proxy.anthropic.com 443' 'connectivitycheck.gstatic.com 80' 'www.google.com 443' 'www.gstatic.com 443'; do
     read -r domain tcp_port <<<"$target"
     if addresses=$(getent ahostsv4 "$domain"); then
       awk -v domain="$domain" -v port="$tcp_port" '{print domain,port,$1}' <<<"$addresses" | sort -u
@@ -194,7 +194,7 @@ capture_dispatch() {
   a shell am start -W -a android.intent.action.VIEW \
     -c android.intent.category.BROWSABLE -d "'$href'" > "$qa/evidence/$label-start.txt" 2>&1
   grep -Fq 'Status: ok' "$qa/evidence/$label-start.txt"
-  sleep 5
+  sleep 11
   a shell dumpsys activity activities | grep -m4 -E 'topResumedActivity|mResumedActivity' \
     > "$qa/evidence/$label-resumed.txt"
   a shell uiautomator dump "/data/local/tmp/$label.xml" >/dev/null
