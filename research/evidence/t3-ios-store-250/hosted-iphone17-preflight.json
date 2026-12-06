@@ -1,0 +1,28 @@
+{
+  "checkedAtUtc": "2026-12-06T23:32:11Z",
+  "run": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47716104529",
+  "job": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47716104529/job/146292595991",
+  "artifact": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47716104529/artifacts/16016026494",
+  "workflowCommit": "23c74feef48bb55949b9494ac4a9d6bea0cabc0a",
+  "device": "iPhone 17",
+  "runtime": "iOS 27.0",
+  "sdk": "Xcode 27.1 (27A9275)",
+  "bootstrap": {
+    "bootStatusExit": 0,
+    "bootTerminalMessage": "Finished",
+    "processProbesTimedOut": true,
+    "screenshotCommandsTimedOut": true,
+    "capturedHomeScreen": true,
+    "imageDimensions": [1206, 2622],
+    "artifactName": "preflight-2.png",
+    "jobConclusion": "failure",
+    "detail": "The second screenshot command timed out after it wrote a complete PNG. Independent decoding and visual inspection confirmed the iPhone Home Screen. The harness required the screenshot command and SpringBoard process probe to exit successfully."
+  },
+  "t3CodeBuiltInstalledOrDispatched": false,
+  "artifactFileSha256": {
+    "preflight.json": "4288fd61b7f4ff85e44111b5e0401cb8bf6363e8bc7c03558d2338cb02dc6305",
+    "boot.log": "9ce770a934d3f9635cc9fea6f9c26c2b7189ed58c377aaa822f2aaa0257df480",
+    "checkpoints.log": "6279e3482e28de352160a1413460b61f6c1b236b00b03c0f994766008f9ff807",
+    "preflight-2.png": "4423493c14860ef578017447fb444efcd4fa582e72365195a04d03e86fcc32a2"
+  }
+}
