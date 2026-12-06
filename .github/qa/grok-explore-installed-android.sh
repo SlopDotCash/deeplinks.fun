@@ -124,7 +124,7 @@ test -z "$native_bridge" || test "$native_bridge" = 0
   "$adb" -s "$serial" shell getprop ro.product.cpu.abilist
   "$adb" -s "$serial" shell id
 } | tee "$qa/evidence/android-runtime.txt"
-function a { timeout 16 "$adb" -s "$serial" "$@"; }
+function a { timeout 16 "$adb" -s "$serial" "$@" </dev/null; }
 a shell input keyevent KEYCODE_WAKEUP
 a shell wm dismiss-keyguard || true
 pkg=ai.x.grok
@@ -229,3 +229,4 @@ while IFS=$'\t' read -r label href expected; do
   pid=$(a shell pidof "$pkg" | tr -d '\r' || true)
   printf '%s\t%s\t%s\t%s\n' "$label" "$on_browser" "$visible" "${pid:-stopped}" | tee -a "$qa/evidence/results.tsv"
 done < "$qa/evidence/explore-links.tsv"
+test "$(wc -l < "$qa/evidence/results.tsv")" -eq 5
