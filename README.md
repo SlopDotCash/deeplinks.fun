@@ -7,6 +7,7 @@
 <p>
   <a href="https://chatgpt.com/?q=tell%20me%20about%20deeplinks.fun&disable_auto_send=1&no_universal_links=1"><img src="assets/readme-buttons/chatgpt.svg" height="36" alt="ChatGPT" /></a>
   <a href="https://claude.ai/new?q=tell%20me%20about%20deeplinks.fun"><img src="assets/readme-buttons/claude.svg" height="36" alt="Claude" /></a>
+  <a href="https://claude.ai/duet#no_universal_links"><img src="assets/readme-buttons/claude-duet.svg" height="36" alt="Claude Duet" /></a>
   <a href="https://cursor.com/link/prompt?text=tell%20me%20about%20deeplinks.fun"><img src="assets/readme-buttons/grok-build.svg" height="36" alt="Grok Build" /></a>
   <a href="https://claude.ai/code/new?q=tell%20me%20about%20deeplinks.fun"><img src="assets/readme-buttons/claude-code.svg" height="36" alt="Claude Code" /></a>
   <a href="https://github.com/copilot/app/launch?open=ghapp%3A%2F%2Fsession%2Fnew%3Fprompt%3Dtell%2520me%2520about%2520deeplinks.fun"><img src="assets/readme-buttons/github-copilot.svg" height="36" alt="GitHub Copilot" /></a>
@@ -389,6 +390,8 @@ Use **Grok Bot → Settings** on desktop to open a pane such as Appearance. Pass
 Use **Grok → Imagine post** to open a shared creation. Pass the copied Imagine post link or its UUID to `getAgentLink("grok", "web", { action: "imagine-post", target: copiedPostUrl })`. Use `"ios"` or `"android"` to request a handoff to the installed app. [Public Imagine example](https://grok.com/imagine/post/8d29841d-c4d9-4029-88e0-341a1c7dc019)
 
 Use **Claude → Artifact** or **Claude Code → Artifact** with a link copied from the artifact viewer. Pass `{ action: "artifact", target: copiedArtifactUrl }` to `getAgentLink("claude", platform, options)` or `getAgentLink("claude-code", platform, options)` on Web, iOS, or Android. Copied version and view information stay in the link. [Claude Artifacts](https://support.claude.com/en/articles/9547008-share-artifacts) · [Claude Code Artifacts](https://code.claude.com/docs/en/artifacts#share-an-artifact)
+
+Use `getAgentLink("claude-duet", "web")` for Duet in the browser and `"ios"` for Anthropic’s iOS app link. Use `{ action: "waitlist" }` for the public application form or `{ action: "install" }` on iOS and Android for the official store listings. Duet access requires an invitation and depends on your Claude plan and region. [Anthropic’s access guide](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) · [Link verification](research/evidence/claude-duet-public/proof.json)
 
 Use **Claude → Scheduled** to open the Cowork task list. Use **Claude → Scheduled task** with the URL of one of your existing tasks. In code, call `getAgentLink("claude", "web", { action: "scheduled-task", target: copiedTaskUrl })`. The clean iOS links for saved tasks and projects use Claude’s associated domain. [Claude scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)
 

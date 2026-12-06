@@ -126,6 +126,7 @@ const DESKTOP_TOOL_EXAMPLES: readonly DesktopToolExample[] = [
 const DISPLAY_ORDER: readonly string[] = [
   "chatgpt",
   "claude",
+  "claude-duet",
   "grok-build",
   "claude-code",
   "codex",
@@ -394,6 +395,10 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
       label: "Cowork plugin",
       options: () => ({ target: "slack", marketplace: "anthropics/knowledge-work-plugins" }),
     },
+  },
+  "claude-duet": {
+    waitlist: { label: "Waitlist", options: () => ({}) },
+    install: { label: "Install", options: () => ({}) },
   },
   "claude-code": {
     projects: { label: "Projects", options: () => ({}) },

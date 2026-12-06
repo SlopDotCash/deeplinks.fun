@@ -561,6 +561,34 @@ const catalog = {
       },
     },
   },
+  "claude-duet": {
+    name: "Claude Duet",
+    home: "https://claude.com/product/claude-duet",
+    description: "Anthropic’s proactive assistant in research preview",
+    routes: {
+      web: {
+        url: "https://claude.ai/duet#no_universal_links",
+        behavior: "launch",
+        evidence: "verified",
+        sources: [
+          "https://claude.com/product/claude-duet",
+          "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+          "https://github.com/SlopDotCash/deeplinks.fun/blob/main/research/evidence/claude-duet-public/proof.json",
+        ],
+        note: "Keeps the Duet link in the browser on iOS. Signed-out WebKit reached Claude sign-in with Duet as the return destination. Access requires an invitation.",
+      },
+      ios: {
+        url: "https://claude.ai/duet",
+        behavior: "handoff",
+        evidence: "source",
+        sources: [
+          "https://claude.ai/.well-known/apple-app-site-association",
+          "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+        ],
+        note: "Anthropic associates this path with the installed Duet app on iOS. Service access requires an invitation.",
+      },
+    },
+  },
   "claude-code": {
     name: "Claude Code",
     home: "https://code.claude.com/",

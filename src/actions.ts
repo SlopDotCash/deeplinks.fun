@@ -9,7 +9,7 @@ export type AgentActionId =
   | "existing-chat" | "cowork-session" | "local-plugin" | "pet-install" | "agent-mode" | "agent-swarm" | "website-builder"
   | "slides" | "docs" | "sheets" | "design" | "deep-research" | "3d-make" | "launch-macos"
   | "projects" | "scheduled-tasks" | "scheduled-task" | "shared-task" | "artifact" | "session-preview"
-  | "assistant-gallery" | "assistant" | "explore";
+  | "assistant-gallery" | "assistant" | "explore" | "waitlist";
 
 export type AgentActionField =
   | "target" | "tool" | "appPath" | "marketplace" | "marketplacePath" | "mode" | "config" | "prompt" | "content" | "folders" | "files"
@@ -1270,6 +1270,18 @@ const claudeAndroidInstall = googlePlayInstall("Claude", "com.anthropic.claude",
 const claudeIosInstall = appStoreInstall("Claude", "https://apps.apple.com/us/app/claude-by-anthropic/id6473753684", "18", [
   "https://support.claude.com/en/articles/9266462-install-claude-for-ios",
 ]);
+const claudeDuetHelp = "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet";
+const claudeDuetProof = "https://github.com/SlopDotCash/deeplinks.fun/blob/main/research/evidence/claude-duet-public/proof.json";
+const claudeDuetWaitlist: ActionDefinition = {
+  id: "waitlist", label: "Open the Claude Duet waitlist", url: "https://claude.com/product/claude-duet#waitlist",
+  behavior: "launch", evidence: "verified", sources: [claudeDuetHelp, claudeDuetProof],
+  fields: {}, required: [], inputs: [],
+  note: "Opens Anthropic’s application form. Access depends on your plan, region, and invitation.",
+  prepare: (_fields, url) => url,
+};
+const claudeDuetIosInstall = appStoreInstall("Claude Duet",
+  "https://apps.apple.com/us/app/claude-duet-by-anthropic/id6803276000", "26", [claudeDuetHelp, claudeDuetProof]);
+const claudeDuetAndroidInstall = googlePlayInstall("Claude Duet", "com.anthropic.aibo", [claudeDuetHelp, claudeDuetProof]);
 const chatgptMobileInstallDocs = "https://help.openai.com/en/articles/20001723-using-the-new-experience-in-the-chatgpt-mobile-app#install-the-app-and-sign-in";
 const chatgptIosInstall = appStoreInstall("ChatGPT", "https://apps.apple.com/us/app/chatgpt/id6448311069", "18", [
   chatgptMobileInstallDocs,
@@ -2142,6 +2154,11 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
       sources: [claudeShareDocs, "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-android-26112419/proof.json"],
       note: "The verified Claude App Link opened the signed Android app to sign-in. Viewing the shared snapshot in the app still needs a check.",
     })],
+  },
+  "claude-duet": {
+    web: [claudeDuetWaitlist],
+    ios: [claudeDuetWaitlist, claudeDuetIosInstall],
+    android: [claudeDuetWaitlist, claudeDuetAndroidInstall],
   },
   "claude-code": {
     web: [...claudeCodeLists("web"), claudeArtifact("claude-code", "web"), claudeDesktopDownload],

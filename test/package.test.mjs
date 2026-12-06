@@ -8,6 +8,43 @@ import { AgentLink } from "../dist/react.js";
 
 const special = "Keep A&B + café/🎉?\nNew line.";
 
+test("opens Claude Duet’s browser, iOS handoff, public waitlist, and official stores", () => {
+  const agent = "claude-duet";
+  const waitlist = "https://claude.com/product/claude-duet#waitlist";
+  const standaloneRoutes = {
+    web: "https://claude.ai/duet#no_universal_links",
+    ios: "https://claude.ai/duet",
+  };
+  const stores = {
+    ios: "https://apps.apple.com/us/app/claude-duet-by-anthropic/id6803276000",
+    android: "https://play.google.com/store/apps/details?id=com.anthropic.aibo",
+  };
+  assert.match(getAgentIcon(agent), /^data:image\/svg\+xml,/u);
+  for (const [platform, href] of Object.entries(standaloneRoutes)) {
+    assert.equal(getAgentLink(agent, platform), href);
+    assert.equal(getAgentLink(agent, platform, { prompt: special }), null);
+  }
+  assert.equal(getAgentRoute(agent, "ios").behavior, "handoff");
+  assert.equal(getAgentRoute(agent, "ios").evidence, "source");
+  assert.equal(getAgentLink(agent, "desktop"), null);
+  assert.equal(getAgentLink(agent, "android"), null);
+  assert.equal(getAgentLink(agent, "web", { action: "install" }), null);
+  for (const platform of ["web", "ios", "android"]) {
+    const cases = [[{ action: "waitlist" }, waitlist]];
+    if (standaloneRoutes[platform]) cases.push([{}, standaloneRoutes[platform]]);
+    if (stores[platform]) cases.push([{ action: "install" }, stores[platform]]);
+    for (const [options, href] of cases) {
+      assert.equal(getAgentLink(agent, platform, options), href);
+      assert.equal(getAgentLink(agent, platform, { ...options, target: "other" }), null);
+      for (const iconOnly of [false, true]) {
+        const markup = renderToStaticMarkup(createElement(AgentLink, { agent, platform, options, iconOnly }));
+        assert.ok(markup.includes(`href="${href}"`));
+        assert.match(markup, /<img /u);
+      }
+    }
+  }
+});
+
 test("opens the blank mobile T3 Code environment setup form", () => {
   const options = { action: "add-environment" };
   const href = "t3code://settings/environment-new";

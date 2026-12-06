@@ -4,7 +4,8 @@ The SVGs identify their respective clients in the link buttons. Names and marks 
 
 Each report records the origin of the assets it covers:
 
-- [Current audit of all 21 SVGs and the Grok Bot Pages icon](../research/evidence/grok-bot-svg-current/proof.json)
+- [Audit of the 21 SVGs through v0.1.104 and the Grok Bot Pages icon](../research/evidence/grok-bot-svg-current/proof.json)
+- Claude Duet uses Anthropic’s [original flat app icon](https://claude.com/static/claude-duet/app-icon-flat.svg), linked by the official Duet page.
 - [ChatGPT, Codex, Claude, and Claude Code](../research/openai-anthropic.md)
 - [Cursor, Antigravity, T3 Code, OpenCode, and ZCode](../research/coding-agents.md)
 - [Grok, Grok Bot, Meta Muse, Kimi, Hermes Agent, and OpenClaw](../research/other-agents.md)

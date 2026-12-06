@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 const BUTTON_AGENTS = [
   { id: "chatgpt", label: "ChatGPT" },
   { id: "claude", label: "Claude" },
+  { id: "claude-duet", label: "Claude Duet" },
   { id: "cursor", label: "Cursor" },
   { id: "claude-code", label: "Claude Code" },
   { id: "github-copilot", label: "GitHub Copilot" },
