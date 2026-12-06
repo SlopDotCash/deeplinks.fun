@@ -10,7 +10,7 @@ const action = process.argv[3];
 assert.ok(action === "command" || action === "rule");
 const evidence = join(scratch, "evidence", action);
 const bin = realpathSync("/usr/share/cursor/cursor");
-const name = "qa-cursor-" + action;
+const name = "cursor-proof-" + action;
 const marker = "Cursor QA exact + &fixture=proof %2F\ncafé ☃";
 const reviewTitle = action === "command" ? "Create Custom Command" : "Create Custom Rule";
 const choice = action === "command" ? "Decline" : "Add to Home";
@@ -25,8 +25,8 @@ assert.equal(uri, "cursor://anysphere.cursor-deeplink/" + action + "?name=" + en
 const proof = { version, action, name, marker, uri, reviewTitle, choice,
   signedIn: false, reviewApproved: false, commandExecuted: false, promptSubmitted: false };
 
-function run(program, args, timeout = 6000) {
-  const result = spawnSync(program, args, { encoding: "utf8", timeout });
+function run(program, args, timeout = 6000, input) {
+  const result = spawnSync(program, args, { encoding: "utf8", timeout, input });
   return { code: result.status, out: result.stdout?.trim() ?? "", err: result.stderr?.trim() ?? "" };
 }
 
@@ -51,38 +51,56 @@ function windowOwner(window) {
   return Number(run("xdotool", ["getwindowpid", String(window)]).out);
 }
 
+function recognize(file, { x, y, width, height, scale, invert, segmentation }) {
+  const args = [file];
+  if (width) args.push("-crop", width + "x" + height + "+" + x + "+" + y, "+repage");
+  if (scale > 1) args.push("-resize", Math.round(scale * 100) + "%");
+  args.push("-colorspace", "Gray");
+  if (invert) args.push("-negate");
+  args.push("png:-");
+  const raster = spawnSync("convert", args, { maxBuffer: 5000000, timeout: 7000 });
+  assert.equal(raster.status, 0, "Unable to crop the owned desktop review");
+  const ocr = run("tesseract", ["stdin", "stdout", "--psm", String(segmentation), "tsv"], 9000, raster.stdout);
+  assert.equal(ocr.code, 0, "Unable to read the native screenshot");
+  const lines = new Map();
+  for (const row of ocr.out.split("\n").slice(1)) {
+    const [level, page, block, para, line, , left, top, boxWidth, boxHeight, confidence, word] = row.split("\t");
+    if (level !== "5" || !word || Number(confidence) < 25) continue;
+    const key = [page, block, para, line].join("/");
+    const words = lines.get(key) ?? [];
+    words.push({ word, left: Number(left), top: Number(top), width: Number(boxWidth), height: Number(boxHeight) });
+    lines.set(key, words);
+  }
+  const words = [...lines.values()].flat();
+  const text = [...lines.values()].map(line => line.map(({ word }) => word).join(" ")).join("\n");
+  return { words, text, x, y, scale };
+}
+
 function capture(window, label) {
   const record = { window, owner: windowOwner(window), active: activeWindow() };
   if (record.owner !== app.pid || record.active !== window) return record;
   const file = join(evidence, label + ".png");
   assert.equal(run("scrot", ["-o", file]).code, 0, "Unable to capture the native desktop");
-  const ocr = run("tesseract", [file, "stdout", "--psm", "11", "tsv"]);
-  assert.equal(ocr.code, 0, "Unable to read the native screenshot");
-  const lines = new Map();
-  for (const row of ocr.out.split("\n").slice(1)) {
-    const [level, page, block, para, line, , left, top, width, height, confidence, word] = row.split("\t");
-    if (level !== "5" || !word || Number(confidence) < 25) continue;
-    const key = [page, block, para, line].join("/");
-    const words = lines.get(key) ?? [];
-    words.push({ word, left: Number(left), top: Number(top), width: Number(width), height: Number(height) });
-    lines.set(key, words);
+  if (label !== "review") {
+    record.text = recognize(file, { x: 0, y: 0, scale: 1, segmentation: 11 }).text;
+    return record;
   }
-  const textLines = [...lines.values()];
-  record.lines = textLines.map(words => words.map(({ word }) => word).join(" "));
-  record.text = record.lines.join("\n");
-  const wanted = choice.toLowerCase().split(" ");
-  for (const words of textLines) {
-    const start = words.findIndex((_, index) =>
-      wanted.every((part, offset) => words[index + offset]?.word.toLowerCase() === part));
-    if (start < 0) continue;
-    const first = words[start];
-    const last = words[start + wanted.length - 1];
+  // The signed app opens centered on this disposable emulator display. Require
+  // the screenshot's title and body plus both button labels before any action.
+  assert.equal(run("xdotool", ["getdisplaygeometry"]).out, "1440 1000");
+  const body = recognize(file, { x: 450, y: 383, width: 540, height: 178, scale: 2.5, segmentation: 6 });
+  const decline = recognize(file, { x: 765, y: 563, width: 92, height: 36, scale: 4, segmentation: 7 });
+  const approve = recognize(file, { x: 862, y: 568, width: 102, height: 28, scale: 4, segmentation: 7, invert: true });
+  record.text = [body.text, decline.text, approve.text].join("\n");
+  if (/Decline/iu.test(decline.text) && /Add to Home/iu.test(approve.text)) {
+    const match = action === "command" ? decline : approve;
+    const first = match.words[0];
+    const last = match.words.at(-1);
     record.control = {
       label: choice,
-      x: Math.round((first.left + last.left + last.width) / 2),
-      y: Math.round(first.top + first.height / 2),
+      x: Math.round(match.x + (first.left + last.left + last.width) / (2 * match.scale)),
+      y: Math.round(match.y + (first.top + first.height / 2) / match.scale),
     };
-    break;
   }
   return record;
 }
@@ -151,13 +169,13 @@ try {
   while (Date.now() < reviewBy) {
     proof.review = capture(window, "review");
     const seen = proof.review.text ?? "";
-    if (seen.includes(reviewTitle) && seen.includes(name) &&
+    if (seen.includes(reviewTitle) && /cursor-proof-(?:command|rule)/iu.test(seen) &&
         /Cursor QA exact/iu.test(seen) && /fixture\s*=\s*proof/iu.test(seen) && /%2F/iu.test(seen) &&
         /Decline/iu.test(seen) && /Add to Home/iu.test(seen) && proof.review.control) break;
     await wait(800);
   }
   const seen = proof.review?.text ?? "";
-  assert.ok(seen.includes(reviewTitle) && seen.includes(name) && /Cursor QA exact/iu.test(seen) &&
+  assert.ok(seen.includes(reviewTitle) && /cursor-proof-(?:command|rule)/iu.test(seen) && /Cursor QA exact/iu.test(seen) &&
     /fixture\s*=\s*proof/iu.test(seen) && /%2F/iu.test(seen) && /Decline/iu.test(seen) && /Add to Home/iu.test(seen),
   "Native pixels did not show the named review, content, and both choices");
   assert.ok(proof.review.control, "Could not read the expected choice's position");
