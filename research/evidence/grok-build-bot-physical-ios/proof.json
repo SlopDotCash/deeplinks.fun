@@ -1,0 +1,35 @@
+{
+  "checkedOn": "2026-12-06",
+  "device": "iPhone 15 Pro",
+  "browser": "Stock Safari, observed through Apple iPhone Mirroring",
+  "playground": {
+    "url": "https://deeplinks.fun/",
+    "version": "0.1.99",
+    "tagCommit": "e7f7ad902f368b1506ea5712ae54dea25f6c124a",
+    "asset": "/assets/index-Dw9X9mzd.js",
+    "assetSha256": "16bd7b49ace48145fef5f570abfa435f7f15ac300e56e5cd8ee2b57dc50e8716",
+    "tab": "Mobile",
+    "style": "Icons + names"
+  },
+  "cases": [
+    {
+      "agent": "grok-build",
+      "href": "https://cursor.com/agents",
+      "browserConfirmation": null,
+      "nativeView": "Welcome to Grok Build",
+      "observedDispatch": true,
+      "signedInDestinationVerified": false
+    },
+    {
+      "agent": "grok-bot",
+      "href": "grokbot://app/v1/prompt?text=tell%20me%20about%20deeplinks.fun",
+      "browserConfirmation": "Open in Grok Bot?",
+      "browserChoice": "Open",
+      "nativeView": "Grok Bot account entry with Google, Apple and email options",
+      "observedDispatch": true,
+      "draftVisible": false,
+      "signedInDestinationVerified": false
+    }
+  ],
+  "scope": "Apps already installed. Stopped at welcome or sign-in. No account used, no terms accepted and no prompt sent. No personal device screenshots were published."
+}

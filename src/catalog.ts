@@ -78,6 +78,7 @@ const claudeDesktopChecks = [
 const physicalIosOpenAiClaudeChecks = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/openai-claude-physical-ios/proof.json";
 const physicalIosPlaygroundChecks = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/physical-ios-v092/proof.json";
 const physicalIosGrokMuseChecks = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/grok-muse-physical-ios/proof.json";
+const physicalIosGrokBuildAndBot = "https://github.com/SlopDotCash/deeplinks.fun/blob/main/research/evidence/grok-build-bot-physical-ios/proof.json";
 const claudeMobileDocs = "https://support.claude.com/en/articles/14898120-open-the-claude-mobile-app-with-a-link";
 const claudeAndroidAssociation = "https://claude.ai/.well-known/assetlinks.json";
 const claudeAndroidChecks = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-android-26112419/proof.json";
@@ -280,16 +281,17 @@ const catalog = {
       ios: {
         url: cursorCloud,
         behavior: "launch",
-        evidence: "source",
+        evidence: "verified",
         sources: [
           cursorIosAssociation,
           "https://cursor.com/docs/cloud-agent/mobile",
           iosAssociationCheck,
           cursorCloudApi,
           "https://github.com/lalalune/agent-deeplinks/actions/runs/45561293308/artifacts/14997866866",
+          physicalIosGrokBuildAndBot,
         ],
         fields: { cloudAgent: "" },
-        note: "Apple’s matcher recognized the inbox and both personal and team Cloud Agent URLs. The iPhone browser fallback reached Cursor sign-in.",
+        note: "The inbox URL opened the installed Grok Build app to onboarding on iPhone. Apple’s matcher also recognizes personal and team Cloud Agent URLs, which still need a signed-in device check.",
       },
       android: {
         url: cursorCloud,
@@ -355,10 +357,10 @@ const catalog = {
       ios: {
         url: cursorCloud,
         behavior: "handoff",
-        evidence: "source",
-        sources: [cursorIosAssociation, grokBuildAppleAssociation, grokBuildMobileDocs, iosAssociationCheck],
+        evidence: "verified",
+        sources: [cursorIosAssociation, grokBuildAppleAssociation, grokBuildMobileDocs, iosAssociationCheck, physicalIosGrokBuildAndBot],
         fields: { cloudAgent: "" },
-        note: "Apple associates these URLs with Grok Build for iOS, previously listed as Cursor. Installed-app navigation still needs a device check.",
+        note: "The inbox URL opened installed Grok Build on iPhone and reached the welcome screen. Opening individual Cloud Agents still needs a signed-in device check.",
       },
       android: {
         url: cursorCloud,
@@ -398,8 +400,8 @@ const catalog = {
       },
       ios: {
         ...grokBotRoute,
-        sources: [grokBotDocs, grokBotMobileDocs, "https://apps.apple.com/us/app/grok-bot/id6794501026", physicalIosGrokMuseChecks],
-        note: "Safari opened Grok Bot 1.30.0 on a physical iPhone and reached first-run setup. Drafts require an eligible account and use your primary Bot unless you supply a Bot ID.",
+        sources: [grokBotDocs, grokBotMobileDocs, "https://apps.apple.com/us/app/grok-bot/id6794501026", physicalIosGrokMuseChecks, physicalIosGrokBuildAndBot],
+        note: "Safari confirmed the handoff and opened installed Grok Bot to sign-in on iPhone. Drafts require an eligible account and use your primary Bot unless you supply a Bot ID.",
       },
       android: {
         ...grokBotRoute,
