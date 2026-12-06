@@ -24,9 +24,10 @@ const label = "hosted-https-review";
 const proof = { vendorRelease: "0.1.14", backendOrigin: fixtureOrigin, hostedClient: hosted,
   publisherGrantUsed: true, realUserDataUsed: false, allBackendPortsBoundToLoopback: true,
   caStoredOnlyInDisposableBrowserHome: true, browserTlsErrorsIgnored: false,
-  requestPaths: [], backendRequestFailures: [] };
+  requestPaths: [], backendRequestFailures: [], webSockets: [], proxyUpgrades: [] };
 let credential;
 let browser;
+let page;
 let stage = "Start the official local CLI and HTTPS proxy";
 let clicked = false;
 let leaked = false;
@@ -58,7 +59,7 @@ function grantConsumed() {
 }
 
 const https = createHttpsServer({ key: await readFile(join(scratch,"leaf.key")), cert: await readFile(join(scratch,"leaf.pem")) }, (request, response) => {
-  const path = new URL(request.url, fixtureOrigin).pathname;
+  const path = safePath(new URL(request.url, fixtureOrigin));
   const event = { method: request.method, path, happenedAfterConfirmation: clicked };
   proof.requestPaths.push(event);
   const headers = { ...request.headers, "x-forwarded-proto": "https" };
@@ -71,17 +72,25 @@ const https = createHttpsServer({ key: await readFile(join(scratch,"leaf.key")),
   request.pipe(upstream);
 });
 https.on("upgrade", (request, client, head) => {
+  const event = { path: safePath(new URL(request.url, fixtureOrigin)), afterConfirmation: clicked };
+  proof.proxyUpgrades.push(event);
   const upstream = connect(43981,"127.0.0.1");
   upstream.on("connect", () => {
     const lines = [...Array(request.rawHeaders.length / 2)].map((_, i) => `${request.rawHeaders[2*i]}: ${request.rawHeaders[2*i+1]}`);
+    lines.push("X-Forwarded-Proto: https");
     upstream.write(`${request.method} ${request.url} HTTP/${request.httpVersion}\r\n${lines.join("\r\n")}\r\n\r\n`);
     upstream.write(head);
+    upstream.once("data", chunk => { event.upstreamStatus = /^HTTP\/1\.[01] (\d{3})/u.exec(chunk.toString())?.[1] ?? "unread"; });
     client.pipe(upstream).pipe(client);
   });
-  upstream.on("error", () => client.destroy());
+  upstream.on("error", error => { event.tunnelError = error.code; client.destroy(); });
   client.on("error", () => upstream.destroy());
 });
 await new Promise((resolve, reject) => https.once("error", reject).listen(9443,"127.0.0.1",resolve));
+
+function safePath(url) {
+  return credential ? url.pathname.replaceAll(credential, "[redacted]").replaceAll(encodeURIComponent(credential), "[redacted]") : url.pathname;
+}
 
 try {
   let fixtureUrl;
@@ -107,14 +116,21 @@ try {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: "en-US" });
   await context.grantPermissions(["local-network-access"], { origin: hosted });
   proof.approvedLoopbackPermissionForOrigin = hosted;
-  const page = await context.newPage();
+  page = await context.newPage();
   page.on("requestfailed", request => {
     const url = new URL(request.url());
-    if (url.origin === fixtureOrigin) proof.backendRequestFailures.push({method:request.method(),path:url.pathname,reason:request.failure()?.errorText});
+    if (url.origin === fixtureOrigin) proof.backendRequestFailures.push({method:request.method(),path:safePath(url),reason:request.failure()?.errorText});
+  });
+  page.on("websocket", socket => {
+    const url = new URL(socket.url());
+    const diagnostic = { origin: url.origin, path: safePath(url), framesSent: 0, framesReceived: 0, afterConfirmation: clicked };
+    proof.webSockets.push(diagnostic);
+    socket.on("framesent", () => diagnostic.framesSent++);
+    socket.on("framereceived", () => diagnostic.framesReceived++);
+    socket.on("socketerror", error => { diagnostic.error = /(?:net::\w+|Unexpected response code: \d{3})/u.exec(error)?.[0] ?? "WebSocket connection error"; });
   });
   await context.route("**/*", route => {
-    const { request } = route;
-    const req = request.call(route);
+    const req = route.request();
     const target = new URL(req.url());
     if ((req.url().includes(credential) || req.postData()?.includes(credential)) && target.origin !== fixtureOrigin) {
       leaked = true;
@@ -131,9 +147,13 @@ try {
   proof.visibleReview = "Add this backend?";
   proof.grantUnconsumedBeforeApproval = true;
   await page.screenshot({ path: join(evidence, "review.png") });
-  stage = "Approve the real HTTPS fixture and wait for Backend paired";
+  stage = "Approve the real HTTPS fixture and verify token redemption";
   clicked = true;
   await page.getByRole("button", { name: "Add backend", exact: true }).click();
+  for (let attempt = 0; attempt < 22 && !grantConsumed(); attempt++) await wait(500);
+  assert.equal(grantConsumed(),true);
+  proof.grantConsumedAfterApproval = true;
+  stage = "Wait for Backend paired after grant redemption";
   await page.getByRole("heading", { name: "Backend paired", exact: true }).waitFor({ timeout: 22_000 });
   assert.equal(await page.getByText("The environment is saved in this browser.", { exact: true }).isVisible(), true);
   assert.equal(await page.getByText(fixtureOrigin, { exact: true }).isVisible(), true);
@@ -150,6 +170,14 @@ try {
 } catch {
   // Browser errors can embed a navigation URL. Keep the failure report free of credentials.
   proof.failureStage = stage;
+  proof.externalCredentialTransmission = leaked;
+  if (page && credential) {
+    const body = await page.locator("body").innerText({timeout: 2000}).catch(() => "");
+    if (body && !body.includes(credential) && !body.includes(encodeURIComponent(credential))) {
+      proof.visiblePairingState = ["Backend paired", "Pairing failed", "Pairing backend", "Add this backend?"].find(state => body.includes(state)) ?? "unknown";
+      await page.screenshot({path:join(evidence,"approval-boundary.png"),timeout:5000}).catch(() => {});
+    }
+  }
   throw new Error(stage);
 } finally {
   await writeFile(join(evidence, "positive-approval.json"), JSON.stringify(proof,null,2)+"\n");
