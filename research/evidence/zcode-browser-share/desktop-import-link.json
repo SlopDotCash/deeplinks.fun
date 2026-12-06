@@ -1,0 +1,139 @@
+{
+  "checkedAtUtc": "2026-12-06T17:48:09Z",
+  "scope": "Unmodified production browser viewer. The publisher’s SHARE-WF02 test response supplied synthetic content. The only paired variation was its documented access mode. External-app clicks were captured and stopped before dispatch.",
+  "documentation": "https://zcode.z.ai/en/docs/agents#sharing-a-conversation",
+  "upstreamCommit": "a4b4445141eb7d3b3e99eada9292775383bfc44e",
+  "sources": {
+    "desktopReceiver": "https://github.com/zai-org/ZCode/blob/a4b4445141eb7d3b3e99eada9292775383bfc44e/packages/desktop/src/main/desktopDeepLinkUrl.ts#L82-L94",
+    "desktopReceiverSha256": "85cfac81e4d91dcaf0dfef6cc3ea3ff9f90ce92ae8672d2e8ffd0c56a8c489ba",
+    "browserFormatter": "https://github.com/zai-org/ZCode/blob/a4b4445141eb7d3b3e99eada9292775383bfc44e/packages/web/src/share/conversationSharePreviewClient.ts#L65-L70",
+    "browserVisibility": "https://github.com/zai-org/ZCode/blob/a4b4445141eb7d3b3e99eada9292775383bfc44e/packages/web/src/share/ConversationShareLandingPage.tsx#L355-L359",
+    "fixture": "packages/web/test/e2e/sharing/content/manual-review/pending/share-content.mjs",
+    "fixtureSha256": "b49e1b634b4e9caffbdd5703dce2ca69f4dd1628e2e3f0b39ac55a85c84d4c5b",
+    "fixtureBlocks": "packages/services/test/fixtures/share-content-blocks.json",
+    "fixtureBlocksSha256": "e6404d2e7c4c17bfc78af91a3afa5ec240b33e9f6760525235068cc9d533c103",
+    "liveEntry": "https://zcode.z.ai/cn/share/assets/index-COmlG0go.js",
+    "liveEntrySha256": "cfc792cf7554d74fa195812e74b09463ca593101087532bf842636ad6d0d72e7"
+  },
+  "liveShare": {
+    "url": "https://zcode.z.ai/share/UEhYbVA_POhX8xTDufm2M9UE5ojfNR2R",
+    "viewerHttpStatus": 200,
+    "previewHttpStatus": 410,
+    "visibleHeading": "Share expired",
+    "nativeContinueLinks": 0
+  },
+  "fixtureUri": "zcode://share/import?code=content-e2e",
+  "fixtureChecks": [
+    {
+      "profile": "Desktop Chromium",
+      "browser": "158.0.8127.18",
+      "prefix": "/share/",
+      "mode": "public_readonly",
+      "status": 200,
+      "visibleContinueLinks": 0
+    },
+    {
+      "profile": "Desktop Chromium",
+      "browser": "158.0.8127.18",
+      "prefix": "/share/",
+      "mode": "public_importable",
+      "status": 200,
+      "visibleContinueLinks": 2,
+      "label": "Continue in ZCode",
+      "trustedClickHref": "zcode://share/import?code=content-e2e"
+    },
+    {
+      "profile": "Desktop Chromium",
+      "browser": "158.0.8127.18",
+      "prefix": "/cn/share/",
+      "mode": "public_readonly",
+      "status": 200,
+      "visibleContinueLinks": 0
+    },
+    {
+      "profile": "Desktop Chromium",
+      "browser": "158.0.8127.18",
+      "prefix": "/cn/share/",
+      "mode": "public_importable",
+      "status": 200,
+      "visibleContinueLinks": 2,
+      "label": "去 ZCode 继续",
+      "trustedClickHref": "zcode://share/import?code=content-e2e"
+    },
+    {
+      "profile": "Pixel 9 Chromium",
+      "browser": "158.0.8127.18",
+      "prefix": "/share/",
+      "mode": "public_readonly",
+      "status": 200,
+      "visibleContinueLinks": 0
+    },
+    {
+      "profile": "Pixel 9 Chromium",
+      "browser": "158.0.8127.18",
+      "prefix": "/share/",
+      "mode": "public_importable",
+      "status": 200,
+      "visibleContinueLinks": 2,
+      "label": "Continue in ZCode",
+      "trustedClickHref": "zcode://share/import?code=content-e2e"
+    },
+    {
+      "profile": "Pixel 9 Chromium",
+      "browser": "158.0.8127.18",
+      "prefix": "/cn/share/",
+      "mode": "public_readonly",
+      "status": 200,
+      "visibleContinueLinks": 0
+    },
+    {
+      "profile": "Pixel 9 Chromium",
+      "browser": "158.0.8127.18",
+      "prefix": "/cn/share/",
+      "mode": "public_importable",
+      "status": 200,
+      "visibleContinueLinks": 2,
+      "label": "去 ZCode 继续",
+      "trustedClickHref": "zcode://share/import?code=content-e2e"
+    },
+    {
+      "profile": "iPhone 15 WebKit",
+      "browser": "27.2",
+      "prefix": "/share/",
+      "mode": "public_readonly",
+      "status": 200,
+      "visibleContinueLinks": 0
+    },
+    {
+      "profile": "iPhone 15 WebKit",
+      "browser": "27.2",
+      "prefix": "/share/",
+      "mode": "public_importable",
+      "status": 200,
+      "visibleContinueLinks": 2,
+      "label": "Continue in ZCode",
+      "trustedClickHref": "zcode://share/import?code=content-e2e"
+    },
+    {
+      "profile": "iPhone 15 WebKit",
+      "browser": "27.2",
+      "prefix": "/cn/share/",
+      "mode": "public_readonly",
+      "status": 200,
+      "visibleContinueLinks": 0
+    },
+    {
+      "profile": "iPhone 15 WebKit",
+      "browser": "27.2",
+      "prefix": "/cn/share/",
+      "mode": "public_importable",
+      "status": 200,
+      "visibleContinueLinks": 2,
+      "label": "去 ZCode 继续",
+      "trustedClickHref": "zcode://share/import?code=content-e2e"
+    }
+  ],
+  "externalAppDispatch": false,
+  "signedIn": false,
+  "importedConversation": false
+}
