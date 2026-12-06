@@ -92,6 +92,20 @@ function storeSnapshot() {
 }
 let model,gateway,application,page;
 const warmProcesses=[];
+const readRenderer = () => page.evaluate(({ fixtures }) => {
+  const body = document.body.innerText;
+  const exactFixtureText = fixtures.filter(({text}) => body.includes(text)).map(({title}) => title);
+  const statusLines = body.split("\n").filter(line => /connecting|resume|couldn.t finish|loading|message|provider|refresh/iu.test(line)).slice(0, 20);
+  const editors = [...document.querySelectorAll('[contenteditable="true"]')].map(editor => {
+    const bounds = editor.getBoundingClientRect();
+    const top = document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+    return {
+      textEmpty: !editor.innerText.trim(),
+      hitTestable: Boolean(bounds.width && bounds.height && top && editor.contains(top)),
+    };
+  });
+  return { hash: location.hash, exactFixtureText, statusLines, editors };
+}, {fixtures:sessionFixtures});
 try {
   const seed=[
     'from hermes_state import SessionDB','import json,sys,time',
@@ -218,6 +232,10 @@ try {
   assert.ok(proof.inference.length===2 && proof.inference.every(line=>Number(line.split(/\s+/u).at(-1))===0));
   proof.stage='verified';
 } catch (error) {
+  if (page) {
+    proof.failureRenderer = await readRenderer().catch(() => null);
+    await page.screenshot({path:join(output,'warm-boundary.png'),animations:'disabled',timeout:10000}).catch(() => {});
+  }
   proof.error=String(error.message).replaceAll(token,'[redacted]').split('\n')[0];
   process.exitCode=1;
 } finally {
