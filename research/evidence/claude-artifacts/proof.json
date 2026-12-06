@@ -1,0 +1,182 @@
+{
+  "checkedOn": "2026-12-06",
+  "signedIn": false,
+  "externalWritesPermitted": false,
+  "sources": {
+    "sharing": "https://support.claude.com/en/articles/9547008-share-artifacts",
+    "codeSharing": "https://code.claude.com/docs/en/artifacts#share-an-artifact",
+    "versionedAndAnchoredViews": "https://code.claude.com/docs/en/artifacts#link-to-a-specific-view",
+    "legacyClassroomPublication": "https://rayuzwyshyn.net/UCRiverside2025/AIDeepResearchWorkshopsforAcademicLibraries%20RU5.pdf#page=20",
+    "currentArtifactPublication": "https://phab.wmfusercontent.org/file/download/5h2brupox3ludslhdyre/PHID-FILE-glctchufc3uhdsqo4cgj/Essential_Project_Pages.pdf#page=1",
+    "codeArtifactCreatorPublication": "https://www.reddit.com/r/ClaudeCode/comments/1w0utwi/one_dev_claude_code_agent_fleet_running_a_saas/",
+    "codeSignInExamplePublication": "https://github.com/kamilio/claude-artifacts/blob/main/README.md",
+    "providerAppleAssociation": "https://claude.ai/.well-known/apple-app-site-association",
+    "appleDistribution": "https://app-site-association.cdn-apple.com/a/v1/claude.ai"
+  },
+  "associationFilesIdentical": true,
+  "appleAssociationSha256": "bae226e9d31c7f081d9ea10642a961c427b2ffa029649796d88a444fcea477b2",
+  "browserResults": [
+    {
+      "profile": "desktop Chromium",
+      "browser": "158.0.8127.18",
+      "cases": [
+        {
+          "sample": "legacy-health-chart",
+          "url": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611",
+          "destination": "https://claude.ai/api/challenge_redirect?to=https%3A%2F%2Fclaude.ai%2Fpublic%2Fartifacts%2F2514cc6a-2e92-4fbf-9818-8077e2b45611",
+          "status": 200,
+          "visibleHeadings": [
+            "claude.ai",
+            "Performing security verification",
+            "Verification successful. Waiting for claude.ai to respond"
+          ],
+          "publishedContentVisible": false
+        },
+        {
+          "sample": "current-gist",
+          "url": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw",
+          "destination": "https://claude.ai/api/challenge_redirect?to=https%3A%2F%2Fclaude.ai%2Fartifact%2F19vsnsYsZPCAJ1uvP9i6Aw",
+          "status": 200,
+          "visibleHeadings": [
+            "claude.ai",
+            "Performing security verification",
+            "Verification successful. Waiting for claude.ai to respond",
+            "Why is this verification taking longer?"
+          ],
+          "publishedContentVisible": false
+        },
+        {
+          "sample": "code-published",
+          "url": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview",
+          "destination": "https://claude.ai/api/challenge_redirect?to=https%3A%2F%2Fclaude.ai%2Fcode%2Fartifact%2Fa00c4d4b-db67-4545-9dc4-49bcd80af129",
+          "status": 200,
+          "visibleHeadings": [
+            "claude.ai",
+            "Performing security verification",
+            "Verification successful. Waiting for claude.ai to respond",
+            "Why is this verification taking longer?"
+          ],
+          "publishedContentVisible": false
+        },
+        {
+          "sample": "code-git-example",
+          "url": "https://claude.ai/code/artifact/e2438a48-35b9-46bb-902e-fc59665782e2",
+          "destination": "https://claude.ai/api/challenge_redirect?to=https%3A%2F%2Fclaude.ai%2Fcode%2Fartifact%2Fe2438a48-35b9-46bb-902e-fc59665782e2",
+          "status": 200,
+          "visibleHeadings": [
+            "claude.ai",
+            "Performing security verification",
+            "Verification successful. Waiting for claude.ai to respond",
+            "Why is this verification taking longer?"
+          ],
+          "publishedContentVisible": false
+        }
+      ]
+    },
+    {
+      "profile": "iPhone WebKit",
+      "browser": "27.2",
+      "cases": [
+        {
+          "sample": "legacy-health-chart",
+          "url": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611",
+          "destination": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611",
+          "status": 200,
+          "visibleHeadings": [
+            "Interactive Climate Change and Polar Ice Dashboard"
+          ],
+          "publishedContentVisible": true
+        },
+        {
+          "sample": "current-gist",
+          "url": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw",
+          "destination": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw",
+          "status": 200,
+          "visibleHeadings": [
+            "Create an essential project page",
+            "Task card",
+            "Intro",
+            "Choose a page"
+          ],
+          "publishedContentVisible": true
+        },
+        {
+          "sample": "code-published",
+          "url": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview",
+          "destination": "https://claude.ai/artifact/LmH8e52HVrHcSSsVgHMmx4#overview",
+          "status": 200,
+          "visibleHeadings": [
+            "How a Claude Code agent fleet runs my SaaS",
+            "What the human still does"
+          ],
+          "publishedContentVisible": true
+        },
+        {
+          "sample": "code-git-example",
+          "url": "https://claude.ai/code/artifact/e2438a48-35b9-46bb-902e-fc59665782e2",
+          "destination": "https://claude.ai/code/artifact/e2438a48-35b9-46bb-902e-fc59665782e2",
+          "status": 200,
+          "visibleHeadings": [
+            "Sign in to view this page"
+          ],
+          "publishedContentVisible": false
+        }
+      ]
+    },
+    {
+      "profile": "Pixel Chromium",
+      "browser": "158.0.8127.18",
+      "cases": [
+        {
+          "sample": "legacy-health-chart",
+          "url": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611",
+          "destination": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611",
+          "status": 200,
+          "visibleHeadings": [
+            "Interactive Climate Change and Polar Ice Dashboard"
+          ],
+          "publishedContentVisible": true
+        },
+        {
+          "sample": "current-gist",
+          "url": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw",
+          "destination": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw",
+          "status": 200,
+          "visibleHeadings": [
+            "Create an essential project page",
+            "Task card",
+            "Intro",
+            "Choose a page"
+          ],
+          "publishedContentVisible": true
+        },
+        {
+          "sample": "code-published",
+          "url": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview",
+          "destination": "https://claude.ai/artifact/LmH8e52HVrHcSSsVgHMmx4#overview",
+          "status": 200,
+          "visibleHeadings": [
+            "How a Claude Code agent fleet runs my SaaS",
+            "What the human still does"
+          ],
+          "publishedContentVisible": true
+        },
+        {
+          "sample": "code-git-example",
+          "url": "https://claude.ai/code/artifact/e2438a48-35b9-46bb-902e-fc59665782e2",
+          "destination": "https://claude.ai/code/artifact/e2438a48-35b9-46bb-902e-fc59665782e2",
+          "status": 200,
+          "visibleHeadings": [
+            "Sign in to view this page"
+          ],
+          "publishedContentVisible": false
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    "legacy-viewer.png",
+    "current-viewer.png",
+    "code-viewer.png"
+  ]
+}

@@ -77,6 +77,31 @@ test("opens ChatGPT Scheduled and existing shared task previews for web and mobi
   assert.equal(getAgentLink("chatgpt", "desktop", { action: "shared-task", target: "task_" + id }), null);
 });
 
+test("opens Claude artifacts with their copied view and access parameters", () => {
+  const legacy = "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611";
+  const live = "https://claude.ai/artifact/3TUgMcyvcf37jSPXLGq2UY";
+  const code = "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129";
+  const migrated = "https://claude.ai/artifact/LmH8e52HVrHcSSsVgHMmx4";
+  for (const [agent, urls] of [["claude", [legacy, live]], ["claude-code", [code, migrated]]]) {
+    for (const target of urls) {
+      assert.equal(getAgentLink(agent, "web", { action: "artifact", target }), target + "#no_universal_links");
+      assert.equal(getAgentLink(agent, "web", { action: "artifact", target: target + "?version=2#overview" }),
+        target + "?version=2#overview");
+      assert.equal(getAgentLink(agent, "ios", { action: "artifact", target: target + "#no_universal_links" }), target);
+      assert.equal(getAgentLink(agent, "android", { action: "artifact", target }), target);
+      assert.equal(getAgentLink(agent, "desktop", { action: "artifact", target }), null);
+      assert.equal(getAgentLink(agent, "web", { action: "artifact", target, prompt: "Do this" }), null);
+    }
+    assert.equal(getAgentRoute(agent, "ios", "artifact").behavior, "handoff");
+  }
+  for (const target of [
+    live.replace("https://", "http://"), live.replace("https://", "https://user@"),
+    live.replace("claude.ai", "claude.ai.example.org"), live + "/child", "https://claude.ai/artifacts",
+    code, "https://claude.ai/artifact/%2fescaped",
+  ]) assert.equal(getAgentLink("claude", "web", { action: "artifact", target }), null);
+  assert.equal(getAgentLink("claude-code", "web", { action: "artifact", target: legacy }), null);
+});
+
 test("opens a hosted T3 pairing review for the exact HTTPS backend and a fragment token", () => {
   const base = "https://app.t3.codes/pair";
   const target = "https://t3.example.com:8443/pair#token=fixture_%2B%26%25";
@@ -2149,7 +2174,7 @@ test("opens the correct Google Play listing for Grok and Grok Bot", () => {
 test("discovers supported actions without replacing default routes and uses them through React", () => {
   assert.deepEqual(getAgentActions("chatgpt", "android").map(({ id }) => id), ["scheduled-tasks", "shared-task", "shared-chat"]);
   assert.equal(getAgentLink("chatgpt", "android"), "https://chatgpt.com/open-app");
-  assert.deepEqual(getAgentActions("claude", "android").map(({ id }) => id), ["install", "existing-chat", "project", "cowork-session", "shared-chat"]);
+  assert.deepEqual(getAgentActions("claude", "android").map(({ id }) => id), ["artifact", "install", "existing-chat", "project", "cowork-session", "shared-chat"]);
   assert.equal(getAgentLink("claude", "android"), "https://claude.ai/new");
   assert.equal(getAgentLink("claude", "android", { action: "install" }),
     "https://play.google.com/store/apps/details?id=com.anthropic.claude");

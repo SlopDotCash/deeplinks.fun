@@ -8,7 +8,7 @@ export type AgentActionId =
   | "cowork" | "add-environment" | "local-web" | "shared-canvas" | "imagine-post" | "published-app" | "remote-computer" | "manage-shares"
   | "existing-chat" | "cowork-session" | "local-plugin" | "pet-install" | "agent-mode" | "agent-swarm" | "website-builder"
   | "slides" | "docs" | "sheets" | "design" | "deep-research" | "3d-make" | "launch-macos"
-  | "scheduled-tasks" | "shared-task";
+  | "scheduled-tasks" | "shared-task" | "artifact";
 
 export type AgentActionField =
   | "target" | "tool" | "appPath" | "marketplace" | "marketplacePath" | "mode" | "config" | "prompt" | "content" | "folders" | "files"
@@ -89,6 +89,12 @@ const chatgptScheduledApple = "https://chatgpt.com/.well-known/apple-app-site-as
 const chatgptScheduledProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/chatgpt-scheduled-tasks/proof.json";
 const chatgptSharedTaskId = /^(?:task|shareauto)_[a-zA-Z0-9_-]+$/u;
 const claudeShareDocs = "https://support.claude.com/en/articles/16762437-public-links-for-shared-chats";
+const claudeArtifactDocs = "https://support.claude.com/en/articles/9547008-share-artifacts";
+const claudeCodeArtifactDocs = "https://code.claude.com/docs/en/artifacts#share-an-artifact";
+const claudeArtifactAssociation = "https://claude.ai/.well-known/apple-app-site-association";
+const claudeArtifactProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-artifacts/proof.json";
+const claudeArtifactPath = /^\/(?:artifact|public\/artifacts)\/[A-Za-z0-9_-]+\/?$/u;
+const claudeCodeArtifactPath = /^\/(?:code\/)?artifact\/[A-Za-z0-9_-]+\/?$/u;
 const claudeDesktopLinkDocs = "https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link";
 const claudeCoworkPromptLimit = 14_000;
 const sharedChatBrowserChecks = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/shared-chat-browser/proof.json";
@@ -800,6 +806,30 @@ function claudeSavedDestination(path: keyof typeof claudeSavedDestinations, plat
       if (copied && (copied.href !== trimmed || copied.search || (copied.hash && copied.hash !== "#no_universal_links"))) return null;
       const value = readId(target, pattern, webUrl) ?? (nativeUrl && readId(target, pattern, nativeUrl));
       return value ? `${url}${value}${fragment}` : null;
+    },
+  };
+}
+
+function claudeArtifact(kind: "claude" | "claude-code", platform: "web" | "ios" | "android"): ActionDefinition {
+  const code = kind === "claude-code";
+  const name = code ? "Claude Code" : "Claude";
+  const url = "https://claude.ai/";
+  const path = code ? claudeCodeArtifactPath : claudeArtifactPath;
+  return {
+    id: "artifact", label: `Open a ${name} artifact`, url,
+    behavior: platform === "ios" ? "handoff" : "launch",
+    evidence: platform === "ios" ? "source" : "verified",
+    sources: [code ? claudeCodeArtifactDocs : claudeArtifactDocs, claudeArtifactAssociation, claudeArtifactProof],
+    fields: { target: "" }, required: ["target"],
+    inputs: [input("target", `Copied ${name} artifact URL`, url + (code ? "code/artifact/…" : "artifact/…"))],
+    note: platform === "ios" ? "Clean links match the installed app. Copied draft or view links can open in a browser."
+      : "Opens the shared artifact with its existing access settings and preserves the copied view or version.",
+    prepare: ({ target }) => {
+      const link = target && readLink(target.trim(), url);
+      if (!link || !path.test(link.pathname)) return null;
+      if (platform === "web" && !link.hash) link.hash = "no_universal_links";
+      if (platform === "ios" && link.hash === "#no_universal_links") link.hash = "";
+      return link.href;
     },
   };
 }
@@ -1667,24 +1697,29 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     })],
   },
   claude: {
-    web: [claudePluginDetails, claudeConnector, claudePlugin,
+    web: [claudeArtifact("claude", "web"), claudePluginDetails, claudeConnector, claudePlugin,
       claudeSavedDestination("chat", "web"), claudeSavedDestination("project", "web"), claudeSavedDestination("cowork", "web"),
       sharedChat({
         url: claudeSharedChat, evidence: "verified", sources: [claudeShareDocs, sharedChatBrowserChecks],
         note: "The public snapshot rendered in iPhone WebKit. Desktop Chromium reached a security verification page. The web fragment excludes iOS handoff.",
       }, "#no_universal_links")],
     desktop: [claudePlugin, claudeCowork, claudeSavedDestination("chat", "desktop"), claudeSavedDestination("project", "desktop")],
-    ios: [claudeSavedDestination("chat", "ios"), claudeSavedDestination("project", "ios"), claudeSavedDestination("cowork", "ios"), sharedChat({
+    ios: [claudeArtifact("claude", "ios"), claudeSavedDestination("chat", "ios"), claudeSavedDestination("project", "ios"), claudeSavedDestination("cowork", "ios"), sharedChat({
       url: claudeSharedChat, evidence: "source",
       sources: ["https://claude.ai/.well-known/apple-app-site-association", sharedChatAppleChecks],
       note: "Apple’s production association matches the clean share URL. Opening a shared snapshot in the installed iPhone app still needs a device check.",
     })],
-    android: [claudeAndroidInstall, claudeSavedDestination("chat", "android"), claudeSavedDestination("project", "android"),
+    android: [claudeArtifact("claude", "android"), claudeAndroidInstall, claudeSavedDestination("chat", "android"), claudeSavedDestination("project", "android"),
       claudeSavedDestination("cowork", "android"), sharedChat({
       url: claudeSharedChat, evidence: "source",
       sources: [claudeShareDocs, "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-android-26112419/proof.json"],
       note: "The verified Claude App Link opened the signed Android app to sign-in. Viewing the shared snapshot in the app still needs a check.",
     })],
+  },
+  "claude-code": {
+    web: [claudeArtifact("claude-code", "web")],
+    ios: [claudeArtifact("claude-code", "ios")],
+    android: [claudeArtifact("claude-code", "android")],
   },
   zcode: {
     web: [zcodeSharedChat, zcodeManageShares, zcodeLocalWeb, zcodeRemoteComputer],
