@@ -1,0 +1,30 @@
+{
+  "checkedAtUtc": "2026-12-06T20:20:50Z",
+  "run": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47694017029",
+  "artifact": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47694017029/artifacts/16007731082",
+  "workflowCommit": "d52ab69145ffef6e455040b68225701a050ca69d",
+  "productionSourceCommit": "276d1ee5fa90b8f0d46ef42049aca2ce6325aa91",
+  "simulatorRuntime": "iOS 27.1",
+  "simulatorDevice": "iPhone Duo",
+  "sourceBuildSucceeded": true,
+  "bootFinished": true,
+  "springBoardObserved": true,
+  "firstFailedBoundary": "Pre-install screenshot",
+  "screenshotExitCode": 22,
+  "displayArgument": "internal",
+  "displaysReported": [
+    { "id": 3, "name": "LCD-1", "role": "primary-1", "width": 2007, "height": 2853 },
+    { "id": 1, "name": "LCD", "role": "primary", "width": 1398, "height": 2034 }
+  ],
+  "installedAppOrLinkDispatchObserved": false,
+  "correction": {
+    "workflowCommitPrefix": "f4503e2",
+    "run": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47697190639",
+    "displayArgument": "1"
+  },
+  "artifactFileSha256": {
+    "checkpoints.log": "fe84129c1a3a5d6dbb9be7ba011e9d9316ad4061890717dbc54b160928faecfc",
+    "boot-display-4.log": "c04699b69a3e112ea860bb8954f2a769489c383db090494f2aea154b8098f4bc",
+    "boot.log": "98ee6c94651798d032f26def5ae8c5f68f88164b6978ef6cc24c7afe4d2eac7a"
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "checkedAtUtc": "2026-12-06T20:21:58Z",
+  "run": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47696892542",
+  "job": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47696892542/job/146231814835",
+  "artifact": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47696892542/artifacts/16007232493",
+  "qaCommit": "fd69a73d646989173265c44e4a3d356313a797e3",
+  "networkInterfaces": [
+    "lo"
+  ],
+  "screenshotsSha256": {
+    "cold-saved-session.png": "edcdd90d87d12cf3d8589fec6e1cf33985b7da5e89a22f41e7ec1e08c2e11d5d",
+    "visible-copy-session-link-menu.png": "fe3b807f04ca4938337c509f60e95c9738feeedd55e185ee83b8f8873a75215e",
+    "after-menu-copy.png": "0144c615ef8b14af825e101b666ceec89afc7f2b18ced6722075cd96466ae7eb",
+    "warm-other-session.png": "b4bebe5d4bc4d577d7b49f18812c221117411e611378bd7054b89649e90d15e9",
+    "clipboard-session-reopened.png": "29dbb557cb11c225802fb9a2cfa3e02f996f3d26efb12894f431ebf3eeec79dd"
+  },
+  "platform": "Ubuntu 24.04 x64",
+  "desktop": "1.6.0",
+  "cli": "2.9.0",
+  "library": "0.1.105",
+  "sessionStoreSeededWithVendorApi": true,
+  "signedIn": false,
+  "sent": false,
+  "actualAppCopyMenuActivated": true,
+  "fixtures": {
+    "north": {
+      "id": "session_65a2a8b8-9b97-4817-af7f-5d86ff8a37d0",
+      "title": "North Loom Session",
+      "beforeTurns": 0,
+      "afterTurns": 0
+    },
+    "quartz": {
+      "id": "session_97e5fe65-fe68-4b74-b419-003ad1892e4f",
+      "title": "Quartz Hill Session",
+      "beforeTurns": 0,
+      "afterTurns": 0
+    }
+  },
+  "screenshots": [
+    "cold-saved-session.png",
+    "visible-copy-session-link-menu.png",
+    "after-menu-copy.png",
+    "warm-other-session.png",
+    "clipboard-session-reopened.png"
+  ],
+  "observations": {
+    "cold-saved-sessionLastCapture": {
+      "windowId": "4194306",
+      "windowTitle": "Kimi Code",
+      "mainPane": "-\n\na\n\nx\n\n8 Qa\n\nKIMI <Code>\n\n© Empty Kimi QA Project V\n\n@ Local v\n\nrs)\n\nType (@ to reference files, or start with\n\nfor commands and skills\n\n+ & Always Ask\n\n23 Signin",
+      "sidebarText": "File\nEdit\nView\n@ KimiCode 0\n@® New Session\nQ Search\nPROJECTS\n© Empty Kimi QA Project\nNorth Loom Session\njust now\n& Not signed in",
+      "selectedRow": {
+        "point": {
+          "x": 57,
+          "y": 211
+        },
+        "redContrast": 10,
+        "selected": true
+      },
+      "otherRow": null,
+      "signedOut": true
+    },
+    "cold": {
+      "windowId": "4194306",
+      "selectedTitle": "North Loom Session",
+      "selectedRow": {
+        "point": {
+          "x": 57,
+          "y": 211
+        },
+        "redContrast": 10,
+        "selected": true
+      },
+      "otherTitle": "Quartz Hill Session",
+      "otherRow": null,
+      "signedOut": true,
+      "emptyComposer": true,
+      "screenshot": "cold-saved-session.png"
+    },
+    "warm-other-sessionLastCapture": {
+      "windowId": "4194306",
+      "windowTitle": "Kimi Code",
+      "mainPane": "-\n\na\n\nx\n\n8 Qa\n\nKIMI <Code>\n\n@ Local v\n\n© Empty Kimi QA Project v\n\nag\n\nfor commands and skills\n\ne (@ | to reference files, or start with\n\n+ & Always Ask\n\n23 Signin",
+      "sidebarText": "File\nEdit\nView\n@ KimiCode 0\n@® New Session\nQ Search\nPRC\nTS\n© Empty Kimi QA Project\nQuartz Hill Session\njust now\nNorth Loom Session\njust now\n& Not signed in",
+      "selectedRow": {
+        "point": {
+          "x": 61,
+          "y": 213
+        },
+        "redContrast": 10,
+        "selected": true
+      },
+      "otherRow": {
+        "point": {
+          "x": 58,
+          "y": 244
+        },
+        "redContrast": 0,
+        "selected": false
+      },
+      "signedOut": true
+    },
+    "warm": {
+      "windowId": "4194306",
+      "selectedTitle": "Quartz Hill Session",
+      "selectedRow": {
+        "point": {
+          "x": 61,
+          "y": 213
+        },
+        "redContrast": 10,
+        "selected": true
+      },
+      "otherTitle": "North Loom Session",
+      "otherRow": {
+        "point": {
+          "x": 58,
+          "y": 244
+        },
+        "redContrast": 0,
+        "selected": false
+      },
+      "signedOut": true,
+      "emptyComposer": true,
+      "screenshot": "warm-other-session.png"
+    },
+    "clipboard-session-reopenedLastCapture": {
+      "windowId": "4194306",
+      "windowTitle": "Kimi Code",
+      "mainPane": "-\n\na\n\nx\n\n8 Qa\n\nKIMI <Code>\n\n@ Local v\n\n© Empty Kimi QA Project v\n\nag\n\nfor commands and skills\n\n[Type (@ | to reference files, or start with\n\n+ & Always Ask\n\n23 Signin",
+      "sidebarText": "File\nEdit\nView\n@ KimiCode 0\n@® New Session\nQ Search\nRC\nTS\n© Empty Kimi QA Project\nQuartz Hill Session\njust now\nNorth Loom Session\njust now\n& Not signed in",
+      "selectedRow": {
+        "point": {
+          "x": 57,
+          "y": 244
+        },
+        "redContrast": 10,
+        "selected": true
+      },
+      "otherRow": {
+        "point": {
+          "x": 61,
+          "y": 213
+        },
+        "redContrast": 0,
+        "selected": false
+      },
+      "signedOut": true
+    },
+    "replay": {
+      "windowId": "4194306",
+      "selectedTitle": "North Loom Session",
+      "selectedRow": {
+        "point": {
+          "x": 57,
+          "y": 244
+        },
+        "redContrast": 10,
+        "selected": true
+      },
+      "otherTitle": "Quartz Hill Session",
+      "otherRow": {
+        "point": {
+          "x": 61,
+          "y": 213
+        },
+        "redContrast": 0,
+        "selected": false
+      },
+      "signedOut": true,
+      "emptyComposer": true,
+      "screenshot": "clipboard-session-reopened.png"
+    }
+  },
+  "cliVersion": "2.9.0",
+  "stage": "complete",
+  "stockGio": "Default application for “x-scheme-handler/kimi-code”: kimi-code.desktop\nRegistered applications:\n\tkimi-code.desktop\nRecommended applications:\n\tkimi-code.desktop",
+  "initialDefault": "kimi-code.desktop",
+  "scratchDefaultAssigned": false,
+  "effectiveDefault": "kimi-code.desktop",
+  "cold": {
+    "processAbsent": true,
+    "uri": "kimi-code://sessions/session_65a2a8b8-9b97-4817-af7f-5d86ff8a37d0",
+    "shell": {
+      "code": 0,
+      "signal": null
+    },
+    "pid": 3607,
+    "exactArguments": true
+  },
+  "trustedEmptyFixture": true,
+  "skippedWelcome": true,
+  "clipboard": {
+    "uri": "kimi-code://sessions/session_65a2a8b8-9b97-4817-af7f-5d86ff8a37d0",
+    "sessionTitle": "North Loom Session",
+    "windowId": "4194306",
+    "pid": 3607,
+    "sentinelReadBack": true
+  },
+  "warm": {
+    "pid": 3607,
+    "uri": "kimi-code://sessions/session_97e5fe65-fe68-4b74-b419-003ad1892e4f",
+    "shell": {
+      "code": 0,
+      "signal": null
+    }
+  },
+  "replay": {
+    "pid": 3607,
+    "uri": "kimi-code://sessions/session_65a2a8b8-9b97-4817-af7f-5d86ff8a37d0",
+    "shell": {
+      "code": 0,
+      "signal": null
+    }
+  },
+  "workspaceRemainedEmpty": true
+}
