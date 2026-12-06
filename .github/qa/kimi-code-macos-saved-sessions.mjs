@@ -152,7 +152,7 @@ try {
   proof.scratchSetup = { url: scratchUri };
   run('/usr/bin/open', [...env, scratchUri]);
   proof.scratchSetup.screen = await awaitSession(null, 'scratch-setup');
-  const records = run('/usr/bin/find', [cliHome, '-path', '*/workspace-trust/*.json', '-type', 'f']).split('\n').filter(Boolean);
+  const records = run('/usr/bin/find', [cliHome, '-path', '*/workspace-trust/wd_*', '-type', 'f']).split('\n').filter(Boolean);
   proof.trustRoots = records.map(file => realpathSync(JSON.parse(readFileSync(file, 'utf8')).root));
   assert.deepEqual(proof.trustRoots, [workspace]);
   await stopNative();
