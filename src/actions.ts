@@ -571,17 +571,18 @@ function cursorMcp(url: string, behavior: "confirm" | "handoff"): ActionDefiniti
 
 const hermesMcp: ActionDefinition = {
   id: "mcp-install", label: "Review MCP server", url: "hermes://mcp/install",
-  behavior: "confirm", evidence: "documented",
+  behavior: "confirm", evidence: "verified",
   sources: [
     "https://hermes-agent.nousresearch.com/docs/reference/mcp-config-reference#add-to-hermes-link",
     "https://github.com/NousResearch/hermes-agent/blob/v0.23.6/apps/desktop/src/lib/mcp-deeplink.ts",
+    "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/hermes-mcp-review-macos/proof.json",
   ],
   fields: { target: "name", config: "config" }, required: ["target", "config"],
   inputs: [
     input("target", "MCP server name", "example"),
     input("config", "MCP server configuration (JSON)", '{"url":"https://example.com/mcp"}'),
   ],
-  note: "Opens a review for a single HTTP or stdio server. The configuration is visible to anyone who receives the link.",
+  note: "The signed macOS 0.23.6 canary displayed the exact HTTP and stdio configurations for review. The configuration is visible to anyone who receives the link.",
   prepare: (fields, url) => {
     if (!fields.target || !/^[A-Za-z0-9._-]{1,64}$/u.test(fields.target)) return null;
     try {

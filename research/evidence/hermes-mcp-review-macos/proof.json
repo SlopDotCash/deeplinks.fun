@@ -1,0 +1,125 @@
+{
+  "checkedOn": "2026-12-06",
+  "platform": {
+    "architecture": "arm64",
+    "os": "macOS 26.7.2",
+    "build": "25G332"
+  },
+  "publisherBundle": {
+    "identifier": "com.nousresearch.hermes-bundled-canary",
+    "version": "0.23.6+canary.20261204T064749Z",
+    "archive": "https://hermes-assets.nousresearch.com/releases/tag/canary.20261204T064749Z-v0.23.6/HermesBundled-0.23.6%2Bcanary.20261204T064749Z-mac-arm64.zip",
+    "archiveBytes": 939543596,
+    "sha512Base64": "wbY1PwCmZfJ7fHuymeXJ2jB6aKCLhGP9+2EWGOpeIcQ3Q9suIWGk2nCltaNdGrNoWlJL+KCsPpQ7tejQhn4ELA==",
+    "teamIdentifier": "763K57MW7Z",
+    "strictDeepSignature": true,
+    "gatekeeper": "Notarized Developer ID"
+  },
+  "sdk": {
+    "version": "0.1.95",
+    "action": "mcp-install"
+  },
+  "method": "The signed production-format bundle ran in an isolated profile with a disposable authenticated loopback Gateway. Stock Launch Services delivered both SDK URLs to Hermes. The test asserted UI text and JSON, and independently inspected both visible dialog captures.",
+  "hosted": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47661863169/job/146120970131",
+    "qaCommit": "66670bbd6ab88d3b6098054ca640486871a31a2f",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47661863169/artifacts/15993176991",
+    "artifactSha256": "19804ebc83f590e31d9a6034d63f7b4c57ed3e4175570d71ccafaf8453512ae5"
+  },
+  "earlierChecks": [
+    {
+      "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47660800121/job/146117622068",
+      "artifactSha256": "d54458784f564cc0606580bd0dbe7ed0e7e5d249d74c26326ab307f508982275",
+      "scope": "Confirmed stock delivery and dialog content behind a blocking startup overlay."
+    },
+    {
+      "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47661353168/job/146119371476",
+      "artifactSha256": "ab2caf78e10f1336619480a92ddfd58afc72fe6232429452eca31c296d06cb42",
+      "scope": "Confirmed both dialogs visibly. The shared listener counted readiness traffic in the MCP side-effect assertion, which the final job fixed with separate ports."
+    }
+  ],
+  "cases": [
+    {
+      "name": "fixture.http",
+      "config": {
+        "url": "http://127.0.0.1:49181/mcp",
+        "headers": {
+          "X-Fixture": "Café + 🎉"
+        }
+      },
+      "transport": "http",
+      "href": "hermes://mcp/install?name=fixture.http&config=eyJ1cmwiOiJodHRwOi8vMTI3LjAuMC4xOjQ5MTgxL21jcCIsImhlYWRlcnMiOnsiWC1GaXh0dXJlIjoiQ2Fmw6kgKyDwn46JIn19",
+      "appPid": 2943,
+      "text": "Add MCP server?\n\nA link asked to add this MCP server to Hermes. Review the exact configuration below — it comes from the link, not from Hermes.\n\nName\nServer JSON\n{\n  \"url\": \"http://127.0.0.1:49181/mcp\",\n  \"headers\": {\n    \"X-Fixture\": \"Café + 🎉\"\n  }\n}\nCancel\nAdd server\nClose",
+      "confirmVisible": true,
+      "cancelVisible": true,
+      "exactJson": true,
+      "screenshot": "http-review.png",
+      "screenshotSha256": "3430b1c9e0beddafe41188d3be655b6ffb71839183e34d5e6e05e4082a8ddfde"
+    },
+    {
+      "name": "fixture.stdio",
+      "config": {
+        "command": "/usr/bin/touch",
+        "args": [
+          "/Users/runner/work/_temp/hermes-mcp-qa/stdio-was-launched"
+        ],
+        "env": {
+          "LABEL": "Café + 🎉"
+        }
+      },
+      "transport": "stdio",
+      "href": "hermes://mcp/install?name=fixture.stdio&config=eyJjb21tYW5kIjoiL3Vzci9iaW4vdG91Y2giLCJhcmdzIjpbIi9Vc2Vycy9ydW5uZXIvd29yay9fdGVtcC9oZXJtZXMtbWNwLXFhL3N0ZGlvLXdhcy1sYXVuY2hlZCJdLCJlbnYiOnsiTEFCRUwiOiJDYWbDqSArIPCfjokifX0",
+      "appPid": 2943,
+      "text": "Add MCP server?\n\nA link asked to add this MCP server to Hermes. Review the exact configuration below — it comes from the link, not from Hermes.\n\nThis server runs a local process on your machine with the command shown below. Only continue if you trust its source.\nName\nServer JSON\n{\n  \"command\": \"/usr/bin/touch\",\n  \"args\": [\n    \"/Users/runner/work/_temp/hermes-mcp-qa/stdio-was-launched\"\n  ],\n  \"env\": {\n    \"LABEL\": \"Café + 🎉\"\n  }\n}\nCancel\nAdd server\nClose",
+      "confirmVisible": true,
+      "cancelVisible": true,
+      "exactJson": true,
+      "screenshot": "stdio-review.png",
+      "screenshotSha256": "f04afb9ed2e5230b3ca95aed77a91f42d96b95da3ca10fcf5b036c42dcbc19c5"
+    }
+  ],
+  "submitClicked": false,
+  "gatewayAuth": {
+    "authorized": 200,
+    "anonymous": 401
+  },
+  "cancelledBoth": true,
+  "markerCreated": false,
+  "configurationWritten": false,
+  "mcpRequests": [],
+  "modelRequests": [
+    {
+      "method": "GET",
+      "path": "/api/v1/models"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tags"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/props"
+    },
+    {
+      "method": "GET",
+      "path": "/props"
+    },
+    {
+      "method": "GET",
+      "path": "/version"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "method": "POST",
+      "path": "/api/show"
+    }
+  ]
+}
