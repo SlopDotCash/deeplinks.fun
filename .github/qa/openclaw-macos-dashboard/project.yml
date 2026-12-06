@@ -1,0 +1,34 @@
+name: OpenClawNativeDashboard
+options:
+  deploymentTarget:
+    macOS: '15.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    CODE_SIGN_IDENTITY: '-'
+    CODE_SIGN_STYLE: Manual
+    GENERATE_INFOPLIST_FILE: YES
+targets:
+  QAHost:
+    type: application
+    platform: macOS
+    sources: [QAHost]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: org.agentdeeplinks.OpenClawQAHost
+  NativeDashboardTests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources: [NativeDashboardTests]
+    dependencies:
+      - target: QAHost
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: org.agentdeeplinks.OpenClawNativeDashboardTests
+schemes:
+  NativeDashboard:
+    build:
+      targets:
+        QAHost: all
+        NativeDashboardTests: [test]
+    test:
+      targets: [NativeDashboardTests]
+      gatherCoverageData: false

@@ -1,0 +1,82 @@
+name: OpenClaw signed macOS named Gateway review
+
+on:
+  push:
+    branches:
+      - codex/openclaw-named-gateway-qa
+
+permissions:
+  contents: read
+
+jobs:
+  native-dashboard:
+    runs-on: macos-26
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - name: Verify and install the signed stock OpenClaw 2026.12.3 app
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/openclaw-dashboard-qa"
+          output="$scratch/evidence"
+          mkdir -p "$output" "$scratch/portable" "$HOME/Applications"
+          npm ci
+          npm run build:package
+          node --input-type=module -e 'import { getAgentLink } from "./dist/index.js"; const href = getAgentLink("openclaw", "desktop", {server:"https://gateway.example.invalid:18443/team/openclaw/",gatewayName:"Research + équipe & West"}); if (!href) throw new Error("Missing Add Gateway link"); console.log(href)' | tee "$output/url.txt"
+          sw_vers | tee "$output/system.txt"
+          artifact="$scratch/OpenClaw.zip"
+          curl --fail --silent --show-error --location --proto '=https' --max-time 135 --max-filesize 500000000 -o "$artifact" 'https://github.com/openclaw/openclaw/releases/download/v2026.12.3/OpenClaw-2026.12.3-arm64.zip'
+          (cd "$scratch" && printf '%s  %s\n' 9fdae57a6528fd3eaf099440bd2cba6e245f9d7bab5f20702c765bb485bd0c37 OpenClaw.zip | shasum -a 256 -c) | tee "$output/digest.txt"
+          ditto -x -k "$artifact" "$scratch/portable"
+          app="$HOME/Applications/OpenClaw.app"
+          test ! -e "$app"
+          mv "$scratch/portable/OpenClaw.app" "$app"
+          test "$(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist")" = ai.openclaw.mac
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = 2026.12.3
+          codesign --verify --deep --strict "$app"
+          codesign -dv --verbose=4 "$app" 2>&1 | tee "$output/signature.txt"
+          grep -Fx 'TeamIdentifier=FWJYW4S8P8' "$output/signature.txt"
+          spctl --assess --type execute --verbose=4 "$app" 2>&1 | tee "$output/gatekeeper.txt"
+          /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$app"
+      - name: Inspect the editable address and name in the signed Add Gateway window
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/openclaw-dashboard-qa"
+          output="$scratch/evidence"
+          app="$HOME/Applications/OpenClaw.app"
+          client_state="$scratch/client-state"
+          client_config="$client_state/openclaw.json"
+          mkdir -p "$client_state" "$scratch/project/QAHost" "$scratch/project/NativeDashboardTests"
+          /usr/bin/open -g -a "$app" --env OPENCLAW_PROFILE=dladdgatewayqa --env "OPENCLAW_STATE_DIR=$client_state" --env "OPENCLAW_CONFIG_PATH=$client_config"
+          cp .github/qa/openclaw-macos-dashboard/project.yml "$scratch/project/"
+          cp .github/qa/openclaw-macos-dashboard/Host.swift "$scratch/project/QAHost/main.swift"
+          cp .github/qa/openclaw-macos-dashboard/Dashboard.swift "$scratch/project/NativeDashboardTests/"
+          python3 - "$scratch/project/NativeDashboardTests/NativeScope.swift" "$output/url.txt" <<'PY'
+          import json
+          import sys
+          emit = json.dumps
+          with open(sys.argv[1], 'w') as scope:
+              scope.write('enum NativeScope {\n')
+              scope.write(f'  static let urlFile = {emit(sys.argv[2])}\n}}\n')
+          PY
+          if ! command -v xcodegen >/dev/null; then HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen; fi
+          xcodegen generate --spec "$scratch/project/project.yml"
+          xcodebuild test -project "$scratch/project/OpenClawNativeDashboard.xcodeproj" -scheme NativeDashboard -destination 'platform=macOS,arch=arm64' -derivedDataPath "$scratch/derived" -resultBundlePath "$scratch/NativeDashboard.xcresult" -parallel-testing-enabled NO | tee "$output/xctest.log"
+          xcrun xcresulttool export attachments --path "$scratch/NativeDashboard.xcresult" --output-path "$scratch/attachments"
+          screenshot=$(jq -er 'first(.[].attachments[] | select(.suggestedHumanReadableName | startswith("signed-openclaw-gateway_")) | .exportedFileName)' "$scratch/attachments/manifest.json")
+          [[ "$screenshot" =~ ^[[:xdigit:]-]{36}\.png$ ]]
+          cp "$scratch/attachments/$screenshot" "$output/gateway.png"
+      - name: Save scoped native observations
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: openclaw-signed-gateway-review
+          path: ${{ runner.temp }}/openclaw-dashboard-qa/evidence
+          if-no-files-found: ignore
+          retention-days: 7
