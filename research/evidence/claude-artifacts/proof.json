@@ -228,5 +228,50 @@
     "legacy-viewer.png",
     "current-viewer.png",
     "code-viewer.png"
-  ]
+  ],
+  "appleMatcher": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47630611654/job/146022070200",
+    "checkedSource": "4b66e4e",
+    "tool": "/usr/bin/swcutil verify",
+    "bundle": "Q6L2SF6YDW.com.anthropic.claude",
+    "physicalDeviceDispatched": false,
+    "checks": {
+      "ios-legacy": {
+        "url": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611",
+        "associationResult": "matched"
+      },
+      "ios-modern": {
+        "url": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw",
+        "associationResult": "matched"
+      },
+      "ios-code": {
+        "url": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129",
+        "associationResult": "matched"
+      },
+      "web-legacy": {
+        "url": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611#no_universal_links",
+        "associationResult": "blocked match"
+      },
+      "web-modern": {
+        "url": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw#no_universal_links",
+        "associationResult": "blocked match"
+      },
+      "web-code": {
+        "url": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#no_universal_links",
+        "associationResult": "blocked match"
+      },
+      "draft-modern": {
+        "url": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw?draft=synthetic-fixture",
+        "associationResult": "blocked match"
+      },
+      "draft-code": {
+        "url": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129?draft=synthetic-fixture",
+        "associationResult": "blocked match"
+      },
+      "code-view": {
+        "url": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview",
+        "associationResult": "matched"
+      }
+    }
+  }
 }
