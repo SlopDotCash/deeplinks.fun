@@ -1,0 +1,78 @@
+{
+  "version": "0.1.84",
+  "tagCommit": "1e788423258fbdef2651e22f749c94cafbc7ae61",
+  "ci": "https://github.com/lalalune/agent-deeplinks/actions/runs/47620817342",
+  "releaseWorkflow": "https://github.com/lalalune/agent-deeplinks/actions/runs/47620817185",
+  "registryPublication": "https://github.com/lalalune/agent-deeplinks/actions/runs/47620817179",
+  "release": "https://github.com/lalalune/agent-deeplinks/releases/tag/v0.1.84",
+  "zip": "https://github.com/lalalune/agent-deeplinks/releases/download/v0.1.84/agent-deeplinks.zip",
+  "npm": "https://www.npmjs.com/package/agent-deeplinks/v/0.1.84",
+  "production": "https://deeplinks.fun/",
+  "productionDeployment": "https://a35d22dc.agent-deeplinks.pages.dev/",
+  "playgroundAliasDeployment": "https://c4fe4cbc.agent-deeplinks.pages.dev/",
+  "previewDeployment": "https://fccdd0df.agent-deeplinks.pages.dev/",
+  "sitesMatchingZip": [
+    "https://deeplinks.fun/",
+    "https://agent-deeplinks.pages.dev/",
+    "https://playground.agent-deeplinks.pages.dev/",
+    "https://a35d22dc.agent-deeplinks.pages.dev/",
+    "https://c4fe4cbc.agent-deeplinks.pages.dev/",
+    "https://fccdd0df.agent-deeplinks.pages.dev/"
+  ],
+  "productionAndZipAssetSha256": {
+    "index.html": "f1d881e169b9492fe8371c211284175321823752d4d1c014bc686764c3452b65",
+    "assets/index-J5ETRebv.js": "8f1c16e331def803851fd969966124c1d9c6360aafed58fb279e8a70f0bf4b2b",
+    "assets/index-BZLJ_uRx.css": "a7f9c3d3799edfcd276a86530e6d5cfe8dc7dc8f0ea4e94419a5b356f210bbcf"
+  },
+  "registryGitHubAndZipTarballSha256": "2a996d093518120e728bb4945be9d352b41c227e1f640cdf436ff80178b468c6",
+  "githubReleaseZipSha256": "8602393e210de76122a9a44bfdbc54a9cfd4dbd02daf8ece3b5b631686384b1d",
+  "localPackageTestsPassed": 83,
+  "productionCatalogProfiles": 5,
+  "productionTargetedProfiles": 5,
+  "productionTrustedClicks": 20,
+  "previewTrustedClicks": 20,
+  "freshZipReactInstall": {
+    "version": "0.1.84",
+    "react": "18.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "agent": "opencode",
+        "platform": "desktop",
+        "action": "existing-chat",
+        "href": "opencode://session/ses_fixture-8.4"
+      },
+      {
+        "agent": "opencode",
+        "platform": "desktop",
+        "action": "existing-chat",
+        "href": "opencode://session/ses_fixture-8.4"
+      }
+    ]
+  },
+  "freshRegistryReactInstall": {
+    "version": "0.1.84",
+    "react": "19.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "agent": "opencode",
+        "platform": "desktop",
+        "action": "existing-chat",
+        "href": "opencode://session/ses_fixture-8.4"
+      },
+      {
+        "agent": "opencode",
+        "platform": "desktop",
+        "action": "existing-chat",
+        "href": "opencode://session/ses_fixture-8.4"
+      }
+    ],
+    "invalidSignatures": 0,
+    "missingSignatures": 0
+  },
+  "signedOpenCodeMacNative": "../opencode-macos-245-saved-session/proof.json",
+  "cloudflareMethod": "Authenticated Wrangler Pages deployment"
+}

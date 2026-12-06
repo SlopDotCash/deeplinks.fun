@@ -1,0 +1,147 @@
+{
+  "site": "https://release-v084-validation.agent-deeplinks.pages.dev/",
+  "results": [
+    {
+      "profile": "desktop-chromium",
+      "version": "158.0.8127.18",
+      "bundle": "/assets/index-J5ETRebv.js",
+      "digest": "8f1c16e331def803851fd969966124c1d9c6360aafed58fb279e8a70f0bf4b2b",
+      "cases": [
+        {
+          "iconOnly": false,
+          "target": "ses_fixture-0.1",
+          "href": "opencode://session/ses_fixture-0.1"
+        },
+        {
+          "iconOnly": false,
+          "target": "opencode://session/ses_fixture-0.1",
+          "href": "opencode://session/ses_fixture-0.1"
+        },
+        {
+          "iconOnly": true,
+          "target": "ses_fixture-0.1",
+          "href": "opencode://session/ses_fixture-0.1"
+        },
+        {
+          "iconOnly": true,
+          "target": "opencode://session/ses_fixture-0.1",
+          "href": "opencode://session/ses_fixture-0.1"
+        }
+      ]
+    },
+    {
+      "profile": "desktop-firefox",
+      "version": "159.0",
+      "bundle": "/assets/index-J5ETRebv.js",
+      "digest": "8f1c16e331def803851fd969966124c1d9c6360aafed58fb279e8a70f0bf4b2b",
+      "cases": [
+        {
+          "iconOnly": false,
+          "target": "ses_fixture-0.1",
+          "href": "opencode://session/ses_fixture-0.1"
+        },
+        {
+          "iconOnly": false,
+          "target": "opencode://session/ses_fixture-0.1",
+          "href": "opencode://session/ses_fixture-0.1"
+        },
+        {
+          "iconOnly": true,
+          "target": "ses_fixture-0.1",
+          "href": "opencode://session/ses_fixture-0.1"
+        },
+        {
+          "iconOnly": true,
+          "target": "opencode://session/ses_fixture-0.1",
+          "href": "opencode://session/ses_fixture-0.1"
+        }
+      ]
+    },
+    {
+      "profile": "desktop-webkit",
+      "version": "27.2",
+      "bundle": "/assets/index-J5ETRebv.js",
+      "digest": "8f1c16e331def803851fd969966124c1d9c6360aafed58fb279e8a70f0bf4b2b",
+      "cases": [
+        {
+          "iconOnly": false,
+          "target": "ses_fixture-0.1",
+          "href": "opencode://session/ses_fixture-0.1"
+        },
+        {
+          "iconOnly": false,
+          "target": "opencode://session/ses_fixture-0.1",
+          "href": "opencode://session/ses_fixture-0.1"
+        },
+        {
+          "iconOnly": true,
+          "target": "ses_fixture-0.1",
+          "href": "opencode://session/ses_fixture-0.1"
+        },
+        {
+          "iconOnly": true,
+          "target": "opencode://session/ses_fixture-0.1",
+          "href": "opencode://session/ses_fixture-0.1"
+        }
+      ]
+    },
+    {
+      "profile": "iphone-webkit",
+      "version": "27.2",
+      "bundle": "/assets/index-J5ETRebv.js",
+      "digest": "8f1c16e331def803851fd969966124c1d9c6360aafed58fb279e8a70f0bf4b2b",
+      "cases": [
+        {
+          "iconOnly": false,
+          "target": "ses_fixture-0.1",
+          "href": "opencode://session/ses_fixture-0.1"
+        },
+        {
+          "iconOnly": false,
+          "target": "opencode://session/ses_fixture-0.1",
+          "href": "opencode://session/ses_fixture-0.1"
+        },
+        {
+          "iconOnly": true,
+          "target": "ses_fixture-0.1",
+          "href": "opencode://session/ses_fixture-0.1"
+        },
+        {
+          "iconOnly": true,
+          "target": "opencode://session/ses_fixture-0.1",
+          "href": "opencode://session/ses_fixture-0.1"
+        }
+      ]
+    },
+    {
+      "profile": "pixel-chromium",
+      "version": "158.0.8127.18",
+      "bundle": "/assets/index-J5ETRebv.js",
+      "digest": "8f1c16e331def803851fd969966124c1d9c6360aafed58fb279e8a70f0bf4b2b",
+      "cases": [
+        {
+          "iconOnly": false,
+          "target": "ses_fixture-0.1",
+          "href": "opencode://session/ses_fixture-0.1"
+        },
+        {
+          "iconOnly": false,
+          "target": "opencode://session/ses_fixture-0.1",
+          "href": "opencode://session/ses_fixture-0.1"
+        },
+        {
+          "iconOnly": true,
+          "target": "ses_fixture-0.1",
+          "href": "opencode://session/ses_fixture-0.1"
+        },
+        {
+          "iconOnly": true,
+          "target": "opencode://session/ses_fixture-0.1",
+          "href": "opencode://session/ses_fixture-0.1"
+        }
+      ]
+    }
+  ],
+  "nativeDispatch": false,
+  "blockedAndroidServerScope": true
+}
