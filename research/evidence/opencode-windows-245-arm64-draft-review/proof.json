@@ -1,0 +1,82 @@
+{
+  "source": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47672978472/job/146156175596",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47672978472/artifacts/15996888718",
+    "artifactSha256": "9f51cc411e70e65ba09796a2e4969428c563a9c6b3e4d50da7e193316c6af406",
+    "qaCommit": "5d94897e6bff93fdb38ea13d92472318740665a1"
+  },
+  "desktop": {
+    "host": "Windows 11 ARM64 (10.0.26200.0)",
+    "releaseVersion": "2.4.5",
+    "executableVersion": "2.4.5.0",
+    "installedMachineId": "0xAA64",
+    "installer": "https://github.com/anomalyco/opencode/releases/download/v2.4.5/opencode-desktop-win-arm64.exe",
+    "installerBytes": 263776760,
+    "installerSha256": "7011ef56088ac929aca58ee196b46a6e392290845577a19d09a9a8ebfdf085ea",
+    "publisher": "Anomaly Innovations, Inc.",
+    "installerAuthenticode": "Valid",
+    "executableAuthenticode": "Valid"
+  },
+  "sdk": {
+    "version": "0.1.96",
+    "sha256": "95cad6d85cbb1e8918d15e02d11199a3b8b983ad8ae7fd8e6367555148bb8e5e"
+  },
+  "dispatch": {
+    "systemDefaultWindowsShell": true,
+    "registeredCommand": "\"D:\\a\\_temp\\opencode-245-arm64-qa\\app\\OpenCode.exe\" \"%1\"",
+    "url": "opencode://new-session?prompt=OpenCode%20Windows%20ARM64%20draft%20%2B%20%26%20caf%C3%A9%20%252F%0ASecond%20line%20stays%20unsent.&directory=D%3A%5Ca%5C_temp%5Copencode-245-arm64-qa%5CQA%20%2B%20%26%20caf%C3%A9",
+    "receivedColdURL": "opencode://new-session/?prompt=OpenCode%20Windows%20ARM64%20draft%20%2B%20%26%20caf%C3%A9%20%252F%0ASecond%20line%20stays%20unsent.&directory=D%3A%5Ca%5C_temp%5Copencode-245-arm64-qa%5CQA%20%2B%20%26%20caf%C3%A9",
+    "project": "D:\\a\\_temp\\opencode-245-arm64-qa\\QA + & café",
+    "pid": 6760,
+    "windowHandle": 262792
+  },
+  "cold": {
+    "stoppedBeforeDispatch": true,
+    "reviewPath": "D:\\a\\_temp\\opencode-245-arm64-qa\\QA + & café",
+    "reviewPrompt": "OpenCode Windows ARM64 draft + & café %2F\nSecond line stays unsent.",
+    "cancelFocused": true,
+    "choice": "Cancel",
+    "visibleProjectAfterCancel": "Default Project",
+    "visuallyBlankComposer": true,
+    "automationValueInBlankComposer": "​",
+    "automationBlankNote": "The empty editor exposes a zero-width space as its accessibility value.",
+    "reviewReadMethod": "Windows UI Automation read the exact native review labels.",
+    "earlyCaptureInHostedArchive": {
+      "file": "cold-cancel-review.png",
+      "sha256": "ebe38cda245b7eb94dcf0bc4eeb65810354a9d3ce3c4a70ad39b9a53dccb40f5",
+      "observed": "The captured pixels still show the startup logo."
+    },
+    "editorScreenshot": {
+      "file": "cold-cancelled.png",
+      "sha256": "86c31822d2b41ed906a91349f355969ab6c518cbcebaa03a65d887050584255f"
+    }
+  },
+  "warm": {
+    "reviewPath": "D:\\a\\_temp\\opencode-245-arm64-qa\\QA + & café",
+    "reviewPrompt": "OpenCode Windows ARM64 draft + & café %2F\nSecond line stays unsent.",
+    "cancelFocused": true,
+    "choice": "Open project",
+    "visibleProjectAfterApproval": "D:\\a\\_temp\\opencode-245-arm64-qa\\QA + & café",
+    "exactNativePromptValue": "OpenCode Windows ARM64 draft + & café %2F\nSecond line stays unsent.",
+    "readMethod": "Windows UI Automation ValuePattern in the editable Prompt control",
+    "visibleModelPicker": "Select model",
+    "reviewScreenshot": {
+      "file": "warm-approval-review.png",
+      "sha256": "09a3d46f6020f0ee3ac1a6e13a53edbee8e58f3932917ae23c591ee3b70ef6e4"
+    },
+    "editorScreenshot": {
+      "file": "warm-approved.png",
+      "sha256": "a311fb85591c1ec835d156b61e6b6fb2ecd08449992bfa417a59881eb58972f8"
+    }
+  },
+  "git": {
+    "headBefore": "0e6637de816a3d1163ca926b374813a0336344ab",
+    "headAfter": "0e6637de816a3d1163ca926b374813a0336344ab",
+    "folderEntries": [
+      ".git"
+    ],
+    "status": []
+  },
+  "accountUsed": false,
+  "promptSubmitted": false
+}
