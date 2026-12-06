@@ -1,0 +1,60 @@
+name: Gemini macOS native blank URL QA
+
+on:
+  push:
+    branches: [codex/gemini-macos-native-open-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: macos-15
+    timeout-minutes: 11
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify and register Google’s official signed Gemini app
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/gemini-native-open"
+          evidence="$scratch/evidence"
+          mkdir -p "$evidence" "$scratch/mount"
+          sw_vers | tee "$evidence/system.txt"
+          uname -m | tee -a "$evidence/system.txt"
+          test "$(uname -m)" = arm64
+          url=https://dl.google.com/release2/j33ro/release/Gemini.dmg
+          sha256=37390237e38e4bbb56549d5fef4a76bca9d992ede247e3cdb0e28a3eba6fb506
+          curl --fail --silent --show-error --location --proto '=https' --connect-timeout 20 --max-time 150 --max-filesize 190000000 "$url" -o "$scratch/Gemini.dmg"
+          test "$(stat -f %z "$scratch/Gemini.dmg")" = 177129156
+          printf '%s  %s\n' "$sha256" "$scratch/Gemini.dmg" | shasum -a 256 -c
+          printf '%s\nSHA-256 %s\n' "$url" "$sha256" >"$evidence/installer.txt"
+          hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$scratch/mount" "$scratch/Gemini.dmg"
+          trap 'hdiutil detach "$scratch/mount" >/dev/null' EXIT
+          app="$scratch/Gemini.app"
+          ditto "$scratch/mount/Gemini.app" "$app"
+          info="$app/Contents/Info.plist"
+          test "$(plutil -extract CFBundleIdentifier raw "$info")" = com.google.GeminiMacOS
+          for key in CFBundleShortVersionString LSMinimumSystemVersion LSUIElement; do
+            printf '%s=' "$key"
+            plutil -extract "$key" raw "$info" || true
+          done | tee "$evidence/app-version.txt"
+          plutil -extract CFBundleURLTypes json -o "$evidence/schemes.json" "$info"
+          /usr/bin/python3 -c 'import json,sys; assert any("googlegemini" in row.get("CFBundleURLSchemes",[]) for row in json.load(open(sys.argv[1])))' "$evidence/schemes.json"
+          codesign --verify --deep --strict "$app"
+          codesign -dv --verbose=4 "$app" 2>&1 | tee "$evidence/signature.txt"
+          grep -Fx 'TeamIdentifier=EQHXZ8M8AV' "$evidence/signature.txt"
+          spctl --assess --type execute --verbose=4 "$app" 2>&1 | tee "$evidence/gatekeeper.txt"
+          /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$app"
+      - name: Observe the exact blank custom URL on cold and warm Launch Services
+        shell: bash
+        run: bash .github/qa/gemini-macos-native-open.sh "$RUNNER_TEMP/gemini-native-open"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: gemini-macos-native-open
+          path: ${{ runner.temp }}/gemini-native-open/evidence
+          if-no-files-found: warn
+          retention-days: 14
