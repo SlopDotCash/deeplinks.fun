@@ -1,0 +1,107 @@
+{
+  "checkedDateUtc": "2026-12-06",
+  "provider": "Moonshot AI",
+  "product": "Kimi Code Desktop",
+  "browsers": [
+    {
+      "label": "Desktop Chrome",
+      "version": "158.0.8127.108",
+      "requested": "https://www.kimi.com/code/docs/en/kimi-code-desktop/help.html#which-installer-should-i-download",
+      "landing": "https://www.kimi.com/code/docs/en/kimi-code-desktop/help.html#which-installer-should-i-download",
+      "heading": "Which installer should I download?\n​",
+      "publisherInstallChoices": [
+        {
+          "title": "Kimi Code DesktopmacOS · Apple Silicon↓",
+          "url": "https://code.kimi.ai/kimi-code/desktop/download/KimiCode-mac-arm64.dmg"
+        },
+        {
+          "title": "Kimi Code DesktopmacOS · Intel↓",
+          "url": "https://code.kimi.ai/kimi-code/desktop/download/KimiCode-mac-x64.dmg"
+        },
+        {
+          "title": "Kimi Code DesktopWindows↓",
+          "url": "https://code.kimi.ai/kimi-code/desktop/download/KimiCode-win-x64.exe"
+        },
+        {
+          "title": "Kimi Code DesktopLinux · AppImage↓",
+          "url": "https://code.kimi.ai/kimi-code/desktop/download/KimiCode-linux-x86_64.AppImage"
+        },
+        {
+          "title": "Kimi Code DesktopLinux · DEB↓",
+          "url": "https://code.kimi.ai/kimi-code/desktop/download/KimiCode-linux-amd64.deb"
+        },
+        {
+          "title": "Kimi Code DesktopLinux · RPM↓",
+          "url": "https://code.kimi.ai/kimi-code/desktop/download/KimiCode-linux-x86_64.rpm"
+        }
+      ]
+    },
+    {
+      "label": "iPhone WebKit",
+      "version": "27.2",
+      "requested": "https://www.kimi.com/code/docs/en/kimi-code-desktop/help.html#which-installer-should-i-download",
+      "landing": "https://www.kimi.com/code/docs/en/kimi-code-desktop/help.html#which-installer-should-i-download",
+      "heading": "Which installer should I download? ​",
+      "publisherInstallChoices": [
+        {
+          "title": "Kimi Code DesktopmacOS · Apple Silicon↓",
+          "url": "https://code.kimi.ai/kimi-code/desktop/download/KimiCode-mac-arm64.dmg"
+        },
+        {
+          "title": "Kimi Code DesktopmacOS · Intel↓",
+          "url": "https://code.kimi.ai/kimi-code/desktop/download/KimiCode-mac-x64.dmg"
+        },
+        {
+          "title": "Kimi Code DesktopWindows↓",
+          "url": "https://code.kimi.ai/kimi-code/desktop/download/KimiCode-win-x64.exe"
+        },
+        {
+          "title": "Kimi Code DesktopLinux · AppImage↓",
+          "url": "https://code.kimi.ai/kimi-code/desktop/download/KimiCode-linux-x86_64.AppImage"
+        },
+        {
+          "title": "Kimi Code DesktopLinux · DEB↓",
+          "url": "https://code.kimi.ai/kimi-code/desktop/download/KimiCode-linux-amd64.deb"
+        },
+        {
+          "title": "Kimi Code DesktopLinux · RPM↓",
+          "url": "https://code.kimi.ai/kimi-code/desktop/download/KimiCode-linux-x86_64.rpm"
+        }
+      ]
+    },
+    {
+      "label": "Pixel Chromium",
+      "version": "158.0.8127.108",
+      "requested": "https://www.kimi.com/code/docs/en/kimi-code-desktop/help.html#which-installer-should-i-download",
+      "landing": "https://www.kimi.com/code/docs/en/kimi-code-desktop/help.html#which-installer-should-i-download",
+      "heading": "Which installer should I download?\n​",
+      "publisherInstallChoices": [
+        {
+          "title": "Kimi Code DesktopmacOS · Apple Silicon↓",
+          "url": "https://code.kimi.ai/kimi-code/desktop/download/KimiCode-mac-arm64.dmg"
+        },
+        {
+          "title": "Kimi Code DesktopmacOS · Intel↓",
+          "url": "https://code.kimi.ai/kimi-code/desktop/download/KimiCode-mac-x64.dmg"
+        },
+        {
+          "title": "Kimi Code DesktopWindows↓",
+          "url": "https://code.kimi.ai/kimi-code/desktop/download/KimiCode-win-x64.exe"
+        },
+        {
+          "title": "Kimi Code DesktopLinux · AppImage↓",
+          "url": "https://code.kimi.ai/kimi-code/desktop/download/KimiCode-linux-x86_64.AppImage"
+        },
+        {
+          "title": "Kimi Code DesktopLinux · DEB↓",
+          "url": "https://code.kimi.ai/kimi-code/desktop/download/KimiCode-linux-amd64.deb"
+        },
+        {
+          "title": "Kimi Code DesktopLinux · RPM↓",
+          "url": "https://code.kimi.ai/kimi-code/desktop/download/KimiCode-linux-x86_64.rpm"
+        }
+      ]
+    }
+  ],
+  "scope": "Browser setup landing and the six visible official download links. No installer control activated."
+}

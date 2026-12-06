@@ -236,6 +236,9 @@ const DESTINATION_EXAMPLES: readonly DestinationExample[] = [
     placeholder: "https://bot-team-kanban-example-2ncd.pages.grok.bot/", action: "bot-page" },
   { agent: "grok-bot", label: "Marketplace", inputLabel: "Grok Bot Marketplace URL or path",
     placeholder: "https://grok.com/marketplace/bots/projects-manager", action: "bot-marketplace" },
+  { agent: "grok-bot", label: "Team skill", inputLabel: "Copied Grok Bot team skill link",
+    placeholder: "https://cursor.com/marketplace?pluginId=…", action: "skill",
+    note: "Copy the link from the skill’s Published menu in Grok Bot. Sign in to Cursor with access to the team." },
   { agent: "grok-bot", label: "Settings", inputLabel: "Settings ID or copied Grok Bot link",
     placeholder: "appearance", action: "settings", platform: "desktop" },
   { agent: "antigravity", label: "Marketplace plugin", inputLabel: "Antigravity plugin name or copied link",
@@ -591,6 +594,9 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
       label: "Public chat example",
       options: () => ({ target: "https://www.kimi.com/share/d1qvs6d96bk3t9j9ble0" }),
     },
+  },
+  "kimi-code": {
+    install: { label: installExampleLabel, options: () => ({}) },
   },
 };
 

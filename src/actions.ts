@@ -327,6 +327,28 @@ const grokTeamPlugin: ActionDefinition = {
   },
 };
 
+const grokBotTeamSkill: ActionDefinition = {
+  id: "skill", label: "Open a published team skill", url: "https://cursor.com/marketplace",
+  behavior: "launch", evidence: "source",
+  sources: [
+    "https://docs.grok.com/grok-bot/skills-routines-and-automations#share-a-skill-with-your-team",
+    "https://github.com/SlopDotCash/deeplinks.fun/blob/main/research/evidence/grok-bot-copied-team-skill/proof.json",
+  ],
+  fields: { target: "" }, required: ["target"],
+  inputs: [input("target", "Copied team skill link", "https://cursor.com/marketplace?pluginId=…")],
+  note: "Opens the copied skill’s Marketplace page in a browser. Viewing the skill requires access to the publishing team.",
+  prepare: ({ target }, url) => {
+    if (!target || unsafeCharacters.test(target)) return null;
+    const link = readLink(target.trim(), url);
+    if (!link || link.pathname.replace(/\/$/u, "") !== "/marketplace" || link.hash || link.searchParams.size !== 1) return null;
+    const id = link.searchParams.get("pluginId");
+    if (!id?.trim() || unsafeCharacters.test(id)) return null;
+    const destination = new URL(url);
+    destination.searchParams.set("pluginId", id);
+    return destination.toString();
+  },
+};
+
 function grokBotShare(
   route: Pick<ActionDefinition, "id" | "label" | "url" | "note" | "sources" | "inputs">,
   appUrl: string,
@@ -1285,6 +1307,10 @@ const museAndroidInstall = googlePlayInstall("Muse from Meta", "com.facebook.aur
 const kimiDownload = "https://www.kimi.com/en/products/download";
 const kimiDesktopDownload = desktopDownload("Download Kimi for desktop", "https://www.kimi.com/en/products/kimi-work#download",
   "Opens Kimi’s desktop downloads for Apple Silicon, Intel Mac, and Windows.", desktopDownloadProof);
+const kimiCodeDesktopDownload = desktopDownload("Download Kimi Code for desktop",
+  "https://www.kimi.com/code/docs/en/kimi-code-desktop/help.html#which-installer-should-i-download",
+  "Opens Moonshot AI’s Kimi Code Desktop installers for macOS, Windows, and x86_64 Linux.",
+  "https://github.com/SlopDotCash/deeplinks.fun/blob/main/research/evidence/kimi-code-desktop-download/proof.json");
 const kimiIosInstall = appStoreInstall("Kimi", "https://apps.apple.com/us/app/kimi-your-personal-ai-agent/id6474233312", "15", [
   kimiDownload, mobileStoreProof,
 ]);
@@ -2013,9 +2039,9 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     }, "", grokShareFormat), grokExplore, grokImaginePostAndroid, grokPublishedApp, grokAndroidInstall],
   },
   "grok-bot": {
-    web: [grokPlugin, grokTeamBot.web, grokBotTemplate.web, grokBotMarketplace, grokBotPage, grokBotDesktopDownload],
-    desktop: [grokPlugin, grokTeamPlugin, grokTeamBot.desktop, grokBotTemplate.desktop, grokBotSettings, grokBotDesktopDownload],
-    ios: [...grokIosActions, grokBotMarketplace, grokBotPage, grokBotIosInstall],
+    web: [grokPlugin, grokTeamBot.web, grokBotTemplate.web, grokBotMarketplace, grokBotPage, grokBotTeamSkill, grokBotDesktopDownload],
+    desktop: [grokPlugin, grokTeamPlugin, grokTeamBot.desktop, grokBotTemplate.desktop, grokBotSettings, grokBotTeamSkill, grokBotDesktopDownload],
+    ios: [...grokIosActions, grokBotMarketplace, grokBotPage, grokBotTeamSkill, grokBotIosInstall],
     android: [
       {
         ...grokPlugin, sources: [...grokPlugin.sources, grokAndroidPluginCheck],
@@ -2025,7 +2051,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
         ...grokTeamPlugin, sources: [...grokTeamPlugin.sources, grokAndroidPluginCheck],
         note: "The signed Android app received the custom URI and reached Google Play license verification. Team plugin review requires sign-in and access.",
       },
-      grokTeamBot.mobile, grokBotTemplate.mobile, grokBotMarketplace, grokBotPage, grokBotAndroidInstall,
+      grokTeamBot.mobile, grokBotTemplate.mobile, grokBotMarketplace, grokBotPage, grokBotTeamSkill, grokBotAndroidInstall,
     ],
   },
   cursor: cursorActions,
@@ -2137,8 +2163,8 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     android: [...kimiCatalogActions, kimiPlusGallery, kimiPlusAssistant, kimiSharedChat, kimiPublishedSite, kimiAndroidInstall],
   },
   "kimi-code": {
-    desktop: [kimiCodeSavedSession],
-    web: [kimiCodeRemoteComputer], ios: [kimiCodeRemoteComputer], android: [kimiCodeRemoteComputer],
+    desktop: [kimiCodeSavedSession, kimiCodeDesktopDownload],
+    web: [kimiCodeRemoteComputer, kimiCodeDesktopDownload], ios: [kimiCodeRemoteComputer], android: [kimiCodeRemoteComputer],
   },
   gemini: { web: [geminiGem], desktop: [geminiMacLaunch] },
   perplexity: { web: [perplexityProject], ios: [perplexityProject] },

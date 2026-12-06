@@ -1,0 +1,103 @@
+{
+  "checkedDateUtc": "2026-12-06",
+  "firstPartyDocs": "https://docs.grok.com/grok-bot/skills-routines-and-automations#share-a-skill-with-your-team",
+  "app": {
+    "name": "Grok Bot",
+    "version": "1.7.0",
+    "distribution": "https://grok.com/bot/download",
+    "installer": "https://downloads.cursor.com/grokbot/stable/darwin-arm64/1.7.0/Grok_Bot_1.7.0.dmg",
+    "installerBytes": 162718457,
+    "installerSha256": "97ad6b12e594c699dfdeb6135f338dac28f552586313fe0a7695aaf3476a9beb",
+    "bundleId": "com.anysphere.sand",
+    "signer": "Developer ID Application: Anysphere Incorporated (DCNK4UB866)",
+    "strictDeepCodeSignatureVerified": true,
+    "asarSha256": "165c6db066b5ea19996887a8cd5ea3a5bf04c12ef07bfecedf82c21e8e4001be"
+  },
+  "sourceTrace": {
+    "recoveredBehavior": "When this skill is backed by a plugin and was published by the current user, the copy item passes the published skill plugin ID to the Cursor Marketplace URL builder. The builder adds one pluginId query parameter with URLSearchParams.",
+    "copiedUrlShape": "https://cursor.com/marketplace?pluginId=<published-skill-plugin-id>",
+    "packedFiles": [
+      {
+        "path": "dist/renderer/assets/chunk-view-BvooWOY5.js",
+        "bytes": 173561,
+        "sha256": "212a25e900bfaadaa3ae31723acafc4893b883699f12436e41779241a7027f81",
+        "asarDeclaredSha256": "212a25e900bfaadaa3ae31723acafc4893b883699f12436e41779241a7027f81",
+        "selectedZeroBasedByteOffsets": {
+          "helperImport": 3332,
+          "publishedSkillPluginId": 77199,
+          "copyLinkInvokesHelper": 80309
+        }
+      },
+      {
+        "path": "dist/renderer/assets/index.eager-app-B9trsgip.js",
+        "bytes": 3612954,
+        "sha256": "f80f8b5e096bf657775f9fbc61f7e2ac4cb864e188fe692d0f551d7c65f78150",
+        "asarDeclaredSha256": "f80f8b5e096bf657775f9fbc61f7e2ac4cb864e188fe692d0f551d7c65f78150",
+        "selectedZeroBasedByteOffsets": {
+          "urlHelperDefinition": 892771,
+          "exportToView": 3604375
+        }
+      }
+    ],
+    "reaEvidenceId": "ev_8f6840b5107c8e5fc31fd8593225fe8020ae8eca8d32faec246439d10866b028",
+    "reaScope": "The ASAR analysis timed out with partial results and found integrity contradictions for 12 unpacked native companions. The independent byte-range trace uses only the two packed renderer files, whose calculated SHA-256 values match both ASAR declarations. The app code was read as static bytes."
+  },
+  "browser": {
+    "publicComparisonListing": "https://cursor.com/marketplace/cursor/google-drive",
+    "publicComparisonPluginId": "45893413",
+    "publicChecks": [
+      {
+        "label": "Desktop Chrome",
+        "version": "158.0.8127.108",
+        "requested": "https://cursor.com/marketplace?pluginId=45893413",
+        "landing": "https://cursor.com/marketplace/cursor/google-drive",
+        "title": "Google Drive | Cursor Plugins",
+        "publisherListingHeading": "Google Drive",
+        "status": 200
+      },
+      {
+        "label": "iPhone WebKit",
+        "version": "27.2",
+        "requested": "https://cursor.com/marketplace?pluginId=45893413",
+        "landing": "https://cursor.com/marketplace/cursor/google-drive",
+        "title": "Google Drive | Cursor Plugins",
+        "publisherListingHeading": "Google Drive",
+        "status": 200
+      },
+      {
+        "label": "Pixel Chromium",
+        "version": "158.0.8127.108",
+        "requested": "https://cursor.com/marketplace?pluginId=45893413",
+        "landing": "https://cursor.com/marketplace/cursor/google-drive",
+        "title": "",
+        "publisherListingHeading": "Google Drive",
+        "status": 200
+      }
+    ],
+    "unresolvedFixtureChecks": [
+      {
+        "engine": "chromium",
+        "version": "158.0.8127.108",
+        "response": 200,
+        "copied": "https://cursor.com/marketplace?pluginId=00000000-0000-4000-8000-000000000000",
+        "finalUrl": "https://cursor.com/marketplace?pluginId=00000000-0000-4000-8000-000000000000",
+        "title": "Cursor Marketplace Plugin | Cursor Plugins"
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "response": 200,
+        "copied": "https://cursor.com/marketplace?pluginId=00000000-0000-4000-8000-000000000000",
+        "finalUrl": "https://cursor.com/marketplace?pluginId=00000000-0000-4000-8000-000000000000",
+        "title": "Cursor Marketplace Plugin | Cursor Plugins"
+      }
+    ]
+  },
+  "access": {
+    "teamSkillPublished": false,
+    "actualPrivateSkillOpened": false,
+    "accountUsed": false,
+    "termsAccepted": false,
+    "note": "The browser test opens an existing, public plugin using the same URL shape. Installed Grok Bot Copy link and authenticated access to a particular team skill require an eligible team."
+  }
+}

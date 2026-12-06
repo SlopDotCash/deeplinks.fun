@@ -1667,6 +1667,7 @@ test("opens first-party desktop download and setup pages from Web and Desktop", 
     openclaw: "https://docs.openclaw.ai/platforms",
     "meta-muse": "https://ai.meta.com/muse/download/",
     kimi: "https://www.kimi.com/en/products/kimi-work#download",
+    "kimi-code": "https://www.kimi.com/code/docs/en/kimi-code-desktop/help.html#which-installer-should-i-download",
     zcode: "https://zcode.z.ai/en/docs/install#download",
   };
   for (const [agent, href] of Object.entries(destinations)) {
@@ -1691,7 +1692,38 @@ test("opens first-party desktop download and setup pages from Web and Desktop", 
   assert.equal(getAgentLink("grok", "desktop", options), null);
   assert.equal(getAgentLink("grok", "web", options), null);
   assert.equal(getAgentLink("zcode", "desktop", { directory: "/tmp/zcode" }), "zcode://workspace/open?path=%2Ftmp%2Fzcode");
-  for (const platform of ["ios", "android"]) assert.equal(getAgentLink("zcode", platform, options), null);
+  for (const platform of ["ios", "android"]) {
+    assert.equal(getAgentLink("zcode", platform, options), null);
+    assert.equal(getAgentLink("kimi-code", platform, options), null);
+  }
+});
+
+test("opens copied Grok Bot team skills in the browser on each platform", () => {
+  const base = "https://cursor.com/marketplace";
+  const href = `${base}?pluginId=00000000-0000-4000-8000-000000000000`;
+  const action = "skill";
+  const options = { action, target: href };
+  for (const platform of ["web", "desktop", "ios", "android"]) {
+    assert.equal(getAgentLink("grok-bot", platform, options), href);
+    const route = getAgentRoute("grok-bot", platform, action);
+    assert.equal(route.evidence, "source");
+    assert.equal(route.behavior, "launch");
+    assert.equal(getAgentLink("grok-bot", platform, { ...options, prompt: special }), null);
+    assert.equal(getAgentLink("grok-bot", platform, { action, target: `${base}/?pluginId=fixture%2Bvalue` }),
+      `${base}?pluginId=fixture%2Bvalue`);
+    for (const target of [base, `${base}?pluginId=`, `${base}?pluginId=%0D`, `${href}\n`,
+      `${href}&pluginId=duplicate`, `${href}&token=unrelated`, `${href}#fragment`,
+      href.replace("/marketplace?", "/marketplace/package?"),
+      href.replace("cursor.com", "cursor.com.example"), href.replace("cursor.com", "test@cursor.com"),
+      "grokbot://app/v1/plugin/add?id=fixture"]) {
+      assert.equal(getAgentLink("grok-bot", platform, { action, target }), null);
+    }
+    for (const iconOnly of [true, false]) {
+      const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "grok-bot", platform, options, iconOnly }));
+      assert.ok(markup.includes(`href="${href}"`));
+      assert.match(markup, /<img /u);
+    }
+  }
 });
 
 test("opens the Kimi+ gallery and copied assistant links in desktop and mobile browsers", () => {
