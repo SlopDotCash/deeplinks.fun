@@ -1,0 +1,38 @@
+{
+  "checkedOn": "2026-12-06",
+  "sourceCommit": "276d1ee5fa90b8f0d46ef42049aca2ce6325aa91",
+  "sdkVersion": "26.4",
+  "xcodeVersion": "26.4.1 (17E202)",
+  "macOSVersion": "26.2 (25C56)",
+  "simulator": {
+    "device": "iPhone 17",
+    "runtime": "iOS 26.4 (23E244)",
+    "initialBootFinished": true,
+    "homeScreenObserved": true,
+    "shutdownAfterTest": true
+  },
+  "expoPrebuild": "success",
+  "podInstall": "success",
+  "generatedAppVersion": "2.5.0",
+  "generatedAppScheme": "t3code",
+  "workspaceBuilds": [
+    {
+      "destination": "generic/platform=iOS Simulator",
+      "exitCode": 70,
+      "error": "iOS 26.4 is not installed. Please download and install the platform from Xcode > Settings > Components."
+    },
+    {
+      "destination": "explicit disposable iPhone 17 simulator UUID",
+      "sdk": "iphonesimulator26.4",
+      "exitCode": 70,
+      "error": "Unable to find a destination matching the provided destination specifier"
+    }
+  ],
+  "generatedProjectRecovery": {
+    "simulatorOnlySettings": "A simulator SDK and platform override in the generated project still produced no destinations. The vendor-generated project settings were restored.",
+    "directTargetBuildExitCode": 74,
+    "directTargetError": "Packages are not supported when using legacy build locations, but the current project has them enabled."
+  },
+  "signedAppInstalled": false,
+  "nativeLinkDispatchObserved": false
+}
