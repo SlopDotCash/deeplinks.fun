@@ -38,7 +38,7 @@ jobs:
           curl -fsSL --proto '=https' --retry 1 --max-time 120 --max-filesize 270000000 "$source" -o "$package"
           test "$(stat -c %s "$package")" = 250456984
           printf '%s  %s\n' 86fb4ff8c161899e93b446dfdf5ac9d0c2788d0a6bc66adf03593a410b5eb561 "$package" | sha256sum -c
-          gh attestation verify "$package" --repo anomalyco/opencode --format json > "$scratch/evidence/vendor-attestation.json"
+          gh release verify-asset v2.4.5 "$package" --repo anomalyco/opencode --format json > "$scratch/evidence/vendor-attestation.json"
           sha256sum "$package" > "$scratch/evidence/vendor-sha256.txt"
           test "$(dpkg-deb --field "$package" Version)" = 2.4.5
           test "$(dpkg-deb --field "$package" Architecture)" = arm64
