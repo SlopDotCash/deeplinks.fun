@@ -1,0 +1,172 @@
+{
+  "checkedAtUtc": "2026-12-06",
+  "currentDocs": "https://docs.grok.com/build/modes-and-commands#core-tui-commands",
+  "legacyRemoval": "https://x.ai/changelog/build",
+  "historicalProducer": {
+    "commit": "2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8",
+    "formatter": "https://github.com/xai-org/grok-build/blob/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/crates/codegen/xai-grok-shell/src/remote/client.rs#L13-L19",
+    "permissionResponseSchema": "https://github.com/xai-org/grok-build/blob/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/crates/codegen/xai-grok-shell/src/remote/client.rs#L210-L214",
+    "permissionResponseUse": "https://github.com/xai-org/grok-build/blob/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/crates/codegen/xai-grok-shell/src/remote/client.rs#L396-L406",
+    "defaultUrlShape": "https://grok.com/build/share/<permission_id>",
+    "permissionIdSchema": "Server-issued permissionId is a String. The public client code provides no grammar."
+  },
+  "currentArtifact": {
+    "channel": "unified stable",
+    "pointer": "https://x.ai/cli/unified/latest",
+    "installerSource": "https://x.ai/cli/unified/install.sh",
+    "release": "2.0.13",
+    "format": "Mach-O arm64 executable",
+    "url": "https://x.ai/cli/unified/agent-host-2.0.13-macos-aarch64",
+    "sha256": "f32e573dfcc432013d72bfba2f185999040760ca2a1609bbae72a63f599921aa",
+    "checksumUrl": "https://x.ai/cli/unified/agent-host-2.0.13-macos-aarch64.sha256",
+    "sizeBytes": 311061024,
+    "signingAuthority": "Developer ID Application: X.AI Corporation (5Y6N3AJ54S)",
+    "strictCodeSignatureVerified": true,
+    "acpShareMethodLiteral": {
+      "value": "x.ai/share_session",
+      "byteOffset": 245234977
+    },
+    "workerShareHandler": {
+      "symbol": "xai_grok_pager_agent_host::acp::agent_host::worker::share::answer",
+      "address": "0x10230c1f4",
+      "callSite": "0x10230c234",
+      "target": "xai_grok_shell::extensions::share::admit_share",
+      "targetAddress": "0x104fe17ec"
+    },
+    "authenticationAndEligibilityMessagesObserved": true,
+    "currentCopiedUrlShapeConfirmed": false
+  },
+  "browserMethod": "Fresh signed-out browser contexts. Main-frame GET navigation, with all non-read HTTP methods and WebSockets blocked. Mobile browser profiles were emulated.",
+  "firstPartyPublicFixtureFound": false,
+  "signedIn": false,
+  "shareCreated": false,
+  "promptSubmitted": false,
+  "syntheticBrowserCases": {
+    "invalid-word": {
+      "url": "https://grok.com/build/share/agent-deeplinks-invalid-tui-share-fixture",
+      "notAnIssuedShareId": true,
+      "checkedAtUtc": "2026-12-06T13:52:05.323Z",
+      "profiles": [
+        {
+          "profile": "desktop-chromium",
+          "browserVersion": "158.0.8127.18",
+          "documentHops": [
+            {
+              "url": "https://grok.com/build/share/agent-deeplinks-invalid-tui-share-fixture",
+              "status": 307
+            },
+            {
+              "url": "https://grok.com/product/build",
+              "status": 200
+            }
+          ],
+          "visibleHeading": "Build your AI software factory."
+        },
+        {
+          "profile": "pixel-9-chromium",
+          "browserVersion": "158.0.8127.18",
+          "documentHops": [
+            {
+              "url": "https://grok.com/build/share/agent-deeplinks-invalid-tui-share-fixture",
+              "status": 307
+            },
+            {
+              "url": "https://grok.com/product/build",
+              "status": 200
+            }
+          ],
+          "visibleHeading": "Build your AI software factory."
+        },
+        {
+          "profile": "iphone-15-webkit",
+          "browserVersion": "27.2",
+          "documentHops": [
+            {
+              "url": "https://grok.com/build/share/agent-deeplinks-invalid-tui-share-fixture",
+              "status": 307
+            },
+            {
+              "url": "https://grok.com/product/build",
+              "status": 200
+            }
+          ],
+          "visibleHeading": "Build your AI software factory."
+        }
+      ],
+      "screenshot": {
+        "profile": "desktop-chromium",
+        "file": "invalid-word.png",
+        "sha256": "faf5df282deced8ca5bb5efe0a6c0df0d7427d16ee0e360d1cae6c895e864f69"
+      }
+    },
+    "synthetic-uuid": {
+      "url": "https://grok.com/build/share/00000000-0000-4000-8000-000000000093",
+      "notAnIssuedShareId": true,
+      "checkedAtUtc": "2026-12-06T13:53:15.535Z",
+      "profiles": [
+        {
+          "profile": "desktop-chromium",
+          "browserVersion": "158.0.8127.18",
+          "documentHops": [
+            {
+              "url": "https://grok.com/build/share/00000000-0000-4000-8000-000000000093",
+              "status": 307
+            },
+            {
+              "url": "https://grok.com/build/agents",
+              "status": 307
+            },
+            {
+              "url": "https://grok.com/product/build",
+              "status": 200
+            }
+          ],
+          "visibleHeading": "Build your AI software factory."
+        },
+        {
+          "profile": "pixel-9-chromium",
+          "browserVersion": "158.0.8127.18",
+          "documentHops": [
+            {
+              "url": "https://grok.com/build/share/00000000-0000-4000-8000-000000000093",
+              "status": 307
+            },
+            {
+              "url": "https://grok.com/build/agents",
+              "status": 307
+            },
+            {
+              "url": "https://grok.com/product/build",
+              "status": 200
+            }
+          ],
+          "visibleHeading": "Build your AI software factory."
+        },
+        {
+          "profile": "iphone-15-webkit",
+          "browserVersion": "27.2",
+          "documentHops": [
+            {
+              "url": "https://grok.com/build/share/00000000-0000-4000-8000-000000000093",
+              "status": 307
+            },
+            {
+              "url": "https://grok.com/build/agents",
+              "status": 307
+            },
+            {
+              "url": "https://grok.com/product/build",
+              "status": 200
+            }
+          ],
+          "visibleHeading": "Build your AI software factory."
+        }
+      ],
+      "screenshot": {
+        "profile": "iphone-15-webkit",
+        "file": "synthetic-uuid.png",
+        "sha256": "79f4ff1887b07578650566f0945c15eb7feae8e5660521c0b3cd54ccbb2b4d9d"
+      }
+    }
+  }
+}
