@@ -116,14 +116,12 @@ try {
     }
   }
   assert.ok(proof.result, "The stock button did not produce the expected native composer");
-  const focused = run(observe, ["click", join(evidence, "result.png"), secondLine, proof.result.windowID], 20000);
-  assert.equal(focused, secondLine, "The exact composer line was not a safe focus target");
-  proof.exactCopiedDraft = execFileSync(observe, ["copy", String(proof.pid)], { encoding: "utf8", timeout: 6000 });
-  assert.equal(proof.exactCopiedDraft, prompt, "The native composer did not copy the exact two-line draft");
   proof.scratchFiles = readdirSync(directory).sort();
   assert.deepEqual(proof.scratchFiles, [".git"]);
   proof.gitHeadUnchanged = run("/usr/bin/git", ["-C", directory, "rev-parse", "HEAD"]) === headBefore;
   assert.equal(proof.gitHeadUnchanged, true);
+  proof.exactCopiedDraft = execFileSync(observe, ["copy", String(proof.pid)], { encoding: "utf8", timeout: 6000 });
+  assert.equal(proof.exactCopiedDraft, prompt, "The naturally focused composer did not copy the exact two-line draft");
 } finally {
   writeFileSync(join(evidence, "proof.json"), JSON.stringify(proof, null, 2) + "\n");
   console.log(JSON.stringify(proof, null, 2));
