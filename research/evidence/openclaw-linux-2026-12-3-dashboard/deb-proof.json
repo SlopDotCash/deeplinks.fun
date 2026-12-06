@@ -1,0 +1,112 @@
+{
+  "uri": "openclaw://dashboard",
+  "defaultBeforeFirstStart": "OpenClaw.desktop",
+  "defaultAfterFirstStart": "openclaw-desktop-handler.desktop",
+  "freshFirstProcess": [
+    {
+      "pid": 5100,
+      "executable": "/usr/bin/openclaw-desktop",
+      "argv": [
+        "/usr/bin/openclaw-desktop"
+      ]
+    }
+  ],
+  "freshLastSample": [
+    {
+      "pid": 5100,
+      "executable": "/usr/bin/openclaw-desktop",
+      "argv": [
+        "/usr/bin/openclaw-desktop"
+      ]
+    }
+  ],
+  "postRegistrationFirstProcess": [
+    {
+      "pid": 5380,
+      "executable": "/usr/bin/openclaw-desktop",
+      "argv": [
+        "/usr/bin/openclaw-desktop",
+        "openclaw://dashboard"
+      ]
+    }
+  ],
+  "postRegistrationLastSample": [
+    {
+      "pid": 5380,
+      "executable": "/usr/bin/openclaw-desktop",
+      "argv": [
+        "/usr/bin/openclaw-desktop",
+        "openclaw://dashboard"
+      ]
+    }
+  ],
+  "environment": "Ubuntu 24.04.5 LTS x64, disposable Xvfb desktop, GIO and XDG; only loopback",
+  "sdk": {
+    "version": "0.1.96",
+    "tarballSha256": "95cad6d85cbb1e8918d15e02d11199a3b8b983ad8ae7fd8e6367555148bb8e5e"
+  },
+  "package": {
+    "name": "open-claw",
+    "version": "2026.12.3",
+    "architecture": "amd64",
+    "publisherSha256": "6365b84cb444d135baf72da0f928575e0bbef41ac24350f06cd5293b027ac975"
+  },
+  "installedEntry": [
+    "Exec=openclaw-desktop",
+    "Name=OpenClaw",
+    "MimeType=x-scheme-handler/openclaw"
+  ],
+  "runtimeEntry": [
+    "Name=OpenClaw",
+    "Exec=\"/usr/bin/openclaw-desktop\" %u",
+    "MimeType=x-scheme-handler/openclaw"
+  ],
+  "gioLaunchSignal": [
+    "signal time=1796574563.377563 sender=org.freedesktop.DBus -> destination=:1.0 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired",
+    "   string \":1.0\"",
+    "signal time=1796574563.377600 sender=org.freedesktop.DBus -> destination=:1.0 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost",
+    "   string \":1.0\"",
+    "signal time=1796574563.467761 sender=:1.1 -> destination=(null destination) serial=2 path=/org/gtk/gio/DesktopAppInfo; interface=org.gtk.gio.DesktopAppInfo; member=Launched",
+    "   array of bytes \"/usr/share/applications/OpenClaw.desktop\" + \\0",
+    "   string \"\"",
+    "   int64 5100",
+    "   array [",
+    "      string \"openclaw://dashboard\"",
+    "   ]",
+    "   array [",
+    "      dict entry(",
+    "         string \"origin-prgname\"",
+    "         variant             array of bytes \"gio open\" + \\0",
+    "      )",
+    "      dict entry(",
+    "         string \"origin-pid\"",
+    "         variant             int64 5094",
+    "      )",
+    "   ]",
+    "signal time=1796574574.327206 sender=:1.9 -> destination=(null destination) serial=2 path=/org/gtk/gio/DesktopAppInfo; interface=org.gtk.gio.DesktopAppInfo; member=Launched",
+    "   array of bytes \"/home/runner/work/_temp/openclaw-linux-123/data/applications/openclaw-desktop-handler.desktop\" + \\0",
+    "   string \"\"",
+    "   int64 5380",
+    "   array [",
+    "      string \"openclaw://dashboard\"",
+    "   ]",
+    "   array [",
+    "      dict entry(",
+    "         string \"origin-prgname\"",
+    "         variant             array of bytes \"gio open\" + \\0",
+    "      )",
+    "      dict entry(",
+    "         string \"origin-pid\"",
+    "         variant             int64 5374",
+    "      )",
+    "   ]"
+  ],
+  "networkInterfaces": [
+    "lo"
+  ],
+  "evidence": {
+    "job": 146157039468,
+    "artifact": 15997193512,
+    "artifactSha256": "41d660e5d9cdc8b85190aedc16f3e1af1e081172cfdd932e672d06fecec0c55d"
+  }
+}
