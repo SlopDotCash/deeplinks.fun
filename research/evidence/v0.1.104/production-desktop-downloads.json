@@ -1,0 +1,232 @@
+{
+  "origin": "https://deeplinks.fun/",
+  "bundle": "/assets/index-O8LpXqJu.js",
+  "browser": "Firefox 159.0",
+  "scope": "Trusted browser clicks opened official desktop installer or setup pages. Installer controls were left untouched.",
+  "results": [
+    {
+      "provider": "ChatGPT",
+      "tab": "Web",
+      "style": "Icons + names",
+      "href": "https://chatgpt.com/download/",
+      "clickedHref": "https://chatgpt.com/download/",
+      "visibleMarker": "Download ChatGPT for desktop"
+    },
+    {
+      "provider": "ChatGPT",
+      "tab": "Web",
+      "style": "Icons only",
+      "href": "https://chatgpt.com/download/",
+      "clickedHref": "https://chatgpt.com/download/",
+      "visibleMarker": "Download ChatGPT for desktop"
+    },
+    {
+      "provider": "ChatGPT",
+      "tab": "Desktop",
+      "style": "Icons + names",
+      "href": "https://chatgpt.com/download/",
+      "clickedHref": "https://chatgpt.com/download/",
+      "visibleMarker": "Download ChatGPT for desktop"
+    },
+    {
+      "provider": "ChatGPT",
+      "tab": "Desktop",
+      "style": "Icons only",
+      "href": "https://chatgpt.com/download/",
+      "clickedHref": "https://chatgpt.com/download/",
+      "visibleMarker": "Download ChatGPT for desktop"
+    },
+    {
+      "provider": "Claude",
+      "tab": "Web",
+      "style": "Icons + names",
+      "href": "https://claude.com/download",
+      "clickedHref": "https://claude.com/download",
+      "visibleMarker": "Download Claude"
+    },
+    {
+      "provider": "Claude",
+      "tab": "Web",
+      "style": "Icons only",
+      "href": "https://claude.com/download",
+      "clickedHref": "https://claude.com/download",
+      "visibleMarker": "Download Claude"
+    },
+    {
+      "provider": "Claude",
+      "tab": "Desktop",
+      "style": "Icons + names",
+      "href": "https://claude.com/download",
+      "clickedHref": "https://claude.com/download",
+      "visibleMarker": "Download Claude"
+    },
+    {
+      "provider": "Claude",
+      "tab": "Desktop",
+      "style": "Icons only",
+      "href": "https://claude.com/download",
+      "clickedHref": "https://claude.com/download",
+      "visibleMarker": "Download Claude"
+    },
+    {
+      "provider": "Grok Build",
+      "tab": "Web",
+      "style": "Icons + names",
+      "href": "https://cursor.com/download#downloads",
+      "clickedHref": "https://cursor.com/download#downloads",
+      "visibleMarker": "The Cursor desktop app is available for macOS, Windows, and Linux."
+    },
+    {
+      "provider": "Grok Build",
+      "tab": "Web",
+      "style": "Icons only",
+      "href": "https://cursor.com/download#downloads",
+      "clickedHref": "https://cursor.com/download#downloads",
+      "visibleMarker": "The Cursor desktop app is available for macOS, Windows, and Linux."
+    },
+    {
+      "provider": "Grok Build",
+      "tab": "Desktop",
+      "style": "Icons + names",
+      "href": "https://cursor.com/download#downloads",
+      "clickedHref": "https://cursor.com/download#downloads",
+      "visibleMarker": "The Cursor desktop app is available for macOS, Windows, and Linux."
+    },
+    {
+      "provider": "Grok Build",
+      "tab": "Desktop",
+      "style": "Icons only",
+      "href": "https://cursor.com/download#downloads",
+      "clickedHref": "https://cursor.com/download#downloads",
+      "visibleMarker": "The Cursor desktop app is available for macOS, Windows, and Linux."
+    },
+    {
+      "provider": "Grok Bot",
+      "tab": "Web",
+      "style": "Icons + names",
+      "href": "https://grok.com/bot/download",
+      "clickedHref": "https://grok.com/bot/download",
+      "visibleMarker": "Download Grok Bot"
+    },
+    {
+      "provider": "Grok Bot",
+      "tab": "Web",
+      "style": "Icons only",
+      "href": "https://grok.com/bot/download",
+      "clickedHref": "https://grok.com/bot/download",
+      "visibleMarker": "Download Grok Bot"
+    },
+    {
+      "provider": "Grok Bot",
+      "tab": "Desktop",
+      "style": "Icons + names",
+      "href": "https://grok.com/bot/download",
+      "clickedHref": "https://grok.com/bot/download",
+      "visibleMarker": "Download Grok Bot"
+    },
+    {
+      "provider": "Grok Bot",
+      "tab": "Desktop",
+      "style": "Icons only",
+      "href": "https://grok.com/bot/download",
+      "clickedHref": "https://grok.com/bot/download",
+      "visibleMarker": "Download Grok Bot"
+    },
+    {
+      "provider": "T3 Code",
+      "tab": "Web",
+      "style": "Icons + names",
+      "href": "https://t3.codes/download",
+      "clickedHref": "https://t3.codes/download",
+      "visibleMarker": "Download T3 Code"
+    },
+    {
+      "provider": "T3 Code",
+      "tab": "Web",
+      "style": "Icons only",
+      "href": "https://t3.codes/download",
+      "clickedHref": "https://t3.codes/download",
+      "visibleMarker": "Download T3 Code"
+    },
+    {
+      "provider": "T3 Code",
+      "tab": "Desktop",
+      "style": "Icons + names",
+      "href": "https://t3.codes/download",
+      "clickedHref": "https://t3.codes/download",
+      "visibleMarker": "Download T3 Code"
+    },
+    {
+      "provider": "T3 Code",
+      "tab": "Desktop",
+      "style": "Icons only",
+      "href": "https://t3.codes/download",
+      "clickedHref": "https://t3.codes/download",
+      "visibleMarker": "Download T3 Code"
+    },
+    {
+      "provider": "OpenCode",
+      "tab": "Web",
+      "style": "Icons + names",
+      "href": "https://opencode.ai/desktop#download",
+      "clickedHref": "https://opencode.ai/desktop#download",
+      "visibleMarker": "Download"
+    },
+    {
+      "provider": "OpenCode",
+      "tab": "Web",
+      "style": "Icons only",
+      "href": "https://opencode.ai/desktop#download",
+      "clickedHref": "https://opencode.ai/desktop#download",
+      "visibleMarker": "Download"
+    },
+    {
+      "provider": "OpenCode",
+      "tab": "Desktop",
+      "style": "Icons + names",
+      "href": "https://opencode.ai/desktop#download",
+      "clickedHref": "https://opencode.ai/desktop#download",
+      "visibleMarker": "Download"
+    },
+    {
+      "provider": "OpenCode",
+      "tab": "Desktop",
+      "style": "Icons only",
+      "href": "https://opencode.ai/desktop#download",
+      "clickedHref": "https://opencode.ai/desktop#download",
+      "visibleMarker": "Download"
+    },
+    {
+      "provider": "OpenClaw",
+      "tab": "Web",
+      "style": "Icons + names",
+      "href": "https://docs.openclaw.ai/platforms",
+      "clickedHref": "https://docs.openclaw.ai/platforms",
+      "visibleMarker": "Choose your OS"
+    },
+    {
+      "provider": "OpenClaw",
+      "tab": "Web",
+      "style": "Icons only",
+      "href": "https://docs.openclaw.ai/platforms",
+      "clickedHref": "https://docs.openclaw.ai/platforms",
+      "visibleMarker": "Choose your OS"
+    },
+    {
+      "provider": "OpenClaw",
+      "tab": "Desktop",
+      "style": "Icons + names",
+      "href": "https://docs.openclaw.ai/platforms",
+      "clickedHref": "https://docs.openclaw.ai/platforms",
+      "visibleMarker": "Choose your OS"
+    },
+    {
+      "provider": "OpenClaw",
+      "tab": "Desktop",
+      "style": "Icons only",
+      "href": "https://docs.openclaw.ai/platforms",
+      "clickedHref": "https://docs.openclaw.ai/platforms",
+      "visibleMarker": "Choose your OS"
+    }
+  ]
+}
