@@ -157,7 +157,10 @@ try {
     proof.dispatches.push(step);
     if (phase === "warm") assert.equal(before, processInfo.pid);
     else assert.equal(before, null);
-    run("xdg-open", [href]);
+    // A cold desktop inherits the opener's pipes and keeps them open after xdg-open exits.
+    const opener = spawn("xdg-open", [href], { stdio: "ignore" });
+    opener.on("error", error => { step.openerError = error.code; });
+    opener.on("exit", (code, signal) => { step.openerExit = { code, signal }; });
     step.gioLaunch = await eventually("GIO did not relay the exact desktop link", 32, () => parseGio(messages, href));
     const pid = phase === "warm" ? before : step.gioLaunch.pid;
     if (phase === "cold") assert.notEqual(pid, processInfo.pid);
