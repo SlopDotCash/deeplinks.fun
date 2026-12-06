@@ -1193,6 +1193,29 @@ test("opens a local Codex plugin’s detail or share flow from an absolute marke
   assert.equal(getAgentLink("codex", "desktop", { ...options, mode: "install" }), null);
 });
 
+test("opens a Codex desktop pet install review with an HTTPS sprite sheet", () => {
+  const imageUrl = "https://example.com/pet%20cat.webp?theme=dark&variant=2";
+  const target = "Review Cat + café";
+  const options = { action: "pet-install", target, imageUrl };
+  const uri = `codex://pets/install?name=${encodeURIComponent(target)}&imageUrl=${encodeURIComponent(imageUrl)}`;
+  for (const agent of ["codex", "chatgpt"]) {
+    assert.equal(getAgentLink(agent, "desktop", options), uri);
+    assert.equal(getAgentRoute(agent, "desktop", "pet-install").behavior, "confirm");
+    for (const spriteVersionNumber of ["1", "2"]) {
+      assert.equal(getAgentLink(agent, "desktop", { ...options, description: special, spriteVersionNumber }),
+        `${uri}&description=${encodeURIComponent(special)}&spriteVersionNumber=${spriteVersionNumber}`);
+    }
+    for (const platform of ["web", "ios", "android", "cli"]) assert.equal(getAgentLink(agent, platform, options), null);
+  }
+  for (const bad of [undefined, "http://example.com/pet.webp", "https:/example.com/pet.webp", "https:///example.com/pet.webp",
+    "https://name@example.com/pet.webp", "https://example.com/a b.webp", "https://example.com/\npet.webp",
+    "https://example.com\\a.webp", "data:image/webp;base64,QQ=="]) {
+    assert.equal(getAgentLink("codex", "desktop", { ...options, imageUrl: bad }), null);
+  }
+  assert.equal(getAgentLink("codex", "desktop", { ...options, target: " " }), null);
+  assert.equal(getAgentLink("codex", "desktop", { ...options, spriteVersionNumber: "3" }), null);
+});
+
 test("builds a ChatGPT Work plugin draft and a separate install review", () => {
   const id = "Plugin_60db802073a48191b7256d1c268d7a47";
   const target = `https://chatgpt.com/plugins/${id}`;

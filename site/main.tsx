@@ -34,7 +34,8 @@ const TABS: readonly { id: TabId; label: string }[] = [
 const DESKTOP_CHAT_AGENTS = ["chatgpt", "codex"] as const;
 type DesktopChatAgent = (typeof DESKTOP_CHAT_AGENTS)[number];
 
-type DesktopToolField = "cwd" | "repo" | "session" | "workspace" | "path" | "originUrl" | "folders" | "files" | "target" | "marketplacePath" | "mode";
+type DesktopToolField = "cwd" | "repo" | "session" | "workspace" | "path" | "originUrl" | "folders" | "files" | "target" | "marketplacePath" | "mode"
+  | "imageUrl" | "description" | "spriteVersionNumber";
 
 interface DesktopToolExample {
   agent: "claude" | "claude-code" | "github-copilot" | "codex";
@@ -96,6 +97,17 @@ const DESKTOP_TOOL_EXAMPLES: readonly DesktopToolExample[] = [
     ],
     note: "Use a marketplace.json file on the same computer as the desktop app.",
     invalidInput: "Enter a plugin name and an absolute path to marketplace.json.",
+  },
+  {
+    agent: "codex", platform: "desktop", action: "pet-install", label: "Pet review", name: "Codex pet review",
+    fields: [
+      { key: "target", label: "Pet name", placeholder: "Dewey" },
+      { key: "imageUrl", label: "HTTPS sprite-sheet URL", placeholder: "https://example.com/pets/spritesheet.webp" },
+      { key: "description", label: "Description (optional)", placeholder: "" },
+      { key: "spriteVersionNumber", label: "Sprite-sheet format", placeholder: "" },
+    ],
+    note: "Pets must be enabled in the desktop app.",
+    invalidInput: "Enter a pet name and an HTTPS sprite-sheet URL.",
   },
 ];
 

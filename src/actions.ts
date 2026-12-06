@@ -6,9 +6,11 @@ export type AgentActionId =
   | "custom-gpt" | "gem" | "project" | "shared-chat" | "team-bot" | "bot-template" | "bot-marketplace" | "bot-page" | "remote-session" | "server-pair"
   | "settings" | "add-ssh-host" | "skills" | "automations" | "command" | "rule" | "pull-request" | "marketplace" | "install" | "ide-open"
   | "cowork" | "add-environment" | "local-web" | "shared-canvas" | "imagine-post" | "published-app" | "remote-computer" | "manage-shares"
-  | "existing-chat" | "cowork-session" | "local-plugin";
+  | "existing-chat" | "cowork-session" | "local-plugin" | "pet-install";
 
-export type AgentActionField = "target" | "tool" | "appPath" | "marketplace" | "marketplacePath" | "mode" | "config" | "prompt" | "content" | "folders" | "files";
+export type AgentActionField =
+  | "target" | "tool" | "appPath" | "marketplace" | "marketplacePath" | "mode" | "config" | "prompt" | "content" | "folders" | "files"
+  | "imageUrl" | "description" | "spriteVersionNumber";
 
 export interface AgentActionInput {
   readonly field: AgentActionField;
@@ -1222,7 +1224,31 @@ const codexAutomations: ActionDefinition = {
   prepare: (_fields, url) => url,
 };
 
-const codexDesktopActions = [codexPlugin, codexLocalPlugin, codexInstall, codexPluginChat, codexSettings, codexAddSshHost, codexSkills, codexAutomations];
+const codexPetInstall: ActionDefinition = {
+  id: "pet-install", label: "Review a desktop pet", url: "codex://pets/install",
+  behavior: "confirm", evidence: "documented", sources: [`${desktopPlugins}#pets`],
+  fields: { target: "name", imageUrl: "imageUrl", description: "description", spriteVersionNumber: "spriteVersionNumber" },
+  required: ["target", "imageUrl"],
+  inputs: [
+    input("target", "Pet name", "Dewey"),
+    input("imageUrl", "HTTPS sprite-sheet URL", "https://persistent.oaistatic.com/codex/pets/v1/dewey-spritesheet-v4.webp"),
+    input("description", "Description (optional)"),
+    { field: "spriteVersionNumber", label: "Sprite-sheet format", choices: [
+      { value: "", label: "Default (version 1)" }, { value: "2", label: "Version 2" },
+    ] },
+  ],
+  note: "Opens the install review when Pets is enabled in the desktop app. The sprite sheet must be available to the recipient over HTTPS.",
+  prepare: ({ target, imageUrl, spriteVersionNumber }, url) => {
+    if (!target || unsafeCharacters.test(target) || !imageUrl || /[\\\s]/u.test(imageUrl) ||
+      unsafeCharacters.test(imageUrl) || !/^https:\/\/[^/]/iu.test(imageUrl)) return null;
+    if (spriteVersionNumber !== undefined && !["1", "2"].includes(spriteVersionNumber)) return null;
+    const image = parseUrl(imageUrl);
+    return image?.protocol === "https:" && image.hostname && !image.username && !image.password ? url : null;
+  },
+};
+
+const codexDesktopActions = [codexPlugin, codexLocalPlugin, codexInstall, codexPluginChat, codexSettings, codexAddSshHost, codexSkills,
+  codexAutomations, codexPetInstall];
 const claudeCowork: ActionDefinition = {
   id: "cowork", label: "Open Claude Cowork", url: "claude://cowork/new",
   behavior: "draft", evidence: "documented", sources: [
