@@ -53,13 +53,18 @@ if mode == "resolve" {
 let request = VNRecognizeTextRequest()
 request.recognitionLevel = .accurate
 request.usesLanguageCorrection = false
+if mode == "ocr-prompt" {
+    // The synthetic review is centered in the native window captured on the stock 1024-point runner display.
+    // Recognize its plain textarea separately so the full-window pass does not merge it with the box border.
+    request.regionOfInterest = CGRect(x: 0.275, y: 0.49, width: 0.44, height: 0.105)
+}
 try VNImageRequestHandler(url: URL(fileURLWithPath: args[2])).perform([request])
 let rows = (request.results ?? []).compactMap { observation -> (String, CGRect)? in
     guard let text = observation.topCandidates(1).first?.string else { return nil }
     return (text, observation.boundingBox)
 }
 
-if mode == "ocr" {
+if mode == "ocr" || mode == "ocr-prompt" {
     print(rows.map { $0.0 }.joined(separator: "\n"))
     exit(0)
 }

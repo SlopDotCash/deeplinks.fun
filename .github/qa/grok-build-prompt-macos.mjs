@@ -31,8 +31,8 @@ function state() {
 function signIn(text) {
   return /log\s*in/i.test(text) && /sign\s*up/i.test(text);
 }
-function review(text) {
-  const exactMarkerLines = marker.split('\n').every(line => text.split('\n').some(found => found.trim() === line));
+function review(text, promptText) {
+  const exactMarkerLines = promptText === marker;
   return { titleVisible: /Create\s+chat\s+with\s+prompt/i.test(text), exactMarkerLines,
     cancelVisible: /\bCancel\b/i.test(text), createChatVisible: /\bCreate\s+Chat\b/i.test(text) };
 }
@@ -48,7 +48,8 @@ function inspect(label) {
   assert.equal(verified.frontmost.pid, owner.pid, 'Frontmost app changed during native capture');
   assert.ok(verified.frontmostOwnedVisibleWindows.some(item => item.id === window.id), 'Captured native window closed');
   const text = checked(observer, ['ocr', screen], 14000);
-  return { owner, window, text, signInVisible: signIn(text), review: review(text) };
+  const promptText = /Create\s+chat\s+with\s+prompt/i.test(text) ? checked(observer, ['ocr-prompt', screen], 14000) : '';
+  return { owner, window, text, promptText, signInVisible: signIn(text), review: review(text, promptText) };
 }
 async function collect(label, timeout, predicate) {
   const until = Date.now() + timeout;
