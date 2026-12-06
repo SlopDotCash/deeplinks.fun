@@ -1,0 +1,79 @@
+{
+  "package": "agent-deeplinks@0.1.81",
+  "utcDate": "2026-12-06",
+  "scope": "Public first HTTP redirect only. No login, retail dispatch, or private agent used.",
+  "checks": [
+    {
+      "platform": "web",
+      "label": "inbox",
+      "href": "https://cursor.com/agents",
+      "status": 307,
+      "signIn": "/api/auth/login",
+      "originalTargetPreserved": "https://cursor.com/agents"
+    },
+    {
+      "platform": "web",
+      "label": "personal",
+      "href": "https://cursor.com/agents/bc-00000000-0000-4000-8000-000000000081",
+      "status": 307,
+      "signIn": "/api/auth/login",
+      "originalTargetPreserved": "https://cursor.com/agents/bc-00000000-0000-4000-8000-000000000081"
+    },
+    {
+      "platform": "web",
+      "label": "team",
+      "href": "https://cursor.com/t/deeplinks-qa-example/agents/bc-00000000-0000-4000-8000-000000000081",
+      "status": 307,
+      "signIn": "/api/auth/login",
+      "originalTargetPreserved": "https://cursor.com/t/deeplinks-qa-example/agents/bc-00000000-0000-4000-8000-000000000081"
+    },
+    {
+      "platform": "ios",
+      "label": "inbox",
+      "href": "https://cursor.com/agents",
+      "status": 307,
+      "signIn": "/api/auth/login",
+      "originalTargetPreserved": "https://cursor.com/agents"
+    },
+    {
+      "platform": "ios",
+      "label": "personal",
+      "href": "https://cursor.com/agents/bc-00000000-0000-4000-8000-000000000081",
+      "status": 307,
+      "signIn": "/api/auth/login",
+      "originalTargetPreserved": "https://cursor.com/agents/bc-00000000-0000-4000-8000-000000000081"
+    },
+    {
+      "platform": "ios",
+      "label": "team",
+      "href": "https://cursor.com/t/deeplinks-qa-example/agents/bc-00000000-0000-4000-8000-000000000081",
+      "status": 307,
+      "signIn": "/api/auth/login",
+      "originalTargetPreserved": "https://cursor.com/t/deeplinks-qa-example/agents/bc-00000000-0000-4000-8000-000000000081"
+    },
+    {
+      "platform": "android",
+      "label": "inbox",
+      "href": "https://cursor.com/agents",
+      "status": 307,
+      "signIn": "/api/auth/login",
+      "originalTargetPreserved": "https://cursor.com/agents"
+    },
+    {
+      "platform": "android",
+      "label": "personal",
+      "href": "https://cursor.com/agents/bc-00000000-0000-4000-8000-000000000081",
+      "status": 307,
+      "signIn": "/api/auth/login",
+      "originalTargetPreserved": "https://cursor.com/agents/bc-00000000-0000-4000-8000-000000000081"
+    },
+    {
+      "platform": "android",
+      "label": "team",
+      "href": "https://cursor.com/t/deeplinks-qa-example/agents/bc-00000000-0000-4000-8000-000000000081",
+      "status": 307,
+      "signIn": "/api/auth/login",
+      "originalTargetPreserved": "https://cursor.com/t/deeplinks-qa-example/agents/bc-00000000-0000-4000-8000-000000000081"
+    }
+  ]
+}

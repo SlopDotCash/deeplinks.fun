@@ -78,5 +78,7 @@
     ],
     "invalidSignatures": 0,
     "missingSignatures": 0
-  }
+  },
+  "grokBuildFixedDestinationChecks": 9,
+  "grokBuildProviderRouteProof": "grok-build-platform-http.json"
 }
