@@ -1,0 +1,45 @@
+name: OpenCode 2.4.5 Windows arm64 saved session QA
+
+on:
+  push:
+    branches: [codex/opencode-windows-245-arm64-session-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: windows-11-arm
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify the public v0.1.88 npm tarball
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'opencode-saved-session-sdk'
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          $asset = Join-Path $dir 'agent-deeplinks.tgz'
+          curl.exe -fLsS --max-time 30 https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.88.tgz -o $asset
+          if ($LASTEXITCODE -ne 0) { throw 'The public release tarball did not download.' }
+          if ((Get-FileHash $asset -Algorithm SHA256).Hash.ToLowerInvariant() -cne 'ee71e48dad011d9da03e5290db68d942681bc7362c5724f2919aa407202a4203') { throw 'Unexpected release tarball digest.' }
+          tar.exe -xzf $asset -C $dir
+          if ($LASTEXITCODE -ne 0) { throw 'The public release tarball did not extract.' }
+          $manifest = Get-Content -LiteralPath (Join-Path $dir 'package/package.json') -Raw | ConvertFrom-Json
+          if ($manifest.version -cne '0.1.88') { throw 'Unexpected package version.' }
+          "OPENCODE_QA_SDK_ENTRY=$(Join-Path $dir 'package/dist/index.js')" >> $env:GITHUB_ENV
+      - name: Open warm and cold idle sessions through Windows Shell
+        shell: pwsh
+        run: ./.github/qa/opencode-windows-245-session.ps1
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: opencode-2.4.5-windows-arm64-saved-session
+          path: ${{ runner.temp }}/opencode-245-session-qa/evidence
+          if-no-files-found: warn
+          retention-days: 14
