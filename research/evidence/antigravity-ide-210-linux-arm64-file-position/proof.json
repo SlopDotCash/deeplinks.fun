@@ -1,5 +1,5 @@
 {
-  "verifiedAtUtc": "2026-12-06T20:18:43+00:00",
+  "verifiedAtUtc": "2026-12-06T20:19:56+00:00",
   "platform": {
     "os": "Ubuntu 24.04.5 LTS",
     "architecture": "AArch64",
@@ -37,32 +37,33 @@
     },
     "isolatedDesktopEntry": "antigravity-ide-qa.desktop",
     "entryMimeType": "x-scheme-handler/antigravity-ide",
-    "entryCommand": "\"/home/ubuntu/ide-fixture/ide/antigravity-ide\" \"--user-data-dir=/home/ubuntu/agide-proof/profile/ide\" \"--extensions-dir=/home/ubuntu/agide-proof/profile/extensions\" --disable-gpu --remote-debugging-address=127.0.0.1 --remote-debugging-port=9337 --open-url -- %u",
+    "entryCommand": "\"/home/ubuntu/ide-fixture/ide/antigravity-ide\" \"--user-data-dir=/home/ubuntu/agide-final/profile/ide\" \"--extensions-dir=/home/ubuntu/agide-final/profile/extensions\" --disable-gpu --remote-debugging-address=127.0.0.1 --remote-debugging-port=9337 --open-url -- %u",
     "dispatchCommand": "xdg-open",
     "gioAfterRegistration": "Default application for \u201cx-scheme-handler/antigravity-ide\u201d: antigravity-ide-qa.desktop\nRegistered applications:\n\tantigravity-ide-qa.desktop\nRecommended applications:\n\tantigravity-ide-qa.desktop",
     "exactColdUrlObservedInProcessArguments": true
   },
   "fixture": {
-    "path": "/home/ubuntu/agide-proof/QA ARM64 cursor 210.txt",
+    "path": "/home/ubuntu/agide-final/QA ARM64 cursor 210.txt",
     "contentsSha256": "f4618bef06c283823d3dfc4a5b01577cbfa0e5aa1d1c8832b08fd667e5c6799b",
-    "beforeWarmDispatchSha256": "f4618bef06c283823d3dfc4a5b01577cbfa0e5aa1d1c8832b08fd667e5c6799b",
+    "bytesMatchedFixtureBeforeWarmDispatch": true,
     "postDispatchSha256": "f4618bef06c283823d3dfc4a5b01577cbfa0e5aa1d1c8832b08fd667e5c6799b",
-    "fixtureBytesUnchangedAfterColdApprovalAndWarmReview": true
+    "fixtureBytesUnchangedAfterBothApprovals": true
   },
   "cases": [
     {
       "startup": "cold",
-      "url": "antigravity-ide://file/home/ubuntu/agide-proof/QA%20ARM64%20cursor%20210.txt%3A12%3A8",
-      "ideProcess": 11327,
+      "url": "antigravity-ide://file/home/ubuntu/agide-final/QA%20ARM64%20cursor%20210.txt%3A12%3A8",
+      "ideProcess": 12288,
       "title": "Antigravity IDE - QA ARM64 cursor 210.txt",
       "reviewConfirmedOnce": true,
-      "reviewText": "A An external application wants to open \u2018~/agide- proof/QA ARM64 cursor 210.txt:12:8' in Antigravity IDE. Do you want to open this file or folder? If you did not initiate this request, it may represent an attempted attack on your system. Unless you took an explicit action to initiate this request, you should press 'No' Allow opening local paths without asking No Yes",
+      "reviewText": "A An external application wants to open \u2018~/agide-final/ QA ARM64 cursor 210.txt:12:8' in Antigravity IDE. Do you want to open this file or folder? If you did not initiate this request, it may represent an attempted attack on your system. Unless you took an explicit action to initiate this request, you should press 'No' Allow opening local paths without asking No Yes",
       "clickedGetStarted": true,
       "editorCursor": "Ln 12, Col 8",
       "visibleFixtureMarker": "Cold cursor target, twelve",
       "visibleStatusBar": [
         "Restricted Mode",
         "0 \n 0",
+        "Tab Settings",
         "Plain Text",
         "LF",
         "UTF-8",
@@ -71,19 +72,38 @@
       ],
       "editorMode": "Restricted Mode",
       "screenshotSha256": {
-        "cold-file-review.png": "b2adfc1446dc3930f9f255f6e53bccff4a78ecce1e4b050cc54457c7fb95a947",
-        "cold-editor.png": "6c8999c3ff3635c999e83affa1dc24b0afb61b7b4540d8bed832d1116be8c1a9"
+        "cold-file-review.png": "aa037d93dbe36d64c63b4869698bc08bd911cb392298b232c9de018a594e204a",
+        "cold-editor.png": "5186d8ea801be172f63b95298d3506692daac722997d8e2536ba286db17bcbc7"
+      }
+    },
+    {
+      "startup": "warm",
+      "url": "antigravity-ide://file/home/ubuntu/agide-final/QA%20ARM64%20cursor%20210.txt%3A20%3A4",
+      "ideProcess": 12288,
+      "title": "Antigravity IDE - QA ARM64 cursor 210.txt",
+      "reviewConfirmedOnce": true,
+      "reviewText": "A An external application wants to open \u2018~/agide-final/ QA ARM64 cursor 210.txt:20:4' in Antigravity IDE. Do you want to open this file or folder? If you did not initiate this request, it may represent an attempted attack on your system. Unless you took an explicit action to initiate this request, you should press 'No' Allow opening local paths without asking No Yes",
+      "clickedGetStarted": false,
+      "editorCursor": "Ln 20, Col 4",
+      "visibleFixtureMarker": "Warm cursor target, twenty",
+      "visibleStatusBar": [
+        "Restricted Mode",
+        "0 \n 0",
+        "Tab Settings",
+        "Plain Text",
+        "LF",
+        "UTF-8",
+        "Spaces: 4",
+        "Ln 20, Col 4"
+      ],
+      "editorMode": "Restricted Mode",
+      "screenshotSha256": {
+        "warm-file-review.png": "768d1665aea6f5771a8354954ddc5813522b5d6b0258dd09de41bc9c5e639b81",
+        "warm-editor.png": "8fc12d2490af2e07c652986d544344ee3baa37dd9da9cd88c60781cc26fcaa17"
       }
     }
   ],
-  "warmReview": {
-    "url": "antigravity-ide://file/home/ubuntu/agide-proof/QA%20ARM64%20cursor%20210.txt%3A20%3A4",
-    "reviewText": "A An external application wants to open \u2018~/agide- proof/QA ARM64 cursor 210.txt:20:4' in Antigravity IDE. Do you want to open this file or folder? If you did not initiate this request, it may represent an attempted attack on your system. Unless you took an explicit action to initiate this request, you should press 'No' Allow opening local paths without asking No Yes",
-    "oneTimeReviewApproved": false,
-    "warmEditorPositionObserved": false,
-    "firstRunHarnessError": "xdotool failed: spawnSync xdotool ETIMEDOUT",
-    "screenshotSha256": "8d4a49be496c7d94606345164054f8f9a506432a3438c12f86f343903f36a3cf"
-  },
+  "warmUsedSameIdeProcess": true,
   "accountUsed": false,
   "termsAccepted": false,
   "workspaceTrustGranted": false,
