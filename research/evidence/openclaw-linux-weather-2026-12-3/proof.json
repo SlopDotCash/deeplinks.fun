@@ -1,0 +1,37 @@
+{
+  "appImageVersion": "2026.12.3",
+  "gatewayVersion": "2026.12.3",
+  "libraryVersion": "0.1.80",
+  "appImageSha256": "c2543809c6e47d31e8989b7a1102c5ee07ae7d1945f4528340a5b62b3d252c3a",
+  "gatewayPackageIntegrity": "sha512-ZEgIm5BgB2z74hJq8xYgOIGgSZLf3mn6nN1rcnNC4nu9nfxQKkO6njgT/zFBiLJ0Ancww/bB/rumvY7nN3DTgA==",
+  "bundledControlUi": {
+    "status": 200,
+    "sourceBuildOverride": false,
+    "indexSha256": "6dc157ab3a13d36354569324d2c4a48d83f08ee30aed853c1556634d906d3ac4"
+  },
+  "gatewayReady": {
+    "http": 200,
+    "ready": true
+  },
+  "route": {
+    "uri": "openclaw://skills/install?name=%40steipete%2Fweather",
+    "target": "/control-proof/skills?clawhub=%40steipete%2Fweather",
+    "exactGatewayPath": true,
+    "sameApp": true,
+    "nativeGatewayAuth": true,
+    "exactRegistryRead": true,
+    "visibleTitle": true,
+    "visibleExactAuthor": true
+  },
+  "visiblePublisher": "Peter Steinberger (@steipete)",
+  "visibleAddInScreenshot": true,
+  "clickedAdd": false,
+  "grounding": "Unmodified signed app channels and bundled Gateway UI. Registry reads were replayed from first-party public ClawHub metadata.",
+  "modelRequests": 0,
+  "catalogWrites": 0,
+  "screenshot": "review.png",
+  "screenshotSha256": "6ac0503a6fdf05c14d8237b346223c99dfd4b07d3e33b6fd3a699b34e6215d6a",
+  "run": "https://github.com/lalalune/agent-deeplinks/actions/runs/47612915197",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47612915197/artifacts/15971004831",
+  "artifactSha256": "cc95b49264b626c2368347caa84414e1256b8b37a653fd9ba899cbca7cb68da2"
+}

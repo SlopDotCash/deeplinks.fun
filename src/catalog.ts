@@ -56,10 +56,10 @@ export interface Agent {
   readonly routes: Readonly<Partial<Record<Platform, AgentRoute>>>;
 }
 
-const cursorDocs = "https://cursor.com/docs/reference/deeplinks";
-const cursorCloudDocs = "https://cursor.com/docs/cloud-agent";
+const cursorDocs = "https://docs.grok.com/build/agents-window/reference/deeplinks";
+const cursorCloudDocs = "https://docs.grok.com/build/agents-window/cloud-agent";
 const cursorCloud = "https://cursor.com/agents";
-const cursorCloudApi = "https://cursor.com/docs/cloud-agent/api/endpoints";
+const cursorCloudApi = "https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints";
 const cursorCloudDesktop = "https://forum.cursor.com/t/open-by-id-url-for-the-cloud-agent/159908/7";
 const openClawBrowserDocs = "https://docs.openclaw.ai/web/urls";
 const openClawBeamDocs = "https://docs.openclaw.ai/plugins/beam";
@@ -115,9 +115,8 @@ const vibestack = "https://vibestack.fun/";
 const cursorIosAssociation = "https://cursor.com/.well-known/apple-app-site-association";
 const iosAssociationCheck = "https://github.com/lalalune/agent-deeplinks/actions/runs/45493929967/artifacts/14966133706";
 const grokIosAssociation = "https://grok.com/.well-known/apple-app-site-association";
-const grokBuildHome = "https://grok.com/build";
-const grokBuildDocs = "https://docs.x.ai/build/overview";
-const grokBuildHomeSource = "https://github.com/xai-org/grok-build/blob/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/crates/codegen/xai-grok-shell/src/agent/app.rs#L407-L420";
+const grokBuildRename = "https://forum.cursor.com/t/cursor-is-now-grok-build/179623";
+const grokBuildMobileDocs = "https://docs.grok.com/build/agents-window/cloud-agent/mobile";
 const grokBuildAppleAssociation = "https://app-site-association.cdn-apple.com/a/v1/grok.com";
 const grokAndroidAssociation = "https://grok.com/.well-known/assetlinks.json";
 const grokAndroidRuntime = "https://github.com/lalalune/agent-deeplinks/actions/runs/45680807835/artifacts/15053174564";
@@ -159,6 +158,26 @@ const cursorRoute = {
   required: ["prompt"],
   urlLimit: 10_000,
 } as const satisfies Omit<AgentRoute, "url">;
+
+const cursorDesktopRoute = {
+  ...cursorRoute,
+  url: "cursor://anysphere.cursor-deeplink/prompt",
+  evidence: "verified",
+  encodeQueryValuesTwice: true,
+  sources: [
+    cursorDocs,
+    grokBuildRename,
+    cursorCloudDesktop,
+    "https://github.com/lalalune/agent-deeplinks/actions/runs/45491150004/job/138789493816",
+    "https://github.com/lalalune/agent-deeplinks/actions/runs/45491628951/job/138791208997",
+    "https://github.com/lalalune/agent-deeplinks/actions/runs/45492105855/artifacts/14968450079",
+    "https://github.com/lalalune/agent-deeplinks/actions/runs/45460026095/job/138679769952",
+    "https://github.com/lalalune/agent-deeplinks/actions/runs/45460380555/job/138681026834",
+    "https://github.com/lalalune/agent-deeplinks/actions/runs/45489023213/artifacts/14966850011",
+    "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/cursor-cloud-agent-macos/proof.json",
+  ],
+  note: "Cursor 3.31.15 showed the exact draft in the classic editor on macOS, Ubuntu, and Windows. The playground’s existing Cloud Agent button cold-opened signed Cursor 3.32.10 on Apple Silicon to sign-in. Opening a Cloud Agent requires access to it.",
+} as const satisfies AgentRoute;
 
 const claudeCodeMobileRoute = {
   url: "claude://code/new",
@@ -239,7 +258,7 @@ const catalog = {
   cursor: {
     name: "Cursor",
     home: "https://cursor.com/",
-    description: "Coding editor and agent",
+    description: "Legacy SDK name for the Grok Build coding editor and agent",
     routes: {
       web: {
         ...cursorRoute,
@@ -255,24 +274,7 @@ const catalog = {
         ],
         note: "The browser preview reached Cursor’s native review on Ubuntu. Cursor’s handoff turned a literal plus into a space in that review. An empty link opens the Cloud Agents inbox. Individual Cloud Agent URLs reached Cursor sign-in.",
       },
-      desktop: {
-        ...cursorRoute,
-        url: "cursor://anysphere.cursor-deeplink/prompt",
-        evidence: "verified",
-        encodeQueryValuesTwice: true,
-        sources: [
-          cursorDocs,
-          cursorCloudDesktop,
-          "https://github.com/lalalune/agent-deeplinks/actions/runs/45491150004/job/138789493816",
-          "https://github.com/lalalune/agent-deeplinks/actions/runs/45491628951/job/138791208997",
-          "https://github.com/lalalune/agent-deeplinks/actions/runs/45492105855/artifacts/14968450079",
-          "https://github.com/lalalune/agent-deeplinks/actions/runs/45460026095/job/138679769952",
-          "https://github.com/lalalune/agent-deeplinks/actions/runs/45460380555/job/138681026834",
-          "https://github.com/lalalune/agent-deeplinks/actions/runs/45489023213/artifacts/14966850011",
-          "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/cursor-cloud-agent-macos/proof.json",
-        ],
-        note: "Cursor 3.31.15 showed the exact draft in the classic editor on macOS, Ubuntu, and Windows. The playground’s existing Cloud Agent button cold-opened signed Cursor 3.32.10 on Apple Silicon to sign-in. Opening a Cloud Agent requires access to it.",
-      },
+      desktop: cursorDesktopRoute,
       ios: {
         url: cursorCloud,
         behavior: "launch",
@@ -336,32 +338,33 @@ const catalog = {
   },
   "grok-build": {
     name: "Grok Build",
-    home: "https://x.ai/build",
+    home: "https://grok.com/product/build",
     description: "xAI’s coding agent and Cloud Agents workspace",
     routes: {
       web: {
-        url: grokBuildHome,
-        behavior: "launch",
-        evidence: "observed",
-        sources: [grokBuildDocs, grokBuildHomeSource, grokBuildAppleAssociation],
-        fields: { cloudAgent: "" },
-        note: "Opens the Grok Build inbox or an existing Cloud Agent. iOS may hand existing-agent URLs to Cursor. Viewing an agent requires access.",
+        ...cursorRoute,
+        url: "https://cursor.com/link/prompt",
+        launchUrl: cursorCloud,
+        behavior: "handoff",
+        sources: [cursorDocs, cursorCloudDocs, grokBuildRename],
+        note: "The browser prompt opens a review before handing off to Grok Build. A blank link opens the Cloud Agents inbox.",
       },
+      desktop: cursorDesktopRoute,
       ios: {
-        url: `${grokBuildHome}/agents`,
+        url: cursorCloud,
         behavior: "handoff",
         evidence: "source",
-        sources: [grokIosAssociation, grokBuildAppleAssociation, "https://apps.apple.com/us/app/cursor/id6767085653"],
+        sources: [cursorIosAssociation, grokBuildAppleAssociation, grokBuildMobileDocs, iosAssociationCheck],
         fields: { cloudAgent: "" },
-        note: "Apple associates the inbox and personal or team Cloud Agent URLs with the Cursor app. The browser fallback reaches Grok sign-in. Installed-app navigation still needs a device check.",
+        note: "Apple associates these URLs with Grok Build for iOS, previously listed as Cursor. Installed-app navigation still needs a device check.",
       },
       android: {
-        url: `${grokBuildHome}/agents`,
-        behavior: "handoff",
-        evidence: "source",
-        sources: [grokAndroidAssociation, "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/grok-build-browser/android-proof.json"],
+        url: cursorCloud,
+        behavior: "launch",
+        evidence: "documented",
+        sources: [cursorCloudDocs, grokBuildMobileDocs],
         fields: { cloudAgent: "" },
-        note: "The inbox and agent links reached Grok sign-in in Pixel Chromium. The site associates them with a distinct Grok Build Android package. Installed-app delivery still needs verification.",
+        note: "The browser inbox supports Grok Build’s Android progressive web app.",
       },
     },
   },

@@ -102,14 +102,13 @@ const DESKTOP_TOOL_EXAMPLES: readonly DesktopToolExample[] = [
 const DISPLAY_ORDER: readonly string[] = [
   "chatgpt",
   "claude",
-  "cursor",
+  "grok-build",
   "claude-code",
   "codex",
   "github-copilot",
   "gemini",
   "perplexity",
   "grok",
-  "grok-build",
   "grok-bot",
   "t3-code",
   "openclaw",
@@ -158,13 +157,13 @@ interface DestinationExample {
 }
 
 const DESTINATION_EXAMPLES: readonly DestinationExample[] = [
-  { agent: "cursor", label: "Cloud Agent", inputLabel: "Cloud Agent ID or URL", placeholder: "https://cursor.com/agents/bc-…" },
-  { agent: "cursor", label: "Origin PR", inputLabel: "Origin pull request URL",
+  { agent: "grok-build", label: "Cloud Agent", inputLabel: "Cloud Agent ID or URL", placeholder: "https://cursor.com/agents/bc-…" },
+  { agent: "grok-build", label: "Origin PR", inputLabel: "Origin pull request URL",
     placeholder: "https://cursor.com/codebase/acme/rocket/pull/1", action: "pull-request",
     note: "Paste a pull request link copied from Origin. For GitHub mirrors outside Cursor’s iOS association, use Web." },
-  { agent: "cursor", label: "Shared transcript", inputLabel: "Transcript ID or URL",
+  { agent: "grok-build", label: "Shared transcript", inputLabel: "Transcript ID or URL",
     placeholder: "https://cursor.com/s/abc123", action: "shared-chat" },
-  { agent: "cursor", label: "Shared Canvas", inputLabel: "Canvas share link or ID",
+  { agent: "grok-build", label: "Shared Canvas", inputLabel: "Canvas share link or ID",
     placeholder: "https://cursor.com/c/abc123", action: "shared-canvas",
     note: "Viewing requires access to the Cursor team that published the canvas." },
   { agent: "chatgpt", label: "Shared chat", inputLabel: "ChatGPT share link or ID",
@@ -211,7 +210,6 @@ const DESTINATION_EXAMPLES: readonly DestinationExample[] = [
   { agent: "zcode", label: "Remote Control computer", inputLabel: "Copied ZCode Remote Control link",
     placeholder: "https://zcode.z.ai/remote/v4?sid=…&app_version=4.0.0", action: "remote-computer",
     note: "Copy the link from ZCode’s Mobile remote control panel. Sign in with the same account and region as the computer." },
-  { agent: "grok-build", label: "Cloud Agent", inputLabel: "Cloud Agent ID or URL", placeholder: "https://grok.com/build/bc-…" },
   { agent: "t3-code", label: "Pull request", inputLabel: "GitHub pull request URL or owner/repo#number",
     placeholder: "https://github.com/owner/repo/pull/1", action: "pull-request" },
   { agent: "t3-code", label: "Existing thread", inputLabel: "Copied T3 Code thread link",
@@ -313,7 +311,7 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
       options: () => ({ target: "slack", marketplace: "anthropics/knowledge-work-plugins" }),
     },
   },
-  cursor: {
+  "grok-build": {
     plugin: {
       label: "Marketplace plugin",
       options: () => ({ target: "cursor/google-drive" }),
@@ -500,6 +498,7 @@ function resolvePlatformTiles(platform: Platform): ResolvedTile[] {
   const tiles: ResolvedTile[] = [];
 
   for (const entry of Object.values(agents)) {
+    if (entry.id === "cursor") continue; // Grok Build replaced Cursor; keep the legacy SDK ID.
     const route = getAgentRoute(entry.id, platform);
     if (!route) continue;
 

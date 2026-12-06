@@ -54,7 +54,7 @@ const antigravityPlugins = "https://antigravity.google/docs/build-plugins#share-
 const antigravityMarketplaceDocs = "https://antigravity.google/docs/marketplace/#open-plugins-with-deep-links";
 const antigravitySessionDocs = "https://antigravity.google/docs/remote-control/#enable-remote-control-in-an-active-session-remote-control";
 const cursorCustomizationName = /^(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$)(?!.*\.\.)[a-z0-9_.-]{1,100}$/iu;
-const cursorDeeplinkDocs = "https://cursor.com/docs/reference/deeplinks";
+const cursorDeeplinkDocs = "https://docs.grok.com/build/agents-window/reference/deeplinks";
 const cursorMcpDocs = "https://cursor.com/docs/mcp/install-links";
 const cursorOriginDocs = "https://cursor.com/docs/origin/pull-requests";
 const cursorOriginPullRequestPath = /^([A-Za-z0-9][A-Za-z0-9_-]*\/(?!\.{1,2}\/)[A-Za-z0-9_.-]+)\/(github\/)?pull\/[1-9][0-9]*$/u;
@@ -1235,6 +1235,13 @@ const claudeCowork: ActionDefinition = {
   prepare: ({ prompt }, url) => (prompt?.length ?? 0) <= claudeCoworkPromptLimit ? url : null,
 };
 
+const cursorActions = {
+  web: [cursorPlugin, cursorMcp("https://cursor.com/install-mcp", "handoff"), cursorCustomization("command", "web"), cursorCustomization("rule", "web"), cursorPullRequest("web"), cursorSharedChat, cursorSharedCanvas],
+  desktop: [cursorMcp("cursor://anysphere.cursor-deeplink/mcp/install", "confirm"), cursorCustomization("command", "desktop"), cursorCustomization("rule", "desktop")],
+  ios: [cursorPullRequest("ios"), cursorSharedChat, cursorSharedCanvas],
+  android: [cursorPullRequest("android"), cursorSharedChat, cursorSharedCanvas],
+} satisfies Readonly<Partial<Record<Platform, readonly ActionDefinition[]>>>;
+
 const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly ActionDefinition[]>>>> = {
   chatgpt: {
     web: [chatgptApp(chatgptPlugins, false), chatgptPlugin, chatgptPluginInstall, chatgptPluginChat, customGpt,
@@ -1292,12 +1299,8 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
       grokTeamBot.mobile, grokBotTemplate.mobile, grokBotMarketplace, grokBotPage, grokBotAndroidInstall,
     ],
   },
-  cursor: {
-    web: [cursorPlugin, cursorMcp("https://cursor.com/install-mcp", "handoff"), cursorCustomization("command", "web"), cursorCustomization("rule", "web"), cursorPullRequest("web"), cursorSharedChat, cursorSharedCanvas],
-    desktop: [cursorMcp("cursor://anysphere.cursor-deeplink/mcp/install", "confirm"), cursorCustomization("command", "desktop"), cursorCustomization("rule", "desktop")],
-    ios: [cursorPullRequest("ios"), cursorSharedChat, cursorSharedCanvas],
-    android: [cursorPullRequest("android"), cursorSharedChat, cursorSharedCanvas],
-  },
+  cursor: cursorActions,
+  "grok-build": cursorActions,
   antigravity: {
     web: [antigravityWebMarketplace, antigravityWebPlugin, antigravityRemoteSession],
     desktop: [antigravityMarketplace, antigravityPlugin, antigravitySkill, antigravityIdeOpen],

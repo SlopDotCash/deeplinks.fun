@@ -7,7 +7,7 @@
 <p>
   <a href="https://chatgpt.com/?q=tell%20me%20about%20deeplinks.fun&disable_auto_send=1&no_universal_links=1"><img src="assets/readme-buttons/chatgpt.svg" height="36" alt="ChatGPT" /></a>
   <a href="https://claude.ai/new?q=tell%20me%20about%20deeplinks.fun"><img src="assets/readme-buttons/claude.svg" height="36" alt="Claude" /></a>
-  <a href="https://cursor.com/link/prompt?text=tell%20me%20about%20deeplinks.fun"><img src="assets/readme-buttons/cursor.svg" height="36" alt="Cursor" /></a>
+  <a href="https://cursor.com/link/prompt?text=tell%20me%20about%20deeplinks.fun"><img src="assets/readme-buttons/grok-build.svg" height="36" alt="Grok Build" /></a>
   <a href="https://claude.ai/code/new?q=tell%20me%20about%20deeplinks.fun"><img src="assets/readme-buttons/claude-code.svg" height="36" alt="Claude Code" /></a>
   <a href="https://github.com/copilot/app/launch?open=ghapp%3A%2F%2Fsession%2Fnew%3Fprompt%3Dtell%2520me%2520about%2520deeplinks.fun"><img src="assets/readme-buttons/github-copilot.svg" height="36" alt="GitHub Copilot" /></a>
   <a href="https://gemini.google.com/app?q=tell%20me%20about%20deeplinks.fun"><img src="assets/readme-buttons/gemini.svg" height="36" alt="Gemini" /></a>
@@ -18,7 +18,6 @@
   <a href="https://www.meta.ai/?prompt=tell%20me%20about%20deeplinks.fun"><img src="assets/readme-buttons/meta-ai.svg" height="36" alt="Meta AI" /></a>
   <a href="https://chatgpt.com/codex"><img src="assets/readme-buttons/codex.svg" height="36" alt="Codex" /></a>
   <a href="https://antigravity.google.com/remote"><img src="assets/readme-buttons/antigravity.svg" height="36" alt="Antigravity" /></a>
-  <a href="https://grok.com/build"><img src="assets/readme-buttons/grok-build.svg" height="36" alt="Grok Build" /></a>
   <a href="https://www.kimi.ai/"><img src="assets/readme-buttons/kimi.svg" height="36" alt="Kimi" /></a>
   <a href="https://code-rc.kimi.ai/"><img src="assets/readme-buttons/kimi-code.svg" height="36" alt="Kimi Code" /></a>
   <a href="https://muse.ai/chat?nr=1"><img src="assets/readme-buttons/meta-muse.svg" height="36" alt="Meta Muse" /></a>
@@ -282,9 +281,9 @@ See [research/plugin-links.md](research/plugin-links.md) for all supported actio
 
 Use **Codex → Local plugin** or `getAgentLink("codex", "desktop", { action: "local-plugin", target: "my-plugin", marketplacePath: "/absolute/path/.agents/plugins/marketplace.json" })` to open a plugin in a local marketplace. Add `mode: "share"` to open the app’s share flow. The file must exist on the recipient’s computer. The `chatgpt` desktop target supports the same action. [OpenAI local plugin links](https://learn.chatgpt.com/docs/reference/commands#local-plugin)
 
-In the playground, paste your own Cursor or Grok Build **Cloud Agent** link, Cursor **Origin PR** link, or Cursor **Shared transcript** link. Viewing these destinations requires the access granted by their owner. For a Cursor transcript in a desktop or mobile browser, use `shared-chat` with the share ID or the full `https://cursor.com/s/…` URL. Use `shared-canvas` for `https://cursor.com/c/…`, a canvas share ID, or an older Shared Canvases dashboard link. Cursor restricts shared canvases to members of the publishing team. [Cursor shared transcripts](https://cursor.com/help/ai-features/shared-transcripts) · [Cursor canvases](https://cursor.com/docs/agent/tools/canvas#sharing-canvases)
+Cursor’s renamed editor and mobile app are **Grok Build**. Use `grok-build` for desktop and web prompts, the mobile inbox, and Cloud Agent links. It accepts both `cursor.com` and older `grok.com/build` Cloud Agent URLs and preserves team scope. The browser and mobile inbox use `cursor.com/agents`. Desktop review still uses `cursor://`. Existing `cursor` SDK calls keep their URL format. [Grok Build announcement](https://forum.cursor.com/t/cursor-is-now-grok-build/179623) · [Deep links](https://docs.grok.com/build/agents-window/reference/deeplinks) · [Cloud Agents](https://docs.grok.com/build/agents-window/cloud-agent)
 
-The Cursor **Origin PR** control also accepts GitHub pull request links copied from a mirrored repository in Origin. Use `pull-request` with the copied `https://cursor.com/codebase/<team>/<repo>/github/pull/<number>` URL as `target`. Cursor's current iOS association claims only the `anysphere/everysphere` GitHub mirror. Use the browser for other mirrors. [Cursor Origin pull requests](https://cursor.com/docs/origin/pull-requests) · [Apple association](https://app-site-association.cdn-apple.com/a/v1/cursor.com)
+In the Playground, paste your own **Cloud Agent**, **Origin PR**, **Shared transcript**, or **Shared Canvas** link under Grok Build. Use `shared-chat` for transcript links and `shared-canvas` for canvases. Use `pull-request` with the copied Origin URL. A regular browser handles GitHub mirrors outside the published iOS association. Viewing uses the original sharing permissions. [Shared transcripts](https://cursor.com/help/ai-features/shared-transcripts) · [Origin pull requests](https://cursor.com/docs/origin/pull-requests)
 
 Use **Shared chat** to paste a ChatGPT, Claude, Codex, Grok, Kimi, or ZCode share link. The playground offers each provider on its supported targets and keeps Kimi's public chat example available. In your code, pass the link as `target` with `action: "shared-chat"` to `getAgentLink`. The link retains the author's sharing permissions.
 
@@ -345,14 +344,14 @@ import cursorIcon from "agent-deeplinks/icons/cursor.svg"
 | --- | --- | --- | --- |
 | ChatGPT | `chatgpt` | `web`, `desktop`, `ios`, `android` | `codex://threads/new?mode=chat` |
 | Claude | `claude` | `web`, `desktop`, `ios`, `android` | `claude://claude.ai/new` |
-| Cursor | `cursor` | `web`, `desktop`, `ios`, `android` | `cursor://anysphere.cursor-deeplink/prompt` |
+| Cursor (legacy SDK ID) | `cursor` | `web`, `desktop`, `ios`, `android` | `cursor://anysphere.cursor-deeplink/prompt` |
 | Claude Code | `claude-code` | `web`, `desktop`, `ios`, `android`, `cli`, `vscode` | `claude://code/new`, `claude-cli://open`, `vscode://anthropic.claude-code/open` |
 | Codex | `codex` | `web`, `desktop`, `ios`, `android` | `codex://new` |
 | GitHub Copilot | `github-copilot` | `web`, `desktop`, `vscode` | `ghapp://session/new`, `vscode://agents/new` |
 | Gemini | `gemini` | `web`, `ios`, `android` | Universal / App Links |
 | Perplexity | `perplexity` | `web`, `ios` | Universal Link (`/search`) |
 | Grok | `grok` | `web`, `ios`, `android` | Universal / App Links |
-| Grok Build | `grok-build` | `web`, `ios`, `android` | Universal / App Links |
+| Grok Build | `grok-build` | `web`, `desktop`, `ios`, `android` | `cursor://anysphere.cursor-deeplink/prompt` and the Cloud Agents inbox |
 | Grok Bot | `grok-bot` | `web`, `desktop`, `ios`, `android` | `grokbot://app/v1/prompt` |
 | T3 Code | `t3-code` | `web`, `desktop`, `ios`, `android` | `t3code://new` |
 | OpenClaw | `openclaw` | `web`, `desktop`, `ios`, `android` | `openclaw://agent`, `openclaw://dashboard` |

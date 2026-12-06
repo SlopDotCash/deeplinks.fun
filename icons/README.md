@@ -7,7 +7,7 @@ Each report records the origin of the assets it covers:
 - [ChatGPT, Codex, Claude, and Claude Code](../research/openai-anthropic.md)
 - [Cursor, Antigravity, T3 Code, OpenCode, and ZCode](../research/coding-agents.md)
 - [Grok, Grok Bot, Meta Muse, Kimi, Hermes Agent, and OpenClaw](../research/other-agents.md)
-- Grok Build shares the original Grok mark from the [Grok site favicon](https://grok.com/images/favicon.svg). The packaged SVG omits the HTML backdrop-blur container for SVG embedding.
+- Grok Build retains the Cursor cube shown on its [iOS listing](https://apps.apple.com/us/app/grok-build/id6767085653). The package uses the original [Cursor brand SVG](https://cursor.com/brand) for both SDK IDs.
 - Gemini uses the original vector spark from the footer of Google's [Gemini desktop page](https://gemini.google/desktop/).
 - Perplexity uses the geometric brand mark from [Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/perplexity.svg).
 - Kimi Code uses Moonshot AI’s original [Kimi Code Logo](https://github.com/MoonshotAI/kimi-code/blob/kimi-code-desktop%401.4.3/KIMI%20CODE%20LOGO/Original%20Logo.svg).

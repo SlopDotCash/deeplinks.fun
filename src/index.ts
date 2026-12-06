@@ -23,7 +23,7 @@ export interface LinkOptions extends Partial<Record<LinkField | Exclude<AgentAct
 const ownerAndRepo = /^[\w.-]+\/[\w.-]+$/u;
 const conversationId = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/iu;
 const cursorCloudAgentUrl = /^https:\/\/cursor\.com(\/(?:t\/[a-z0-9_-]+\/)?agents\/(bc-[\da-f-]+))\/?(?:[?#][^\s]*)?$/iu;
-const grokBuildCloudAgentUrl = /^https:\/\/grok\.com(\/build(?:\/t\/[a-z0-9_-]+)?\/(bc-[\da-fA-F-]+))\/?(?:[?#][^\s]*)?$/u;
+const grokBuildCloudAgentUrl = /^https:\/\/grok\.com\/build(?:\/t\/([a-z0-9_-]+))?\/(bc-[\da-fA-F-]+)\/?(?:[?#][^\s]*)?$/u;
 const codexCloudTaskId = /^task_[A-Za-z0-9_-]+$/u;
 const codexCloudTaskPath = /^https:\/\/chatgpt\.com(?:\/app)?(\/codex\/(?:cloud\/)?tasks\/[A-Za-z0-9_-]+)\/?(?:[?#][^\s]*)?$/u;
 const claudeCodeCloudSessionId = /^(?:session|cse)_[A-Za-z0-9_-]+$/u;
@@ -340,21 +340,15 @@ export function getAgentLink(
     if (!sessionId.test(fields.session)) return codexDesktopSession ? getCopiedCodexThreadLink(fields.session) : null;
     return `${route.sessionUrl}/${fields.session}${fragment}`;
   }
-  if (agent === "grok-build" && fields.cloudAgent) {
-    if (hiddenPathCharacters.test(fields.cloudAgent)) return null;
-    const url = grokBuildCloudAgentUrl.exec(fields.cloudAgent);
-    const id = url?.[2] ?? fields.cloudAgent;
+  if ((agent === "cursor" || agent === "grok-build") && fields.cloudAgent) {
+    if (fields.prompt || hiddenPathCharacters.test(fields.cloudAgent)) return null;
+    const cursor = cursorCloudAgentUrl.exec(fields.cloudAgent);
+    const grok = agent === "grok-build" ? grokBuildCloudAgentUrl.exec(fields.cloudAgent) : null;
+    const id = cursor?.[2] ?? grok?.[2] ?? fields.cloudAgent;
     if (!id.startsWith("bc-") || !conversationId.test(id.slice(3))) return null;
-    return `https://grok.com${url?.[1] ?? `/build/${id}`}`;
-  }
-  if (agent === "cursor" && fields.cloudAgent) {
-    if (fields.prompt) return null;
-    const url = cursorCloudAgentUrl.exec(fields.cloudAgent);
-    const id = url?.[2] ?? fields.cloudAgent;
-    if (!id.startsWith("bc-") || !conversationId.test(id.slice(3))) return null;
-    return platform === "desktop"
-      ? `cursor://anysphere.cursor-deeplink/background-agent?bcId=${id}`
-      : `https://cursor.com${url?.[1] ?? `/agents/${id}`}`;
+    if (platform === "desktop") return `cursor://anysphere.cursor-deeplink/background-agent?bcId=${id}`;
+    const team = grok?.[1] ? `/t/${grok[1]}` : "";
+    return `https://cursor.com${cursor?.[1] ?? `${team}/agents/${id}`}`;
   }
   if (agent === "codex" && fields.task) {
     const taskPath = codexCloudTaskId.test(fields.task)

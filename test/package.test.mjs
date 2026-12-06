@@ -1987,24 +1987,36 @@ test("copies Antigravity Remote Control conversations across browser surfaces", 
   assert.equal(getAgentLink("antigravity", "desktop"), "antigravity://");
 });
 
-test("opens Grok Build and scopes mobile handoffs to Cloud Agent links", () => {
+test("opens the renamed Grok Build editor and preserves current Cloud Agent destinations", () => {
   const home = "https://grok.com/build";
   const id = "bc-d5c6aa40-acce-44e4-b67c-ceadf3a53d05";
   const personal = `${home}/${id}`;
   const team = `${home}/t/deeplinks-qa-example/${id}`;
-  assert.equal(getAgentLink("grok-build", "web"), home);
-  assert.equal(getAgentLink("grok-build", "web", { cloudAgent: id }), personal);
-  assert.equal(getAgentLink("grok-build", "web", { cloudAgent: team }), team);
+  const inbox = "https://cursor.com/agents";
+  const currentPersonal = `${inbox}/${id}`;
+  const currentTeam = `https://cursor.com/t/deeplinks-qa-example/agents/${id}`;
+  for (const platform of ["web", "ios", "android"]) {
+    assert.equal(getAgentLink("grok-build", platform), inbox);
+    assert.equal(getAgentLink("grok-build", platform, { cloudAgent: id }), currentPersonal);
+    assert.equal(getAgentLink("grok-build", platform, { cloudAgent: personal }), currentPersonal);
+    assert.equal(getAgentLink("grok-build", platform, { cloudAgent: team }), currentTeam);
+    assert.equal(getAgentLink("grok-build", platform, { cloudAgent: currentTeam }), currentTeam);
+    assert.equal(getAgentLink("grok-build", platform, { cloudAgent: id, prompt: special }), null);
+  }
+  for (const platform of ["desktop", "web"]) {
+    assert.equal(getAgentLink("grok-build", platform, { prompt: special }), getAgentLink("cursor", platform, { prompt: special }));
+    for (const action of ["command", "rule"]) {
+      const options = { action, target: "review-rules", content: special };
+      assert.equal(getAgentLink("grok-build", platform, options), getAgentLink("cursor", platform, options));
+    }
+  }
+  for (const cloudAgent of [id, team, currentTeam]) {
+    const href = `cursor://anysphere.cursor-deeplink/background-agent?bcId=${id}`;
+    assert.equal(getAgentLink("grok-build", "desktop", { cloudAgent }), href);
+  }
   assert.equal(getAgentLink("grok-build", "web", { session: id.slice(3) }), null);
-  assert.equal(getAgentLink("grok-build", "ios"), `${home}/agents`);
-  assert.equal(getAgentLink("grok-build", "ios", { cloudAgent: id }), personal);
-  assert.equal(getAgentLink("grok-build", "ios", { cloudAgent: personal }), personal);
-  assert.equal(getAgentLink("grok-build", "ios", { cloudAgent: `${team}/?ref=fixture#ignored` }), team);
-  assert.equal(getAgentLink("grok-build", "ios", { cloudAgent: id, prompt: special }), null);
-  assert.equal(getAgentLink("grok-build", "android"), `${home}/agents`);
-  assert.equal(getAgentLink("grok-build", "android", { cloudAgent: id }), personal);
-  assert.equal(getAgentLink("grok-build", "android", { cloudAgent: team }), team);
-  assert.equal(getAgentRoute("grok-build", "android").behavior, "handoff");
+  assert.equal(getAgentLink("grok-build", "ios", { cloudAgent: `${team}/?ref=fixture#ignored` }), currentTeam);
+  assert.equal(getAgentRoute("grok-build", "android").behavior, "launch");
   for (const cloudAgent of [
     id.slice(3),
     "bc-invalid",
@@ -2023,10 +2035,10 @@ test("opens Grok Build and scopes mobile handoffs to Cloud Agent links", () => {
     assert.equal(getAgentLink("grok-build", platform), null);
   }
   assert.equal(getAgentRoute("grok-build", "ios").behavior, "handoff");
-  assert.equal(getAgentIcon("grok-build"), getAgentIcon("grok"));
+  assert.equal(getAgentIcon("grok-build"), getAgentIcon("cursor"));
   const markup = renderToStaticMarkup(createElement(AgentLink, {
     agent: "grok-build", platform: "ios", options: { cloudAgent: team }, iconOnly: true,
   }));
-  assert.ok(markup.includes(`href="${team}"`));
+  assert.ok(markup.includes(`href="${currentTeam}"`));
   assert.ok(markup.includes('aria-label="Open Grok Build on iOS"'));
 });
