@@ -1,0 +1,41 @@
+{
+  "observedUtc": "2026-12-06",
+  "vendorPlatformGuide": "https://hermes-agent.nousresearch.com/docs/getting-started/platform-support#build-targets-and-support-priority",
+  "vendorFeedContract": "https://github.com/NousResearch/hermes-agent/blob/709cf161f6472271382f0a3e60c6e3e653af7314/apps/desktop/update-feed.cjs#L24-L35",
+  "stableTag": "v0.23.6",
+  "stableGitHubAssetCount": 0,
+  "stableHttpProbes": {
+    "https://hermes-assets.nousresearch.com/releases/linux/stable/stable-linux.yml": 404,
+    "https://hermes-assets.nousresearch.com/releases/linux/stable/stable-linux-arm64.yml": 404,
+    "https://hermes-assets.nousresearch.com/releases/tag/v0.23.6/handoff-linux-x64.json": 404,
+    "https://hermes-assets.nousresearch.com/releases/tag/v0.23.6/handoff-linux-arm64.json": 404
+  },
+  "canaryTag": "canary.20261204T064749Z-v0.23.6",
+  "canaryCommit": "709cf161f6472271382f0a3e60c6e3e653af7314",
+  "canaryPackages": [
+    {
+      "arch": "x64",
+      "version": "0.23.6+canary.20261204T064749Z",
+      "receiptUrl": "https://hermes-assets.nousresearch.com/releases/tag/canary.20261204T064749Z-v0.23.6/handoff-linux-x64.json",
+      "pinnedFeedUrl": "https://hermes-assets.nousresearch.com/releases/tag/canary.20261204T064749Z-v0.23.6/canary-linux.yml",
+      "currentFeedUrl": "https://hermes-assets.nousresearch.com/releases/linux/canary/canary-linux.yml",
+      "currentFeedStatus": 200,
+      "pinnedFeedSha256": "f8e138d7f24313b799ada2a0d49e27ee0e489614e02cc09cfb31ecbaa7eb2142",
+      "appImageUrl": "https://hermes-assets.nousresearch.com/releases/tag/canary.20261204T064749Z-v0.23.6/HermesBundled-0.23.6%2Bcanary.20261204T064749Z-linux-x86_64.AppImage",
+      "appImageSha256": "279e6330d04d7e0ab8324e71f84ab22d2e97d462cfd7a725d1948bb3121b58e6",
+      "appImageSize": 2148916367
+    },
+    {
+      "arch": "arm64",
+      "version": "0.23.6+canary.20261204T064749Z",
+      "receiptUrl": "https://hermes-assets.nousresearch.com/releases/tag/canary.20261204T064749Z-v0.23.6/handoff-linux-arm64.json",
+      "pinnedFeedUrl": "https://hermes-assets.nousresearch.com/releases/tag/canary.20261204T064749Z-v0.23.6/canary-linux-arm64.yml",
+      "currentFeedUrl": "https://hermes-assets.nousresearch.com/releases/linux/canary/canary-linux-arm64.yml",
+      "currentFeedStatus": 200,
+      "pinnedFeedSha256": "80d4bc0c5458b177c764bfca047c3eae572fc3b7c2968d814741c742b293bb2f",
+      "appImageUrl": "https://hermes-assets.nousresearch.com/releases/tag/canary.20261204T064749Z-v0.23.6/HermesBundled-0.23.6%2Bcanary.20261204T064749Z-linux-arm64.AppImage",
+      "appImageSha256": "67b383c85373d307a49fd9f7512d44aeaa456c87d926a3a28ee4a4c718feb6a4",
+      "appImageSize": 1930800256
+    }
+  ]
+}
