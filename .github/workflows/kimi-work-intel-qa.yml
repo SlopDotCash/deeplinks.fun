@@ -93,7 +93,7 @@ jobs:
             printf '%s\n' /Applications/Kimi.app > "$scratch/app-path.txt"
             printf 'ready=true\n' >> "$GITHUB_OUTPUT"
           fi
-      - name: Verify default Intel LaunchServices and restore the minimized app
+      - name: Verify default Intel LaunchServices and reactivate the background app
         run: node .github/qa/kimi-intel-launch.mjs
       - name: Unmount read-only vendor image
         if: always()

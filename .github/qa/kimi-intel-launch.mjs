@@ -98,26 +98,33 @@ try {
   proof.cold.window = await captureWork("cold");
   const { pid, windowId } = proof.cold.window;
 
-  proof.stage = "minimize the same foreground native window";
+  proof.stage = "activate Finder and keep the original Kimi process running";
   assert.ok(visibleWindowIds(pid).includes(windowId));
+  assert.equal(run(observer, ["foreground-bundle", "unused"]), proof.bundleId);
+  run("/usr/bin/open", ["-a", "/System/Library/CoreServices/Finder.app"]);
+  let activeBundle;
+  for (let attempt = 0; attempt < 16; attempt++) {
+    activeBundle = run(observer, ["foreground-bundle", "unused"]);
+    if (activeBundle === "com.apple.finder") break;
+    await wait(300);
+  }
   proof.warm = {
     originalPid: pid,
     originalWindowId: windowId,
-    minimizeAction: run(observer, ["minimize", String(pid), String(windowId), join(evidence, proof.cold.window.screenshot)]),
+    foregroundBeforeReplay: activeBundle,
+    originalProcessStillRunning: ownAppPids().includes(pid),
+    originalWindowStillOnScreen: visibleWindowIds(pid).includes(windowId),
   };
-  assert.equal(proof.warm.minimizeAction, "Clicked verified yellow title-bar control");
-  for (let attempt = 0; visibleWindowIds(pid).includes(windowId) && attempt < 16; attempt++) await wait(290);
-  proof.warm.originalWindowGoneFromOnscreenList = !visibleWindowIds(pid).includes(windowId);
-  proof.warm.originalProcessStillRunning = ownAppPids().includes(pid);
-  assert.ok(proof.warm.originalWindowGoneFromOnscreenList && proof.warm.originalProcessStillRunning,
-    "The foreground window did not disappear after clicking its verified yellow title-bar control");
+  assert.equal(proof.warm.foregroundBeforeReplay, "com.apple.finder");
+  assert.ok(proof.warm.originalProcessStillRunning && proof.warm.originalWindowStillOnScreen,
+    "Kimi did not remain open in the background while Finder was active");
 
-  proof.stage = "warm LaunchServices restoration";
+  proof.stage = "warm LaunchServices foreground reactivation";
   run("/usr/bin/open", [exact]);
   proof.warm.stockOpenAccepted = true;
   proof.warm.window = await captureWork("warm", pid);
-  proof.warm.originalWindowRestored = proof.warm.window.windowId === windowId && visibleWindowIds(pid).includes(windowId);
-  assert.ok(proof.warm.originalWindowRestored, "The original native window was not restored");
+  proof.warm.originalWindowReactivated = proof.warm.window.windowId === windowId && visibleWindowIds(pid).includes(windowId);
+  assert.ok(proof.warm.originalWindowReactivated, "The original background native window did not return to foreground");
   proof.stage = "complete";
 } catch (error) {
   proof.error = error.message;

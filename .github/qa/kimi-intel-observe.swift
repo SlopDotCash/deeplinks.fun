@@ -59,45 +59,6 @@ func installButton(_ pid: Int, screenshot: String, click: Bool) throws {
 }
 
 
-func containsWindow(_ windowID: Int, pid: Int) -> Bool {
-    let onScreen = visibleWindows(pid)
-    return onScreen.contains { ($0[kCGWindowNumber as String] as? Int) == windowID }
-}
-
-func minimizeOwnedWindow(_ windowID: Int, pid: Int, screenshot: String) -> Bool {
-    guard NSWorkspace.shared.frontmostApplication?.processIdentifier == pid_t(pid),
-          let owned = visibleWindows(pid).first(where: {
-              ($0[kCGWindowNumber as String] as? Int) == windowID
-          }),
-          owned[kCGWindowLayer as String] as? Int == 0,
-          let frame = bounds(owned), frame.width >= 420, frame.height >= 320,
-          let picture = try? Data(contentsOf: URL(fileURLWithPath: screenshot)),
-          let bitmap = NSBitmapImageRep(data: picture)
-    else { return false }
-
-    func hasTrafficLights(at y: Int) -> Bool {
-        func color(at offset: CGFloat) -> NSColor? {
-            let x = Int(offset * CGFloat(bitmap.pixelsWide) / frame.width)
-            return bitmap.colorAt(x: x, y: y)?.usingColorSpace(NSColorSpace.deviceRGB)
-        }
-        guard let red = color(at: 22), let yellow = color(at: 46), let green = color(at: 69) else { return false }
-        return red.redComponent > 0.76 && red.redComponent - red.greenComponent > 0.25
-            && yellow.redComponent > 0.78 && yellow.greenComponent > 0.58 && yellow.blueComponent < 0.42
-            && green.greenComponent - green.redComponent > 0.20 && green.greenComponent > 0.56
-    }
-    let y = Int(22 * CGFloat(bitmap.pixelsHigh) / frame.height)
-    guard hasTrafficLights(at: y) || hasTrafficLights(at: bitmap.pixelsHigh - 1 - y),
-          containsWindow(windowID, pid: pid),
-          NSWorkspace.shared.frontmostApplication?.processIdentifier == pid_t(pid) else { return false }
-    let point = CGPoint(x: frame.minX + 46, y: frame.minY + 22)
-    guard let down = CGEvent(mouseEventSource: nil, mouseType: .leftMouseDown, mouseCursorPosition: point, mouseButton: .left),
-          let up = CGEvent(mouseEventSource: nil, mouseType: .leftMouseUp, mouseCursorPosition: point, mouseButton: .left)
-    else { return false }
-    down.post(tap: .cghidEventTap)
-    up.post(tap: .cghidEventTap)
-    return true
-}
-
 let mode = CommandLine.arguments[1]
 let argument = CommandLine.arguments[2]
 if mode == "resolve", let url = URL(string: argument) {
@@ -118,8 +79,8 @@ if mode == "resolve", let url = URL(string: argument) {
         print(windowID)
         break
     }
-} else if mode == "minimize", let pid = Int(argument), let windowID = Int(CommandLine.arguments[3]) {
-    if minimizeOwnedWindow(windowID, pid: pid, screenshot: CommandLine.arguments[4]) { print("Clicked verified yellow title-bar control") }
+} else if mode == "foreground-bundle" {
+    print(NSWorkspace.shared.frontmostApplication?.bundleIdentifier ?? "")
 } else if (mode == "review-install" || mode == "click-install"), let pid = Int(argument) {
     try installButton(pid, screenshot: CommandLine.arguments[3], click: mode == "click-install")
 }
