@@ -507,7 +507,7 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     },
     "skill-install": {
       label: "ClawHub skill",
-      options: () => ({ target: "@openclaw/weather" }),
+      options: () => ({ target: "@steipete/weather" }),
     },
     "template-install": {
       label: "ClawHub template",

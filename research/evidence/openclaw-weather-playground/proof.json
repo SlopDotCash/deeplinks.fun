@@ -1,0 +1,74 @@
+{
+  "checkedAtUtc": "2026-12-06T09:39:58+00:00",
+  "previousExample": {
+    "target": "@openclaw/weather",
+    "firstPartyRegistry": "https://clawhub.ai/api/v1/skills/weather?ownerHandle=openclaw",
+    "httpStatus": 404,
+    "body": "Skill not found"
+  },
+  "canonicalExample": {
+    "target": "@steipete/weather",
+    "officialListing": "https://clawhub.ai/steipete/skills/weather",
+    "firstPartyRegistry": "https://clawhub.ai/api/v1/skills/weather?ownerHandle=steipete",
+    "httpStatus": 200,
+    "release": "1.0.0",
+    "title": "Weather",
+    "owner": "steipete",
+    "registryResponseSha256": "95c4c3ef0fd1ec8df3a8d32058cdae886472e08c8ce607548cf7129daa0a1832",
+    "href": "openclaw://skills/install?name=%40steipete%2Fweather"
+  },
+  "existingNativeLinuxProof": "../openclaw-linux-weather-2026-12-3/proof.json",
+  "browser": {
+    "scope": "Local production build with native navigation intercepted",
+    "results": [
+      {
+        "browser": "Chromium",
+        "version": "158.0.8127.18",
+        "modulePath": "/assets/index-CbQQ7vqg.js",
+        "moduleSha256": "b6eb293a60ea92f73d693ce4d108c1f924687fe5206d7af265bd513f2befa41f",
+        "styles": [
+          {
+            "mode": "Icons + names",
+            "click": {
+              "trusted": true,
+              "userActivation": true,
+              "href": "openclaw://skills/install?name=%40steipete%2Fweather"
+            }
+          },
+          {
+            "mode": "Icons only",
+            "click": {
+              "trusted": true,
+              "userActivation": true,
+              "href": "openclaw://skills/install?name=%40steipete%2Fweather"
+            }
+          }
+        ]
+      },
+      {
+        "browser": "WebKit",
+        "version": "27.2",
+        "modulePath": "/assets/index-CbQQ7vqg.js",
+        "moduleSha256": "b6eb293a60ea92f73d693ce4d108c1f924687fe5206d7af265bd513f2befa41f",
+        "styles": [
+          {
+            "mode": "Icons + names",
+            "click": {
+              "trusted": true,
+              "userActivation": true,
+              "href": "openclaw://skills/install?name=%40steipete%2Fweather"
+            }
+          },
+          {
+            "mode": "Icons only",
+            "click": {
+              "trusted": true,
+              "userActivation": true,
+              "href": "openclaw://skills/install?name=%40steipete%2Fweather"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
