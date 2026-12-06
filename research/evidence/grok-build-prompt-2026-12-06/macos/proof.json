@@ -1,0 +1,78 @@
+{
+  "observedAtUtc": "2026-12-06",
+  "testedRoutes": {
+    "cold": {
+      "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47614921058/job/145972778382",
+      "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47614921058/artifacts/15972479732",
+      "artifactSha256": "9e7d94c3fa776185e6a1117f6b03e4e1e929b25fb729c0d474a95ecc70ab1d41",
+      "scenario": "cold",
+      "os": [
+        "ProductName:\t\tmacOS",
+        "ProductVersion:\t\t15.8.2",
+        "BuildVersion:\t\t24H232",
+        "arm64"
+      ],
+      "appVersion": "3.33.23",
+      "bundleId": "com.todesktop.230313mzl4w4u92",
+      "notarized": true,
+      "teamIdentifier": "VDXQ22DGB9",
+      "officialDownload": "https://downloads.cursor.com/production/2e11a4762cfadb754c867325465bb36973a214ed/darwin/arm64/GrokBuild-darwin-arm64.dmg",
+      "diskImageSha256": "00d6a6c7cb2e41a8489a9220bcd75812ca6730c130037ef93d6bf1aee3c6a528",
+      "npmVersion": "0.1.81",
+      "npmTarballSha256": "0fa38c231245b2a4fb1b0ac723aaf00f4a27726f7e21c9c70e5543cecbf45101",
+      "exactUri": "cursor://anysphere.cursor-deeplink/prompt?text=Synthetic%2520prompt%2520%252B%2520%2526%2520sample%2520%25252F%250AExact%2520draft%2520review",
+      "stockOpenExitCode": 0,
+      "stockHandlerMatched": true,
+      "appInitiallyClosed": true,
+      "ownedForegroundDestination": true,
+      "signInVisible": true,
+      "visibleChoices": [
+        "Log In",
+        "Sign Up"
+      ],
+      "externalPromptReviewVisible": false,
+      "usedAccount": false,
+      "submittedPrompt": false,
+      "clickedReview": false,
+      "screenshot": "cold-sign-in.png",
+      "screenshotSha256": "50cbf4f7c096c7cffed018812375477f7cdfa33f82ec973fc3a55e5c9b1d0db2"
+    },
+    "warm": {
+      "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47615192625/job/145973613432",
+      "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47615192625/artifacts/15972564875",
+      "artifactSha256": "121d3529efba1bb4b38e5631da17deb03865172c7d2f68bd4de404d3fec882a3",
+      "scenario": "warm",
+      "os": [
+        "ProductName:\t\tmacOS",
+        "ProductVersion:\t\t15.8.2",
+        "BuildVersion:\t\t24H232",
+        "arm64"
+      ],
+      "appVersion": "3.33.23",
+      "bundleId": "com.todesktop.230313mzl4w4u92",
+      "notarized": true,
+      "teamIdentifier": "VDXQ22DGB9",
+      "officialDownload": "https://downloads.cursor.com/production/2e11a4762cfadb754c867325465bb36973a214ed/darwin/arm64/GrokBuild-darwin-arm64.dmg",
+      "diskImageSha256": "00d6a6c7cb2e41a8489a9220bcd75812ca6730c130037ef93d6bf1aee3c6a528",
+      "npmVersion": "0.1.81",
+      "npmTarballSha256": "0fa38c231245b2a4fb1b0ac723aaf00f4a27726f7e21c9c70e5543cecbf45101",
+      "exactUri": "cursor://anysphere.cursor-deeplink/prompt?text=Synthetic%2520prompt%2520%252B%2520%2526%2520sample%2520%25252F%250AExact%2520draft%2520review",
+      "stockOpenExitCode": 0,
+      "stockHandlerMatched": true,
+      "appInitiallyClosed": true,
+      "ownedForegroundDestination": true,
+      "warmClassicBaselined": true,
+      "sameProcessAndWindow": true,
+      "exactTwoLineReview": "Synthetic prompt + & sample %2F\nExact draft review",
+      "reviewChoices": [
+        "Cancel",
+        "Create Chat"
+      ],
+      "usedAccount": false,
+      "submittedPrompt": false,
+      "clickedReview": false,
+      "screenshot": "warm-classic-review.png",
+      "screenshotSha256": "9232e1c2773313dc73c5c6ded5d70a3023115ba3a0e8f1072737965a0f1ca917"
+    }
+  }
+}
