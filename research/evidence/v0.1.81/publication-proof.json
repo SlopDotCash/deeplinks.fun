@@ -1,0 +1,82 @@
+{
+  "version": "0.1.81",
+  "tagCommit": "43d3062ae95f0f59bd1ddf82bd8007cc86d6c366",
+  "ci": "https://github.com/lalalune/agent-deeplinks/actions/runs/47613441479",
+  "releaseWorkflow": "https://github.com/lalalune/agent-deeplinks/actions/runs/47613441382",
+  "registryPublication": "https://github.com/lalalune/agent-deeplinks/actions/runs/47613441441",
+  "release": "https://github.com/lalalune/agent-deeplinks/releases/tag/v0.1.81",
+  "zip": "https://github.com/lalalune/agent-deeplinks/releases/download/v0.1.81/agent-deeplinks.zip",
+  "npm": "https://www.npmjs.com/package/agent-deeplinks/v/0.1.81",
+  "production": "https://deeplinks.fun/",
+  "productionDeployment": "https://07b5c38a.agent-deeplinks.pages.dev/",
+  "playgroundAliasDeployment": "https://9bbd808c.agent-deeplinks.pages.dev/",
+  "previewDeployment": "https://44cb81f8.agent-deeplinks.pages.dev/",
+  "sitesMatchingZip": [
+    "https://07b5c38a.agent-deeplinks.pages.dev/",
+    "https://44cb81f8.agent-deeplinks.pages.dev/",
+    "https://9bbd808c.agent-deeplinks.pages.dev/",
+    "https://agent-deeplinks.pages.dev/",
+    "https://deeplinks.fun/",
+    "https://playground.agent-deeplinks.pages.dev/"
+  ],
+  "registryGitHubAndZipTarballSha256": "0fa38c231245b2a4fb1b0ac723aaf00f4a27726f7e21c9c70e5543cecbf45101",
+  "githubReleaseZipSha256": "7645c71f61b6760d5bc87f5254920e6a45ed2e496e1f0dbd9243c53a192c20c7",
+  "productionAndZipHtmlSha256": "c9250de5e6b941297edb35bd0e86d6c2272597caa2d6ee45a2e6eea2ffb7be49",
+  "productionAndZipJavaScriptSha256": "b56f71e8d953e42ce756b68601863ffa165e682a049bcc3bb726bf93de223a63",
+  "productionAndZipCssSha256": "a7f9c3d3799edfcd276a86530e6d5cfe8dc7dc8f0ea4e94419a5b356f210bbcf",
+  "bundle": "/assets/index-DwPxumMi.js",
+  "localPackageTestsPassed": 79,
+  "productionCatalogProfiles": 5,
+  "productionTrustedClicks": 26,
+  "previewTrustedClicks": 26,
+  "freshZipReactInstall": {
+    "version": "0.1.81",
+    "react": "18.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "platform": "desktop",
+        "href": "cursor://anysphere.cursor-deeplink/prompt?text=Check%2520links%2520%252B%2520%2526%2520caf%25C3%25A9%2520%25252F"
+      },
+      {
+        "platform": "web",
+        "href": "https://cursor.com/link/prompt?text=Check%20links%20%2B%20%26%20caf%C3%A9%20%252F"
+      },
+      {
+        "platform": "ios",
+        "href": "https://cursor.com/agents"
+      },
+      {
+        "platform": "android",
+        "href": "https://cursor.com/t/demo-team/agents/bc-00000000-0000-4000-8000-000000000081"
+      }
+    ]
+  },
+  "freshRegistryReactInstall": {
+    "version": "0.1.81",
+    "react": "19.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "platform": "desktop",
+        "href": "cursor://anysphere.cursor-deeplink/prompt?text=Check%2520links%2520%252B%2520%2526%2520caf%25C3%25A9%2520%25252F"
+      },
+      {
+        "platform": "web",
+        "href": "https://cursor.com/link/prompt?text=Check%20links%20%2B%20%26%20caf%C3%A9%20%252F"
+      },
+      {
+        "platform": "ios",
+        "href": "https://cursor.com/agents"
+      },
+      {
+        "platform": "android",
+        "href": "https://cursor.com/t/demo-team/agents/bc-00000000-0000-4000-8000-000000000081"
+      }
+    ],
+    "invalidSignatures": 0,
+    "missingSignatures": 0
+  }
+}

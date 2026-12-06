@@ -1,0 +1,185 @@
+{
+  "source": "https://deeplinks.fun/",
+  "bundle": "/assets/index-DwPxumMi.js",
+  "profiles": [
+    {
+      "platform": "desktop",
+      "engine": "chromium",
+      "version": "158.0.8127.18",
+      "cases": [
+        {
+          "iconOnly": false,
+          "kind": "command",
+          "href": "cursor://anysphere.cursor-deeplink/command?name=review-command&text=tell%2520me%2520about%2520deeplinks.fun"
+        },
+        {
+          "iconOnly": false,
+          "kind": "primary",
+          "href": "cursor://anysphere.cursor-deeplink/prompt?text=tell%2520me%2520about%2520deeplinks.fun"
+        },
+        {
+          "iconOnly": false,
+          "kind": "cloud",
+          "href": "cursor://anysphere.cursor-deeplink/background-agent?bcId=bc-d5c6aa40-acce-44e4-b67c-ceadf3a53d05",
+          "invalidRejected": true
+        },
+        {
+          "iconOnly": true,
+          "kind": "command",
+          "href": "cursor://anysphere.cursor-deeplink/command?name=review-command&text=tell%2520me%2520about%2520deeplinks.fun"
+        },
+        {
+          "iconOnly": true,
+          "kind": "primary",
+          "href": "cursor://anysphere.cursor-deeplink/prompt?text=tell%2520me%2520about%2520deeplinks.fun"
+        },
+        {
+          "iconOnly": true,
+          "kind": "cloud",
+          "href": "cursor://anysphere.cursor-deeplink/background-agent?bcId=bc-d5c6aa40-acce-44e4-b67c-ceadf3a53d05",
+          "invalidRejected": true
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "engine": "chromium",
+      "version": "158.0.8127.18",
+      "cases": [
+        {
+          "iconOnly": false,
+          "kind": "command",
+          "href": "https://cursor.com/link/command?name=review-command&text=tell%20me%20about%20deeplinks.fun"
+        },
+        {
+          "iconOnly": false,
+          "kind": "primary",
+          "href": "https://cursor.com/link/prompt?text=tell%20me%20about%20deeplinks.fun"
+        },
+        {
+          "iconOnly": false,
+          "kind": "cloud",
+          "href": "https://cursor.com/t/deeplinks-qa-example/agents/bc-d5c6aa40-acce-44e4-b67c-ceadf3a53d05",
+          "invalidRejected": true
+        },
+        {
+          "iconOnly": true,
+          "kind": "command",
+          "href": "https://cursor.com/link/command?name=review-command&text=tell%20me%20about%20deeplinks.fun"
+        },
+        {
+          "iconOnly": true,
+          "kind": "primary",
+          "href": "https://cursor.com/link/prompt?text=tell%20me%20about%20deeplinks.fun"
+        },
+        {
+          "iconOnly": true,
+          "kind": "cloud",
+          "href": "https://cursor.com/t/deeplinks-qa-example/agents/bc-d5c6aa40-acce-44e4-b67c-ceadf3a53d05",
+          "invalidRejected": true
+        }
+      ]
+    },
+    {
+      "platform": "ios",
+      "engine": "webkit",
+      "version": "27.2",
+      "cases": [
+        {
+          "iconOnly": false,
+          "kind": "primary",
+          "href": "https://cursor.com/agents"
+        },
+        {
+          "iconOnly": false,
+          "kind": "cloud",
+          "href": "https://cursor.com/t/deeplinks-qa-example/agents/bc-d5c6aa40-acce-44e4-b67c-ceadf3a53d05",
+          "invalidRejected": true
+        },
+        {
+          "iconOnly": true,
+          "kind": "primary",
+          "href": "https://cursor.com/agents"
+        },
+        {
+          "iconOnly": true,
+          "kind": "cloud",
+          "href": "https://cursor.com/t/deeplinks-qa-example/agents/bc-d5c6aa40-acce-44e4-b67c-ceadf3a53d05",
+          "invalidRejected": true
+        }
+      ]
+    },
+    {
+      "platform": "android",
+      "engine": "chromium",
+      "version": "158.0.8127.18",
+      "cases": [
+        {
+          "iconOnly": false,
+          "kind": "primary",
+          "href": "https://cursor.com/agents"
+        },
+        {
+          "iconOnly": false,
+          "kind": "cloud",
+          "href": "https://cursor.com/t/deeplinks-qa-example/agents/bc-d5c6aa40-acce-44e4-b67c-ceadf3a53d05",
+          "invalidRejected": true
+        },
+        {
+          "iconOnly": true,
+          "kind": "primary",
+          "href": "https://cursor.com/agents"
+        },
+        {
+          "iconOnly": true,
+          "kind": "cloud",
+          "href": "https://cursor.com/t/deeplinks-qa-example/agents/bc-d5c6aa40-acce-44e4-b67c-ceadf3a53d05",
+          "invalidRejected": true
+        }
+      ]
+    },
+    {
+      "platform": "desktop",
+      "engine": "webkit",
+      "version": "27.2",
+      "cases": [
+        {
+          "iconOnly": false,
+          "kind": "command",
+          "href": "cursor://anysphere.cursor-deeplink/command?name=review-command&text=tell%2520me%2520about%2520deeplinks.fun"
+        },
+        {
+          "iconOnly": false,
+          "kind": "primary",
+          "href": "cursor://anysphere.cursor-deeplink/prompt?text=tell%2520me%2520about%2520deeplinks.fun"
+        },
+        {
+          "iconOnly": false,
+          "kind": "cloud",
+          "href": "cursor://anysphere.cursor-deeplink/background-agent?bcId=bc-d5c6aa40-acce-44e4-b67c-ceadf3a53d05",
+          "invalidRejected": true
+        },
+        {
+          "iconOnly": true,
+          "kind": "command",
+          "href": "cursor://anysphere.cursor-deeplink/command?name=review-command&text=tell%2520me%2520about%2520deeplinks.fun"
+        },
+        {
+          "iconOnly": true,
+          "kind": "primary",
+          "href": "cursor://anysphere.cursor-deeplink/prompt?text=tell%2520me%2520about%2520deeplinks.fun"
+        },
+        {
+          "iconOnly": true,
+          "kind": "cloud",
+          "href": "cursor://anysphere.cursor-deeplink/background-agent?bcId=bc-d5c6aa40-acce-44e4-b67c-ceadf3a53d05",
+          "invalidRejected": true
+        }
+      ]
+    }
+  ],
+  "accountsUsed": false,
+  "nativeDispatch": false,
+  "bundleSha256": "b56f71e8d953e42ce756b68601863ffa165e682a049bcc3bb726bf93de223a63",
+  "passed": true
+}
