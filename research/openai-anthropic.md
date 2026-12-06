@@ -165,6 +165,8 @@ Before install, Android listed only the browser for the clean HTTPS links and no
 
 Anthropic documents `claude://cowork/new` with an optional `q` and repeated `folder` and `file` parameters. The `cowork` action preserves the order of each absolute path list. Claude asks for confirmation before adopting a linked folder. Stock LaunchServices cold-started notarized Claude Desktop 7.37095.0 for the blank URL and for an exact multiline Unicode draft with two local folders and two files. The signed app displayed **Sign In** in both cases. The composer and folder review require an eligible account. [Claude Desktop link reference](https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link) · [Native dispatch proof](evidence/claude-cowork-native/proof.json)
 
+In a signed-in macOS 18.35363.2 session, the exact production Playground link opened Cowork’s editable multiline draft. The composer displayed both named test files with remove controls and a folder selector showing the first named folder plus one additional folder. A trust dialog was absent from the observed UI before the draft appeared. The draft stayed unsent and file access during a turn remains unverified. [Signed-in Mac proof](evidence/claude-cowork-macos-signed-in/proof.json)
+
 ## Codex desktop navigation
 
 OpenAI documents `codex://settings` and six Settings sections for browser use, Chrome computer use, and remote connections. The `settings` action accepts those fixed section names as an optional target. `codex://skills` opens Skills, and `codex://automations` opens Scheduled with the create form. Codex and ChatGPT Desktop share these native routes. [Desktop navigation formats](https://learn.chatgpt.com/docs/reference/commands#deep-links)

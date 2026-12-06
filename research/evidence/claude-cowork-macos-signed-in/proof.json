@@ -1,0 +1,31 @@
+{
+  "checkedOnUtc": "2026-12-06",
+  "environment": {
+    "os": "macOS 26.2",
+    "architecture": "arm64",
+    "application": "Claude Desktop 18.35363.2",
+    "teamIdentifier": "Q6L2SF6YDW",
+    "signatureVerifiedWithDeepStrictCheck": true,
+    "existingSignedInApp": true,
+    "browser": "Google Chrome 158.0.8127.108",
+    "playgroundRelease": "0.1.91",
+    "playgroundUrl": "https://deeplinks.fun/"
+  },
+  "href": "claude://cowork/new?q=Cowork%20QA%20%2B%20caf%C3%A9%20%26%20%252F.%0AThis%20draft%20stays%20unsent.&folder=%2Fprivate%2Ftmp%2Fagent-deeplinks-antigravity-native.UPHQJB%2FCowork%20QA%20North%20%2B&folder=%2Fprivate%2Ftmp%2Fagent-deeplinks-antigravity-native.UPHQJB%2FCowork%20QA%20South%20Caf%C3%A9&file=%2Fprivate%2Ftmp%2Fagent-deeplinks-antigravity-native.UPHQJB%2FCowork%20QA%20Alpha%20%2B.txt&file=%2Fprivate%2Ftmp%2Fagent-deeplinks-antigravity-native.UPHQJB%2FCowork%20QA%20Beta%20Caf%C3%A9.txt",
+  "visibleComposer": {
+    "label": "Write your prompt to Claude",
+    "exactDraft": "Cowork QA + café & %2F.\nThis draft stays unsent.",
+    "editable": true,
+    "fileChipsWithRemoveActions": ["Cowork QA Alpha +.txt", "Cowork QA Beta Café.txt"],
+    "folderControlLabel": "Cowork QA North + +1",
+    "bothFolderNamesIndividuallyVisible": false
+  },
+  "folderTrustDialogObservedBeforeComposer": false,
+  "folderTrustDialogAccepted": false,
+  "promptSubmitted": false,
+  "folderOrFileAccessDuringATurnVerified": false,
+  "draftViewStillVisibleAfterObservation": false,
+  "draftStorageAfterLeavingViewVerified": false,
+  "method": "Trusted Chrome Playground click then one-time Open Claude confirmation. Native accessibility observations were filtered to the synthetic draft and fixture controls.",
+  "firstPartyDocumentation": "https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link"
+}
