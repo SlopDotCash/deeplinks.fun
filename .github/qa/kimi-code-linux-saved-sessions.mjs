@@ -209,10 +209,20 @@ try {
   assert.equal(proof.effectiveDefault, basename(desktopFile));
   wm = spawn("openbox", ["--sm-disable"], { stdio: "ignore" });
   const require = createRequire(join(process.env.RUNNER_TEMP, "kimi-code-probe", "package.json"));
-  const { _electron } = require("playwright-core");
-  app = await _electron.launch({ executablePath: binary, args: ["--no-sandbox"], env: process.env, timeout: 30000 });
+  const { _electron, chromium } = require("playwright-core");
+  app = await _electron.launch({ executablePath: binary,
+    args: ["--no-sandbox", "--remote-debugging-address=127.0.0.1", "--remote-debugging-port=14637"],
+    env: process.env, timeout: 30000 });
   const warmPid = app.process().pid;
-  page = await app.firstWindow({ timeout: 30000 });
+  await poll("The installed binary did not own its loopback renderer observer", () => {
+    const listener = shell("ss", ["-H", "-ltnp", "sport", "=", ":14637"]);
+    return listener.includes("127.0.0.1:14637") && listener.includes("pid=" + warmPid + ",");
+  }, 17000);
+  const observer = await chromium.connectOverCDP("http://127.0.0.1:14637");
+  page = await poll("The installed app did not expose its main WebContentsView renderer", () =>
+    observer.contexts().flatMap(context => context.pages()).find(candidate =>
+      candidate.url().startsWith("app://renderer/")), 22000);
+  proof.observedPackagedRenderer = "app://renderer/";
   await page.waitForFunction(() => document.body?.innerText?.trim(), undefined, { timeout: 18000 });
   await skipOnboarding(page);
   await app.evaluate(({ app: application }) => {
