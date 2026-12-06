@@ -1,0 +1,45 @@
+{
+  "version": "0.1.102",
+  "observedAt": "2026-12-06T18:19:52Z",
+  "tagCommit": "a492c013f9eb1f6b80b5cfc2b8e37d1c28931606",
+  "githubRelease": "https://github.com/SlopDotCash/deeplinks.fun/releases/tag/v0.1.102",
+  "githubReleaseWorkflow": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47684114083",
+  "assetPublication": "Uploaded the tested archive and tarball directly from the clean tagged checkout. Both public downloads matched the verified candidate bytes.",
+  "githubZipSha256": "b5815cf27579ac539afc02e295b96410d4aa1f3ee3190b77b0954d5590fd4642",
+  "githubTarballAndZipTarballSha256": "73dbfc1d94afa5dc655e2b9863bb6705e9be6132c21aa5204380c3d209104d04",
+  "freshInstalls": {
+    "reactVersions": ["18.3.1", "19.3.1"],
+    "testsPassedPerInstall": 106,
+    "destinationsCheckedPerInstall": 259,
+    "buttonRendersCheckedPerInstall": 518,
+    "svgExportsCheckedPerInstall": 21,
+    "matchedPublicTarball": true,
+    "directLatestGitHubInstallReturned": "0.1.102"
+  },
+  "sitesMatchingGitHubZipDemo": [
+    "https://deeplinks.fun/",
+    "https://agent-deeplinks.pages.dev/",
+    "https://0d70e78d.agent-deeplinks.pages.dev/",
+    "https://playground.agent-deeplinks.pages.dev/",
+    "https://bd0d81f0.agent-deeplinks.pages.dev/",
+    "https://8de16ae7.agent-deeplinks.pages.dev/",
+    "https://public-mobile-validation.agent-deeplinks.pages.dev/"
+  ],
+  "assetSha256": {
+    "index.html": "82e0c0558a5c02619c8c91da5748ab02c93513eb13cca227fea49355549aad1e",
+    "assets/index-B-NXIr1g.js": "91f95ad35f2d9488d9052bcf66597f819686b8aabfaeab83028df035e5438191",
+    "assets/index-BZLJ_uRx.css": "a7f9c3d3799edfcd276a86530e6d5cfe8dc7dc8f0ea4e94419a5b356f210bbcf"
+  },
+  "browserCatalogProfilesPerBuild": 5,
+  "trustedPublisherNavigationsPerBuild": 16,
+  "browserResults": ["production-matrix.json", "preview-matrix.json", "production-downloads.json", "preview-downloads.json"],
+  "nativeResults": ["../claude-codex-public-physical-ios/proof.json", "../t3-android-846-add-environment/proof.json"],
+  "npmRegistry": {
+    "publishJob": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47684114051/job/146191657641",
+    "packageChecks": "success",
+    "registryResult": "E404 on publish PUT",
+    "exactVersionHttpStatus": 404,
+    "observedLatest": "0.1.97",
+    "publicationConfirmed": false
+  }
+}

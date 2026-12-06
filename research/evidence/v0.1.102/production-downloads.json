@@ -1,0 +1,120 @@
+{
+  "origin": "https://deeplinks.fun/",
+  "asset": "/assets/index-B-NXIr1g.js",
+  "browser": "158.0.8127.108",
+  "scope": "Trusted app download buttons navigated to the official pages. No installer controls selected.",
+  "results": [
+    {
+      "provider": "Meta Muse",
+      "tab": "Web",
+      "style": "Icons + names",
+      "href": "https://ai.meta.com/muse/download/",
+      "visibleMarker": "Download Muse for Mac"
+    },
+    {
+      "provider": "Meta Muse",
+      "tab": "Web",
+      "style": "Icons only",
+      "href": "https://ai.meta.com/muse/download/",
+      "visibleMarker": "Download Muse for Mac"
+    },
+    {
+      "provider": "Meta Muse",
+      "tab": "Desktop",
+      "style": "Icons + names",
+      "href": "https://ai.meta.com/muse/download/",
+      "visibleMarker": "Download Muse for Mac"
+    },
+    {
+      "provider": "Meta Muse",
+      "tab": "Desktop",
+      "style": "Icons only",
+      "href": "https://ai.meta.com/muse/download/",
+      "visibleMarker": "Download Muse for Mac"
+    },
+    {
+      "provider": "Kimi",
+      "tab": "Web",
+      "style": "Icons + names",
+      "href": "https://www.kimi.com/en/products/kimi-work#download",
+      "visibleMarker": "Kimi Work for Mac"
+    },
+    {
+      "provider": "Kimi",
+      "tab": "Web",
+      "style": "Icons only",
+      "href": "https://www.kimi.com/en/products/kimi-work#download",
+      "visibleMarker": "Kimi Work for Mac"
+    },
+    {
+      "provider": "Kimi",
+      "tab": "Desktop",
+      "style": "Icons + names",
+      "href": "https://www.kimi.com/en/products/kimi-work#download",
+      "visibleMarker": "Kimi Work for Mac"
+    },
+    {
+      "provider": "Kimi",
+      "tab": "Desktop",
+      "style": "Icons only",
+      "href": "https://www.kimi.com/en/products/kimi-work#download",
+      "visibleMarker": "Kimi Work for Mac"
+    },
+    {
+      "provider": "ZCode",
+      "tab": "Web",
+      "style": "Icons + names",
+      "href": "https://zcode.z.ai/en/docs/install#download",
+      "visibleMarker": "Download"
+    },
+    {
+      "provider": "ZCode",
+      "tab": "Web",
+      "style": "Icons only",
+      "href": "https://zcode.z.ai/en/docs/install#download",
+      "visibleMarker": "Download"
+    },
+    {
+      "provider": "ZCode",
+      "tab": "Desktop",
+      "style": "Icons + names",
+      "href": "https://zcode.z.ai/en/docs/install#download",
+      "visibleMarker": "Download"
+    },
+    {
+      "provider": "ZCode",
+      "tab": "Desktop",
+      "style": "Icons only",
+      "href": "https://zcode.z.ai/en/docs/install#download",
+      "visibleMarker": "Download"
+    },
+    {
+      "provider": "Hermes Agent",
+      "tab": "Web",
+      "style": "Icons + names",
+      "href": "https://hermes-agent.nousresearch.com/desktop",
+      "visibleMarker": "Install via terminal"
+    },
+    {
+      "provider": "Hermes Agent",
+      "tab": "Web",
+      "style": "Icons only",
+      "href": "https://hermes-agent.nousresearch.com/desktop",
+      "visibleMarker": "Install via terminal"
+    },
+    {
+      "provider": "Hermes Agent",
+      "tab": "Desktop",
+      "style": "Icons + names",
+      "href": "https://hermes-agent.nousresearch.com/desktop",
+      "visibleMarker": "Install via terminal"
+    },
+    {
+      "provider": "Hermes Agent",
+      "tab": "Desktop",
+      "style": "Icons only",
+      "href": "https://hermes-agent.nousresearch.com/desktop",
+      "visibleMarker": "Install via terminal"
+    }
+  ]
+}
