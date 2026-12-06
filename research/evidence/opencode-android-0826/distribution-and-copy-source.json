@@ -1,0 +1,46 @@
+{
+  "checkedAtUtc": "2026-12-06T23:58:13Z",
+  "release": {
+    "tag": "v0.8.26",
+    "commit": "18cb3966b75108971982c97d56a9d48f30652d93",
+    "publishedAtUtc": "2026-12-06T18:11:00Z",
+    "page": "https://github.com/anomalyco/opencode-android/releases/tag/v0.8.26",
+    "apk": "https://github.com/anomalyco/opencode-android/releases/download/v0.8.26/opencode-android.apk",
+    "apkBytes": 71066838,
+    "apkSha256": "96e92b1820377c8ea75edfe98b942050732f7bb2d14b40f262bd55337320a75c",
+    "package": "ai.opencode.mobilecode",
+    "versionCode": 1074,
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86",
+      "x86_64"
+    ],
+    "apkV3Verified": true,
+    "apkSignerSha256": "20f14410393ac82a006493a4d3f2deaf4b348d391ab174b240c1ab1efec29441",
+    "googlePlaySourceStampVerified": false
+  },
+  "copiedLinkProducer": {
+    "taggedSource": "https://github.com/anomalyco/opencode-android/blob/v0.8.26/core/src/main/kotlin/ai/opencode/core/dependencies/PasteboardClient.kt",
+    "publisherChange": "https://github.com/anomalyco/opencode-android/pull/473",
+    "previousReleaseProvidedRawUri": true,
+    "currentReleaseProvidesTextAndUri": true,
+    "mimeTypes": [
+      "text/plain",
+      "text/uri-list"
+    ],
+    "receiverFilesChanged": false,
+    "independentInstalledClipboardProof": false
+  },
+  "playDistribution": {
+    "officialPublishJob": "https://github.com/anomalyco/opencode-android/actions/runs/47682870499/job/146189556061",
+    "confirmedTracks": [
+      "internal",
+      "beta"
+    ],
+    "signedOutUsListing": "https://play.google.com/store/apps/details?id=ai.opencode.mobilecode&hl=en&gl=US",
+    "listingVersion": "0.8.21",
+    "signedOutGeneratedApkRequestHttpStatus": 401,
+    "playBinaryInstalled": false
+  }
+}
