@@ -67,8 +67,8 @@ jobs:
           curl -fsSL --proto '=https' --max-time 90 https://github.com/ggml-org/llama.cpp/releases/download/b12800/llama-b12800-bin-ubuntu-arm64.tar.gz -o "$scratch/llama.tar.gz"
           printf '%s  %s\n' abde2a522aafcdffe7722b23781e0c585525d6fceeb54472620c45e9f3e70258 "$scratch/llama.tar.gz" | sha256sum -c | tee "$scratch/evidence/model-binary-check.txt"
           tar -xf "$scratch/llama.tar.gz" -C "$scratch/model-server"
-          curl -fsSL --proto '=https' --max-time 90 https://huggingface.co/unsloth/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q4_K_M.gguf -o "$scratch/model.gguf"
-          printf '%s  %s\n' ed5fa30c487b282ec156c29062f1222e5c20875a944ac98289dbd242e947f747 "$scratch/model.gguf" | sha256sum -c | tee "$scratch/evidence/model-weights-check.txt"
+          curl -fsSL --proto '=https' --max-time 120 --max-filesize 563036064 https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF/resolve/1c0b5292de5ccd62235595d1557c0d70d46c3d9d/Qwen3.5-0.8B-Q4_0.gguf -o "$scratch/model.gguf"
+          printf '%s  %s\n' 57d1997790d1744fba5b40a7317df71ea5e2acee28c47e78f0cce39c0703f8cf "$scratch/model.gguf" | sha256sum -c | tee "$scratch/evidence/model-weights-check.txt"
           sudo apt-get update -o Acquire::Retries=2
           sudo apt-get install -y --no-install-recommends xvfb xauth dbus-x11 openbox wmctrl scrot xdg-utils tesseract-ocr libgtk-3-0t64 libnss3 libgbm1 libasound2t64 libatomic1
       - name: Open both exact sessions in a loopback-only namespace
