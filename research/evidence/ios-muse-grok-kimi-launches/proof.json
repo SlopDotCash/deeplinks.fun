@@ -5,7 +5,9 @@
   "playground": {
     "url": "https://deeplinks.fun/",
     "version": "0.1.100",
+    "tagCommit": "c555705156bd063f063b6eac01936b3bf0b2e103",
     "asset": "/assets/index-B1B1E8lx.js",
+    "assetSha256": "0b4f2910f75b76ce65ec1f9154b9d63cf84e291058daf2521390384d7ea8c5b9",
     "tab": "Mobile",
     "style": "Icons + names"
   },
