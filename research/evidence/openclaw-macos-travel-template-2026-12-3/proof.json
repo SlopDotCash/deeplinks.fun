@@ -1,0 +1,96 @@
+{
+  "sdk": {
+    "version": "0.1.94",
+    "publicNpmTarballSha256": "01f81603058ff734949974cc600346f2664a0afeb7fc49e1599bbf10c25e917b",
+    "exactHref": "openclaw://templates/install?name=%40jjjhenriksen%2Ftravel-copilot"
+  },
+  "release": {
+    "publisherZip": "https://github.com/openclaw/openclaw/releases/download/v2026.12.3/OpenClaw-2026.12.3-arm64.zip",
+    "publisherZipSha256": "9fdae57a6528fd3eaf099440bd2cba6e245f9d7bab5f20702c765bb485bd0c37",
+    "bundleIdentifier": "ai.openclaw.mac",
+    "deepStrictSignatureVerified": true,
+    "signingTeam": "FWJYW4S8P8",
+    "gatekeeper": "Notarized Developer ID",
+    "appVersion": "2026.12.3",
+    "gatewayVersion": "2026.12.3",
+    "host": "Apple Silicon macOS 26.7.2 (25G332)",
+    "taggedRouteParser": "https://github.com/openclaw/openclaw/blob/v2026.12.3/apps/macos/Sources/OpenClaw/CatalogInstallDeepLink.swift"
+  },
+  "fixture": {
+    "connection": "Direct loopback Gateway, authentication mode none",
+    "nativeStateBeforeDispatch": "connected",
+    "registry": "Read-only loopback replay of public ClawHub metadata and the pinned preview archive",
+    "catalogPackage": {
+      "name": "@jjjhenriksen/travel-copilot",
+      "version": "0.2.8",
+      "cachedMetadataPaths": [
+        "/api/v1/packages/%40jjjhenriksen%2Ftravel-copilot",
+        "/api/v1/packages/%40jjjhenriksen%2Ftravel-copilot/versions/0.2.8",
+        "/api/v1/packages/%40jjjhenriksen%2Ftravel-copilot/versions/0.2.8/security",
+        "/api/v1/packages?family=template&limit=100",
+        "/api/v1/packages?family=template&limit=24"
+      ],
+      "archive": {
+        "source": "https://clawhub.ai/api/v1/packages/%40jjjhenriksen%2Ftravel-copilot/versions/0.2.8/artifact/download",
+        "bytes": 47015,
+        "sha256": "e94488a057177a057fc7c06d64528a9ff2c158662e08aec7b5af232cfd62ed9c"
+      }
+    },
+    "catalogWrites": 0,
+    "loopbackModelRequests": 0,
+    "catalogInstallAuditPassed": true,
+    "addSelected": false
+  },
+  "firstObservation": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47660225703/job/146115837858",
+    "commit": "bc9c011510c9aa3ce57abc56105d0fe75953c7d1",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47660225703/artifacts/15991919166",
+    "artifactSha256": "8da22a332e1fe06e05736b4d9affe5d4fab5c5754892b9dd4290e9dd108a5c5a",
+    "jobConclusion": "failure",
+    "exactDefaultLaunchServicesDispatch": true,
+    "observedCatalogRequests": [
+      {
+        "method": "GET",
+        "path": "/api/v1/packages/%40jjjhenriksen%2Ftravel-copilot",
+        "cached": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/packages/%40jjjhenriksen%2Ftravel-copilot/versions/0.2.8/security",
+        "cached": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/packages/%40jjjhenriksen%2Ftravel-copilot/versions/0.2.8/artifact/download",
+        "cached": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/packages/%40jjjhenriksen%2Ftravel-copilot/versions/0.2.8",
+        "cached": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/skills/goplaces/card?ownerHandle=steipete&version=1.0.0",
+        "cached": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/packages/%40expediagroup%2Fexpedia-openclaw/detail?version=1.0.4",
+        "cached": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/packages/openclaw-travel-themes/detail?version=0.1.0",
+        "cached": false
+      }
+    ],
+    "visibleTitle": "Travel Copilot",
+    "visiblePublisher": "@jjjhenriksen",
+    "visibleWorkspacePreview": "SOUL.md",
+    "visibleAction": "Add",
+    "failureBoundary": "XCTest expected a publisher label without the @. The native screenshot and accessibility tree display the complete @jjjhenriksen handle.",
+    "screenshot": "first-template-review.png",
+    "screenshotSha256": "87abc0c6e8220b720bc7396bb74709d3825ccabd67ab9bb8df2f5cfa6aa49234"
+  }
+}
