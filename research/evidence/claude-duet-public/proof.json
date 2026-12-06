@@ -1,0 +1,451 @@
+{
+  "checkedOnUtc": "2026-12-06",
+  "sources": {
+    "product": "https://claude.com/product/claude-duet",
+    "help": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+    "release": "https://claude.com/changelog/claude-duet-research-preview"
+  },
+  "productAccess": {
+    "researchPreview": true,
+    "supportedAccountRegions": [
+      "US",
+      "IN",
+      "ID",
+      "BR",
+      "JP"
+    ],
+    "plans": [
+      "Pro",
+      "Max",
+      "Ultra"
+    ],
+    "requiresInvitation": true
+  },
+  "web": {
+    "waitlist": "https://claude.com/product/claude-duet#waitlist",
+    "launch": "https://claude.ai/duet",
+    "browserOnly": "https://claude.ai/duet#no_universal_links",
+    "marketingAlias": {
+      "url": "https://claude.com/claude-duet",
+      "status": 307,
+      "location": "https://claude.com/product/claude-duet"
+    },
+    "browserProfiles": [
+      {
+        "profile": "stock-chrome",
+        "browser": "158.0.8127.108",
+        "cases": [
+          {
+            "candidate": "waitlist",
+            "requested": "https://claude.com/product/claude-duet#waitlist",
+            "final": "https://claude.com/product/claude-duet#waitlist",
+            "mainDocumentResponses": [
+              {
+                "url": "https://claude.com/product/claude-duet",
+                "status": 200,
+                "challenge": false
+              }
+            ],
+            "title": "Claude Duet | A proactive AI agent to assist you",
+            "visible": [
+              "Join the waitlist",
+              "Email address*",
+              "Submit"
+            ],
+            "waitlistInViewport": true
+          },
+          {
+            "candidate": "app",
+            "requested": "https://claude.ai/duet",
+            "final": "https://claude.ai/duet",
+            "mainDocumentResponses": [
+              {
+                "url": "https://claude.ai/duet",
+                "status": 307,
+                "challenge": false
+              },
+              {
+                "url": "https://claude.ai/duet",
+                "status": 403,
+                "challenge": true
+              }
+            ],
+            "title": "Just a moment...",
+            "boundary": "Cloudflare challenge"
+          },
+          {
+            "candidate": "browserOnly",
+            "requested": "https://claude.ai/duet#no_universal_links",
+            "final": "https://claude.ai/duet#no_universal_links",
+            "mainDocumentResponses": [
+              {
+                "url": "https://claude.ai/duet",
+                "status": 307,
+                "challenge": false
+              },
+              {
+                "url": "https://claude.ai/duet",
+                "status": 403,
+                "challenge": true
+              }
+            ],
+            "title": "Just a moment...",
+            "boundary": "Cloudflare challenge"
+          },
+          {
+            "candidate": "iosStore",
+            "requested": "https://apps.apple.com/us/app/claude-duet-by-anthropic/id6803276000",
+            "final": "https://apps.apple.com/us/app/claude-duet-by-anthropic/id6803276000",
+            "mainDocumentResponses": [
+              {
+                "url": "https://apps.apple.com/us/app/claude-duet-by-anthropic/id6803276000",
+                "status": 200,
+                "challenge": false
+              }
+            ],
+            "title": "‎Claude Duet by Anthropic App - App Store",
+            "visible": [
+              "Claude Duet",
+              "Anthropic PBC"
+            ]
+          },
+          {
+            "candidate": "androidStore",
+            "requested": "https://play.google.com/store/apps/details?id=com.anthropic.aibo",
+            "final": "https://play.google.com/store/apps/details?id=com.anthropic.aibo",
+            "mainDocumentResponses": [
+              {
+                "url": "https://play.google.com/store/apps/details?id=com.anthropic.aibo",
+                "status": 200,
+                "challenge": false
+              }
+            ],
+            "title": "Claude Duet - Apps on Google Play",
+            "visible": [
+              "Claude Duet",
+              "Anthropic PBC",
+              "Install"
+            ]
+          }
+        ]
+      },
+      {
+        "profile": "iphone-webkit-emulation",
+        "browser": "26.0",
+        "cases": [
+          {
+            "candidate": "waitlist",
+            "requested": "https://claude.com/product/claude-duet#waitlist",
+            "final": "https://claude.com/product/claude-duet#waitlist",
+            "mainDocumentResponses": [
+              {
+                "url": "https://claude.com/product/claude-duet",
+                "status": 200,
+                "challenge": false
+              }
+            ],
+            "title": "Claude Duet | A proactive AI agent to assist you",
+            "visible": [
+              "Join the waitlist",
+              "Email address*",
+              "Submit"
+            ],
+            "waitlistInViewport": true
+          },
+          {
+            "candidate": "app",
+            "requested": "https://claude.ai/duet",
+            "final": "https://claude.ai/duet",
+            "mainDocumentResponses": [
+              {
+                "url": "https://claude.ai/duet",
+                "status": 200,
+                "challenge": false
+              }
+            ],
+            "title": "Claude Duet"
+          },
+          {
+            "candidate": "browserOnly",
+            "requested": "https://claude.ai/duet#no_universal_links",
+            "final": "https://claude.ai/duet#no_universal_links",
+            "mainDocumentResponses": [
+              {
+                "url": "https://claude.ai/duet",
+                "status": 200,
+                "challenge": false
+              }
+            ],
+            "title": "Claude Duet"
+          },
+          {
+            "candidate": "iosStore",
+            "requested": "https://apps.apple.com/us/app/claude-duet-by-anthropic/id6803276000",
+            "final": "about:blank",
+            "mainDocumentResponses": [],
+            "title": "",
+            "error": "page.goto: Timeout 25000ms exceeded."
+          }
+        ]
+      },
+      {
+        "profile": "pixel-chrome-emulation",
+        "browser": "158.0.8127.108",
+        "cases": [
+          {
+            "candidate": "waitlist",
+            "requested": "https://claude.com/product/claude-duet#waitlist",
+            "final": "https://claude.com/product/claude-duet#waitlist",
+            "mainDocumentResponses": [
+              {
+                "url": "https://claude.com/product/claude-duet",
+                "status": 200,
+                "challenge": false
+              }
+            ],
+            "title": "Claude Duet | A proactive AI agent to assist you",
+            "visible": [
+              "Join the waitlist",
+              "Email address*",
+              "Submit"
+            ],
+            "waitlistInViewport": true
+          },
+          {
+            "candidate": "app",
+            "requested": "https://claude.ai/duet",
+            "final": "https://claude.ai/duet",
+            "mainDocumentResponses": [
+              {
+                "url": "https://claude.ai/duet",
+                "status": 307,
+                "challenge": false
+              },
+              {
+                "url": "https://claude.ai/duet",
+                "status": 403,
+                "challenge": true
+              }
+            ],
+            "title": "Just a moment...",
+            "boundary": "Cloudflare challenge"
+          },
+          {
+            "candidate": "browserOnly",
+            "requested": "https://claude.ai/duet#no_universal_links",
+            "final": "https://claude.ai/duet#no_universal_links",
+            "mainDocumentResponses": [
+              {
+                "url": "https://claude.ai/duet",
+                "status": 307,
+                "challenge": false
+              },
+              {
+                "url": "https://claude.ai/duet",
+                "status": 403,
+                "challenge": true
+              }
+            ],
+            "title": "Just a moment...",
+            "boundary": "Cloudflare challenge"
+          },
+          {
+            "candidate": "androidStore",
+            "requested": "https://play.google.com/store/apps/details?id=com.anthropic.aibo",
+            "final": "https://play.google.com/store/apps/details?id=com.anthropic.aibo",
+            "mainDocumentResponses": [
+              {
+                "url": "https://play.google.com/store/apps/details?id=com.anthropic.aibo",
+                "status": 200,
+                "challenge": false
+              }
+            ],
+            "title": "Claude Duet - Apps on Google Play",
+            "visible": [
+              "Claude Duet",
+              "Anthropic PBC",
+              "Install"
+            ]
+          }
+        ]
+      }
+    ],
+    "settledWebKitLaunches": [
+      {
+        "candidate": "https://claude.ai/duet",
+        "mainDocumentResponses": [
+          {
+            "url": "https://claude.ai/duet",
+            "status": 200
+          },
+          {
+            "url": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fduet%3F",
+            "status": 200
+          }
+        ],
+        "visible": [
+          "Continue with Google",
+          "Continue with Apple",
+          "Continue with email"
+        ]
+      },
+      {
+        "candidate": "https://claude.ai/duet#no_universal_links",
+        "mainDocumentResponses": [
+          {
+            "url": "https://claude.ai/duet",
+            "status": 200
+          },
+          {
+            "url": "https://claude.ai/login?from=logout&reauth=1&returnTo=%2Fduet%3F",
+            "status": 200
+          }
+        ],
+        "visible": [
+          "Continue with Google",
+          "Continue with Apple",
+          "Continue with email"
+        ]
+      }
+    ]
+  },
+  "ios": {
+    "listing": "https://apps.apple.com/us/app/claude-duet-by-anthropic/id6803276000",
+    "appleCatalog": {
+      "US": {
+        "resultCount": 1,
+        "trackId": 6803276000,
+        "bundleId": "com.anthropic.aibo",
+        "version": "1.261202.19",
+        "minimumOsVersion": "26.0",
+        "sellerName": "Anthropic PBC"
+      },
+      "IN": {
+        "resultCount": 1,
+        "trackId": 6803276000,
+        "bundleId": "com.anthropic.aibo",
+        "version": "1.261202.19",
+        "minimumOsVersion": "26.0",
+        "sellerName": "Anthropic PBC"
+      },
+      "ID": {
+        "resultCount": 1,
+        "trackId": 6803276000,
+        "bundleId": "com.anthropic.aibo",
+        "version": "1.261202.19",
+        "minimumOsVersion": "26.0",
+        "sellerName": "Anthropic PBC"
+      },
+      "BR": {
+        "resultCount": 1,
+        "trackId": 6803276000,
+        "bundleId": "com.anthropic.aibo",
+        "version": "1.261202.19",
+        "minimumOsVersion": "26.0",
+        "sellerName": "Anthropic PBC"
+      },
+      "JP": {
+        "resultCount": 1,
+        "trackId": 6803276000,
+        "bundleId": "com.anthropic.aibo",
+        "version": "1.261202.19",
+        "minimumOsVersion": "26.0",
+        "sellerName": "Anthropic PBC"
+      },
+      "CA": {
+        "resultCount": 0
+      },
+      "GB": {
+        "resultCount": 0
+      }
+    },
+    "productionAppId": "Q6L2SF6YDW.com.anthropic.aibo",
+    "originAssociation": "https://claude.ai/.well-known/apple-app-site-association",
+    "appleCdnAssociation": "https://app-site-association.cdn-apple.com/a/v1/claude.ai",
+    "matchedOriginAndCdnBytes": true,
+    "associationSha256": "bae226e9d31c7f081d9ea10642a961c427b2ffa029649796d88a444fcea477b2",
+    "relevantAssociationComponentsInOrder": [
+      {
+        "#": "no_universal_links",
+        "exclude": true
+      },
+      {
+        "?": {
+          "step": "?*"
+        },
+        "exclude": true
+      },
+      {
+        "?": {
+          "task": "?*"
+        },
+        "exclude": true
+      },
+      {
+        "/": "/duet"
+      },
+      {
+        "/": "/duet/"
+      },
+      {
+        "/": "/duet/chan_*"
+      }
+    ],
+    "installedDispatchObserved": false
+  },
+  "android": {
+    "listing": "https://play.google.com/store/apps/details?id=com.anthropic.aibo",
+    "publisher": "Anthropic PBC",
+    "package": "com.anthropic.aibo",
+    "associatedDomain": "https://claude.ai",
+    "association": "https://claude.ai/.well-known/assetlinks.json",
+    "associationSha256": "5b931fd83d09314e276c57cc9190b6973ffa0f92651aff5f6cff4ac04ae2566b",
+    "associationStatement": {
+      "relation": [
+        "delegate_permission/common.handle_all_urls"
+      ],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.anthropic.aibo",
+        "sha256_cert_fingerprints": [
+          "DE:0F:4C:D4:67:C3:6B:12:F3:F7:7B:EC:39:69:5F:14:82:98:93:F7:D0:D5:5E:99:2A:80:A4:B1:66:D5:14:98"
+        ]
+      }
+    },
+    "googleRelationVerification": "https://digitalassetlinks.googleapis.com/v1/assetlinks:check?source.web.site=https%3A%2F%2Fclaude.ai&relation=delegate_permission%2Fcommon.handle_all_urls&target.android_app.package_name=com.anthropic.aibo&target.android_app.certificate.sha256_fingerprint=DE%3A0F%3A4C%3AD4%3A67%3AC3%3A6B%3A12%3AF3%3AF7%3A7B%3AEC%3A39%3A69%3A5F%3A14%3A82%3A98%3A93%3AF7%3AD0%3AD5%3A5E%3A99%3A2A%3A80%3AA4%3AB1%3A66%3AD5%3A14%3A98",
+    "googleVerifiedDomainRelation": true,
+    "exactAndroidPathRulesObserved": false,
+    "installedDispatchObserved": false
+  },
+  "icons": {
+    "publisherAssets": [
+      {
+        "url": "https://claude.com/static/claude-duet/app-icon-flat.svg",
+        "httpStatus": 200,
+        "contentType": "image/svg+xml",
+        "bytes": 7827,
+        "sha256": "09fb21c632fa5bdd3ae333a2bbc3c50706b969276edda2115449284c845c1ff4",
+        "sourceDeclaredBy": "https://claude.com/product/claude-duet",
+        "viewBox": "0 0 1024 1024",
+        "parseableStandaloneSvg": true
+      },
+      {
+        "url": "https://claude.com/static/claude-duet/app-icon.svg",
+        "httpStatus": 200,
+        "contentType": "image/svg+xml",
+        "bytes": 9177,
+        "sha256": "47bf15acfa29f729ac1d200377b0ac28c0d3a2dc53f49ba18c865c79f737f47b",
+        "sourceDeclaredBy": "https://claude.com/product/claude-duet",
+        "viewBox": "0 0 100 100",
+        "parseableStandaloneSvg": true
+      }
+    ],
+    "appleArtSha256": "850fe57883b98cb9a6dfe63fc5d37d8a14b1716d31ca240d1fd554599aae3a5e",
+    "comparison": "Both publisher vectors render the peach circle and black loop mark shown in Anthropic’s US App Store artwork."
+  },
+  "screenshotsSha256": {
+    "public-waitlist.png": "d9a99867aed4e9e0e5af572dd50869691315c26428202f354ec80e348b328549",
+    "web-sign-in.png": "bc2d3005510e0ada63e350ed61d7e300b3911791563a8f8be3067befefb0cb29"
+  },
+  "scope": "Fresh browser contexts used emulation for phone viewport and headers. The tests limited requests to GET, HEAD and OPTIONS. All account, waitlist submission and install controls stayed untouched."
+}
