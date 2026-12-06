@@ -1,0 +1,41 @@
+{
+  "platform": "Windows Server 2025 Datacenter x64, build 26100",
+  "appVersion": "26.1201.5006.0",
+  "appIdentity": "OpenAI.Codex",
+  "publisher": "CN=50BDFD77-8903-4850-9FFE-6E8522F64D5B",
+  "authenticodeStatus": "Valid",
+  "download": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-x64.msix",
+  "msixSha256": "e0c287fb14ba150802b63814d632e6cd5288b362dddbd5b85c9d4317ebe22bff",
+  "protocolParameters": "--single-argument %1",
+  "packageVersion": "0.1.87",
+  "packageSha256": "162f605cc9e097f4c65b27cf71b7aeef4c043890db2427c0da0ae7a7ed9a3a30",
+  "profile": "Disposable signed-out ChatGPT Work profile with a loopback-only provider",
+  "before": {
+    "visibleDestination": "ChatGPT Work Home with Finishing Windows setup",
+    "screenshot": "work-home.png",
+    "screenshotSha256": "9e1b721f2d3463bd1b5d9c034f91d02e8d334ca31b6aba08e90142d6968028d3"
+  },
+  "dispatch": {
+    "uri": "codex://skills",
+    "stockWindowsShellAccepted": true,
+    "sameForegroundAppPid": 1468,
+    "sameWindowHandle": "66104",
+    "activationProcessId": 2524
+  },
+  "after": {
+    "visibleDestination": "Plugins catalog with the Plugins tab selected and the Skills tab available",
+    "activeTab": "Plugins",
+    "sandboxSetupBannerVisible": false,
+    "screenshot": "work-plugins.png",
+    "screenshotSha256": "cc205ce584217a61f48ac15e799b41f13458d4360708148307495cb38b1e74e6"
+  },
+  "accountUsed": false,
+  "skillsClicked": false,
+  "installs": 0,
+  "promptSubmitted": false,
+  "gatewayRequests": [],
+  "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47630489513/job/146021667006",
+  "qaCommit": "ed6e3a8462c05fd011be1d4d08c8aee3147c5446",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47630489513/artifacts/15979865927",
+  "artifactSha256": "f6685b906a1b7dc3050e3aad702856181adad05b879bd4764b38954ef6880979"
+}
