@@ -97,6 +97,7 @@ public static class ZCodeQAWnd {
   [DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr window);
   [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
   [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr window);
+  [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr window, IntPtr dc, uint flags);
   [DllImport("user32.dll")] private static extern IntPtr GetWindow(IntPtr window, uint command);
   [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr window, out uint processId);
   [DllImport("user32.dll", CharSet=CharSet.Unicode)] private static extern int GetWindowText(IntPtr window, StringBuilder text, int size);
@@ -141,28 +142,40 @@ public static class ZCodeQAWnd {
 '@
 
 function Save-CompositedWindow([IntPtr]$Handle, [IntPtr]$Owner, [uint32]$ProcessId, [string]$Filename, [switch]$ClipToScreen) {
-  if (![ZCodeQAWnd]::IsOwnedBy($Handle, $Owner, $ProcessId) -or
-      ![ZCodeQAWnd]::IsOwnedBy([ZCodeQAWnd]::GetForegroundWindow(), $Owner, $ProcessId)) { return $false }
+  if (![ZCodeQAWnd]::IsOwnedBy($Handle, $Owner, $ProcessId)) { return $false }
   $bounds = New-Object ZCodeQAWnd+Rect
   if (![ZCodeQAWnd]::GetWindowRect($Handle, [ref]$bounds)) { return $false }
   $original = [Drawing.Rectangle]::FromLTRB($bounds.Left, $bounds.Top, $bounds.Right, $bounds.Bottom)
   $screen = [System.Windows.Forms.SystemInformation]::VirtualScreen
   $visible = if ($ClipToScreen) { [Drawing.Rectangle]::Intersect($screen, $original) } else { $original }
-  $width = $visible.Width
-  $height = $visible.Height
-  if ($width -lt 45 -or $height -lt 35 -or $width -gt 3840 -or $height -gt 2160 -or
-      !$screen.Contains($visible)) {
-    if ($ClipToScreen) {
-      $record.editorCaptureBoundary = [ordered]@{ window = $original.ToString(); screen = $screen.ToString(); intersection = $visible.ToString() }
-    }
-    return $false
-  }
-  $bitmap = New-Object Drawing.Bitmap($width, $height)
+  $foreground = [ZCodeQAWnd]::GetForegroundWindow()
+  $foregroundOwned = [ZCodeQAWnd]::IsOwnedBy($foreground, $Owner, $ProcessId)
+  $screenCapture = $foregroundOwned -and $screen.Contains($visible) -and
+    $visible.Width -ge 45 -and $visible.Height -ge 35 -and $visible.Width -le 3840 -and $visible.Height -le 2160
+  $area = if ($screenCapture) { $visible } else { $original }
+  $record.captureContext = [ordered]@{ foregroundOwned = $foregroundOwned; window = $original.ToString(); screen = $screen.ToString() }
+  if ($area.Width -lt 45 -or $area.Height -lt 35 -or $area.Width -gt 3840 -or $area.Height -gt 2160) { return $false }
+  $bitmap = New-Object Drawing.Bitmap($area.Width, $area.Height)
   $graphics = [Drawing.Graphics]::FromImage($bitmap)
   try {
-    $graphics.CopyFromScreen($visible.Left, $visible.Top, 0, 0, $bitmap.Size)
+    if ($screenCapture) {
+      $graphics.CopyFromScreen($area.Left, $area.Top, 0, 0, $bitmap.Size)
+    } else {
+      $dc = $graphics.GetHdc()
+      try { $rendered = [ZCodeQAWnd]::PrintWindow($Handle, $dc, 2) }
+      finally { $graphics.ReleaseHdc($dc) }
+      if (!$rendered) { return $false }
+      $colors = New-Object 'System.Collections.Generic.HashSet[int]'
+      for ($x = 10; $x -lt $bitmap.Width; $x += [Math]::Max(8, [int]($bitmap.Width / 24))) {
+        for ($y = 10; $y -lt $bitmap.Height; $y += [Math]::Max(8, [int]($bitmap.Height / 20))) {
+          [void]$colors.Add($bitmap.GetPixel($x, $y).ToArgb())
+        }
+      }
+      if ($colors.Count -lt 5 -or ![ZCodeQAWnd]::IsOwnedBy($Handle, $Owner, $ProcessId)) { return $false }
+    }
     $bitmap.Save((Join-Path $evidence $Filename), [Drawing.Imaging.ImageFormat]::Png)
-    $record.captureBounds[$Filename] = [ordered]@{ left = $visible.Left; top = $visible.Top; width = $width; height = $height; clipped = ($visible -ne $original) }
+    $record.captureBounds[$Filename] = [ordered]@{ left = $area.Left; top = $area.Top; width = $area.Width;
+      height = $area.Height; clipped = ($area -ne $original); method = $(if ($screenCapture) { 'composited screen' } else { 'owned PrintWindow' }) }
     return $true
   } catch {
     $record.captureError = $_.Exception.Message
@@ -293,8 +306,12 @@ function Save-Checkpoint([string]$Stage, $Window) {
 
 function Invoke-OwnedLabel([IntPtr]$Handle, [IntPtr]$Owner, [uint32]$OwnerPid, [string]$Name) {
   if ($Name -cnotin @('Open folder','Use API key','Skip for now')) { throw 'Unexpected local control' }
-  if (![ZCodeQAWnd]::IsOwnedBy($Handle, $Owner, $OwnerPid) -or
-      ![ZCodeQAWnd]::IsOwnedBy([ZCodeQAWnd]::GetForegroundWindow(), $Owner, $OwnerPid)) { return $false }
+  if (![ZCodeQAWnd]::IsOwnedBy($Handle, $Owner, $OwnerPid)) { return $false }
+  if (![ZCodeQAWnd]::IsOwnedBy([ZCodeQAWnd]::GetForegroundWindow(), $Owner, $OwnerPid)) {
+    [void][ZCodeQAWnd]::SetForegroundWindow($Handle)
+    Start-Sleep -Milliseconds 200
+    if (![ZCodeQAWnd]::IsOwnedBy([ZCodeQAWnd]::GetForegroundWindow(), $Owner, $OwnerPid)) { return $false }
+  }
   $root = [System.Windows.Automation.AutomationElement]::FromHandle($Handle)
   $filter = [System.Windows.Automation.PropertyCondition]::new(
     [System.Windows.Automation.AutomationElement]::NameProperty, $Name)
