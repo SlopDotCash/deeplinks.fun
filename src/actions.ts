@@ -6,7 +6,8 @@ export type AgentActionId =
   | "custom-gpt" | "gem" | "project" | "shared-chat" | "team-bot" | "bot-template" | "bot-marketplace" | "bot-page" | "remote-session" | "server-pair"
   | "settings" | "add-ssh-host" | "skills" | "automations" | "command" | "rule" | "pull-request" | "marketplace" | "install" | "ide-open"
   | "cowork" | "add-environment" | "local-web" | "shared-canvas" | "imagine-post" | "published-app" | "remote-computer" | "manage-shares"
-  | "existing-chat" | "cowork-session" | "local-plugin" | "pet-install" | "agent-mode" | "agent-swarm" | "website-builder";
+  | "existing-chat" | "cowork-session" | "local-plugin" | "pet-install" | "agent-mode" | "agent-swarm" | "website-builder"
+  | "slides" | "docs" | "sheets" | "design" | "deep-research" | "3d-make";
 
 export type AgentActionField =
   | "target" | "tool" | "appPath" | "marketplace" | "marketplacePath" | "mode" | "config" | "prompt" | "content" | "folders" | "files"
@@ -1147,6 +1148,46 @@ const kimiWebsiteBuilder: ActionDefinition = {
   prepare: (_fields, url) => url,
 };
 
+const kimiWebToolsProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/kimi-web-tools/proof.json";
+const kimiWebToolActions = ([
+  {
+    id: "slides", label: "Open Kimi Slides", url: "https://www.kimi.ai/slides",
+    sources: ["https://www.kimi.ai/academy/slides-intro"],
+    note: "Opens the empty Slides composer and its presentation template controls.",
+  },
+  {
+    id: "docs", label: "Open Kimi Docs", url: "https://www.kimi.ai/docs",
+    sources: ["https://www.kimi.ai/features/docs", "https://www.kimi.ai/help/docs-and-sheets/docs-and-sheets-overview"],
+    note: "Opens the Docs composer for document tasks.",
+  },
+  {
+    id: "sheets", label: "Open Kimi Sheets", url: "https://www.kimi.ai/sheets",
+    sources: ["https://www.kimi.ai/features/sheets"],
+    note: "Opens the Sheets composer for spreadsheet tasks.",
+  },
+  {
+    id: "design", label: "Open Kimi Design", url: "https://www.kimi.ai/design",
+    sources: ["https://www.kimi.ai/features/design"],
+    note: "Opens the Design workspace with an empty idea field and Graphic, UI, and Slides modes.",
+  },
+  {
+    id: "deep-research", label: "Open Kimi Deep Research", url: "https://www.kimi.ai/deep-research",
+    sources: ["https://www.kimi.ai/features/deep-research"],
+    note: "Opens an empty composer with Deep Research selected.",
+  },
+  {
+    id: "3d-make", label: "Open Kimi 3D Make", url: "https://www.kimi.ai/en/make3d",
+    sources: ["https://www.kimi.ai/help/3d-make/3d-make-overview"],
+    note: "Opens the 3D Make composer and its creation type selector.",
+  },
+] satisfies Pick<ActionDefinition, "id" | "label" | "url" | "sources" | "note">[]).map<ActionDefinition>((action) => ({
+  ...action,
+  sources: [...action.sources, kimiWebToolsProof],
+  behavior: "launch", evidence: "verified",
+  fields: {}, required: [], inputs: [],
+  prepare: (_fields, url) => url,
+}));
+
 const kimiShareId = /^(?:[a-z0-9]{20}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/iu;
 const kimiShareLocales: Readonly<Record<string, readonly string[]>> = {
   "https://www.kimi.ai": ["ar", "zh-hans", "zh-hant", "en", "fr", "de", "id", "it", "ja", "ko", "pt-br", "ru", "es-419", "th", "tr", "vi"],
@@ -1484,7 +1525,10 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     ios: [zcodeSharedChat, zcodeManageShares, zcodeRemoteComputer],
     android: [zcodeSharedChat, zcodeManageShares, zcodeRemoteComputer],
   },
-  kimi: { web: [kimiAgentMode, kimiAgentSwarm, kimiWebsiteBuilder, kimiSharedChat], ios: [kimiSharedChat], android: [kimiSharedChat] },
+  kimi: {
+    web: [kimiAgentMode, kimiAgentSwarm, kimiWebsiteBuilder, ...kimiWebToolActions, kimiSharedChat],
+    ios: [kimiSharedChat], android: [kimiSharedChat],
+  },
   "kimi-code": {
     desktop: [kimiCodeSavedSession],
     web: [kimiCodeRemoteComputer], ios: [kimiCodeRemoteComputer], android: [kimiCodeRemoteComputer],

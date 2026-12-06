@@ -496,6 +496,12 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
       label: "Build",
       options: () => ({}),
     },
+    slides: { label: "Slides", options: () => ({}) },
+    docs: { label: "Docs", options: () => ({}) },
+    sheets: { label: "Sheets", options: () => ({}) },
+    design: { label: "Design", options: () => ({}) },
+    "deep-research": { label: "Deep Research", options: () => ({}) },
+    "3d-make": { label: "3D Make", options: () => ({}) },
     "shared-chat": {
       label: "Public chat example",
       options: () => ({ target: "https://www.kimi.com/share/d1qvs6d96bk3t9j9ble0" }),

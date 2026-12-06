@@ -1727,11 +1727,17 @@ test("builds ZCode share viewers on web and mobile", () => {
   assert.equal(getAgentLink("zcode", "desktop", { action, target: code }), null);
 });
 
-test("opens Kimi web Agent and Build modes with empty composers", () => {
+test("opens Kimi web Agent modes and dedicated tools with empty composers", () => {
   const destinations = {
     "agent-mode": "https://www.kimi.ai/?agent=1",
     "agent-swarm": "https://www.kimi.ai/?agent=1&swarm=1",
     "website-builder": "https://www.kimi.ai/build",
+    slides: "https://www.kimi.ai/slides",
+    docs: "https://www.kimi.ai/docs",
+    sheets: "https://www.kimi.ai/sheets",
+    design: "https://www.kimi.ai/design",
+    "deep-research": "https://www.kimi.ai/deep-research",
+    "3d-make": "https://www.kimi.ai/en/make3d",
   };
   assert.equal(getAgentLink("kimi", "web"), "https://www.kimi.ai/");
   for (const [action, url] of Object.entries(destinations)) {

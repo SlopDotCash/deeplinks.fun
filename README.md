@@ -316,6 +316,8 @@ On the Playground’s **Web** tab, choose **Kimi → General Agent** or **Kimi �
 
 Choose **Kimi → Build** or use `getAgentLink("kimi", "web", { action: "website-builder" })` to open the website builder with an empty composer and its template gallery. [Kimi Build guide](https://www.kimi.ai/help/websites/websites-overview)
 
+The Web tab also links to Kimi’s dedicated Slides, Docs, Sheets, Design, Deep Research, and 3D Make tools. Use the corresponding action `slides`, `docs`, `sheets`, `design`, `deep-research`, or `3d-make` to open a tool directly. [Kimi workspace checks](research/evidence/kimi-web-tools/proof.json)
+
 Use **Kimi Code → Remote Control device or session** for a link copied from Kimi Code Desktop, `kimi rc`, or the CLI’s `/remote-control` command. Pass it to `getAgentLink("kimi-code", platform, { action: "remote-computer", target: copiedUrl })` on web, iOS, or Android. Sign in with the same Kimi account and region as the host. [Kimi Code Remote Control](https://www.kimi.com/code/docs/en/kimi-code-cli/guides/remote-control.html)
 
 Use **Kimi Code → Saved session** for a local session link copied from Kimi Code Desktop 1.6.0 or later. Pass the link or its session ID to `getAgentLink("kimi-code", "desktop", { action: "existing-chat", target: copiedUrl })`. The app opens a session already present in its local store. [Kimi Code Desktop release](https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.0)

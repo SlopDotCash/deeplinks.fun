@@ -1,0 +1,709 @@
+{
+  "checkedAtUtc": "2026-12-06T07:33:03.573Z",
+  "browserProfiles": [
+    "Desktop Chromium",
+    "Pixel 9 Chromium",
+    "iPhone 15 WebKit"
+  ],
+  "scope": "Browser workspaces. Profile data was disposable. No prompt was entered or sent and no provider login or terms selection occurred.",
+  "ordinaryHomeControl": "Ask anything, or task an agent…",
+  "localPlayground": "Production-mode local build. Both real shadcn link styles were clicked on the Web tab. All links used a new tab with noopener and noreferrer.",
+  "workspaces": [
+    {
+      "action": "slides",
+      "firstPartySource": "https://www.kimi.ai/academy/slides-intro",
+      "publishedHref": "https://www.kimi.ai/slides",
+      "displayEvidence": {
+        "promptLabel": "Enter the topic for your slides",
+        "exampleOrControl": "All Templates",
+        "emptyEditableComposer": true
+      },
+      "verifiedBrowserProfiles": [
+        {
+          "profile": "chromium-desktop",
+          "engineVersion": "158.0.8127.18",
+          "method": "Trusted click on the publisher’s link",
+          "trustedActivatedClick": true,
+          "status": 200,
+          "actualUrl": "https://www.kimi.ai/slides"
+        },
+        {
+          "profile": "webkit-ios",
+          "engineVersion": "27.2",
+          "method": "Trusted click on the publisher’s link",
+          "trustedActivatedClick": true,
+          "status": 200,
+          "actualUrl": "https://www.kimi.ai/slides"
+        },
+        {
+          "profile": "chromium-android",
+          "engineVersion": "158.0.8127.18",
+          "method": "Trusted click on the publisher’s link",
+          "trustedActivatedClick": true,
+          "status": 200,
+          "actualUrl": "https://www.kimi.ai/slides"
+        }
+      ],
+      "localPlaygroundClicks": [
+        {
+          "profile": "chromium-desktop",
+          "browserVersion": "158.0.8127.18",
+          "style": "Icons + names",
+          "action": "slides",
+          "href": "https://www.kimi.ai/slides",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/slides",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/slides",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Enter the topic for your slides",
+            "control": "All Templates"
+          }
+        },
+        {
+          "profile": "chromium-desktop",
+          "browserVersion": "158.0.8127.18",
+          "style": "Icons only",
+          "action": "slides",
+          "href": "https://www.kimi.ai/slides",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/slides",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/slides",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Enter the topic for your slides",
+            "control": "All Templates"
+          }
+        },
+        {
+          "profile": "webkit-ios",
+          "browserVersion": "27.2",
+          "style": "Icons + names",
+          "action": "slides",
+          "href": "https://www.kimi.ai/slides",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/slides",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/slides",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Enter the topic for your slides",
+            "control": "All Templates"
+          }
+        },
+        {
+          "profile": "webkit-ios",
+          "browserVersion": "27.2",
+          "style": "Icons only",
+          "action": "slides",
+          "href": "https://www.kimi.ai/slides",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/slides",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/slides",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Enter the topic for your slides",
+            "control": "All Templates"
+          }
+        }
+      ],
+      "desktopScreenshot": "slides.png",
+      "screenshotSha256": "00070f94ccc9136287b022b63768dcf00e4d17dde0af7ddb66a70659119deea7"
+    },
+    {
+      "action": "docs",
+      "firstPartySource": "https://www.kimi.ai/features/docs",
+      "publishedHref": "https://www.kimi.ai/docs",
+      "displayEvidence": {
+        "promptLabel": "Upload a document to work with or create from scratch",
+        "exampleOrControl": "Featured document examples",
+        "emptyEditableComposer": true
+      },
+      "verifiedBrowserProfiles": [
+        {
+          "profile": "chromium-desktop",
+          "engineVersion": "158.0.8127.18",
+          "method": "Trusted click on an isolated test anchor with the exact href published on the feature page",
+          "trustedActivatedClick": true,
+          "status": 200,
+          "actualUrl": "https://www.kimi.ai/docs"
+        },
+        {
+          "profile": "webkit-ios",
+          "engineVersion": "27.2",
+          "method": "Trusted click on an isolated test anchor with the exact href published on the feature page",
+          "trustedActivatedClick": true,
+          "status": 200,
+          "actualUrl": "https://www.kimi.ai/docs"
+        },
+        {
+          "profile": "chromium-android",
+          "engineVersion": "158.0.8127.18",
+          "method": "Trusted click on an isolated test anchor with the exact href published on the feature page",
+          "trustedActivatedClick": true,
+          "status": 200,
+          "actualUrl": "https://www.kimi.ai/docs"
+        }
+      ],
+      "localPlaygroundClicks": [
+        {
+          "profile": "chromium-desktop",
+          "browserVersion": "158.0.8127.18",
+          "style": "Icons + names",
+          "action": "docs",
+          "href": "https://www.kimi.ai/docs",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/docs",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/docs",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Upload a document to work with or create from scratch",
+            "control": "Featured document examples"
+          }
+        },
+        {
+          "profile": "chromium-desktop",
+          "browserVersion": "158.0.8127.18",
+          "style": "Icons only",
+          "action": "docs",
+          "href": "https://www.kimi.ai/docs",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/docs",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/docs",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Upload a document to work with or create from scratch",
+            "control": "Featured document examples"
+          }
+        },
+        {
+          "profile": "webkit-ios",
+          "browserVersion": "27.2",
+          "style": "Icons + names",
+          "action": "docs",
+          "href": "https://www.kimi.ai/docs",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/docs",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/docs",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Upload a document to work with or create from scratch",
+            "control": "Featured document examples"
+          }
+        },
+        {
+          "profile": "webkit-ios",
+          "browserVersion": "27.2",
+          "style": "Icons only",
+          "action": "docs",
+          "href": "https://www.kimi.ai/docs",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/docs",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/docs",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Upload a document to work with or create from scratch",
+            "control": "Featured document examples"
+          }
+        }
+      ],
+      "desktopScreenshot": "docs.png",
+      "screenshotSha256": "ff34237515e13765d470aa3c7b00321af3fdc253a36389b1c615dae5a0a44614"
+    },
+    {
+      "action": "sheets",
+      "firstPartySource": "https://www.kimi.ai/features/sheets",
+      "publishedHref": "https://www.kimi.ai/sheets",
+      "displayEvidence": {
+        "promptLabel": "Upload a spreadsheet to work with or create from scratch",
+        "exampleOrControl": "Featured spreadsheet examples",
+        "emptyEditableComposer": true
+      },
+      "verifiedBrowserProfiles": [
+        {
+          "profile": "chromium-desktop",
+          "engineVersion": "158.0.8127.18",
+          "method": "Trusted click on an isolated test anchor with the exact href published on the feature page",
+          "trustedActivatedClick": true,
+          "status": 200,
+          "actualUrl": "https://www.kimi.ai/sheets"
+        },
+        {
+          "profile": "webkit-ios",
+          "engineVersion": "27.2",
+          "method": "Trusted click on an isolated test anchor with the exact href published on the feature page",
+          "trustedActivatedClick": true,
+          "status": 200,
+          "actualUrl": "https://www.kimi.ai/sheets"
+        },
+        {
+          "profile": "chromium-android",
+          "engineVersion": "158.0.8127.18",
+          "method": "Trusted click on an isolated test anchor with the exact href published on the feature page",
+          "trustedActivatedClick": true,
+          "status": 200,
+          "actualUrl": "https://www.kimi.ai/sheets"
+        }
+      ],
+      "localPlaygroundClicks": [
+        {
+          "profile": "chromium-desktop",
+          "browserVersion": "158.0.8127.18",
+          "style": "Icons + names",
+          "action": "sheets",
+          "href": "https://www.kimi.ai/sheets",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/sheets",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/sheets",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Upload a spreadsheet to work with or create from scratch",
+            "control": "Featured spreadsheet examples"
+          }
+        },
+        {
+          "profile": "chromium-desktop",
+          "browserVersion": "158.0.8127.18",
+          "style": "Icons only",
+          "action": "sheets",
+          "href": "https://www.kimi.ai/sheets",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/sheets",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/sheets",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Upload a spreadsheet to work with or create from scratch",
+            "control": "Featured spreadsheet examples"
+          }
+        },
+        {
+          "profile": "webkit-ios",
+          "browserVersion": "27.2",
+          "style": "Icons + names",
+          "action": "sheets",
+          "href": "https://www.kimi.ai/sheets",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/sheets",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/sheets",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Upload a spreadsheet to work with or create from scratch",
+            "control": "Featured spreadsheet examples"
+          }
+        },
+        {
+          "profile": "webkit-ios",
+          "browserVersion": "27.2",
+          "style": "Icons only",
+          "action": "sheets",
+          "href": "https://www.kimi.ai/sheets",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/sheets",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/sheets",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Upload a spreadsheet to work with or create from scratch",
+            "control": "Featured spreadsheet examples"
+          }
+        }
+      ],
+      "desktopScreenshot": "sheets.png",
+      "screenshotSha256": "6aa9586ca651de0c0da951bcce8c3fcde1ae42febcff2f35e2d53017011eca66"
+    },
+    {
+      "action": "design",
+      "firstPartySource": "https://www.kimi.ai/features/design",
+      "publishedHref": "https://www.kimi.ai/design",
+      "displayEvidence": {
+        "promptLabel": "Tell Kimi your idea",
+        "exampleOrControl": "Design Projects",
+        "emptyEditableComposer": true
+      },
+      "verifiedBrowserProfiles": [
+        {
+          "profile": "chromium-desktop",
+          "engineVersion": "158.0.8127.18",
+          "method": "Trusted click on the publisher’s link",
+          "trustedActivatedClick": true,
+          "status": 200,
+          "actualUrl": "https://www.kimi.ai/design/"
+        },
+        {
+          "profile": "webkit-ios",
+          "engineVersion": "27.2",
+          "method": "Trusted click on the publisher’s link",
+          "trustedActivatedClick": true,
+          "status": 200,
+          "actualUrl": "https://www.kimi.ai/design/"
+        },
+        {
+          "profile": "chromium-android",
+          "engineVersion": "158.0.8127.18",
+          "method": "Trusted click on the publisher’s link",
+          "trustedActivatedClick": true,
+          "status": 200,
+          "actualUrl": "https://www.kimi.ai/design/"
+        }
+      ],
+      "localPlaygroundClicks": [
+        {
+          "profile": "chromium-desktop",
+          "browserVersion": "158.0.8127.18",
+          "style": "Icons + names",
+          "action": "design",
+          "href": "https://www.kimi.ai/design",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/design",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/design/",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Tell Kimi your idea",
+            "control": "Design Projects"
+          }
+        },
+        {
+          "profile": "chromium-desktop",
+          "browserVersion": "158.0.8127.18",
+          "style": "Icons only",
+          "action": "design",
+          "href": "https://www.kimi.ai/design",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/design",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/design/",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Tell Kimi your idea",
+            "control": "Design Projects"
+          }
+        },
+        {
+          "profile": "webkit-ios",
+          "browserVersion": "27.2",
+          "style": "Icons + names",
+          "action": "design",
+          "href": "https://www.kimi.ai/design",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/design",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/design/",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Tell Kimi your idea",
+            "control": "Design Projects"
+          }
+        },
+        {
+          "profile": "webkit-ios",
+          "browserVersion": "27.2",
+          "style": "Icons only",
+          "action": "design",
+          "href": "https://www.kimi.ai/design",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/design",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/design/",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Tell Kimi your idea",
+            "control": "Design Projects"
+          }
+        }
+      ],
+      "desktopScreenshot": "design.png",
+      "screenshotSha256": "ef10f45be42376ced0d471bdd95b107335de5ca5758ad7bba121dc98687d81c0"
+    },
+    {
+      "action": "deep-research",
+      "firstPartySource": "https://www.kimi.ai/features/deep-research",
+      "publishedHref": "https://www.kimi.ai/deep-research",
+      "displayEvidence": {
+        "promptLabel": "Ask Kimi to get an in-depth research report",
+        "exampleOrControl": null,
+        "emptyEditableComposer": true
+      },
+      "verifiedBrowserProfiles": [
+        {
+          "profile": "chromium-desktop",
+          "engineVersion": "158.0.8127.18",
+          "method": "Trusted click on the publisher’s link",
+          "trustedActivatedClick": true,
+          "status": 200,
+          "actualUrl": "https://www.kimi.ai/deep-research"
+        },
+        {
+          "profile": "webkit-ios",
+          "engineVersion": "27.2",
+          "method": "Trusted click on the publisher’s link",
+          "trustedActivatedClick": true,
+          "status": 200,
+          "actualUrl": "https://www.kimi.ai/deep-research"
+        },
+        {
+          "profile": "chromium-android",
+          "engineVersion": "158.0.8127.18",
+          "method": "Trusted click on the publisher’s link",
+          "trustedActivatedClick": true,
+          "status": 200,
+          "actualUrl": "https://www.kimi.ai/deep-research"
+        }
+      ],
+      "localPlaygroundClicks": [
+        {
+          "profile": "chromium-desktop",
+          "browserVersion": "158.0.8127.18",
+          "style": "Icons + names",
+          "action": "deep-research",
+          "href": "https://www.kimi.ai/deep-research",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/deep-research",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/deep-research",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Ask Kimi to get an in-depth research report",
+            "control": null
+          }
+        },
+        {
+          "profile": "chromium-desktop",
+          "browserVersion": "158.0.8127.18",
+          "style": "Icons only",
+          "action": "deep-research",
+          "href": "https://www.kimi.ai/deep-research",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/deep-research",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/deep-research",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Ask Kimi to get an in-depth research report",
+            "control": null
+          }
+        },
+        {
+          "profile": "webkit-ios",
+          "browserVersion": "27.2",
+          "style": "Icons + names",
+          "action": "deep-research",
+          "href": "https://www.kimi.ai/deep-research",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/deep-research",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/deep-research",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Ask Kimi to get an in-depth research report",
+            "control": null
+          }
+        },
+        {
+          "profile": "webkit-ios",
+          "browserVersion": "27.2",
+          "style": "Icons only",
+          "action": "deep-research",
+          "href": "https://www.kimi.ai/deep-research",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/deep-research",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/deep-research",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Ask Kimi to get an in-depth research report",
+            "control": null
+          }
+        }
+      ],
+      "desktopScreenshot": "deep-research.png",
+      "screenshotSha256": "33ba8106f4db66980966ba427dd8d0683d3d0e22555a5a761f0d20fc42f9120d"
+    },
+    {
+      "action": "3d-make",
+      "firstPartySource": "https://www.kimi.ai/help/3d-make/3d-make-overview",
+      "publishedHref": "https://www.kimi.ai/en/make3d",
+      "displayEvidence": {
+        "promptLabel": "Turn your idea into a 3D creation...",
+        "exampleOrControl": "Select type",
+        "emptyEditableComposer": true
+      },
+      "verifiedBrowserProfiles": [
+        {
+          "profile": "chromium-desktop",
+          "engineVersion": "158.0.8127.18",
+          "method": "Trusted click on the publisher’s link",
+          "trustedActivatedClick": true,
+          "status": 200,
+          "actualUrl": "https://www.kimi.ai/en/make3d"
+        },
+        {
+          "profile": "webkit-ios",
+          "engineVersion": "27.2",
+          "method": "Trusted click on the publisher’s link",
+          "trustedActivatedClick": true,
+          "status": 200,
+          "actualUrl": "https://www.kimi.ai/en/make3d"
+        },
+        {
+          "profile": "chromium-android",
+          "engineVersion": "158.0.8127.18",
+          "method": "Trusted click on the publisher’s link",
+          "trustedActivatedClick": true,
+          "status": 200,
+          "actualUrl": "https://www.kimi.ai/en/make3d"
+        }
+      ],
+      "localPlaygroundClicks": [
+        {
+          "profile": "chromium-desktop",
+          "browserVersion": "158.0.8127.18",
+          "style": "Icons + names",
+          "action": "3d-make",
+          "href": "https://www.kimi.ai/en/make3d",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/en/make3d",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/en/make3d",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Turn your idea into a 3D creation...",
+            "control": "Select type"
+          }
+        },
+        {
+          "profile": "chromium-desktop",
+          "browserVersion": "158.0.8127.18",
+          "style": "Icons only",
+          "action": "3d-make",
+          "href": "https://www.kimi.ai/en/make3d",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/en/make3d",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/en/make3d",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Turn your idea into a 3D creation...",
+            "control": "Select type"
+          }
+        },
+        {
+          "profile": "webkit-ios",
+          "browserVersion": "27.2",
+          "style": "Icons + names",
+          "action": "3d-make",
+          "href": "https://www.kimi.ai/en/make3d",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/en/make3d",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/en/make3d",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Turn your idea into a 3D creation...",
+            "control": "Select type"
+          }
+        },
+        {
+          "profile": "webkit-ios",
+          "browserVersion": "27.2",
+          "style": "Icons only",
+          "action": "3d-make",
+          "href": "https://www.kimi.ai/en/make3d",
+          "httpStatus": 200,
+          "click": {
+            "href": "https://www.kimi.ai/en/make3d",
+            "trusted": true,
+            "active": true
+          },
+          "finalUrl": "https://www.kimi.ai/en/make3d",
+          "observed": {
+            "emptyEditableComposer": true,
+            "marker": "Turn your idea into a 3D creation...",
+            "control": "Select type"
+          }
+        }
+      ],
+      "desktopScreenshot": "3d-make.png",
+      "screenshotSha256": "8386a0d4e2a3d6a4098b5938f2101b13ed69683b8c1cb28af7840e0b19d586a3"
+    }
+  ]
+}
