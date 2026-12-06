@@ -1,0 +1,148 @@
+{
+  "results": [
+    {
+      "profile": "iPhone WebKit",
+      "browser": "27.2",
+      "bundle": "/assets/index-CX_kLLJ_.js",
+      "bundleSha256": "d3a7ca5007b573e84f08860c831889e398a4bd82fb760eb220a1cd00d9d4aa9c",
+      "checks": [
+        {
+          "platform": "ios",
+          "style": "Icons + names",
+          "href": "https://apps.apple.com/us/app/openclaw/id6780396132",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true
+          },
+          "observed": {
+            "status": 301,
+            "location": "itms-appss://apps.apple.com/us/app/openclaw/id6780396132",
+            "scope": "App Store response checked with an iPhone user agent; browser click observed separately"
+          }
+        },
+        {
+          "platform": "ios",
+          "style": "Icons only",
+          "href": "https://apps.apple.com/us/app/openclaw/id6780396132",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true
+          },
+          "observed": {
+            "status": 301,
+            "location": "itms-appss://apps.apple.com/us/app/openclaw/id6780396132",
+            "scope": "App Store response checked with an iPhone user agent; browser click observed separately"
+          }
+        }
+      ]
+    },
+    {
+      "profile": "Pixel Chromium",
+      "browser": "158.0.8127.18",
+      "bundle": "/assets/index-CX_kLLJ_.js",
+      "bundleSha256": "d3a7ca5007b573e84f08860c831889e398a4bd82fb760eb220a1cd00d9d4aa9c",
+      "checks": [
+        {
+          "platform": "android",
+          "style": "Icons + names",
+          "href": "https://play.google.com/store/apps/details?id=ai.openclaw.app",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true
+          },
+          "observed": {
+            "status": 200,
+            "visibleApp": "OpenClaw",
+            "visiblePublisher": "OpenClaw Foundation",
+            "scope": "Store heading rendered in the browser; click observed separately"
+          }
+        },
+        {
+          "platform": "android",
+          "style": "Icons only",
+          "href": "https://play.google.com/store/apps/details?id=ai.openclaw.app",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true
+          },
+          "observed": {
+            "status": 200,
+            "visibleApp": "OpenClaw",
+            "visiblePublisher": "OpenClaw Foundation",
+            "scope": "Store heading rendered in the browser; click observed separately"
+          }
+        }
+      ]
+    },
+    {
+      "profile": "Desktop Chromium",
+      "browser": "158.0.8127.18",
+      "bundle": "/assets/index-CX_kLLJ_.js",
+      "bundleSha256": "d3a7ca5007b573e84f08860c831889e398a4bd82fb760eb220a1cd00d9d4aa9c",
+      "checks": [
+        {
+          "platform": "ios",
+          "style": "Icons + names",
+          "href": "https://apps.apple.com/us/app/openclaw/id6780396132",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true
+          },
+          "observed": {
+            "status": 200,
+            "visibleApp": "OpenClaw",
+            "visiblePublisher": "OpenClaw Foundation",
+            "scope": "Store heading rendered in the browser; click observed separately"
+          }
+        },
+        {
+          "platform": "ios",
+          "style": "Icons only",
+          "href": "https://apps.apple.com/us/app/openclaw/id6780396132",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true
+          },
+          "observed": {
+            "status": 200,
+            "visibleApp": "OpenClaw",
+            "visiblePublisher": "OpenClaw Foundation",
+            "scope": "Store heading rendered in the browser; click observed separately"
+          }
+        },
+        {
+          "platform": "android",
+          "style": "Icons + names",
+          "href": "https://play.google.com/store/apps/details?id=ai.openclaw.app",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true
+          },
+          "observed": {
+            "status": 200,
+            "visibleApp": "OpenClaw",
+            "visiblePublisher": "OpenClaw Foundation",
+            "scope": "Store heading rendered in the browser; click observed separately"
+          }
+        },
+        {
+          "platform": "android",
+          "style": "Icons only",
+          "href": "https://play.google.com/store/apps/details?id=ai.openclaw.app",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true
+          },
+          "observed": {
+            "status": 200,
+            "visibleApp": "OpenClaw",
+            "visiblePublisher": "OpenClaw Foundation",
+            "scope": "Store heading rendered in the browser; click observed separately"
+          }
+        }
+      ]
+    }
+  ],
+  "accountUsed": false,
+  "appInstalled": false
+}

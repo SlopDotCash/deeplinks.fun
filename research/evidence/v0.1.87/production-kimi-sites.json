@@ -1,0 +1,146 @@
+{
+  "site": "https://deeplinks.fun/",
+  "checkedAtUtc": "2026-12-06T08:39:26.070Z",
+  "accountUsed": false,
+  "submitted": false,
+  "cases": [
+    {
+      "profile": "desktop-chromium",
+      "version": "158.0.8127.18",
+      "bundle": "/assets/index-CX_kLLJ_.js",
+      "bundleSha256": "d3a7ca5007b573e84f08860c831889e398a4bd82fb760eb220a1cd00d9d4aa9c",
+      "tab": "Web",
+      "style": "Icons + names",
+      "staticResult": {
+        "href": "https://afmckjglo24bk.ok.kimi.link/",
+        "title": "Crewbench — Run jobs, schedules, and daily logs from one shared bench",
+        "status": 200,
+        "trustedClick": true,
+        "visibleMarker": "Run the whole crew from one bench."
+      },
+      "configuredResult": {
+        "href": "https://sd5xj6umgmf2w.ok.kimi.link/",
+        "title": "Kimi Harnesses and Model Choices",
+        "status": 200,
+        "trustedClick": true,
+        "visibleMarker": "Kimi Harnesses and Model Choices"
+      },
+      "rejectedNonRootPath": true
+    },
+    {
+      "profile": "desktop-chromium",
+      "version": "158.0.8127.18",
+      "bundle": "/assets/index-CX_kLLJ_.js",
+      "bundleSha256": "d3a7ca5007b573e84f08860c831889e398a4bd82fb760eb220a1cd00d9d4aa9c",
+      "tab": "Web",
+      "style": "Icons only",
+      "staticResult": {
+        "href": "https://afmckjglo24bk.ok.kimi.link/",
+        "title": "Crewbench — Run jobs, schedules, and daily logs from one shared bench",
+        "status": 200,
+        "trustedClick": true,
+        "visibleMarker": "Run the whole crew from one bench."
+      },
+      "configuredResult": {
+        "href": "https://sd5xj6umgmf2w.ok.kimi.link/",
+        "title": "Kimi Harnesses and Model Choices",
+        "status": 200,
+        "trustedClick": true,
+        "visibleMarker": "Kimi Harnesses and Model Choices"
+      },
+      "rejectedNonRootPath": true
+    },
+    {
+      "profile": "pixel-chromium",
+      "version": "158.0.8127.18",
+      "bundle": "/assets/index-CX_kLLJ_.js",
+      "bundleSha256": "d3a7ca5007b573e84f08860c831889e398a4bd82fb760eb220a1cd00d9d4aa9c",
+      "tab": "Mobile",
+      "style": "Icons + names",
+      "staticResult": {
+        "href": "https://afmckjglo24bk.ok.kimi.link/",
+        "title": "Crewbench — Run jobs, schedules, and daily logs from one shared bench",
+        "status": 200,
+        "trustedClick": true,
+        "visibleMarker": "Run the whole crew from one bench."
+      },
+      "configuredResult": {
+        "href": "https://sd5xj6umgmf2w.ok.kimi.link/",
+        "title": "Kimi Harnesses and Model Choices",
+        "status": 200,
+        "trustedClick": true,
+        "visibleMarker": "Kimi Harnesses and Model Choices"
+      },
+      "rejectedNonRootPath": true
+    },
+    {
+      "profile": "pixel-chromium",
+      "version": "158.0.8127.18",
+      "bundle": "/assets/index-CX_kLLJ_.js",
+      "bundleSha256": "d3a7ca5007b573e84f08860c831889e398a4bd82fb760eb220a1cd00d9d4aa9c",
+      "tab": "Mobile",
+      "style": "Icons only",
+      "staticResult": {
+        "href": "https://afmckjglo24bk.ok.kimi.link/",
+        "title": "Crewbench — Run jobs, schedules, and daily logs from one shared bench",
+        "status": 200,
+        "trustedClick": true,
+        "visibleMarker": "Run the whole crew from one bench."
+      },
+      "configuredResult": {
+        "href": "https://sd5xj6umgmf2w.ok.kimi.link/",
+        "title": "Kimi Harnesses and Model Choices",
+        "status": 200,
+        "trustedClick": true,
+        "visibleMarker": "Kimi Harnesses and Model Choices"
+      },
+      "rejectedNonRootPath": true
+    },
+    {
+      "profile": "iphone-webkit",
+      "version": "27.2",
+      "bundle": "/assets/index-CX_kLLJ_.js",
+      "bundleSha256": "d3a7ca5007b573e84f08860c831889e398a4bd82fb760eb220a1cd00d9d4aa9c",
+      "tab": "Mobile",
+      "style": "Icons + names",
+      "staticResult": {
+        "href": "https://afmckjglo24bk.ok.kimi.link/",
+        "title": "Crewbench — Run jobs, schedules, and daily logs from one shared bench",
+        "status": 200,
+        "trustedClick": true,
+        "visibleMarker": "Run the whole crew from one bench."
+      },
+      "configuredResult": {
+        "href": "https://sd5xj6umgmf2w.ok.kimi.link/",
+        "title": "Kimi Harnesses and Model Choices",
+        "status": 200,
+        "trustedClick": true,
+        "visibleMarker": "Kimi Harnesses and Model Choices"
+      },
+      "rejectedNonRootPath": true
+    },
+    {
+      "profile": "iphone-webkit",
+      "version": "27.2",
+      "bundle": "/assets/index-CX_kLLJ_.js",
+      "bundleSha256": "d3a7ca5007b573e84f08860c831889e398a4bd82fb760eb220a1cd00d9d4aa9c",
+      "tab": "Mobile",
+      "style": "Icons only",
+      "staticResult": {
+        "href": "https://afmckjglo24bk.ok.kimi.link/",
+        "title": "Crewbench — Run jobs, schedules, and daily logs from one shared bench",
+        "status": 200,
+        "trustedClick": true,
+        "visibleMarker": "Run the whole crew from one bench."
+      },
+      "configuredResult": {
+        "href": "https://sd5xj6umgmf2w.ok.kimi.link/",
+        "title": "Kimi Harnesses and Model Choices",
+        "status": 200,
+        "trustedClick": true,
+        "visibleMarker": "Kimi Harnesses and Model Choices"
+      },
+      "rejectedNonRootPath": true
+    }
+  ]
+}

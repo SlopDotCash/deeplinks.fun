@@ -1,0 +1,415 @@
+{
+  "site": "https://6bc59dc4.agent-deeplinks.pages.dev/",
+  "checked": 36,
+  "live": 6,
+  "profiles": [
+    {
+      "profile": "Desktop Chromium",
+      "browser": "158.0.8127.18",
+      "bundle": "/assets/index-CX_kLLJ_.js",
+      "bundleSha256": "d3a7ca5007b573e84f08860c831889e398a4bd82fb760eb220a1cd00d9d4aa9c",
+      "cases": [
+        {
+          "platform": "web",
+          "iconOnly": false,
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/scheduled?no_universal_links=1"
+          }
+        },
+        {
+          "platform": "web",
+          "iconOnly": false,
+          "action": "shared-task",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/s/task_00112233445566778899aabbccddeeff?no_universal_links=1"
+          },
+          "destination": "Shared with you preview for a synthetic, unavailable task"
+        },
+        {
+          "platform": "web",
+          "iconOnly": true,
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/scheduled?no_universal_links=1"
+          }
+        },
+        {
+          "platform": "web",
+          "iconOnly": true,
+          "action": "shared-task",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/s/shareauto_00112233445566778899aabbccddeeff?no_universal_links=1"
+          },
+          "destination": "Shared with you preview for a synthetic, unavailable task"
+        },
+        {
+          "platform": "ios",
+          "iconOnly": false,
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/scheduled"
+          }
+        },
+        {
+          "platform": "ios",
+          "iconOnly": false,
+          "action": "shared-task",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/s/task_00112233445566778899aabbccddeeff"
+          }
+        },
+        {
+          "platform": "ios",
+          "iconOnly": true,
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/scheduled"
+          }
+        },
+        {
+          "platform": "ios",
+          "iconOnly": true,
+          "action": "shared-task",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/s/shareauto_00112233445566778899aabbccddeeff"
+          }
+        },
+        {
+          "platform": "android",
+          "iconOnly": false,
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/scheduled?no_universal_links=1"
+          }
+        },
+        {
+          "platform": "android",
+          "iconOnly": false,
+          "action": "shared-task",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/s/task_00112233445566778899aabbccddeeff?no_universal_links=1"
+          }
+        },
+        {
+          "platform": "android",
+          "iconOnly": true,
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/scheduled?no_universal_links=1"
+          }
+        },
+        {
+          "platform": "android",
+          "iconOnly": true,
+          "action": "shared-task",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/s/shareauto_00112233445566778899aabbccddeeff?no_universal_links=1"
+          }
+        }
+      ]
+    },
+    {
+      "profile": "Firefox 375px",
+      "browser": "159.0",
+      "bundle": "/assets/index-CX_kLLJ_.js",
+      "bundleSha256": "d3a7ca5007b573e84f08860c831889e398a4bd82fb760eb220a1cd00d9d4aa9c",
+      "cases": [
+        {
+          "platform": "web",
+          "iconOnly": false,
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/scheduled?no_universal_links=1"
+          }
+        },
+        {
+          "platform": "web",
+          "iconOnly": false,
+          "action": "shared-task",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/s/task_00112233445566778899aabbccddeeff?no_universal_links=1"
+          }
+        },
+        {
+          "platform": "web",
+          "iconOnly": true,
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/scheduled?no_universal_links=1"
+          }
+        },
+        {
+          "platform": "web",
+          "iconOnly": true,
+          "action": "shared-task",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/s/shareauto_00112233445566778899aabbccddeeff?no_universal_links=1"
+          }
+        }
+      ]
+    },
+    {
+      "profile": "Desktop WebKit",
+      "browser": "27.2",
+      "bundle": "/assets/index-CX_kLLJ_.js",
+      "bundleSha256": "d3a7ca5007b573e84f08860c831889e398a4bd82fb760eb220a1cd00d9d4aa9c",
+      "cases": [
+        {
+          "platform": "web",
+          "iconOnly": false,
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/scheduled?no_universal_links=1"
+          }
+        },
+        {
+          "platform": "web",
+          "iconOnly": false,
+          "action": "shared-task",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/s/task_00112233445566778899aabbccddeeff?no_universal_links=1"
+          }
+        },
+        {
+          "platform": "web",
+          "iconOnly": true,
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/scheduled?no_universal_links=1"
+          }
+        },
+        {
+          "platform": "web",
+          "iconOnly": true,
+          "action": "shared-task",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/s/shareauto_00112233445566778899aabbccddeeff?no_universal_links=1"
+          }
+        }
+      ]
+    },
+    {
+      "profile": "iPhone WebKit",
+      "browser": "27.2",
+      "bundle": "/assets/index-CX_kLLJ_.js",
+      "bundleSha256": "d3a7ca5007b573e84f08860c831889e398a4bd82fb760eb220a1cd00d9d4aa9c",
+      "cases": [
+        {
+          "platform": "web",
+          "iconOnly": false,
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/scheduled?no_universal_links=1"
+          }
+        },
+        {
+          "platform": "web",
+          "iconOnly": false,
+          "action": "shared-task",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/s/task_00112233445566778899aabbccddeeff?no_universal_links=1"
+          }
+        },
+        {
+          "platform": "web",
+          "iconOnly": true,
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/scheduled?no_universal_links=1"
+          }
+        },
+        {
+          "platform": "web",
+          "iconOnly": true,
+          "action": "shared-task",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/s/shareauto_00112233445566778899aabbccddeeff?no_universal_links=1"
+          }
+        },
+        {
+          "platform": "ios",
+          "iconOnly": false,
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/scheduled"
+          },
+          "destination": "Log in or sign up",
+          "signInReturn": "/scheduled"
+        },
+        {
+          "platform": "ios",
+          "iconOnly": false,
+          "action": "shared-task",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/s/task_00112233445566778899aabbccddeeff"
+          },
+          "destination": "Shared with you preview for a synthetic, unavailable task"
+        },
+        {
+          "platform": "ios",
+          "iconOnly": true,
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/scheduled"
+          }
+        },
+        {
+          "platform": "ios",
+          "iconOnly": true,
+          "action": "shared-task",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/s/shareauto_00112233445566778899aabbccddeeff"
+          }
+        }
+      ]
+    },
+    {
+      "profile": "Pixel Chromium",
+      "browser": "158.0.8127.18",
+      "bundle": "/assets/index-CX_kLLJ_.js",
+      "bundleSha256": "d3a7ca5007b573e84f08860c831889e398a4bd82fb760eb220a1cd00d9d4aa9c",
+      "cases": [
+        {
+          "platform": "web",
+          "iconOnly": false,
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/scheduled?no_universal_links=1"
+          }
+        },
+        {
+          "platform": "web",
+          "iconOnly": false,
+          "action": "shared-task",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/s/task_00112233445566778899aabbccddeeff?no_universal_links=1"
+          }
+        },
+        {
+          "platform": "web",
+          "iconOnly": true,
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/scheduled?no_universal_links=1"
+          }
+        },
+        {
+          "platform": "web",
+          "iconOnly": true,
+          "action": "shared-task",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/s/shareauto_00112233445566778899aabbccddeeff?no_universal_links=1"
+          }
+        },
+        {
+          "platform": "android",
+          "iconOnly": false,
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/scheduled?no_universal_links=1"
+          },
+          "destination": "Log in or sign up",
+          "signInReturn": "/scheduled?no_universal_links=1"
+        },
+        {
+          "platform": "android",
+          "iconOnly": false,
+          "action": "shared-task",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/s/task_00112233445566778899aabbccddeeff?no_universal_links=1"
+          },
+          "destination": "Shared with you preview for a synthetic, unavailable task"
+        },
+        {
+          "platform": "android",
+          "iconOnly": true,
+          "action": "scheduled-tasks",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/scheduled?no_universal_links=1"
+          }
+        },
+        {
+          "platform": "android",
+          "iconOnly": true,
+          "action": "shared-task",
+          "click": {
+            "trusted": true,
+            "activeUserGesture": true,
+            "href": "https://chatgpt.com/s/shareauto_00112233445566778899aabbccddeeff?no_universal_links=1"
+          }
+        }
+      ]
+    }
+  ]
+}
