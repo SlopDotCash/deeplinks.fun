@@ -1,0 +1,32 @@
+name: T3 Code iOS simulator readiness preflight
+
+on:
+  push:
+    branches: [codex/t3-ios-27-preflight]
+    paths:
+      - .github/workflows/t3-ios-27-preflight.yml
+      - .github/qa/t3-ios-27-preflight.sh
+
+permissions:
+  contents: read
+
+jobs:
+  simulator-readiness:
+    runs-on: xcode-27
+    timeout-minutes: 9
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Boot a fresh iPhone 17 and verify SpringBoard and its display
+        timeout-minutes: 8
+        run: bash .github/qa/t3-ios-27-preflight.sh
+      - name: Save terminal boot status and readiness diagnostics
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: t3-ios-27-iphone17-preflight
+          path: ${{ runner.temp }}/t3-ios-27-preflight/
+          if-no-files-found: error
