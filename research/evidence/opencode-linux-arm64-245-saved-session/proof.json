@@ -1,0 +1,107 @@
+{
+  "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47621340392/job/145992886152",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47621340392/artifacts/15975214652",
+  "artifactSha256": "8abba19b725d34fe7b175bfc18c9ff9241ab6437420b58a44b49ecc725edef02",
+  "qaCommit": "7a39c6978032e2521340dde1f446b04d2af1e451",
+  "earlierObserverTimeout": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47621177112/job/145992369670",
+    "reason": "The cold desktop held the synchronous opener’s output pipes. GIO recorded the exact link before the observer timed out. The passing run started the stock opener asynchronously."
+  },
+  "platform": "Ubuntu 24.04.5 LTS ARM64",
+  "installer": "https://github.com/anomalyco/opencode/releases/download/v2.4.5/opencode-desktop-linux-arm64.deb",
+  "installerSha256": "86fb4ff8c161899e93b446dfdf5ac9d0c2788d0a6bc66adf03593a410b5eb561",
+  "signedReleaseAttestation": {
+    "verified": true,
+    "predicateType": "https://in-toto.io/attestation/release/v0.2",
+    "subject": "opencode-desktop-linux-arm64.deb",
+    "repository": "anomalyco/opencode",
+    "tag": "v2.4.5"
+  },
+  "sdkSource": "https://github.com/lalalune/agent-deeplinks/releases/download/v0.1.84/agent-deeplinks.tgz",
+  "sdkSha256": "2a996d093518120e728bb4945be9d352b41c227e1f640cdf436ff80178b468c6",
+  "publicNpmTarballMatches": true,
+  "stockPackage": "OpenCode Desktop 2.4.5 arm64",
+  "libraryVersion": "0.1.84",
+  "binary": "/opt/OpenCode/ai.opencode",
+  "accountUsed": false,
+  "submitted": false,
+  "fixture": [
+    {
+      "title": "Warm Cedar Session",
+      "id": "ses_db5d0b70dffeCnBUKOMYXuxDCi"
+    },
+    {
+      "title": "Cold Violet Session",
+      "id": "ses_db5d0b69fffeR419J7bXNgLd3T"
+    }
+  ],
+  "dispatches": [
+    {
+      "phase": "warm",
+      "href": "opencode://session/ses_db5d0b70dffeCnBUKOMYXuxDCi",
+      "beforeDispatchPid": 3664,
+      "openerExit": {
+        "code": 0,
+        "signal": null
+      },
+      "gioLaunch": {
+        "pid": 3800,
+        "uri": "opencode://session/ses_db5d0b70dffeCnBUKOMYXuxDCi",
+        "desktop": "ai.opencode.desktop.desktop"
+      },
+      "screen": {
+        "window": {
+          "pid": 3664,
+          "id": "4194307",
+          "title": "Warm Cedar Session · OpenCode",
+          "active": true
+        },
+        "header": "_\n\n=\n\noO\n\nQ\n\n©\n\n2 Session\n\nWarm Cedar Session\n\n@ Session Fixture / Warm Cedar Session\n\n0 - $0.00\n\nce.",
+        "body": "=\n\n=\n\na\n\nQ\n\n©\n\n@ Session\n\nG Warm cedar Session\n\n°\n\n@ Session Fixture / Warm Cedar Session\n\n$0.00\n\nce oO\n\n[Ask anything, / for commands, @ for context...\n\n+\n\nBuild ~\n\nSelect model ~",
+        "file": "warm.png",
+        "blankComposerPlaceholder": true,
+        "sha256": "5ac16d4f9b483bada9f4441807e20c05823f149b46db3dce888cd0890ea2324c"
+      }
+    },
+    {
+      "phase": "cold",
+      "href": "opencode://session/ses_db5d0b69fffeR419J7bXNgLd3T",
+      "beforeDispatchPid": null,
+      "openerExit": {
+        "code": 0,
+        "signal": null
+      },
+      "gioLaunch": {
+        "pid": 3987,
+        "uri": "opencode://session/ses_db5d0b69fffeR419J7bXNgLd3T",
+        "desktop": "ai.opencode.desktop.desktop"
+      },
+      "screen": {
+        "window": {
+          "pid": 3987,
+          "id": "4194307",
+          "title": "Cold Violet Session · OpenCode",
+          "active": true
+        },
+        "header": "=\n\noO\n\n_\n\nQ\n\n()\n\n2 Session\n\n@ Warm Cedar Session\n\nCold Violet Session\n\n@ Session Fixture / Cold Violet Session\n\n0 - $0.00\n\nce.",
+        "body": "=\n\n=\n\na\n\nQ\n\n©\n\n@ Session\n\n@ Warm Cedar Session\n\nCold Violet Session\n\n°\n\nG Session Fixture / Cold Violet Session\n\n$0.00\n\nce oO\n\nAsk anything, / for commands, @ for context...\n\n+\n\nBuild ~\n\nSelect model ~",
+        "file": "cold.png",
+        "blankComposerPlaceholder": true,
+        "sha256": "269564d2835ca121fab8e44ed9f5dea674ef86851865007d7559b95ff2fc2c80"
+      }
+    }
+  ],
+  "loopbackOnly": true,
+  "association": "ai.opencode.desktop.desktop",
+  "initialWindow": {
+    "pid": 3664,
+    "id": "4194307",
+    "title": "OpenCode",
+    "active": true
+  },
+  "messageCounts": [
+    0,
+    0
+  ],
+  "passed": true
+}
