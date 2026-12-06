@@ -1,0 +1,88 @@
+{
+  "checkedAtUtc": "2026-12-06T18:44:34Z",
+  "lab": {
+    "os": "Ubuntu 24.04.5 LTS",
+    "architecture": "aarch64",
+    "virtualization": "disposable QEMU/HVF guest",
+    "display": "Xvfb with a private D-Bus session",
+    "xdgProfile": "isolated per-user XDG data, configuration, and cache"
+  },
+  "appImage": {
+    "version": "0.23.6+canary.20261204T064749Z",
+    "publisherCommit": "709cf161f6472271382f0a3e60c6e3e653af7314",
+    "firstPartyDownload": "https://hermes-assets.nousresearch.com/releases/tag/canary.20261204T064749Z-v0.23.6/HermesBundled-0.23.6%2Bcanary.20261204T064749Z-linux-arm64.AppImage",
+    "publisherReceipt": "https://hermes-assets.nousresearch.com/releases/tag/canary.20261204T064749Z-v0.23.6/handoff-linux-arm64.json",
+    "publisherUpdaterFeed": "https://hermes-assets.nousresearch.com/releases/linux/canary/canary-linux-arm64.yml",
+    "bytes": 1930800256,
+    "sha256": "67b383c85373d307a49fd9f7512d44aeaa456c87d926a3a28ee4a4c718feb6a4",
+    "sha512Base64": "CL6Wq5NCKI4tJnkUubt7w40plmlxNAFvCKehCMDWbmOGpvXiL9mT3E4srlECLlii8UG1a7hcx13TN5xuuZFLRA==",
+    "unchangedFuseMountedImage": true,
+    "passedExtraAppFlags": false
+  },
+  "sdk": {
+    "version": "0.1.102",
+    "source": "https://github.com/SlopDotCash/deeplinks.fun/releases/download/v0.1.102/agent-deeplinks.tgz",
+    "sha256": "73dbfc1d94afa5dc655e2b9863bb6705e9be6132c21aa5204380c3d209104d04",
+    "uri": "hermes://launch"
+  },
+  "stock": {
+    "initialGioDefault": null,
+    "initialGioExit": 2,
+    "initialGioError": "Operation not supported",
+    "sourceGeneratedMenuEntry": "com.nousresearch.hermes.desktop",
+    "sourceMenuEntryTest": "Unmodified tagged renderer produced an entry with an inert Exec fixture. GIO still reported no default.",
+    "sourceGeneratedMenuEntryGioDefault": null,
+    "afterAppImageStartGioDefault": null,
+    "appLog": "2026-12-06 18:42:17,745 [hermes] [deeplink] registered hermes:// handler"
+  },
+  "qualifiedEntry": {
+    "desktopId": "deeplinks-hermes-appimage.desktop",
+    "installedUnder": "$XDG_DATA_HOME/applications",
+    "exec": "/home/ubuntu/hermes-xdg-lab/HermesBundled-0.23.6+canary.20261204T064749Z-linux-arm64.AppImage %U",
+    "mimeType": "x-scheme-handler/hermes;",
+    "registeredUsing": "xdg-mime default deeplinks-hermes-appimage.desktop x-scheme-handler/hermes",
+    "validatedWith": "desktop-file-validate",
+    "gioDefaultAfter": "deeplinks-hermes-appimage.desktop"
+  },
+  "runtime": [
+    {
+      "method": "gio open",
+      "state": "warm with quoted Exec",
+      "originalPid": 4593,
+      "pidAfter": 4593,
+      "exit": 0,
+      "appLog": "2026-12-06 18:42:22,422 [hermes] [deeplink] launch link handled (content ignored)"
+    },
+    {
+      "method": "xdg-open",
+      "state": "warm with quoted Exec and generic Xvfb dispatcher",
+      "exit": 4,
+      "stderr": "/usr/bin/xdg-open: 811: : Permission denied",
+      "newAppReceipt": false
+    },
+    {
+      "method": "gio open",
+      "state": "cold with unquoted space-free Exec",
+      "initialAppPid": null,
+      "pidAfter": 5431,
+      "exit": 0,
+      "appLog": "2026-12-06 18:44:28,467 [hermes] [deeplink] launch link handled (content ignored)"
+    },
+    {
+      "method": "xdg-open",
+      "state": "warm with unquoted space-free Exec and generic Xvfb dispatcher",
+      "originalPid": 5431,
+      "pidAfter": 5431,
+      "exit": 0,
+      "appLog": "2026-12-06 18:44:33,202 [hermes] [deeplink] launch link handled (content ignored)"
+    }
+  ],
+  "x11Window": {
+    "title": "Hermes",
+    "windowClass": "com.nousresearch.hermes-bundled-canary"
+  },
+  "accountUsed": false,
+  "providedModelCredentials": false,
+  "submittedPrompt": false,
+  "scope": "The app receipt was read from the publisher’s desktop.log. The XDG association was created only in the scratch profile."
+}

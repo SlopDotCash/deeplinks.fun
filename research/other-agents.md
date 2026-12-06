@@ -524,6 +524,8 @@ Mobile test inventory showed locally available iOS 18.1 simulators, all shut dow
 
 Hermes’s source-installed `hermes desktop` command also uses a Linux menu entry. The launcher generator is byte-identical in v0.23.6 stable and the December 4 canary. Both write `com.nousresearch.hermes.desktop` with an absolute CLI launch command. The generated entry has neither a URI argument field code nor a `MimeType` association for `hermes://`. The Electron registration log is emitted regardless of the return value from its registration call. The earlier AppImage test observed that log while GIO still found no default handler. [Launch documentation](https://hermes-agent.nousresearch.com/docs/user-guide/desktop#cli-reference-hermes-desktop) · [Tagged source and prior runtime evidence](evidence/hermes-linux-xdg/stock-launcher-source.json)
 
+On Ubuntu 24.04.5 ARM64, the checksum-verified December 4 diagnostic AppImage logged scheme registration while GIO still reported no default. A disposable-profile `.desktop` entry with the absolute AppImage path, `%U`, and `MimeType=x-scheme-handler/hermes;` registered the scheme. Stock `gio open` cold-started the checksum-verified AppImage with the public v0.1.102 `hermes://launch` URI. Stock `xdg-open` then delivered the same link to the running process. The native app logged each receipt and showed a Hermes window. The tested generic `xdg-open` needed the space-free executable path unquoted in `Exec`; GIO also accepted the quoted path. [ARM64 AppImage and XDG evidence](evidence/hermes-linux-xdg/arm64-appimage-receipt.json)
+
 ## Brand assets
 
 | File | Source |
