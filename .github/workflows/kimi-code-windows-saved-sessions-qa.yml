@@ -1,0 +1,33 @@
+name: Kimi Code 1.6.0 Windows stock saved-session handoff
+
+on:
+  push:
+    branches: [codex/kimi-code-160-windows-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  windows-stock-uri:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Prepare the pinned local screenshot reader
+        run: npm install --ignore-scripts --no-audit --no-fund --no-save --prefix "$env:RUNNER_TEMP/kimi-code-ocr" tesseract.js@6.0.1 "@tesseract.js-data/eng@1.0.0"
+      - name: Verify Moonshot's installed app and cold and warm stock Shell delivery
+        shell: powershell
+        run: ./.github/qa/kimi-code-windows.ps1
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: kimi-code-1.6.0-windows-saved-sessions-evidence
+          path: ${{ runner.temp }}/kimi-code-windows-qa/evidence
+          if-no-files-found: warn
+          retention-days: 7
