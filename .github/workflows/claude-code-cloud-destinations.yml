@@ -1,7 +1,7 @@
-name: Signed Claude Android public artifact handoffs
+name: Claude Code cloud destinations on stock mobile
 on:
   push:
-    branches: [codex/claude-android-artifacts-qa]
+    branches: [codex/claude-code-cloud-pages-qa]
 permissions:
   contents: read
 jobs:
@@ -21,7 +21,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          qa="$RUNNER_TEMP/claude-android-artifacts"
+          qa="$RUNNER_TEMP/claude-code-cloud"
           mkdir -p "$qa"/{evidence,claude}
           test "$(uname -m)" = aarch64
           printf '%s\n' "$(uname -m)" "$(uname -r)" > "$qa/evidence/host.txt"
@@ -60,36 +60,72 @@ jobs:
             jq -r '.[]|select(.target.package_name=="com.anthropic.claude" and (.relation | index("delegate_permission/common.handle_all_urls")))|.target.sha256_cert_fingerprints[]|gsub(":";"")|ascii_downcase' \
               evidence/claude-dal.json | grep -Fx "$signer"
           done
-          curl -fsSL --proto '=https' --max-time 35 --max-filesize 2000000 https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.96.tgz -o agent-deeplinks.tgz
-          printf '%s  %s\n' 95cad6d85cbb1e8918d15e02d11199a3b8b983ad8ae7fd8e6367555148bb8e5e agent-deeplinks.tgz | sha256sum --check | tee evidence/library-digest.txt
+          curl -fsSL --proto '=https' --max-time 35 --max-filesize 2000000 https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.97.tgz -o agent-deeplinks.tgz
+          printf '%s  %s\n' 2ed7644c130453bb279ac896da352af517da090eb37e92af868b74fbb0a74058 agent-deeplinks.tgz | sha256sum --check | tee evidence/library-digest.txt
           tar -xzf agent-deeplinks.tgz
           node --input-type=module > evidence/links.tsv <<'NODE'
           import assert from 'node:assert/strict';
           import { readFileSync } from 'node:fs';
           import { getAgentLink } from './package/dist/index.js';
-          assert.equal(JSON.parse(readFileSync('package/package.json')).version, '0.1.96');
-          const legacy = 'https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611';
-          const modern = 'https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw';
-          const code = 'https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview';
+          assert.equal(JSON.parse(readFileSync('package/package.json')).version, '0.1.97');
+          const control = getAgentLink('claude', 'android');
+          assert.equal(control, 'https://claude.ai/new');
+          const projects = 'https://claude.ai/code/projects/browse';
+          const scheduled = 'https://claude.ai/code/routines';
           const cases = [
-            ['native-new-control', 'claude', 'android', undefined, 'https://claude.ai/new'],
-            ['native-legacy-artifact', 'claude', 'android', legacy, legacy],
-            ['native-modern-artifact', 'claude', 'android', modern, modern],
-            ['native-code-view', 'claude-code', 'android', code, code],
-            ['web-modern-flag', 'claude', 'web', modern, modern + '#no_universal_links'],
+            ['native-new-control', control],
+            ['code-projects', projects],
+            ['code-scheduled', scheduled],
+            ['code-scheduled-alias', 'https://claude.ai/code/scheduled'],
+            ['web-code-projects', projects + '#no_universal_links'],
+            ['web-code-scheduled', scheduled + '#no_universal_links'],
           ];
-          for (const [label, agent, platform, target, expected] of cases) {
-            const href = getAgentLink(agent, platform, target && { action: 'artifact', target });
-            assert.equal(href, expected);
-            console.log(label + '\t' + href);
-          }
+          for (const [label, href] of cases) console.log(label + '\t' + href);
           NODE
-      - name: Observe unforced Android artifact handoffs
-        run: bash .github/qa/native-claude-android-artifact-links.sh "$RUNNER_TEMP/claude-android-artifacts"
+      - name: Observe unforced Android list handoffs
+        run: bash .github/qa/claude-code-cloud-destinations.sh "$RUNNER_TEMP/claude-code-cloud"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: signed-claude-android-artifact-handoffs
-          path: ${{ runner.temp }}/claude-android-artifacts/evidence/
+          name: signed-claude-android-code-list-handoffs
+          path: ${{ runner.temp }}/claude-code-cloud/evidence/
+          if-no-files-found: error
+          retention-days: 30
+  apple-association:
+    runs-on: macos-26
+    timeout-minutes: 6
+    steps:
+      - name: Verify production Claude Universal Links in Apple's matcher
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/claude-code-apple"
+          mkdir -p "$evidence"
+          sw_vers > "$evidence/macos.txt"
+          cd "$evidence"
+          curl -fsSL --proto '=https' --max-time 20 https://claude.ai/.well-known/apple-app-site-association -o origin.json
+          curl -fsSL --proto '=https' --max-time 20 https://app-site-association.cdn-apple.com/a/v1/claude.ai -o apple-cdn.json
+          cmp origin.json apple-cdn.json
+          shasum -a 256 origin.json apple-cdn.json | tee digests.txt
+          for row in 'projects https://claude.ai/code/projects/browse' 'scheduled https://claude.ai/code/routines'; do
+            read -r label href <<<"$row"
+            for variant in native web; do
+              url="$href"
+              expected='" matched.'
+              if [[ "$variant" == web ]]; then
+                url="$href#no_universal_links"
+                expected='" blocked match.'
+              fi
+              swcutil_output="$label-$variant.txt"
+              printf '%s\n' "$url" > "$swcutil_output"
+              sudo swcutil verify -d claude.ai -j apple-cdn.json -u "$url" >> "$swcutil_output" 2>&1
+              grep -F 's = applinks, a = Q6L2SF6YDW.com.anthropic.claude, d = claude.ai' "$swcutil_output" | grep -F "$expected"
+            done
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: claude-code-cloud-apple-association
+          path: ${{ runner.temp }}/claude-code-apple
           if-no-files-found: error
           retention-days: 30

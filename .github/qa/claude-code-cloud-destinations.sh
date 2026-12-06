@@ -215,6 +215,6 @@ grep -Eq '^ +claude[.]ai: verified' "$qa/evidence/$pkg-after.txt"
 while IFS=$'\t' read -r label href; do
   capture_dispatch "$label" "$href"
 done < "$qa/evidence/links.tsv"
-test "$(wc -l < "$qa/evidence/results.jsonl")" -eq 5
+test "$(wc -l < "$qa/evidence/results.jsonl")" -eq 6
 grep -Fq 'com.anthropic.claude/' "$qa/evidence/native-new-control-resumed.txt"
 cat "$qa/evidence/results.jsonl"
