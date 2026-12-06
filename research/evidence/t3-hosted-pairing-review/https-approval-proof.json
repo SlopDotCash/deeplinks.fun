@@ -1,0 +1,123 @@
+{
+  "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47627018394/job/146010680908",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47627018394/artifacts/15978242010",
+  "artifactSha256": "eeedf0877e87a421373be584ef3bcfb6e8b684bfc2a421a1f457efb00ba6f0f7",
+  "qaCommit": "ed56d5e3eba0e99b636bec2d630354005292974b",
+  "sdkCommit": "d9ce30ee776780bc5ba9c9ee0869ed7df8b70f95",
+  "cliSha256": "33044030a98677fd09fc47eb2ad01eea166c53416be25fe46269c97fe27c82af",
+  "fixtureGrantTtlMinutes": 2,
+  "projectOrAccountCreated": false,
+  "credentialsInArtifacts": false,
+  "earlierObserverFailure": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47626695174/job/146009679142",
+    "observation": "The grant was consumed and the authenticated workspace appeared. The observer was waiting for a transient Backend paired heading. The passing check asserts the workspace and active route directly."
+  },
+  "screenshotsSha256": {
+    "https-review.png": "cd9de2bced145b5c8a949a30b4ecf3f85c0510f471bd1f0449c96d913eef1eb1",
+    "https-paired-workspace.png": "1a5080888273ce2939a3a42df1296eeb3cb290929f253d8de8c81ccacd5a7c8d",
+    "https-route-in-use.png": "28c05186344145dff782a16187d34960217b6b8cca9ace510b5afead0c77874d"
+  },
+  "vendorRelease": "0.1.14",
+  "backendOrigin": "https://t3-pairing.qa.test:9443",
+  "hostedClient": "https://app.t3.codes",
+  "publisherGrantUsed": true,
+  "realUserDataUsed": false,
+  "allBackendPortsBoundToLoopback": true,
+  "caStoredOnlyInDisposableBrowserHome": true,
+  "browserTlsErrorsIgnored": false,
+  "requestPaths": [
+    {
+      "method": "GET",
+      "path": "/.well-known/t3/environment",
+      "happenedAfterConfirmation": true,
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/oauth/token",
+      "happenedAfterConfirmation": true,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/.well-known/t3/environment",
+      "happenedAfterConfirmation": true,
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/websocket-ticket/rpc",
+      "happenedAfterConfirmation": true,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session",
+      "happenedAfterConfirmation": true,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/.well-known/t3/environment",
+      "happenedAfterConfirmation": true,
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/websocket-ticket/rpc",
+      "happenedAfterConfirmation": true,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session",
+      "happenedAfterConfirmation": true,
+      "status": 200
+    }
+  ],
+  "backendRequestFailures": [],
+  "webSockets": [
+    {
+      "origin": "wss://t3-pairing.qa.test:9443",
+      "path": "/ws",
+      "framesSent": 15,
+      "framesReceived": 10,
+      "afterConfirmation": true
+    },
+    {
+      "origin": "wss://t3-pairing.qa.test:9443",
+      "path": "/ws",
+      "framesSent": 15,
+      "framesReceived": 10,
+      "afterConfirmation": true
+    }
+  ],
+  "proxyUpgrades": [
+    {
+      "path": "/ws",
+      "afterConfirmation": true,
+      "upstreamStatus": "101"
+    },
+    {
+      "path": "/ws",
+      "afterConfirmation": true,
+      "upstreamStatus": "101"
+    }
+  ],
+  "browserVersion": "158.0.8127.18",
+  "approvedLoopbackPermissionForOrigin": "https://app.t3.codes",
+  "visibleReview": "Add this backend?",
+  "grantUnconsumedBeforeApproval": true,
+  "grantConsumedAfterApproval": true,
+  "visibleAfterApproval": "What should we work on?",
+  "workspaceUrl": "https://app.t3.codes/",
+  "fragmentCleared": true,
+  "externalCredentialTransmission": false,
+  "settings": {
+    "url": "https://app.t3.codes/settings/connections",
+    "backendOrigin": "https://t3-pairing.qa.test:9443",
+    "indicatedInUse": true,
+    "retainedAfterFullNavigation": true
+  },
+  "passed": true
+}
