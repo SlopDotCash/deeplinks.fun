@@ -65,7 +65,8 @@ function click(label, screenshot) {
 }
 try {
   run('/usr/bin/open', [...appEnv, uri]);
-  const compact = value => value.replace(/\s+/gu, '');
+  // The exact URL and resolved target are checked above. Vision can omit a slash at a wrapped line.
+  const compact = value => value.replace(/[\s/]+/gu, '');
   const review = await observe('review', text => text.includes('Open this folder in ZCode?') &&
     text.includes('Open folder') && text.includes('Cancel') && compact(text).includes(compact(fixture)));
   const [pid] = owned();
