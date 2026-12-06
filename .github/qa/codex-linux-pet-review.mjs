@@ -110,8 +110,8 @@ try {
   assert.ok(observed, "No signed stock process owned a native window after XDG dispatch");
   proof.after = { text: observed.text, owner: observed.owner, active: observed.active };
   proof.reviewVisible = /Dewey Review/iu.test(observed.text) && /Install|Add pet/iu.test(observed.text);
-  const process = owned().find(candidate => String(candidate.pid) === observed.owner);
-  proof.ownedExactArgv = Boolean(process?.argv.includes(uri));
+  const nativeOwner = owned().find(candidate => String(candidate.pid) === observed.owner);
+  proof.ownedExactArgv = Boolean(nativeOwner?.argv.includes(uri));
   proof.publicFixtureUrl = imageUrl;
   stage = "verify read-only outcomes";
   proof.localPetsUnchanged = JSON.stringify(existsSync(petsPath) ? readdirSync(petsPath).sort() : []) === JSON.stringify(petsBefore);
