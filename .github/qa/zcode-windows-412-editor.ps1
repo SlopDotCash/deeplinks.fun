@@ -137,23 +137,29 @@ public static class ZCodeQAWnd {
 }
 '@
 
-function Save-CompositedWindow([IntPtr]$Handle, [IntPtr]$Owner, [uint32]$ProcessId, [string]$Filename) {
+function Save-CompositedWindow([IntPtr]$Handle, [IntPtr]$Owner, [uint32]$ProcessId, [string]$Filename, [switch]$ClipToScreen) {
   if (![ZCodeQAWnd]::IsOwnedBy($Handle, $Owner, $ProcessId) -or
       ![ZCodeQAWnd]::IsOwnedBy([ZCodeQAWnd]::GetForegroundWindow(), $Owner, $ProcessId)) { return $false }
   $bounds = New-Object ZCodeQAWnd+Rect
   if (![ZCodeQAWnd]::GetWindowRect($Handle, [ref]$bounds)) { return $false }
-  $width = $bounds.Right - $bounds.Left
-  $height = $bounds.Bottom - $bounds.Top
+  $original = [Drawing.Rectangle]::FromLTRB($bounds.Left, $bounds.Top, $bounds.Right, $bounds.Bottom)
   $screen = [System.Windows.Forms.SystemInformation]::VirtualScreen
+  $visible = if ($ClipToScreen) { [Drawing.Rectangle]::Intersect($screen, $original) } else { $original }
+  $width = $visible.Width
+  $height = $visible.Height
   if ($width -lt 45 -or $height -lt 35 -or $width -gt 3840 -or $height -gt 2160 -or
-      $bounds.Left -lt $screen.Left -or $bounds.Top -lt $screen.Top -or
-      $bounds.Right -gt $screen.Right -or $bounds.Bottom -gt $screen.Bottom) { return $false }
+      !$screen.Contains($visible)) {
+    if ($ClipToScreen) {
+      $record.editorCaptureBoundary = [ordered]@{ window = $original.ToString(); screen = $screen.ToString(); intersection = $visible.ToString() }
+    }
+    return $false
+  }
   $bitmap = New-Object Drawing.Bitmap($width, $height)
   $graphics = [Drawing.Graphics]::FromImage($bitmap)
   try {
-    $graphics.CopyFromScreen($bounds.Left, $bounds.Top, 0, 0, $bitmap.Size)
+    $graphics.CopyFromScreen($visible.Left, $visible.Top, 0, 0, $bitmap.Size)
     $bitmap.Save((Join-Path $evidence $Filename), [Drawing.Imaging.ImageFormat]::Png)
-    $record.captureBounds[$Filename] = [ordered]@{ left = $bounds.Left; top = $bounds.Top; width = $width; height = $height }
+    $record.captureBounds[$Filename] = [ordered]@{ left = $visible.Left; top = $visible.Top; width = $width; height = $height; clipped = ($visible -ne $original) }
     return $true
   } catch {
     $record.captureError = $_.Exception.Message
@@ -601,12 +607,19 @@ try {
         throw 'The signed-out app reached an authorization, terms, or permission control.'
       }
       $appHandle = [IntPtr]$appWindow.handle
+      if ($labels -ccontains $workspaceName -and $labels -contains 'Projects' -and $labels -contains 'No tasks yet' -and
+          ($labels -match '^No model available') -and !$appWindow.loginControlHitTest -and !$record.projectEditorCapture) {
+        $record.projectEditorWindow = $appWindow
+        $record.projectEditorCapture = Save-CompositedWindow $appHandle $appHandle $appWindow.pid 'project-editor.png' -ClipToScreen
+        $record.workspaceFilesAfter = @(Get-ChildItem -LiteralPath $workspace -Force).Count
+        if ($record.projectEditorCapture) { Save-Checkpoint 'captured the owned project editor after optional setup' $appWindow }
+      }
       if ($appWindow.projectSidebar -and $appWindow.projectSelector -and $appWindow.emptyComposer -and
           $labels -contains 'Projects' -and $labels -contains 'No tasks yet' -and
           ($labels -match '^No model available') -and !$appWindow.loginControlHitTest) {
         $record.editorSelected = $true
         $record.editorWindow = $appWindow
-        $record.editorCapture = Save-CompositedWindow $appHandle $appHandle $appWindow.pid 'editor.png'
+        $record.editorCapture = Save-CompositedWindow $appHandle $appHandle $appWindow.pid 'editor.png' -ClipToScreen
         Save-Checkpoint 'exact scratch folder selected with empty composer and no model' $appWindow
         break
       }
@@ -644,7 +657,7 @@ try {
     if (!$record.editorSelected -or !$record.editorCapture) {
       if ($lastEditor) {
         $finalHandle = [IntPtr]$lastEditor.handle
-        [void](Save-CompositedWindow $finalHandle $finalHandle $lastEditor.pid 'terminal-app-window.png')
+        [void](Save-CompositedWindow $finalHandle $finalHandle $lastEditor.pid 'terminal-app-window.png' -ClipToScreen)
         Save-Checkpoint 'selected editor assertion unresolved' $lastEditor
       }
       throw 'The signed editor did not satisfy the exact folder, empty composer, and model-free checks.'
@@ -662,6 +675,7 @@ try {
   Save-Checkpoint $record.stage $null
   throw
 } finally {
+  $record.workspaceFilesAfter = @(Get-ChildItem -LiteralPath $workspace -Force).Count
   $record | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $evidence 'proof.json') -Encoding UTF8
   try { Get-OwnedProcesses | Stop-Process -Force -ErrorAction SilentlyContinue } catch {}
 }
