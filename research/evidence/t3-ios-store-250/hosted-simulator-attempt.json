@@ -1,0 +1,36 @@
+{
+  "checkedAtUtc": "2026-12-06T19:45:41Z",
+  "workflow": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47688154317",
+  "job": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47688154317/job/146204317339",
+  "artifact": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47688154317/artifacts/16006430546",
+  "workflowCommit": "fe26db377b47661600c4a47fd87728a4eea954b9",
+  "productionSourceCommit": "276d1ee5fa90b8f0d46ef42049aca2ce6325aa91",
+  "sdkRelease": "0.1.103",
+  "href": "t3code://settings/environment-new",
+  "runner": {
+    "label": "xcode-27",
+    "imageVersion": "20261123.0387.2",
+    "macOS": "27.0.1 (26A434)",
+    "xcode": "27.1 (27A9275)",
+    "runtime": "iOS 27.1",
+    "simulatorArchitecture": "arm64",
+    "simulatorDeviceType": "iPhone Duo"
+  },
+  "results": {
+    "exactSdkUrlRecorded": true,
+    "simulatorReleaseBuildSucceeded": true,
+    "simulatorBootFinished": true,
+    "simulatorAppInstallObserved": false,
+    "screenCaptureRetained": false,
+    "nativeDispatchVerified": false,
+    "appStoreBinaryUsed": false,
+    "jobConclusion": "failure",
+    "detail": "The build log ended in BUILD SUCCEEDED and the boot log reached its terminal Finished state. The workflow failed before saving a simulator screenshot or dispatch result. The retained logs do not identify the failing post-boot command."
+  },
+  "artifactFileSha256": {
+    "host.txt": "48ec4afd6ee416c92174ec6c5bb7478d6af024af6176f67bea1cd92929cde0ad",
+    "build.log": "6a576a7992e4272bf7a04d854a7c8c5869eae95d93dad7bbe72b90cfa8ccb635",
+    "boot.log": "0b030904462309f85648c6f79fe49c666347781dd725b0a8d29be380f3ea0dd5",
+    "sdk-url.txt": "89c8dcd97e97def275cefec1bf578efe2876c2cf05c6fd6e843d59aa68b7bc77"
+  }
+}
