@@ -1,0 +1,27 @@
+{
+  "runtime": "GitHub-hosted Windows 11 ARM64; same pinned signed Hermes 0.23.6 canary and f2fa200 SDK as cold-accessibility.json",
+  "run": "https://github.com/lalalune/agent-deeplinks/actions/runs/47662254547/job/146122213028",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47662254547/artifacts/15993279285",
+  "artifactSha256": "203561d5ba65b62f9a4c7795325af8b3515e50881480fae90c82a714fa4fafe9",
+  "qaCommit": "ceac4395a25c3fa2c397199b5d37fc6d0d68cecb",
+  "exactColdUrl": "hermes://mcp/install?name=windows-review-qa&config=eyJ1cmwiOiJodHRwOi8vMTI3LjAuMC4xOjUwNTc3L21jcCJ9",
+  "linkedConfig": {
+    "url": "http://127.0.0.1:50577/mcp"
+  },
+  "receiverPid": 5556,
+  "parserEvent": "[deeplink] delivered mcp/install",
+  "uiAutomationReviewSecondsAfterDispatch": 6,
+  "gatewayReadyEvent": "[backend] Hermes gateway is ready",
+  "localWindowAtDeadline": "Set up your agent",
+  "seenSetupControls": [
+    "Skip setup",
+    "Share with Nous",
+    "No thanks",
+    "Continue"
+  ],
+  "optionalDismissals": [],
+  "confirmedInstallation": false,
+  "nativeReviewPixelsSeen": false,
+  "screenshot": "cold-optional-setup.png",
+  "screenshotSha256": "e10d94cf02b92b8d7d639b802885e42bba38ed3ab8668a540dd99a4a0741b053"
+}
