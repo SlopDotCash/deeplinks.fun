@@ -1,0 +1,50 @@
+name: OpenCode 2.4.5 Windows ARM64 native draft review QA
+
+on:
+  push:
+    branches: [codex/opencode-windows-245-arm64-draft-qa]
+    paths:
+      - .github/qa/opencode-windows-245-arm64-draft.ps1
+      - .github/workflows/opencode-windows-245-arm64-draft-qa.yml
+
+permissions:
+  contents: read
+
+jobs:
+  windows-project:
+    runs-on: windows-11-arm
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Resolve the exact published package
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'opencode-project-sdk'
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          $asset = Join-Path $dir 'agent-deeplinks-0.1.96.tgz'
+          curl.exe -fLsS --max-time 25 https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.96.tgz -o $asset
+          if ($LASTEXITCODE -ne 0) { throw 'The pinned npm archive did not download.' }
+          $hash = (Get-FileHash -LiteralPath $asset -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($hash -cne '95cad6d85cbb1e8918d15e02d11199a3b8b983ad8ae7fd8e6367555148bb8e5e') { throw 'Unexpected npm tarball digest.' }
+          tar.exe -xzf $asset -C $dir
+          if ($LASTEXITCODE -ne 0) { throw 'The signed-off public npm tarball did not extract.' }
+          $manifest = Get-Content -LiteralPath (Join-Path $dir 'package/package.json') -Raw | ConvertFrom-Json
+          if ($manifest.version -cne '0.1.96') { throw 'Unexpected package version.' }
+          "OPENCODE_QA_SDK_ENTRY=$(Join-Path $dir 'package/dist/index.js')" >> $env:GITHUB_ENV
+      - name: Exercise the exact stock Windows Shell draft review and editor
+        shell: pwsh
+        run: ./.github/qa/opencode-windows-245-arm64-draft.ps1
+      - name: Preserve installed version and native project review evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: opencode-2.4.5-windows-arm64-draft-review
+          path: ${{ runner.temp }}/opencode-245-arm64-qa/evidence
+          if-no-files-found: warn
+          retention-days: 7
