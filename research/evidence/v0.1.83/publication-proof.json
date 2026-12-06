@@ -1,0 +1,77 @@
+{
+  "version": "0.1.83",
+  "tagCommit": "df210b2617d602b262a0e9ce71a3b2c3acd8e711",
+  "ci": "https://github.com/lalalune/agent-deeplinks/actions/runs/47619415718",
+  "releaseWorkflow": "https://github.com/lalalune/agent-deeplinks/actions/runs/47619415768",
+  "registryPublication": "https://github.com/lalalune/agent-deeplinks/actions/runs/47619415825",
+  "release": "https://github.com/lalalune/agent-deeplinks/releases/tag/v0.1.83",
+  "zip": "https://github.com/lalalune/agent-deeplinks/releases/download/v0.1.83/agent-deeplinks.zip",
+  "npm": "https://www.npmjs.com/package/agent-deeplinks/v/0.1.83",
+  "production": "https://deeplinks.fun/",
+  "productionDeployment": "https://162d1866.agent-deeplinks.pages.dev/",
+  "playgroundAliasDeployment": "https://ed4251e0.agent-deeplinks.pages.dev/",
+  "previewDeployment": "https://12f9a6c6.agent-deeplinks.pages.dev/",
+  "sitesMatchingZip": [
+    "https://deeplinks.fun/",
+    "https://agent-deeplinks.pages.dev/",
+    "https://playground.agent-deeplinks.pages.dev/",
+    "https://162d1866.agent-deeplinks.pages.dev/",
+    "https://ed4251e0.agent-deeplinks.pages.dev/",
+    "https://12f9a6c6.agent-deeplinks.pages.dev/"
+  ],
+  "productionAndZipAssetSha256": {
+    "index.html": "8ce402960651ccb7d8a4c5ea0152a8cbe3baacbf7ca044b2229306ef55dfce96",
+    "assets/index-BjjZJbLh.js": "f4e0ff2d713ca35eec11bce52255b7d2618f911ff790e3e45dcfac64ea729101",
+    "assets/index-BZLJ_uRx.css": "a7f9c3d3799edfcd276a86530e6d5cfe8dc7dc8f0ea4e94419a5b356f210bbcf"
+  },
+  "registryGitHubAndZipTarballSha256": "291506b06d5677fe084649f228b74066760c92a9be5148b1926beb73c7bbf664",
+  "githubReleaseZipSha256": "5ad695e5922debb11cfd352048f9d4a708667c390c60af9b08587f38c275b5b3",
+  "localPackageTestsPassed": 82,
+  "productionCatalogProfiles": 5,
+  "productionTargetedProfiles": 8,
+  "productionTrustedClicks": 18,
+  "previewTrustedClicks": 18,
+  "productionKimiVendorClicks": 4,
+  "freshZipReactInstall": {
+    "version": "0.1.83",
+    "react": "18.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "agent": "openclaw",
+        "platform": "desktop",
+        "href": "openclaw://gateway/add?url=https%3A%2F%2Fgateway.example.invalid%3A18443%2Fteam%2Fopenclaw%2F&name=Research%20%2B%20%C3%A9quipe%20%26%20West"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "website-builder",
+        "href": "https://www.kimi.ai/build"
+      }
+    ]
+  },
+  "freshRegistryReactInstall": {
+    "version": "0.1.83",
+    "react": "19.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "agent": "openclaw",
+        "platform": "desktop",
+        "href": "openclaw://gateway/add?url=https%3A%2F%2Fgateway.example.invalid%3A18443%2Fteam%2Fopenclaw%2F&name=Research%20%2B%20%C3%A9quipe%20%26%20West"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "website-builder",
+        "href": "https://www.kimi.ai/build"
+      }
+    ],
+    "invalidSignatures": 0,
+    "missingSignatures": 0
+  },
+  "openClawSignedMacGatewayReview": "../openclaw-macos-named-gateway/proof.json",
+  "cloudflareMethod": "Authenticated Wrangler Pages deployment"
+}

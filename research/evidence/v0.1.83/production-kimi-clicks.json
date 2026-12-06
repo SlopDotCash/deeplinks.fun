@@ -1,0 +1,80 @@
+{
+  "site": "https://deeplinks.fun/",
+  "bundle": "/assets/index-BjjZJbLh.js",
+  "results": [
+    {
+      "profile": "desktop-chromium",
+      "engineVersion": "158.0.8127.18",
+      "style": "Icons + names",
+      "ready": {
+        "url": "https://www.kimi.ai/build",
+        "model": "K3 High",
+        "editor": "",
+        "chooseType": true
+      },
+      "click": {
+        "trusted": true,
+        "active": true
+      },
+      "providerResponses": [
+        200
+      ]
+    },
+    {
+      "profile": "desktop-chromium",
+      "engineVersion": "158.0.8127.18",
+      "style": "Icons only",
+      "ready": {
+        "url": "https://www.kimi.ai/build",
+        "model": "K3 High",
+        "editor": "",
+        "chooseType": true
+      },
+      "click": {
+        "trusted": true,
+        "active": true
+      },
+      "providerResponses": [
+        200
+      ]
+    },
+    {
+      "profile": "iphone-webkit",
+      "engineVersion": "27.2",
+      "style": "Icons + names",
+      "ready": {
+        "url": "https://www.kimi.ai/build",
+        "model": "K3 High",
+        "editor": "",
+        "chooseType": true
+      },
+      "click": {
+        "trusted": true,
+        "active": true
+      },
+      "providerResponses": [
+        200
+      ]
+    },
+    {
+      "profile": "iphone-webkit",
+      "engineVersion": "27.2",
+      "style": "Icons only",
+      "ready": {
+        "url": "https://www.kimi.ai/build",
+        "model": "K3 High",
+        "editor": "",
+        "chooseType": true
+      },
+      "click": {
+        "trusted": true,
+        "active": true
+      },
+      "providerResponses": [
+        200
+      ]
+    }
+  ],
+  "usedAccounts": false,
+  "submitted": false
+}

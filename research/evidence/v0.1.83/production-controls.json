@@ -1,0 +1,166 @@
+{
+  "site": "https://deeplinks.fun/",
+  "profiles": [
+    {
+      "platform": "desktop",
+      "engine": "chromium",
+      "version": "158.0.8127.18",
+      "cases": [
+        {
+          "agent": "openclaw",
+          "iconsOnly": false,
+          "href": "openclaw://gateway/add?url=https%3A%2F%2Fgateway.example.invalid%3A18443%2Fteam%2Fopenclaw%2F"
+        },
+        {
+          "agent": "openclaw",
+          "iconsOnly": false,
+          "gatewayName": "Research + équipe & West",
+          "href": "openclaw://gateway/add?url=https%3A%2F%2Fgateway.example.invalid%3A18443%2Fteam%2Fopenclaw%2F&name=Research%20%2B%20%C3%A9quipe%20%26%20West"
+        },
+        {
+          "agent": "openclaw",
+          "iconsOnly": true,
+          "href": "openclaw://gateway/add?url=https%3A%2F%2Fgateway.example.invalid%3A18443%2Fteam%2Fopenclaw%2F"
+        },
+        {
+          "agent": "openclaw",
+          "iconsOnly": true,
+          "gatewayName": "Research + équipe & West",
+          "href": "openclaw://gateway/add?url=https%3A%2F%2Fgateway.example.invalid%3A18443%2Fteam%2Fopenclaw%2F&name=Research%20%2B%20%C3%A9quipe%20%26%20West"
+        }
+      ]
+    },
+    {
+      "platform": "desktop",
+      "engine": "webkit",
+      "version": "27.2",
+      "cases": [
+        {
+          "agent": "openclaw",
+          "iconsOnly": false,
+          "href": "openclaw://gateway/add?url=https%3A%2F%2Fgateway.example.invalid%3A18443%2Fteam%2Fopenclaw%2F"
+        },
+        {
+          "agent": "openclaw",
+          "iconsOnly": false,
+          "gatewayName": "Research + équipe & West",
+          "href": "openclaw://gateway/add?url=https%3A%2F%2Fgateway.example.invalid%3A18443%2Fteam%2Fopenclaw%2F&name=Research%20%2B%20%C3%A9quipe%20%26%20West"
+        },
+        {
+          "agent": "openclaw",
+          "iconsOnly": true,
+          "href": "openclaw://gateway/add?url=https%3A%2F%2Fgateway.example.invalid%3A18443%2Fteam%2Fopenclaw%2F"
+        },
+        {
+          "agent": "openclaw",
+          "iconsOnly": true,
+          "gatewayName": "Research + équipe & West",
+          "href": "openclaw://gateway/add?url=https%3A%2F%2Fgateway.example.invalid%3A18443%2Fteam%2Fopenclaw%2F&name=Research%20%2B%20%C3%A9quipe%20%26%20West"
+        }
+      ]
+    },
+    {
+      "platform": "desktop",
+      "engine": "firefox",
+      "version": "159.0",
+      "cases": [
+        {
+          "agent": "openclaw",
+          "iconsOnly": false,
+          "href": "openclaw://gateway/add?url=https%3A%2F%2Fgateway.example.invalid%3A18443%2Fteam%2Fopenclaw%2F"
+        },
+        {
+          "agent": "openclaw",
+          "iconsOnly": false,
+          "gatewayName": "Research + équipe & West",
+          "href": "openclaw://gateway/add?url=https%3A%2F%2Fgateway.example.invalid%3A18443%2Fteam%2Fopenclaw%2F&name=Research%20%2B%20%C3%A9quipe%20%26%20West"
+        },
+        {
+          "agent": "openclaw",
+          "iconsOnly": true,
+          "href": "openclaw://gateway/add?url=https%3A%2F%2Fgateway.example.invalid%3A18443%2Fteam%2Fopenclaw%2F"
+        },
+        {
+          "agent": "openclaw",
+          "iconsOnly": true,
+          "gatewayName": "Research + équipe & West",
+          "href": "openclaw://gateway/add?url=https%3A%2F%2Fgateway.example.invalid%3A18443%2Fteam%2Fopenclaw%2F&name=Research%20%2B%20%C3%A9quipe%20%26%20West"
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "engine": "chromium",
+      "version": "158.0.8127.18",
+      "cases": [
+        {
+          "agent": "kimi",
+          "action": "website-builder",
+          "iconsOnly": false,
+          "href": "https://www.kimi.ai/build"
+        },
+        {
+          "agent": "kimi",
+          "action": "website-builder",
+          "iconsOnly": true,
+          "href": "https://www.kimi.ai/build"
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "engine": "webkit",
+      "version": "27.2",
+      "cases": [
+        {
+          "agent": "kimi",
+          "action": "website-builder",
+          "iconsOnly": false,
+          "href": "https://www.kimi.ai/build"
+        },
+        {
+          "agent": "kimi",
+          "action": "website-builder",
+          "iconsOnly": true,
+          "href": "https://www.kimi.ai/build"
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "engine": "chromium",
+      "version": "158.0.8127.18",
+      "cases": [
+        {
+          "agent": "kimi",
+          "action": "website-builder",
+          "iconsOnly": false,
+          "href": "https://www.kimi.ai/build"
+        },
+        {
+          "agent": "kimi",
+          "action": "website-builder",
+          "iconsOnly": true,
+          "href": "https://www.kimi.ai/build"
+        }
+      ]
+    },
+    {
+      "platform": "ios",
+      "engine": "webkit",
+      "version": "27.2",
+      "cases": []
+    },
+    {
+      "platform": "android",
+      "engine": "chromium",
+      "version": "158.0.8127.18",
+      "cases": []
+    }
+  ],
+  "usedAccounts": false,
+  "nativeDispatch": false,
+  "bundle": "/assets/index-BjjZJbLh.js",
+  "bundleSha256": "f4e0ff2d713ca35eec11bce52255b7d2618f911ff790e3e45dcfac64ea729101",
+  "passed": true
+}
