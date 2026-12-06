@@ -1,0 +1,139 @@
+{
+  "checkedOn": "2026-12-06",
+  "publishedSdk": "https://github.com/SlopDotCash/deeplinks.fun/releases/tag/v0.1.100",
+  "trustedPlaygroundTaps": {
+    "site": "https://deeplinks.fun/",
+    "checkedOn": "2026-12-06",
+    "destinationScope": "Trusted taps from mobile browser profiles, intercepted before leaving the Playground.",
+    "results": [
+      {
+        "platform": "ios",
+        "profile": "iPhone 15",
+        "version": "27.2",
+        "module": "/assets/index-B1B1E8lx.js",
+        "controls": [
+          {
+            "agent": "t3-code",
+            "mode": "Icons + names",
+            "href": "https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824",
+            "isTrusted": true
+          },
+          {
+            "agent": "opencode",
+            "mode": "Icons + names",
+            "href": "https://apps.apple.com/us/app/opencode/id6788226734",
+            "isTrusted": true
+          },
+          {
+            "agent": "t3-code",
+            "mode": "Icons only",
+            "href": "https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824",
+            "isTrusted": true
+          },
+          {
+            "agent": "opencode",
+            "mode": "Icons only",
+            "href": "https://apps.apple.com/us/app/opencode/id6788226734",
+            "isTrusted": true
+          }
+        ]
+      },
+      {
+        "platform": "android",
+        "profile": "Pixel 9",
+        "version": "158.0.8127.18",
+        "module": "/assets/index-B1B1E8lx.js",
+        "controls": [
+          {
+            "agent": "t3-code",
+            "mode": "Icons + names",
+            "href": "https://play.google.com/store/apps/details?id=com.t3tools.t3code",
+            "isTrusted": true
+          },
+          {
+            "agent": "opencode",
+            "mode": "Icons + names",
+            "href": "https://play.google.com/store/apps/details?id=ai.opencode.mobilecode",
+            "isTrusted": true
+          },
+          {
+            "agent": "t3-code",
+            "mode": "Icons only",
+            "href": "https://play.google.com/store/apps/details?id=com.t3tools.t3code",
+            "isTrusted": true
+          },
+          {
+            "agent": "opencode",
+            "mode": "Icons only",
+            "href": "https://play.google.com/store/apps/details?id=ai.opencode.mobilecode",
+            "isTrusted": true
+          }
+        ]
+      }
+    ]
+  },
+  "storefronts": [
+    {
+      "agent": "T3 Code",
+      "ios": {
+        "storefront": "https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824",
+        "lookup": "https://itunes.apple.com/lookup?id=6787819824&country=us",
+        "id": 6787819824,
+        "publisher": "T3 Tools, Inc.",
+        "version": "2.5.0",
+        "minimumVersion": "18.0",
+        "iPhoneHttpStatus": 301,
+        "iPhoneRedirect": "itms-appss://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824"
+      },
+      "android": {
+        "storefront": "https://play.google.com/store/apps/details?id=com.t3tools.t3code",
+        "package": "com.t3tools.t3code",
+        "pixelHttpStatus": 200,
+        "title": "T3 Code - Apps on Google Play",
+        "publisherMatched": "T3 Tools"
+      }
+    },
+    {
+      "agent": "OpenCode",
+      "ios": {
+        "storefront": "https://apps.apple.com/us/app/opencode/id6788226734",
+        "lookup": "https://itunes.apple.com/lookup?id=6788226734&country=us",
+        "id": 6788226734,
+        "publisher": "Anomaly Innovations, Inc.",
+        "version": "1.0.2",
+        "minimumVersion": "26.0",
+        "iPhoneHttpStatus": 301,
+        "iPhoneRedirect": "itms-appss://apps.apple.com/us/app/opencode/id6788226734"
+      },
+      "android": {
+        "storefront": "https://play.google.com/store/apps/details?id=ai.opencode.mobilecode",
+        "package": "ai.opencode.mobilecode",
+        "pixelHttpStatus": 200,
+        "title": "OpenCode - Apps on Google Play",
+        "publisherMatched": "Anomaly Innovations"
+      }
+    }
+  ],
+  "t3Ios250ProductionSource": {
+    "tag": "mobile-ios-build/production/2.5.0/405429817d1117ad1248c5de64afe1b917f9ebb9",
+    "commit": "276d1ee5fa90b8f0d46ef42049aca2ce6325aa91",
+    "unchangedReceiver": "https://github.com/pingdotgg/t3code/blob/276d1ee5fa90b8f0d46ef42049aca2ce6325aa91/apps/mobile/src/lib/appLinking.ts#L9-L22",
+    "addEnvironmentScreen": "https://github.com/pingdotgg/t3code/blob/276d1ee5fa90b8f0d46ef42049aca2ce6325aa91/apps/mobile/src/Stack.tsx#L321-L326",
+    "observed": "Both exact SDK URLs returned true through the unmodified production app link receiver with T3 Connect enabled and disabled.",
+    "cases": [
+      {
+        "id": "ios-add-environment",
+        "url": "t3code://settings/environment-new",
+        "cloudEnabled": true,
+        "cloudDisabled": true
+      },
+      {
+        "id": "ios-thread",
+        "url": "t3code://threads/test%3Aforest/thread%3Aviolet",
+        "cloudEnabled": true,
+        "cloudDisabled": true
+      }
+    ]
+  },
+  "scope": "Browser link activations and store HTTP checks, plus T3 production-source receiver behavior. The checks did not install retail apps or observe retail app dispatch."
+}
