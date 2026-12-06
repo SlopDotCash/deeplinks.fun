@@ -1,0 +1,110 @@
+name: Kimi Work 3.2.31 Intel stock cold and warm launch
+on:
+  push:
+    branches: [codex/kimi-work-331-intel-qa]
+permissions:
+  contents: read
+jobs:
+  stock-intel:
+    runs-on: macos-15-intel
+    timeout-minutes: 11
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify exact library tarball and official Intel download
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/kimi-intel-mac-qa"
+          evidence="$scratch/evidence"
+          mkdir -p "$evidence" "$scratch/mount" "$scratch/library" "$scratch/home"
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          sw_vers | tee "$evidence/system.txt"
+          uname -m | tee -a "$evidence/system.txt"
+          test "$(uname -m)" = x86_64
+          test ! -e "$HOME/Library/Application Support/Kimi"
+          test ! -e "$HOME/Library/Application Support/com.moonshot.kimichat"
+          test ! -e /Applications/Kimi.app
+          library=https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.91.tgz
+          curl -fsSL --proto '=https' --max-time 30 --max-filesize 220000 "$library" -o "$scratch/library.tgz"
+          printf '%s  %s\n' 3e6ce412cfaccf12d6db044cfb6054af8d4c7eb9aab9270e228b9697e19b7e61 "$scratch/library.tgz" | shasum -a 256 -c
+          test "$(stat -f %z "$scratch/library.tgz")" = 211793
+          tar -xzf "$scratch/library.tgz" -C "$scratch/library"
+          versioned=https://kimi-img.moonshot.cn/app/download/macos_x64/kimi_3.2.31.dmg
+          latest=https://appsupport.moonshot.cn/api/app/pkg/latest/macos_x64/download
+          redirect=$(curl -fsS --proto '=https' --referer 'https://www.kimi.com/en/products/download' --max-time 20 --max-filesize 30000 --output /dev/null --write-out '%{redirect_url}' "$latest")
+          test "$redirect" = "$versioned"
+          curl -fsSL --proto '=https' --connect-timeout 15 --max-time 150 --max-filesize 460000000 --dump-header "$scratch/download-headers.txt" "$versioned" -o "$scratch/Kimi.dmg"
+          test "$(stat -f %z "$scratch/Kimi.dmg")" = 411367471
+          printf '%s  %s\n' 8d01dc8bb6f371b1f2ce2241620b8aa70e88287f73318253ff3f9f5f29ff9153 "$scratch/Kimi.dmg" | shasum -a 256 -c
+          hdiutil verify "$scratch/Kimi.dmg"
+          tr -d '\r' < "$scratch/download-headers.txt" | grep -iFx 'etag: "61207c11f21dc2647a4de07c35dda241"'
+          {
+            printf '%s\n' "$latest" "$versioned"
+            shasum -a 256 "$scratch/Kimi.dmg"
+          } | tee "$evidence/official-download.txt"
+      - name: Verify stock installer identity and Intel executable
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/kimi-intel-mac-qa"
+          evidence="$scratch/evidence"
+          hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$scratch/mount" "$scratch/Kimi.dmg"
+          find "$scratch/mount" -maxdepth 2 -name '*.app' -print | tee "$evidence/image-apps.txt"
+          wrapper="$scratch/mount/Kimi Installer.app"
+          direct="$scratch/mount/Kimi.app"
+          if [[ -d "$wrapper" && ! -d "$direct" ]]; then
+            app="$wrapper"
+            expected_id=com.moonshot.kimichat.installer
+            printf 'wrapper\n' > "$scratch/image-mode"
+          elif [[ -d "$direct" && ! -d "$wrapper" ]]; then
+            app="$direct"
+            expected_id=com.moonshot.kimichat
+            printf 'direct\n' > "$scratch/image-mode"
+          else
+            exit 22
+          fi
+          info="$app/Contents/Info.plist"
+          test "$(plutil -extract CFBundleIdentifier raw "$info")" = "$expected_id"
+          test "$(plutil -extract CFBundleShortVersionString raw "$info")" = 3.2.31
+          exe=$(plutil -extract CFBundleExecutable raw "$info")
+          lipo -archs "$app/Contents/MacOS/$exe" | tee "$evidence/installer-architectures.txt"
+          grep -wq x86_64 "$evidence/installer-architectures.txt"
+          codesign --verify --deep --strict "$app"
+          codesign -dv --verbose=4 "$app" 2>&1 | tee "$evidence/installer-signature.txt"
+          grep -Fxq 'TeamIdentifier=2J9472RW75' "$evidence/installer-signature.txt"
+          spctl --assess --type execute --verbose=4 "$app" 2>&1 | tee "$evidence/installer-gatekeeper.txt"
+          grep -Fxq 'source=Notarized Developer ID' "$evidence/installer-gatekeeper.txt"
+      - name: Use the signed stock installer or stock app copy
+        id: install
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/kimi-intel-mac-qa"
+          if [[ "$(cat "$scratch/image-mode")" == wrapper ]]; then
+            node .github/qa/kimi-intel-installer.mjs
+          else
+            /usr/bin/ditto "$scratch/mount/Kimi.app" /Applications/Kimi.app
+            printf '%s\n' /Applications/Kimi.app > "$scratch/app-path.txt"
+            printf 'ready=true\n' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Verify default Intel LaunchServices and restore the minimized app
+        run: node .github/qa/kimi-intel-launch.mjs
+      - name: Unmount read-only vendor image
+        if: always()
+        run: |
+          mount="$RUNNER_TEMP/kimi-intel-mac-qa/mount"
+          if /sbin/mount | grep -Fq " on $mount "; then hdiutil detach "$mount"; fi
+      - name: Upload bounded Intel evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: kimi-work-3.2.31-intel-cold-warm-evidence
+          path: ${{ runner.temp }}/kimi-intel-mac-qa/evidence/
+          if-no-files-found: warn
+          retention-days: 7
