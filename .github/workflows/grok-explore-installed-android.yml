@@ -1,0 +1,99 @@
+name: Installed signed Grok Android Explore browser routing
+on:
+  push:
+    branches: [codex/grok-explore-1261-installed-qa]
+permissions:
+  contents: read
+jobs:
+  stock-native:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify release APKs and prepare isolated ARM Android
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          qa="$RUNNER_TEMP/android-agent-links"
+          mkdir -p "$qa"/{evidence,grok,sdk}
+          test "$(uname -m)" = aarch64
+          printf '%s\n' "$(uname -m)" "$(uname -r)" > "$qa/evidence/host.txt"
+          apk_url='https://d.apkpure.net/b/APK/ai.x.grok?version=latest'
+          printf '%s\n' "$apk_url" > "$qa/evidence/apk-source.txt"
+          curl -fsSL --proto '=https' --connect-timeout 20 --retry 1 --max-time 140 --max-filesize 150000000 \
+            "$apk_url" -o "$qa/grok.apk" &
+          download_pid=$!
+          image='docker.io/redroid/redroid@sha256:dc2024a999dd0acb1112a23cddc9537ec8cb60a0dbe5a87ce9fbd75a2f5e94d2'
+          timeout 240 docker pull --platform linux/arm64 "$image" > "$qa/evidence/image-pull.txt" 2>&1 &
+          image_pid=$!
+          sudo apt-get update -qq 2>&1 | tee "$qa/apt-update.log" >/dev/null
+          sudo apt-get install -y --no-install-recommends adb apksigner dnsmasq-base 2>&1 | tee "$qa/apt-tools.log" >/dev/null
+          sudo modprobe binder_linux devices=binder,hwbinder,vndbinder
+          for mod in iptable_filter ip6table_filter iptable_raw ip6table_raw iptable_mangle ip6table_mangle iptable_nat ip6table_nat; do sudo modprobe "$mod"; done
+          wait "$download_pid"
+          wait "$image_pid"
+          test "$(docker image inspect --format '{{.Architecture}}' "$image")" = arm64
+          cd "$qa"
+          curl -fsSL --proto '=https' --max-time 25 https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.96.tgz -o sdk.tgz
+          sha256sum --check <<'HASH' | tee evidence/artifact-digests.txt
+          23ebbf71665e2509fcc17bf31337f73fa9a0b522f12120aa39ac0249ff108297  grok.apk
+          95cad6d85cbb1e8918d15e02d11199a3b8b983ad8ae7fd8e6367555148bb8e5e  sdk.tgz
+          HASH
+          tar -xzf sdk.tgz -C sdk
+          test "$(jq -r '.version' sdk/package/package.json)" = 0.1.96
+          node --input-type=module > evidence/explore-links.tsv <<'NODE'
+          import assert from 'node:assert/strict';
+          import { getAgentLink } from './sdk/package/dist/index.js';
+          for (const [label, target, expected] of [
+            ['flagged-landing', '', 'Templates, apps, and Bots to start from.'],
+            ['flagged-apps', 'apps', 'Apps templates'],
+            ['flagged-plugins', 'plugins', 'Plugins and connectors'],
+          ]) {
+            const url = getAgentLink('grok', 'android', {action:'explore', target});
+            const path = target ? '/explore/' + target : '/explore';
+            assert.equal(url, 'https://grok.com' + path + '?stay_in_browser=true');
+            console.log([label,url,expected].join('\t'));
+          }
+          console.log('clean-apps-control\thttps://grok.com/explore/apps\t');
+          NODE
+          test "$(wc -c < grok.apk)" -eq 65641724
+          unzip -q grok.apk ai.x.grok.apk config.arm64_v8a.apk config.en.apk config.mdpi.apk -d grok
+          curl -fsSL --proto '=https' --max-time 20 https://grok.com/.well-known/assetlinks.json -o evidence/grok-dal.json
+          verify_set() {
+            local key=$1 pkg=$2 apk fingerprint
+            shift 2
+            for apk; do
+              fingerprint="$(apksigner verify --min-sdk-version 35 --max-sdk-version 35 --print-certs "$apk" | awk '/Signer #1 certificate SHA-256 digest:/{print $NF;exit}')"
+              test -n "$fingerprint"
+              jq -r --arg app "$pkg" '.[]|select(.target.package_name==$app and (.relation | index("delegate_permission/common.handle_all_urls")))|.target.sha256_cert_fingerprints[]|gsub(":";"")|ascii_downcase' "evidence/$key-dal.json" | grep -Fx "$fingerprint"
+              printf '%s %s %s\n' "$pkg" "$apk" "$fingerprint" | tee -a evidence/verified-signers.txt
+            done
+          }
+          verify_set grok ai.x.grok grok/*.apk
+          test "$(wc -l < evidence/verified-signers.txt)" -eq 4
+          test "$(awk '{print $3}' evidence/verified-signers.txt | sort -u)" = 521bf5ce7c981faba4ebd86d23f778885537cad021bc107d8915d005e99f4a12
+          sha256sum grok/*.apk > evidence/installed-split-sha256.txt
+          sha256sum --check <<'SPLITS'
+          7093f76a760c3c1c18da8866dd1946a98eaef18e9d7d4927903ce7d1396e9464  grok/ai.x.grok.apk
+          8b4776cc6b10d540dbcc82f645258a3dc557936f69593011e8354fc9c7a9655a  grok/config.arm64_v8a.apk
+          918166c204c1300a57fd8e1f640d5ea414a514e09dbf0dde82cfcc08b9c66082  grok/config.en.apk
+          d4b2cec2f72f9ade35b28109b5302e8debe75d6a602b915556621ea4199f3c8d  grok/config.mdpi.apk
+          SPLITS
+          jq -e '.[] | select(.target.package_name=="ai.x.grok") | .relation_extensions["delegate_permission/common.handle_all_urls"].dynamic_app_link_components[] | select(.exclude==true and ."/"=="/*" and ."?"=={"stay_in_browser":"true"})' evidence/grok-dal.json > evidence/grok-browser-exclusion.json
+      - name: Open exact npm Explore links using verified stock Android
+        run: bash .github/qa/grok-explore-installed-android.sh "$RUNNER_TEMP/android-agent-links"
+      - name: Upload bounded evidence only
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: grok-installed-explore-1261-proof
+          path: ${{ runner.temp }}/android-agent-links/evidence/
+          if-no-files-found: warn
+          retention-days: 14
