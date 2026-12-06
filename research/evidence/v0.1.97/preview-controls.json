@@ -1,0 +1,117 @@
+{
+  "site": "https://f5718c97.agent-deeplinks.pages.dev/",
+  "scope": "Trusted clicks intercepted before leaving the Playground. Provider navigation was checked separately.",
+  "profiles": [
+    {
+      "profile": "Desktop Chromium",
+      "platform": "web",
+      "engineVersion": "158.0.8127.18",
+      "module": "/assets/index-DEqmrnnR.js",
+      "sha256": "bcb43c32a71f6262928661065a252dbe9508046de5424830faab469c1dd4076e",
+      "controls": [
+        {
+          "agent": "kimi",
+          "action": "marketplace",
+          "expected": "https://www.kimi.ai/plugins",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "kimi",
+          "action": "skills",
+          "expected": "https://www.kimi.ai/skills",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "kimi",
+          "action": "marketplace",
+          "expected": "https://www.kimi.ai/plugins",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "kimi",
+          "action": "skills",
+          "expected": "https://www.kimi.ai/skills",
+          "iconOnly": true,
+          "trustedClick": true
+        }
+      ]
+    },
+    {
+      "profile": "iPhone WebKit",
+      "platform": "ios",
+      "engineVersion": "27.2",
+      "module": "/assets/index-DEqmrnnR.js",
+      "sha256": "bcb43c32a71f6262928661065a252dbe9508046de5424830faab469c1dd4076e",
+      "controls": [
+        {
+          "agent": "kimi",
+          "action": "marketplace",
+          "expected": "https://www.kimi.ai/plugins",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "kimi",
+          "action": "skills",
+          "expected": "https://www.kimi.ai/skills",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "kimi",
+          "action": "marketplace",
+          "expected": "https://www.kimi.ai/plugins",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "kimi",
+          "action": "skills",
+          "expected": "https://www.kimi.ai/skills",
+          "iconOnly": true,
+          "trustedClick": true
+        }
+      ]
+    },
+    {
+      "profile": "Pixel Chromium",
+      "platform": "android",
+      "engineVersion": "158.0.8127.18",
+      "module": "/assets/index-DEqmrnnR.js",
+      "sha256": "bcb43c32a71f6262928661065a252dbe9508046de5424830faab469c1dd4076e",
+      "controls": [
+        {
+          "agent": "kimi",
+          "action": "marketplace",
+          "expected": "https://www.kimi.ai/plugins",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "kimi",
+          "action": "skills",
+          "expected": "https://www.kimi.ai/skills",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "kimi",
+          "action": "marketplace",
+          "expected": "https://www.kimi.ai/plugins",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "kimi",
+          "action": "skills",
+          "expected": "https://www.kimi.ai/skills",
+          "iconOnly": true,
+          "trustedClick": true
+        }
+      ]
+    }
+  ]
+}

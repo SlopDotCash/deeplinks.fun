@@ -1,0 +1,136 @@
+{
+  "version": "0.1.97",
+  "tagCommit": "2923f0b3b96fa564bc299b465894926eee80ba8b",
+  "githubWorkflows": {
+    "ci": "https://github.com/lalalune/agent-deeplinks/actions/runs/47673968208",
+    "npm": "https://github.com/lalalune/agent-deeplinks/actions/runs/47673968057",
+    "release": "https://github.com/lalalune/agent-deeplinks/actions/runs/47673968093"
+  },
+  "npm": "https://www.npmjs.com/package/agent-deeplinks/v/0.1.97",
+  "github": "https://github.com/lalalune/agent-deeplinks/releases/tag/v0.1.97",
+  "githubZipSha256": "c96cb4a49ae13b868a39c8a9851996eb013bab2e59433034efe1e7c6bb57d914",
+  "registryGitHubAndZipTarballSha256": "2ed7644c130453bb279ac896da352af517da090eb37e92af868b74fbb0a74058",
+  "localAndPublicUncompressedTarSha256": "410a1819b30a5f27bd16d07b86ee6debc36ad9f47c977667dba34ceb4e182f9d",
+  "packageTestsPassed": 101,
+  "browserCatalogProfilesPerBuild": 5,
+  "targetedTrustedClicksPerBuild": 12,
+  "cloudflareMethod": "Authenticated Wrangler Pages direct deployment",
+  "sitesMatchingZip": [
+    "https://deeplinks.fun/",
+    "https://agent-deeplinks.pages.dev/",
+    "https://169cecec.agent-deeplinks.pages.dev/",
+    "https://playground.agent-deeplinks.pages.dev/",
+    "https://71d7a643.agent-deeplinks.pages.dev/",
+    "https://f5718c97.agent-deeplinks.pages.dev/",
+    "https://release-v097-validation.agent-deeplinks.pages.dev/"
+  ],
+  "assetSha256": {
+    "index.html": "cf7f09941d4d6fa32c08e5ca5d9eb986e8462a9244c168c9f9939a96f5eefbdb",
+    "assets/index-DEqmrnnR.js": "bcb43c32a71f6262928661065a252dbe9508046de5424830faab469c1dd4076e",
+    "assets/index-BZLJ_uRx.css": "a7f9c3d3799edfcd276a86530e6d5cfe8dc7dc8f0ea4e94419a5b356f210bbcf"
+  },
+  "controls": [
+    "preview-controls.json",
+    "production-controls.json"
+  ],
+  "matrix": [
+    "preview-matrix.json",
+    "production-matrix.json"
+  ],
+  "registryReactInstall": {
+    "version": "0.1.97",
+    "react": "19.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinationsChecked": 146,
+    "invalidSignatures": 0,
+    "missingSignatures": 0
+  },
+  "zipReactInstall": {
+    "version": "0.1.97",
+    "react": "18.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinationsChecked": 146
+  },
+  "registryCoreInstall": {
+    "version": "0.1.97",
+    "reactInstalled": false,
+    "kimiCatalogs": true,
+    "claudeAndroidArtifactHandoff": true
+  },
+  "newSampleHrefs": [
+    {
+      "agent": "kimi",
+      "platform": "web",
+      "action": "marketplace",
+      "href": "https://www.kimi.ai/plugins"
+    },
+    {
+      "agent": "kimi",
+      "platform": "web",
+      "action": "skills",
+      "href": "https://www.kimi.ai/skills"
+    },
+    {
+      "agent": "kimi",
+      "platform": "ios",
+      "action": "marketplace",
+      "href": "https://www.kimi.ai/plugins"
+    },
+    {
+      "agent": "kimi",
+      "platform": "ios",
+      "action": "skills",
+      "href": "https://www.kimi.ai/skills"
+    },
+    {
+      "agent": "kimi",
+      "platform": "android",
+      "action": "marketplace",
+      "href": "https://www.kimi.ai/plugins"
+    },
+    {
+      "agent": "kimi",
+      "platform": "android",
+      "action": "skills",
+      "href": "https://www.kimi.ai/skills"
+    },
+    {
+      "agent": "claude",
+      "platform": "android",
+      "href": "https://claude.ai/new"
+    },
+    {
+      "agent": "claude",
+      "platform": "android",
+      "action": "artifact",
+      "href": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw"
+    },
+    {
+      "agent": "claude",
+      "platform": "android",
+      "action": "artifact",
+      "href": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611"
+    },
+    {
+      "agent": "claude-code",
+      "platform": "android",
+      "action": "artifact",
+      "href": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview"
+    },
+    {
+      "agent": "claude",
+      "platform": "web",
+      "action": "artifact",
+      "href": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw#no_universal_links"
+    }
+  ],
+  "evidence": {
+    "kimiCatalogs": "../kimi-catalogs/proof.json",
+    "claudeAndroidArtifacts": "../claude-android-artifacts/proof.json",
+    "openCodeWindowsDraft": "../opencode-windows-245-arm64-draft-review/proof.json",
+    "openClawLinuxAppImage": "../openclaw-linux-2026-12-3-dashboard/appimage-proof.json",
+    "openClawLinuxDeb": "../openclaw-linux-2026-12-3-dashboard/deb-proof.json"
+  }
+}
