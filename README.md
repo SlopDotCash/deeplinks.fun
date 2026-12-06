@@ -307,6 +307,8 @@ Use `getAgentLink("zcode", platform, { action: "manage-shares" })` to open **My 
 
 On the Playground’s **Web** tab, choose **Kimi → General Agent** or **Kimi → Agent Swarm**. In your app, use `getAgentLink("kimi", "web", { action: "agent-mode" })` for General Agent and `action: "agent-swarm"` for Agent Swarm. Both links open an empty browser composer. Swarm tasks require an eligible Kimi plan. [Kimi Agent overview](https://www.kimi.ai/help/getting-started/overview) · [Agent Swarm](https://www.kimi.ai/help/agent/agent-swarm)
 
+Choose **Kimi → Build** or use `getAgentLink("kimi", "web", { action: "website-builder" })` to open the website builder with an empty composer and its template gallery. [Kimi Build guide](https://www.kimi.ai/help/websites/websites-overview)
+
 Use **Kimi Code → Remote Control device or session** for a link copied from Kimi Code Desktop, `kimi rc`, or the CLI’s `/remote-control` command. Pass it to `getAgentLink("kimi-code", platform, { action: "remote-computer", target: copiedUrl })` on web, iOS, or Android. Sign in with the same Kimi account and region as the host. [Kimi Code Remote Control](https://www.kimi.com/code/docs/en/kimi-code-cli/guides/remote-control.html)
 
 Use **Kimi Code → Saved session** for a local session link copied from Kimi Code Desktop 1.6.0 or later. Pass the link or its session ID to `getAgentLink("kimi-code", "desktop", { action: "existing-chat", target: copiedUrl })`. The app opens a session already present in its local store. [Kimi Code Desktop release](https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.0)

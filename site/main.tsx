@@ -486,6 +486,10 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
       label: "Agent Swarm",
       options: () => ({}),
     },
+    "website-builder": {
+      label: "Build",
+      options: () => ({}),
+    },
     "shared-chat": {
       label: "Public chat example",
       options: () => ({ target: "https://www.kimi.com/share/d1qvs6d96bk3t9j9ble0" }),

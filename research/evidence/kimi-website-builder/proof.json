@@ -1,0 +1,326 @@
+{
+  "checkedAtUtc": "2026-12-06T06:19:41Z",
+  "publisherGuide": "https://www.kimi.ai/help/websites/websites-overview",
+  "sdkAction": "website-builder",
+  "platform": "web",
+  "method": "Fresh signed-out Playwright contexts for the ordinary homepage and for navigation from the exact visible anchor in Moonshot’s guide. Mobile profiles use emulated devices. Both comparisons are live public browser pages. No prompts were entered, tasks started, accounts used, or apps opened.",
+  "profiles": [
+    {
+      "name": "desktop-chromium",
+      "browserVersion": "158.0.8127.18",
+      "cases": [
+        {
+          "case": "ordinary-homepage-baseline",
+          "navigationResponses": [
+            {
+              "url": "https://www.kimi.ai/",
+              "status": 200
+            }
+          ],
+          "finalUrl": "https://www.kimi.ai/",
+          "title": "Kimi AI Official Site | K3.1 Pro Launches with Upgraded Coding & Agentic Capabilities",
+          "visibleComposer": {
+            "empty": true,
+            "model": "Instant High",
+            "placeholder": "Ask anything, or task an agent…"
+          },
+          "hasTypePicker": false,
+          "hasTemplateGallery": false,
+          "screenshot": {
+            "file": "desktop-chromium-home.png",
+            "sha256": "b7309eab7c2e107a1baaa6a29c6c43a5223baca053901d040d951843bf4027bd"
+          }
+        },
+        {
+          "case": "publisher-guide-activation",
+          "navigationResponses": [
+            {
+              "url": "https://www.kimi.ai/help/websites/websites-overview",
+              "status": 200
+            },
+            {
+              "url": "https://www.kimi.ai/build",
+              "status": 200
+            }
+          ],
+          "finalUrl": "https://www.kimi.ai/build",
+          "title": "Kimi Websites | AI Website Builder for fast, real websites",
+          "visibleComposer": {
+            "empty": true,
+            "model": "K3 High",
+            "placeholder": "Let Kimi build a mobile app for daily use…"
+          },
+          "hasTypePicker": true,
+          "hasTemplateGallery": true,
+          "trustedPublisherActivation": {
+            "trusted": true,
+            "active": true,
+            "href": "https://www.kimi.ai/build"
+          },
+          "screenshot": {
+            "file": "desktop-chromium-guide-click.png",
+            "sha256": "8504683a2bcc9a6919537d220d5174c07bc4f41a89cefb51cc09e17cb0547249"
+          }
+        }
+      ]
+    },
+    {
+      "name": "desktop-webkit",
+      "browserVersion": "27.2",
+      "cases": [
+        {
+          "case": "ordinary-homepage-baseline",
+          "navigationResponses": [
+            {
+              "url": "https://www.kimi.ai/",
+              "status": 200
+            }
+          ],
+          "finalUrl": "https://www.kimi.ai/",
+          "title": "Kimi AI Official Site | K3.1 Pro Launches with Upgraded Coding & Agentic Capabilities",
+          "visibleComposer": {
+            "empty": true,
+            "model": "Instant High",
+            "placeholder": "Ask anything, or task an agent…"
+          },
+          "hasTypePicker": false,
+          "hasTemplateGallery": false
+        },
+        {
+          "case": "publisher-guide-activation",
+          "navigationResponses": [
+            {
+              "url": "https://www.kimi.ai/help/websites/websites-overview",
+              "status": 200
+            },
+            {
+              "url": "https://www.kimi.ai/build",
+              "status": 200
+            }
+          ],
+          "finalUrl": "https://www.kimi.ai/build",
+          "title": "Kimi Websites | AI Website Builder for fast, real websites",
+          "visibleComposer": {
+            "empty": true,
+            "model": "K3 High",
+            "placeholder": "Let Kimi build a mobile app for daily use…"
+          },
+          "hasTypePicker": true,
+          "hasTemplateGallery": true,
+          "trustedPublisherActivation": {
+            "trusted": true,
+            "active": true,
+            "href": "https://www.kimi.ai/build"
+          }
+        }
+      ]
+    },
+    {
+      "name": "pixel-chromium",
+      "browserVersion": "158.0.8127.18",
+      "cases": [
+        {
+          "case": "ordinary-homepage-baseline",
+          "navigationResponses": [
+            {
+              "url": "https://www.kimi.ai/",
+              "status": 200
+            }
+          ],
+          "finalUrl": "https://www.kimi.ai/",
+          "title": "Kimi AI Official Site | K3.1 Pro Launches with Upgraded Coding & Agentic Capabilities",
+          "visibleComposer": {
+            "empty": true,
+            "model": "Instant High",
+            "placeholder": "Ask anything, or task an agent…"
+          },
+          "hasTypePicker": false,
+          "hasTemplateGallery": false
+        },
+        {
+          "case": "publisher-guide-activation",
+          "navigationResponses": [
+            {
+              "url": "https://www.kimi.ai/help/websites/websites-overview",
+              "status": 200
+            },
+            {
+              "url": "https://www.kimi.ai/build",
+              "status": 200
+            }
+          ],
+          "finalUrl": "https://www.kimi.ai/build",
+          "title": "Kimi Websites | AI Website Builder for fast, real websites",
+          "visibleComposer": {
+            "empty": true,
+            "model": "K3 High",
+            "placeholder": "Let Kimi build a mobile app for daily use…"
+          },
+          "hasTypePicker": true,
+          "hasTemplateGallery": true,
+          "trustedPublisherActivation": {
+            "trusted": true,
+            "active": true,
+            "href": "https://www.kimi.ai/build"
+          }
+        }
+      ]
+    },
+    {
+      "name": "iphone-webkit",
+      "browserVersion": "27.2",
+      "cases": [
+        {
+          "case": "ordinary-homepage-baseline",
+          "navigationResponses": [
+            {
+              "url": "https://www.kimi.ai/",
+              "status": 200
+            }
+          ],
+          "finalUrl": "https://www.kimi.ai/",
+          "title": "Kimi AI Official Site | K3.1 Pro Launches with Upgraded Coding & Agentic Capabilities",
+          "visibleComposer": {
+            "empty": true,
+            "model": "Instant High",
+            "placeholder": "Ask anything, or task an agent…"
+          },
+          "hasTypePicker": false,
+          "hasTemplateGallery": false
+        },
+        {
+          "case": "publisher-guide-activation",
+          "navigationResponses": [
+            {
+              "url": "https://www.kimi.ai/help/websites/websites-overview",
+              "status": 200
+            },
+            {
+              "url": "https://www.kimi.ai/build",
+              "status": 200
+            }
+          ],
+          "finalUrl": "https://www.kimi.ai/build",
+          "title": "Kimi Websites | AI Website Builder for fast, real websites",
+          "visibleComposer": {
+            "empty": true,
+            "model": "K3 High",
+            "placeholder": "Let Kimi build a mobile app for daily use…"
+          },
+          "hasTypePicker": true,
+          "hasTemplateGallery": true,
+          "trustedPublisherActivation": {
+            "trusted": true,
+            "active": true,
+            "href": "https://www.kimi.ai/build"
+          },
+          "screenshot": {
+            "file": "iphone-webkit-guide-click.png",
+            "sha256": "d7b6f427f973b09e672feb03fbcd41e1bfc31e269095d8072ad242fb705bef78"
+          }
+        }
+      ]
+    }
+  ],
+  "localBuiltPlayground": {
+    "method": "Production build served on loopback. Both named and icon-only controls decoded the SVG, emitted the exact href, and opened the live publisher page after trusted activation. Desktop and Mobile tabs did not offer this control.",
+    "cases": [
+      {
+        "profile": "desktop-chromium",
+        "browserVersion": "158.0.8127.18",
+        "style": "Icons + names",
+        "accessibleLabel": "Kimi: Build",
+        "click": {
+          "href": "https://www.kimi.ai/build",
+          "trusted": true,
+          "userActive": true
+        },
+        "navigation": [
+          {
+            "url": "https://www.kimi.ai/build",
+            "status": 200
+          }
+        ],
+        "settled": {
+          "finalUrl": "https://www.kimi.ai/build",
+          "model": "K3 High",
+          "emptyComposer": true,
+          "typePicker": true,
+          "templates": true
+        }
+      },
+      {
+        "profile": "desktop-chromium",
+        "browserVersion": "158.0.8127.18",
+        "style": "Icons only",
+        "accessibleLabel": "Kimi: Build",
+        "click": {
+          "href": "https://www.kimi.ai/build",
+          "trusted": true,
+          "userActive": true
+        },
+        "navigation": [
+          {
+            "url": "https://www.kimi.ai/build",
+            "status": 200
+          }
+        ],
+        "settled": {
+          "finalUrl": "https://www.kimi.ai/build",
+          "model": "K3 High",
+          "emptyComposer": true,
+          "typePicker": true,
+          "templates": true
+        }
+      },
+      {
+        "profile": "iphone-webkit",
+        "browserVersion": "27.2",
+        "style": "Icons + names",
+        "accessibleLabel": "Kimi: Build",
+        "click": {
+          "href": "https://www.kimi.ai/build",
+          "trusted": true,
+          "userActive": true
+        },
+        "navigation": [
+          {
+            "url": "https://www.kimi.ai/build",
+            "status": 200
+          }
+        ],
+        "settled": {
+          "finalUrl": "https://www.kimi.ai/build",
+          "model": "K3 High",
+          "emptyComposer": true,
+          "typePicker": true,
+          "templates": true
+        }
+      },
+      {
+        "profile": "iphone-webkit",
+        "browserVersion": "27.2",
+        "style": "Icons only",
+        "accessibleLabel": "Kimi: Build",
+        "click": {
+          "href": "https://www.kimi.ai/build",
+          "trusted": true,
+          "userActive": true
+        },
+        "navigation": [
+          {
+            "url": "https://www.kimi.ai/build",
+            "status": 200
+          }
+        ],
+        "settled": {
+          "finalUrl": "https://www.kimi.ai/build",
+          "model": "K3 High",
+          "emptyComposer": true,
+          "typePicker": true,
+          "templates": true
+        }
+      }
+    ]
+  }
+}

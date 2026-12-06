@@ -1690,10 +1690,11 @@ test("builds ZCode share viewers on web and mobile", () => {
   assert.equal(getAgentLink("zcode", "desktop", { action, target: code }), null);
 });
 
-test("opens Kimi web Agent modes with empty composers", () => {
+test("opens Kimi web Agent and Build modes with empty composers", () => {
   const destinations = {
     "agent-mode": "https://www.kimi.ai/?agent=1",
     "agent-swarm": "https://www.kimi.ai/?agent=1&swarm=1",
+    "website-builder": "https://www.kimi.ai/build",
   };
   assert.equal(getAgentLink("kimi", "web"), "https://www.kimi.ai/");
   for (const [action, url] of Object.entries(destinations)) {

@@ -6,7 +6,7 @@ export type AgentActionId =
   | "custom-gpt" | "gem" | "project" | "shared-chat" | "team-bot" | "bot-template" | "bot-marketplace" | "bot-page" | "remote-session" | "server-pair"
   | "settings" | "add-ssh-host" | "skills" | "automations" | "command" | "rule" | "pull-request" | "marketplace" | "install" | "ide-open"
   | "cowork" | "add-environment" | "local-web" | "shared-canvas" | "imagine-post" | "published-app" | "remote-computer" | "manage-shares"
-  | "existing-chat" | "cowork-session" | "local-plugin" | "pet-install" | "agent-mode" | "agent-swarm";
+  | "existing-chat" | "cowork-session" | "local-plugin" | "pet-install" | "agent-mode" | "agent-swarm" | "website-builder";
 
 export type AgentActionField =
   | "target" | "tool" | "appPath" | "marketplace" | "marketplacePath" | "mode" | "config" | "prompt" | "content" | "folders" | "files"
@@ -1101,6 +1101,16 @@ const kimiAgentSwarm: ActionDefinition = {
   prepare: (_fields, url) => url,
 };
 
+const kimiWebsiteBuilder: ActionDefinition = {
+  id: "website-builder", label: "Open Kimi Build", url: "https://www.kimi.ai/build",
+  behavior: "launch", evidence: "verified",
+  sources: ["https://www.kimi.ai/help/websites/websites-overview",
+    "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/kimi-website-builder/proof.json"],
+  fields: {}, required: [], inputs: [],
+  note: "Opens Kimi Build with an empty composer, the project type picker, and templates. Creating a project requires a Kimi account.",
+  prepare: (_fields, url) => url,
+};
+
 const kimiShareId = /^(?:[a-z0-9]{20}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/iu;
 const kimiShareLocales: Readonly<Record<string, readonly string[]>> = {
   "https://www.kimi.ai": ["ar", "zh-hans", "zh-hant", "en", "fr", "de", "id", "it", "ja", "ko", "pt-br", "ru", "es-419", "th", "tr", "vi"],
@@ -1435,7 +1445,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     ios: [zcodeSharedChat, zcodeManageShares, zcodeRemoteComputer],
     android: [zcodeSharedChat, zcodeManageShares, zcodeRemoteComputer],
   },
-  kimi: { web: [kimiAgentMode, kimiAgentSwarm, kimiSharedChat], ios: [kimiSharedChat], android: [kimiSharedChat] },
+  kimi: { web: [kimiAgentMode, kimiAgentSwarm, kimiWebsiteBuilder, kimiSharedChat], ios: [kimiSharedChat], android: [kimiSharedChat] },
   "kimi-code": {
     desktop: [kimiCodeSavedSession],
     web: [kimiCodeRemoteComputer], ios: [kimiCodeRemoteComputer], android: [kimiCodeRemoteComputer],
