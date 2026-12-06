@@ -1,0 +1,32 @@
+name: Kimi Work 3.2.31 Windows stock cold and warm handoff
+
+on:
+  push:
+    branches: [codex/kimi-work-331-windows-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  observe:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Observe signed Kimi Work with exact published links
+        shell: pwsh
+        run: ./.github/qa/kimi-work-windows-render.ps1
+      - name: Upload native window evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: kimi-work-windows-331-cold-warm-evidence
+          path: ${{ runner.temp }}/kimi-work-render/evidence
+          if-no-files-found: warn
+          retention-days: 7
