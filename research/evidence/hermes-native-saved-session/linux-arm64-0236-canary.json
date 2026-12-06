@@ -1,0 +1,142 @@
+{
+  "stage": "warm argv saved session 1",
+  "appVersion": "0.23.6+canary.20261204T064749Z",
+  "plainExtractedPublisherBinary": true,
+  "distribution": "Linux diagnostic AppImage",
+  "libraryVersion": "0.1.85",
+  "arch": "arm64",
+  "chromiumSandbox": false,
+  "fixtures": [
+    {
+      "id": "20261129_153400_a1b2c3",
+      "title": "Mercury stable session",
+      "text": "Mercury notebook 5351"
+    },
+    {
+      "id": "20261129_153401_d4e5f6",
+      "title": "Venus stable session",
+      "text": "Venus notebook 6714"
+    }
+  ],
+  "noExternalAccount": true,
+  "noPromptSubmitted": true,
+  "cases": [
+    {
+      "phase": "cold",
+      "href": "hermes://open/20261129_153400_a1b2c3",
+      "exactHash": true,
+      "visibleTranscript": true,
+      "exactTranscriptOcr": true,
+      "editableEmptyComposer": true,
+      "screenshot": "linux-arm64-0236-canary-cold.png"
+    }
+  ],
+  "databaseBefore": {
+    "sessions": [
+      {
+        "id": "20261129_153400_a1b2c3",
+        "title": "Mercury stable session"
+      },
+      {
+        "id": "20261129_153401_d4e5f6",
+        "title": "Venus stable session"
+      }
+    ],
+    "messages": [
+      {
+        "session_id": "20261129_153400_a1b2c3",
+        "role": "assistant",
+        "content": "Mercury notebook 5351"
+      },
+      {
+        "session_id": "20261129_153401_d4e5f6",
+        "role": "assistant",
+        "content": "Venus notebook 6714"
+      }
+    ]
+  },
+  "gatewayLastCredentialedStatus": 200,
+  "gatewayLastAnonymousStatus": 401,
+  "gatewayAuth": {
+    "anonymous": 401,
+    "credentialed": 200
+  },
+  "associationBefore": {
+    "xdg": "",
+    "gio": "No default applications for \u201cx-scheme-handler/hermes\u201d"
+  },
+  "primaryAndWarmSenderFlags": [
+    "--no-sandbox",
+    "--disable-gpu",
+    "--lang=en-US"
+  ],
+  "appPid": 3482,
+  "error": "Exact visible transcript and empty composer did not reach the stock saved-session URL",
+  "associationAfter": {
+    "xdg": "",
+    "gio": "No default applications for \u201cx-scheme-handler/hermes\u201d"
+  },
+  "observedSecondInstanceArguments": [
+    "hermes://open/20261129_153401_d4e5f6"
+  ],
+  "finalRendererHash": "#/20261129_153401_d4e5f6",
+  "databaseAfter": {
+    "sessions": [
+      {
+        "id": "20261129_153400_a1b2c3",
+        "title": "Mercury stable session"
+      },
+      {
+        "id": "20261129_153401_d4e5f6",
+        "title": "Venus stable session"
+      }
+    ],
+    "messages": [
+      {
+        "session_id": "20261129_153400_a1b2c3",
+        "role": "assistant",
+        "content": "Mercury notebook 5351"
+      },
+      {
+        "session_id": "20261129_153401_d4e5f6",
+        "role": "assistant",
+        "content": "Venus notebook 6714"
+      }
+    ]
+  },
+  "databaseUnchanged": true,
+  "inference": [
+    "llamacpp:prompt_tokens_total 0",
+    "llamacpp:tokens_predicted_total 0"
+  ],
+  "warmSenders": [
+    {
+      "href": "hermes://open/20261129_153401_d4e5f6",
+      "exitCode": 0,
+      "signalCode": null,
+      "relevantStderr": [
+        "[hermes] another Hermes Desktop instance holds the single-instance lock; exiting"
+      ]
+    }
+  ],
+  "runner": "Ubuntu 24.04 ARM64",
+  "hostedJob": "https://github.com/lalalune/agent-deeplinks/actions/runs/47625891739/job/146007130239",
+  "vendorReceipt": {
+    "commit": "709cf161f6472271382f0a3e60c6e3e653af7314",
+    "files": [
+      {
+        "path": "HermesBundled-0.23.6+canary.20261204T064749Z-linux-arm64.AppImage",
+        "sha256": "67b383c85373d307a49fd9f7512d44aeaa456c87d926a3a28ee4a4c718feb6a4",
+        "size": 1930800256
+      },
+      {
+        "path": "canary-linux-arm64.yml",
+        "sha256": "80d4bc0c5458b177c764bfca047c3eae572fc3b7c2968d814741c742b293bb2f",
+        "size": 310
+      }
+    ],
+    "name": "linux-arm64",
+    "schema": 1,
+    "tag": "canary.20261204T064749Z-v0.23.6"
+  }
+}
