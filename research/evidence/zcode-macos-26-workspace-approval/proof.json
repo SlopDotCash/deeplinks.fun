@@ -1,0 +1,54 @@
+{
+  "observedOn": "2026-12-06",
+  "qaCommit": "bfaa5632a27c7bc308d267b2a84ddf280cbcf0e7",
+  "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47622955663/job/145997949844",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47622955663/artifacts/15976795757",
+  "artifactSha256": "33d3dff2b5a7c31dd91dd2a06a2d0ed6b15dc95b48c3001d6f577cda82d3efe9",
+  "sdk": {
+    "version": "0.1.83",
+    "sha256": "291506b06d5677fe084649f228b74066760c92a9be5148b1926beb73c7bbf664"
+  },
+  "client": {
+    "macOS": "26.7.2 (25G332) arm64",
+    "bundleIdentifier": "dev.zcode.app",
+    "version": "4.0.0",
+    "build": "4.0.0.10870",
+    "developerTeamIdentifier": "8A5X4JJ39T",
+    "strictCodeSigningVerified": true,
+    "gatekeeper": "Notarized Developer ID",
+    "installerSha256": "a55661770402f80b1d69fd4fc66a2fa3b483810fe3337c636245e1cabf5cd918",
+    "updaterSha512Base64": "O2WSxGcLfGZW1li1gIxm+zeepEB7zc2JUrgQdGSMYn3d6ZA+bUlFMZ+VvxqF2H2PEotaqf5dG6azd1/CXp2/mg=="
+  },
+  "launch": {
+    "exactUri": "zcode://workspace/open?path=%2Fprivate%2Ftmp%2Fzebra5663",
+    "decodedFolder": "/private/tmp/zebra5663",
+    "method": "Default macOS Launch Services resolved the URI to the freshly registered signed ZCode bundle in a dedicated hosted profile with zero existing app instances."
+  },
+  "review": {
+    "pid": 12511,
+    "observedAXTitle": "Open this folder in ZCode?",
+    "visibleExactPath": "/private/tmp/zebra5663",
+    "controls": [
+      "Cancel",
+      "Open folder"
+    ],
+    "approvalClicked": true
+  },
+  "afterApproval": {
+    "visibleHeading": "Welcome to ZCode",
+    "visibleText": [
+      "Log in to Z.AI to start using ZCode",
+      "Loading account providers..."
+    ],
+    "accountUsed": false,
+    "consentAccepted": false,
+    "providerConfigured": false,
+    "promptSubmitted": false,
+    "editorSelectionVerified": false,
+    "workflowLimit": "The first sign-in screenshot still showed the provider loading state. The observer stopped without opening the API key form."
+  },
+  "screenshots": {
+    "review.png": "280dd2fc03a88b977ae5bbf7d109234e5ecdfbeb2e3bcd8655c2b4d2d821aa17",
+    "after-approval.png": "550029c83de832f646b7803fc84a1bc2977f73b53261b8b6b433fa8de6406368"
+  }
+}
