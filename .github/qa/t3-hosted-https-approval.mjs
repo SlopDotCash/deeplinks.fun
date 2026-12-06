@@ -153,19 +153,37 @@ try {
   for (let attempt = 0; attempt < 22 && !grantConsumed(); attempt++) await wait(500);
   assert.equal(grantConsumed(),true);
   proof.grantConsumedAfterApproval = true;
-  stage = "Wait for Backend paired after grant redemption";
-  await page.getByRole("heading", { name: "Backend paired", exact: true }).waitFor({ timeout: 22_000 });
-  assert.equal(await page.getByText("The environment is saved in this browser.", { exact: true }).isVisible(), true);
-  assert.equal(await page.getByText(fixtureOrigin, { exact: true }).isVisible(), true);
-  assert.equal(new URL(page.url()).hash, "");
+  stage = "Wait for the authenticated workspace after grant redemption";
+  const start = page.getByRole("button", { name: "Start without a project", exact: true });
+  const openApp = page.getByRole("button", { name: "Open app", exact: true });
+  await Promise.any([start.waitFor({ timeout: 22_000 }), openApp.waitFor({ timeout: 22_000 })]);
+  if (await openApp.isVisible()) await openApp.click();
+  await start.waitFor({ timeout: 15_000 });
+  assert.equal(await page.getByRole("button", { name: "Add project", exact: true }).isVisible(), true);
+  assert.equal(await page.getByText("What should we work on?", { exact: true }).isVisible(), true);
+  assert.equal(page.url(), `${hosted}/`);
   assert.equal(grantConsumed(),true);
   assert.equal(leaked,false);
-  proof.visibleAfterApproval = "Backend paired";
-  proof.openAppAvailable = await page.getByRole("button", { name: "Open app", exact: true }).isVisible();
+  proof.visibleAfterApproval = "What should we work on?";
+  proof.workspaceUrl = page.url();
   proof.grantConsumedAfterApproval = true;
   proof.fragmentCleared = true;
   proof.externalCredentialTransmission = false;
-  await page.screenshot({ path: join(evidence, "paired.png") });
+  await page.screenshot({ path: join(evidence, "paired-workspace.png") });
+  stage = "Read the connected HTTPS route from Settings after full navigation";
+  await page.goto(`${hosted}/settings/connections`, { waitUntil: "domcontentloaded", timeout: 22_000 });
+  const routes = page.getByRole("button", { name: "Routes", exact: true });
+  await routes.waitFor({ timeout: 22_000 });
+  if (await routes.getAttribute("aria-expanded") === "false") await routes.click();
+  const usedRoute = page.getByRole("listitem").filter({ hasText: fixtureOrigin }).filter({ has: page.getByText("In use", { exact: true }) });
+  await usedRoute.waitFor({ timeout: 22_000 });
+  assert.ok(proof.proxyUpgrades.some(event => event.afterConfirmation && event.upstreamStatus === "101"));
+  assert.ok(proof.webSockets.some(event => event.origin === fixtureOrigin.replace("https:", "wss:") && event.framesSent > 0 && event.framesReceived > 0));
+  assert.ok(proof.requestPaths.every(event => event.happenedAfterConfirmation));
+  assert.ok(proof.requestPaths.some(event => event.path === "/api/auth/session" && event.status === 200));
+  proof.settings = { url: page.url(), backendOrigin: fixtureOrigin, indicatedInUse: true, retainedAfterFullNavigation: true };
+  // Crop to the fixture route, omitting workspace metadata and controls elsewhere in Settings.
+  await usedRoute.screenshot({ path: join(evidence, "route-in-use.png") });
   proof.passed = true;
 } catch {
   // Browser errors can embed a navigation URL. Keep the failure report free of credentials.
