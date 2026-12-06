@@ -1,0 +1,343 @@
+{
+  "release": {
+    "version": "0.1.105",
+    "commit": "35a988bcc01a238abc40d0a5a0405157862d512e",
+    "github": "https://github.com/SlopDotCash/deeplinks.fun/releases/tag/v0.1.105",
+    "ci": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47695489868",
+    "hostedRelease": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47695489767",
+    "downloadedFromLatestRelease": true,
+    "zip": {
+      "bytes": 50870647,
+      "sha256": "cc84347b27f6f3d3ff5bacc693e0d5d3c607a36bf2ac321809971bc8f61be15a"
+    },
+    "tarball": {
+      "bytes": 215385,
+      "sha256": "08948d7da825cb647152952e2d8f783802eae0ccc109de6ef2dcde84818395a1"
+    },
+    "zipIntegrityCheckPassed": true,
+    "embeddedAndStandaloneTarballsMatch": true
+  },
+  "install": {
+    "directGithubInstalls": [
+      {
+        "react": "18.3.1",
+        "installedVersion": "0.1.105",
+        "testsPassed": 107,
+        "svgExportsVerified": 21
+      },
+      {
+        "react": "19.2.7",
+        "installedVersion": "0.1.105",
+        "testsPassed": 107,
+        "svgExportsVerified": 21
+      }
+    ],
+    "npmRegistry": {
+      "currentVersion": "0.1.97",
+      "publishRun": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47695489784",
+      "publishResponse": "HTTP 404 on PUT https://registry.npmjs.org/agent-deeplinks"
+    }
+  },
+  "production": {
+    "deployment": "https://deeplinks.fun/",
+    "bundle": "/assets/index-CowtobHz.js",
+    "browserProfiles": [
+      {
+        "person": "Desktop Chromium",
+        "version": "158.0.8127.18",
+        "actualModule": "/assets/index-CowtobHz.js",
+        "blockedRequests": 2,
+        "results": [
+          {
+            "platform": "desktop",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 16,
+                "configured": 2,
+                "staticActions": 38
+              },
+              {
+                "iconOnly": true,
+                "primary": 16,
+                "configured": 2,
+                "staticActions": 38
+              }
+            ]
+          },
+          {
+            "platform": "web",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 20,
+                "configured": 2,
+                "staticActions": 57
+              },
+              {
+                "iconOnly": true,
+                "primary": 20,
+                "configured": 2,
+                "staticActions": 57
+              }
+            ]
+          },
+          {
+            "platform": "ios",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 18,
+                "configured": 2,
+                "staticActions": 35
+              },
+              {
+                "iconOnly": true,
+                "primary": 18,
+                "configured": 2,
+                "staticActions": 35
+              }
+            ]
+          },
+          {
+            "platform": "android",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 17,
+                "configured": 2,
+                "staticActions": 31
+              },
+              {
+                "iconOnly": true,
+                "primary": 17,
+                "configured": 2,
+                "staticActions": 31
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "person": "Pixel Chromium",
+        "version": "158.0.8127.18",
+        "actualModule": "/assets/index-CowtobHz.js",
+        "blockedRequests": 2,
+        "results": [
+          {
+            "platform": "android",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 17,
+                "configured": 2,
+                "staticActions": 31
+              },
+              {
+                "iconOnly": true,
+                "primary": 17,
+                "configured": 2,
+                "staticActions": 31
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "person": "Firefox at 375px",
+        "version": "159.0",
+        "actualModule": "/assets/index-CowtobHz.js",
+        "blockedRequests": 2,
+        "results": [
+          {
+            "platform": "desktop",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 16,
+                "configured": 2,
+                "staticActions": 38
+              },
+              {
+                "iconOnly": true,
+                "primary": 16,
+                "configured": 2,
+                "staticActions": 38
+              }
+            ]
+          },
+          {
+            "platform": "web",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 20,
+                "configured": 2,
+                "staticActions": 57
+              },
+              {
+                "iconOnly": true,
+                "primary": 20,
+                "configured": 2,
+                "staticActions": 57
+              }
+            ]
+          },
+          {
+            "platform": "ios",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 18,
+                "configured": 2,
+                "staticActions": 35
+              },
+              {
+                "iconOnly": true,
+                "primary": 18,
+                "configured": 2,
+                "staticActions": 35
+              }
+            ]
+          },
+          {
+            "platform": "android",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 17,
+                "configured": 2,
+                "staticActions": 31
+              },
+              {
+                "iconOnly": true,
+                "primary": 17,
+                "configured": 2,
+                "staticActions": 31
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "person": "Desktop WebKit",
+        "version": "27.2",
+        "actualModule": "/assets/index-CowtobHz.js",
+        "blockedRequests": 2,
+        "results": [
+          {
+            "platform": "desktop",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 16,
+                "configured": 2,
+                "staticActions": 38
+              },
+              {
+                "iconOnly": true,
+                "primary": 16,
+                "configured": 2,
+                "staticActions": 38
+              }
+            ]
+          },
+          {
+            "platform": "web",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 20,
+                "configured": 2,
+                "staticActions": 57
+              },
+              {
+                "iconOnly": true,
+                "primary": 20,
+                "configured": 2,
+                "staticActions": 57
+              }
+            ]
+          },
+          {
+            "platform": "ios",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 18,
+                "configured": 2,
+                "staticActions": 35
+              },
+              {
+                "iconOnly": true,
+                "primary": 18,
+                "configured": 2,
+                "staticActions": 35
+              }
+            ]
+          },
+          {
+            "platform": "android",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 17,
+                "configured": 2,
+                "staticActions": 31
+              },
+              {
+                "iconOnly": true,
+                "primary": 17,
+                "configured": 2,
+                "staticActions": 31
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "person": "iPhone WebKit",
+        "version": "27.2",
+        "actualModule": "/assets/index-CowtobHz.js",
+        "blockedRequests": 2,
+        "results": [
+          {
+            "platform": "ios",
+            "variants": [
+              {
+                "iconOnly": false,
+                "primary": 18,
+                "configured": 2,
+                "staticActions": 35
+              },
+              {
+                "iconOnly": true,
+                "primary": 18,
+                "configured": 2,
+                "staticActions": 35
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "actionClicks": 12,
+    "buttonProof": "production-buttons.json",
+    "matchingZipDemo": {
+      "sites": [
+        "https://deeplinks.fun/",
+        "https://www.deeplinks.fun/",
+        "https://agent-deeplinks.pages.dev/",
+        "https://playground.agent-deeplinks.pages.dev/",
+        "https://63338f80.agent-deeplinks.pages.dev/",
+        "https://9b2bd17b.agent-deeplinks.pages.dev/",
+        "https://p105.agent-deeplinks.pages.dev/"
+      ],
+      "matchingAssets": {
+        "index.html": "399abbe930df5c131c8758593bfd5bf715e31b5ece0ebd7f472f881a15d6b569",
+        "assets/index-CowtobHz.js": "236535c835e8a4ce8d296e9fa2cf6804f85d72de7d8ebf01e69493e2577aee47",
+        "assets/index-ChiZO8fU.css": "d57dbb1bf51323a9cb70f24702a1e1ee87401fc07617e124e1fe0858483667ba"
+      }
+    }
+  }
+}

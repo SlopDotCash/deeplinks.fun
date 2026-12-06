@@ -1,0 +1,142 @@
+{
+  "origin": "https://deeplinks.fun/",
+  "bundle": "/assets/index-CowtobHz.js",
+  "checks": [
+    {
+      "platform": "Web",
+      "engine": "chromium",
+      "browserVersion": "158.0.8127.108",
+      "checks": [
+        {
+          "id": "grok-bot-team-skill",
+          "style": "Icons + names",
+          "clicked": "https://cursor.com/marketplace?pluginId=45893413",
+          "destination": "https://cursor.com/marketplace/cursor/google-drive",
+          "title": "Google Drive | Cursor Plugins",
+          "iconDecoded": true,
+          "visibleDestination": "Google Drive"
+        },
+        {
+          "id": "kimi-code-download",
+          "style": "Icons + names",
+          "clicked": "https://www.kimi.com/code/docs/en/kimi-code-desktop/help.html#which-installer-should-i-download",
+          "destination": "https://www.kimi.com/code/docs/en/kimi-code-desktop/help.html#which-installer-should-i-download",
+          "title": "FAQ and Troubleshooting | Kimi Code Docs",
+          "iconDecoded": true,
+          "visibleDestination": "Which installer should I download?\n​"
+        },
+        {
+          "id": "grok-bot-team-skill",
+          "style": "Icons only",
+          "clicked": "https://cursor.com/marketplace?pluginId=45893413",
+          "destination": "https://cursor.com/marketplace/cursor/google-drive",
+          "title": "Google Drive | Cursor Plugins",
+          "iconDecoded": true,
+          "visibleDestination": "Google Drive"
+        },
+        {
+          "id": "kimi-code-download",
+          "style": "Icons only",
+          "clicked": "https://www.kimi.com/code/docs/en/kimi-code-desktop/help.html#which-installer-should-i-download",
+          "destination": "https://www.kimi.com/code/docs/en/kimi-code-desktop/help.html#which-installer-should-i-download",
+          "title": "FAQ and Troubleshooting | Kimi Code Docs",
+          "iconDecoded": true,
+          "visibleDestination": "Which installer should I download?\n​"
+        }
+      ]
+    },
+    {
+      "platform": "Desktop",
+      "engine": "chromium",
+      "browserVersion": "158.0.8127.108",
+      "checks": [
+        {
+          "id": "grok-bot-team-skill",
+          "style": "Icons + names",
+          "clicked": "https://cursor.com/marketplace?pluginId=45893413",
+          "destination": "https://cursor.com/marketplace/cursor/google-drive",
+          "title": "Google Drive | Cursor Plugins",
+          "iconDecoded": true,
+          "visibleDestination": "Google Drive"
+        },
+        {
+          "id": "kimi-code-download",
+          "style": "Icons + names",
+          "clicked": "https://www.kimi.com/code/docs/en/kimi-code-desktop/help.html#which-installer-should-i-download",
+          "destination": "https://www.kimi.com/code/docs/en/kimi-code-desktop/help.html#which-installer-should-i-download",
+          "title": "FAQ and Troubleshooting | Kimi Code Docs",
+          "iconDecoded": true,
+          "visibleDestination": "Which installer should I download?\n​"
+        },
+        {
+          "id": "grok-bot-team-skill",
+          "style": "Icons only",
+          "clicked": "https://cursor.com/marketplace?pluginId=45893413",
+          "destination": "https://cursor.com/marketplace/cursor/google-drive",
+          "title": "Google Drive | Cursor Plugins",
+          "iconDecoded": true,
+          "visibleDestination": "Google Drive"
+        },
+        {
+          "id": "kimi-code-download",
+          "style": "Icons only",
+          "clicked": "https://www.kimi.com/code/docs/en/kimi-code-desktop/help.html#which-installer-should-i-download",
+          "destination": "https://www.kimi.com/code/docs/en/kimi-code-desktop/help.html#which-installer-should-i-download",
+          "title": "FAQ and Troubleshooting | Kimi Code Docs",
+          "iconDecoded": true,
+          "visibleDestination": "Which installer should I download?\n​"
+        }
+      ]
+    },
+    {
+      "platform": "iOS",
+      "engine": "webkit",
+      "browserVersion": "27.2",
+      "checks": [
+        {
+          "id": "grok-bot-team-skill",
+          "style": "Icons + names",
+          "clicked": "https://cursor.com/marketplace?pluginId=45893413",
+          "destination": "https://cursor.com/marketplace/cursor/google-drive",
+          "title": "Google Drive | Cursor Plugins",
+          "iconDecoded": true,
+          "visibleDestination": "Google Drive"
+        },
+        {
+          "id": "grok-bot-team-skill",
+          "style": "Icons only",
+          "clicked": "https://cursor.com/marketplace?pluginId=45893413",
+          "destination": "https://cursor.com/marketplace/cursor/google-drive",
+          "title": "Google Drive | Cursor Plugins",
+          "iconDecoded": true,
+          "visibleDestination": "Google Drive"
+        }
+      ]
+    },
+    {
+      "platform": "Android",
+      "engine": "chromium",
+      "browserVersion": "158.0.8127.108",
+      "checks": [
+        {
+          "id": "grok-bot-team-skill",
+          "style": "Icons + names",
+          "clicked": "https://cursor.com/marketplace?pluginId=45893413",
+          "destination": "https://cursor.com/marketplace/cursor/google-drive",
+          "title": "Google Drive | Cursor Plugins",
+          "iconDecoded": true,
+          "visibleDestination": "Google Drive"
+        },
+        {
+          "id": "grok-bot-team-skill",
+          "style": "Icons only",
+          "clicked": "https://cursor.com/marketplace?pluginId=45893413",
+          "destination": "https://cursor.com/marketplace/cursor/google-drive",
+          "title": "Google Drive | Cursor Plugins",
+          "iconDecoded": true,
+          "visibleDestination": "Google Drive"
+        }
+      ]
+    }
+  ]
+}
