@@ -29,6 +29,16 @@
       "observedDispatch": true,
       "draftVisible": false,
       "signedInDestinationVerified": false
+    },
+    {
+      "agent": "grok-bot",
+      "action": "bot-template",
+      "href": "https://x.ai/bot/W4Z5pvEm6UgCml48Ig4dT/thoth",
+      "browserConfirmation": null,
+      "nativeView": "Grok Bot account entry with Google, Apple and email options",
+      "observedDispatch": true,
+      "templateReviewVisible": false,
+      "signedInDestinationVerified": false
     }
   ],
   "scope": "Apps already installed. Stopped at welcome or sign-in. No account used, no terms accepted and no prompt sent. No personal device screenshots were published."

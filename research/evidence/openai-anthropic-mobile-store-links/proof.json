@@ -1,5 +1,30 @@
 {
   "checkedOnUtc": "2026-12-06",
+  "installedIphoneStore": {
+    "device": "iPhone 15 Pro",
+    "browser": "Stock Safari, observed through Apple iPhone Mirroring",
+    "playground": "https://deeplinks.fun/",
+    "version": "0.1.100",
+    "asset": "/assets/index-B1B1E8lx.js",
+    "style": "Icons + names",
+    "listings": [
+      {
+        "agent": "chatgpt",
+        "url": "https://apps.apple.com/us/app/chatgpt/id6448311069",
+        "nativeTitle": "ChatGPT",
+        "publisher": "OpenAI OpCo, LLC",
+        "storeButton": "Open"
+      },
+      {
+        "agent": "claude",
+        "url": "https://apps.apple.com/us/app/claude-by-anthropic/id6473753684",
+        "nativeTitle": "Claude by Anthropic",
+        "publisher": "Anthropic PBC",
+        "storeButton": "Update"
+      }
+    ],
+    "scope": "Tapped both production Install buttons. The official native App Store listings opened. No installation or update was initiated."
+  },
   "preview": {
     "url": "https://cf20a0de.agent-deeplinks.pages.dev/",
     "scope": "Trusted Playground button clicks were intercepted. No store app or installation was invoked.",
