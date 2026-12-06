@@ -48,7 +48,7 @@ if ($Action -eq 'owned') {
   ConvertTo-Json -InputObject @($apps | ForEach-Object ProcessId) -Compress
   exit
 }
-if ($Action -in @('native','ui-action','screenshot')) {
+if ($Action -in @('native','ui-action','select-ocr-codex','screenshot')) {
   Add-Type -TypeDefinition @'
 using System;
 using System.Runtime.InteropServices;
@@ -58,12 +58,94 @@ public static class QaForeground {
 '@
   $foregroundHandle = [QaForeground]::GetForegroundWindow()
 }
+if ($Action -eq 'select-ocr-codex') {
+  $app = $apps | Where-Object { $_.CommandLine -notmatch '--type=' } |
+    ForEach-Object { Get-Process -Id $_.ProcessId -ErrorAction SilentlyContinue } |
+    Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero -and $_.MainWindowHandle -eq $foregroundHandle } |
+    Select-Object -First 1
+  if (!$app) { throw 'No signed foreground app owned the witnessed mode menu' }
+  $reference = Join-Path $PSScriptRoot 'codex-mode-menu.png'
+  if ((Get-FileHash -Algorithm SHA256 -LiteralPath $reference).Hash.ToLowerInvariant() -cne
+    '2ccae80a460d4145910528f697191b91eced34d522e25160f20d240c459ef48d') {
+    throw 'The OCR-anchored stock mode menu reference was modified'
+  }
+  Add-Type -AssemblyName System.Drawing
+  Add-Type -ReferencedAssemblies ([Drawing.Bitmap].Assembly.Location) -TypeDefinition @'
+using System;
+using System.Drawing;
+using System.Runtime.InteropServices;
+
+public static class QaCodexMode {
+  [StructLayout(LayoutKind.Sequential)]
+  struct Rect { public int Left, Top, Right, Bottom; }
+  [StructLayout(LayoutKind.Sequential)]
+  struct Point { public int X, Y; }
+  [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr hwnd, out Rect bounds);
+  [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
+  [DllImport("user32.dll")] static extern IntPtr WindowFromPoint(Point point);
+  [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint process);
+  [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
+  [DllImport("user32.dll")] static extern void mouse_event(uint flags, uint dx, uint dy, uint data, UIntPtr extra);
+
+  static int Light(Color color) { return (color.R + color.G + color.B) / 3; }
+
+  // Source anchors were OCR-read in the exact signed mode-menu screenshot from run 47630936188.
+  static bool Match(Bitmap frame, Bitmap reference, Rectangle anchor) {
+    int dark = 0, darkMatch = 0, light = 0, lightMatch = 0;
+    for (int y = anchor.Top; y < anchor.Bottom; y++) {
+      for (int x = anchor.Left; x < anchor.Right; x++) {
+        int expected = Light(reference.GetPixel(x - 15, y - 91));
+        int visible = Light(frame.GetPixel(x, y));
+        if (expected < 155) {
+          dark++;
+          if (visible < 180) darkMatch++;
+        } else if (expected > 246) {
+          light++;
+          if (visible > 231) lightMatch++;
+        }
+      }
+    }
+    return dark >= 55 && light >= 100 && 100 * darkMatch >= 96 * dark && 100 * lightMatch >= 96 * light;
+  }
+
+  public static bool Choose(IntPtr hwnd, uint signedProcess, string referencePath, string evidencePath) {
+    Rect bound;
+    if (GetForegroundWindow() != hwnd || !GetWindowRect(hwnd, out bound) ||
+      bound.Right - bound.Left != 870 || bound.Bottom - bound.Top != 600) return false;
+    using (var frame = new Bitmap(870, 600))
+    using (var reference = new Bitmap(referencePath))
+    using (var graphics = Graphics.FromImage(frame)) {
+      graphics.CopyFromScreen(bound.Left, bound.Top, 0, 0, frame.Size);
+      if (!Match(frame, reference, new Rectangle(18, 94, 105, 19)) ||
+          !Match(frame, reference, new Rectangle(20, 147, 50, 20)) ||
+          !Match(frame, reference, new Rectangle(20, 166, 130, 18))) return false;
+      var point = new Point { X = bound.Left + 100, Y = bound.Top + 159 };
+      uint receiver;
+      if (GetForegroundWindow() != hwnd ||
+          GetWindowThreadProcessId(WindowFromPoint(point), out receiver) == 0 || receiver != signedProcess ||
+          !SetCursorPos(point.X, point.Y) || GetForegroundWindow() != hwnd) return false;
+      frame.Save(evidencePath, System.Drawing.Imaging.ImageFormat.Png);
+      mouse_event(0x0002, 0, 0, 0, UIntPtr.Zero);
+      mouse_event(0x0004, 0, 0, 0, UIntPtr.Zero);
+      return true;
+    }
+  }
+}
+'@
+  $beforeClick = Join-Path $PSScriptRoot 'evidence\mode-menu-at-click.png'
+  if (![QaCodexMode]::Choose($foregroundHandle, [uint32]$app.Id, $reference, $beforeClick)) {
+    throw 'The exact OCR-anchored Codex menu was not confirmed in the signed foreground window'
+  }
+  @{ performed = $true; click = 'Codex'; subtitle = 'Build, debug, and ship'; pid = $app.Id;
+     windowHandle = $foregroundHandle.ToInt64().ToString(); screenshot = 'mode-menu-at-click.png' } | ConvertTo-Json -Compress
+  exit
+}
 if ($Action -in @('native','ui-action')) {
   Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
   $windows = @($apps | Where-Object { $_.CommandLine -notmatch '--type=' } |
     ForEach-Object { Get-Process -Id $_.ProcessId -ErrorAction SilentlyContinue } |
     Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero })
-  $allow = @('New chat','New thread','Ask anything','Do anything','Projects','Recents','Plugins','Skills','Create skill','Installed skills',
+  $allow = @('New chat','New thread','Ask anything','Do anything','Work with Codex','Work with ChatGPT','Projects','Recents','Plugins','Skills','Create skill','Installed skills',
     'Codex','ChatGPT Work','Switch to Codex','Switch mode, current mode: Codex','Switch mode, current mode: ChatGPT Work',
     'What should we build?','Finishing Windows setup','What type of work do you do?',
     'Customize ChatGPT to fit the way you work','Which best describes your work?','Engineering',
@@ -77,12 +159,24 @@ if ($Action -in @('native','ui-action')) {
     $root = [System.Windows.Automation.AutomationElement]::FromHandle($window.MainWindowHandle)
     $nodes = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
     $labels = @()
+    $emptyEditor = $false
     $tabs = @()
     $controls = @()
     foreach ($node in $nodes | Select-Object -First 750) {
       try {
         $current = $node.Current
-        if ($current.IsOffscreen -or $current.Name -cnotin $allow) { continue }
+        if ($current.IsOffscreen) { continue }
+        if (!$emptyEditor -and $current.ControlType -eq [System.Windows.Automation.ControlType]::Edit -and
+          $current.BoundingRectangle.Left - $root.Current.BoundingRectangle.Left -gt 315 -and
+          $current.BoundingRectangle.Top - $root.Current.BoundingRectangle.Top -gt 130 -and
+          $current.BoundingRectangle.Width -gt 230) {
+          $value = $null
+          if ($node.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$value) -and
+            !$value.Current.IsReadOnly -and [string]::IsNullOrEmpty($value.Current.Value)) {
+            $emptyEditor = $true
+          }
+        }
+        if ($current.Name -cnotin $allow) { continue }
         $name = $current.Name
         $labels += $name
         if ($name -cin @('Skills','Plugins') -and $current.ControlType -cin @(
@@ -196,6 +290,7 @@ if ($Action -in @('native','ui-action')) {
       foreground = ($window.MainWindowHandle -eq $foregroundHandle)
       elementCount = $nodes.Count
       hasWorkspace = (($labels -ccontains 'New chat' -or $labels -ccontains 'New thread') -and (($labels -ccontains 'Recents') -or ($labels -ccontains 'Projects')))
+      emptyComposer = ($emptyEditor -or $labels -ccontains 'Work with Codex' -or $labels -ccontains 'Do anything')
       labels = @($labels | Select-Object -Unique)
       tabs = @($tabs)
       safeAction = $safeAction

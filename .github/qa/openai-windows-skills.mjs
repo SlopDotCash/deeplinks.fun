@@ -120,23 +120,33 @@ try {
   proof.workBaselineScreenshot = screenshot("initialized-workspace");
 
   stage = "verify active Codex mode after Windows sandbox setup";
-  const modeDeadline = Date.now() + 45000;
+  const modeDeadline = Date.now() + 80000;
   let mode = baseline;
   while (Date.now() < modeDeadline) {
     assertLocal(mode);
-    if (mode.hasWorkspace && mode.labels.includes("Switch mode, current mode: Codex")) break;
-    if (mode.modeAction && !proof.modeActions.includes(mode.modeAction)) {
-      const action = checked("ui-action", mode.modeAction, 24000);
+    if (mode.hasWorkspace && mode.emptyComposer && mode.labels.includes("Switch mode, current mode: Codex")) break;
+    if (mode.modeAction === "open-mode-switcher" && !proof.modeActions.includes("open-mode-switcher")) {
+      const action = checked("ui-action", "open-mode-switcher", 24000);
       assert.equal(action.performed, true);
-      proof.modeActions.push(mode.modeAction);
-      annotate({ stage, action: mode.modeAction, pid: mode.pid, handle: mode.windowHandle });
+      proof.modeActions.push("open-mode-switcher");
+      annotate({ stage, action: "open-mode-switcher", pid: mode.pid, handle: mode.windowHandle });
+    } else if (proof.modeActions.includes("open-mode-switcher") && !proof.modeSelection &&
+      mode.labels.includes("Switch mode, current mode: ChatGPT Work")) {
+      stage = "select exact OCR-anchored Codex mode option";
+      proof.modeSelection = checked("select-ocr-codex", "", 38000);
+      assert.equal(proof.modeSelection.performed, true);
+      assert.equal(proof.modeSelection.pid, baseline.pid);
+      assert.equal(proof.modeSelection.windowHandle, baseline.windowHandle);
+      annotate({ stage, ...proof.modeSelection });
+      stage = "verify active Codex mode and empty composer";
     }
     await wait(750);
     mode = ownedState() ?? mode;
     proof.lastMode = mode;
   }
   proof.modeScreenshot = screenshot("after-mode-selection");
-  assert.ok(mode.hasWorkspace && mode.labels.includes("Switch mode, current mode: Codex"), "The app did not show active Codex mode");
+  assert.ok(mode.hasWorkspace && mode.emptyComposer && mode.labels.includes("Switch mode, current mode: Codex"),
+    "The app did not show active Codex mode and an empty composer");
   assert.equal(mode.pid, baseline.pid);
   assert.equal(mode.windowHandle, baseline.windowHandle);
   baseline = mode;

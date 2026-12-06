@@ -140,6 +140,7 @@ try {
   $record | ConvertTo-Json -Depth 8 | Set-Content -Encoding utf8 (Join-Path $evidence 'msix-provisioning.json')
   Copy-Item .github/qa/openai-windows-skills.mjs (Join-Path $scratch 'probe.mjs')
   Copy-Item .github/qa/openai-windows-observe.ps1 (Join-Path $scratch 'observe.ps1')
+  Copy-Item .github/qa/windows-codex-mode-menu.png (Join-Path $scratch 'codex-mode-menu.png')
   & node (Join-Path $scratch 'probe.mjs') $scratch
   if ($LASTEXITCODE -ne 0) { throw 'See the native observation proof for the exact blocking stage' }
 } catch {
