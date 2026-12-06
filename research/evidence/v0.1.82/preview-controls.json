@@ -1,0 +1,253 @@
+{
+  "source": "https://c36291da.agent-deeplinks.pages.dev/",
+  "bundle": "/assets/index-C_dbayeG.js",
+  "profiles": [
+    {
+      "platform": "desktop",
+      "engine": "chromium",
+      "version": "158.0.8127.18",
+      "cases": [
+        {
+          "agent": "codex",
+          "action": "pet-install",
+          "iconOnly": false,
+          "href": "codex://pets/install?name=Dewey%20Review%20%2B%20Caf%C3%A9&imageUrl=https%3A%2F%2Fpersistent.oaistatic.com%2Fcodex%2Fpets%2Fv1%2Fdewey-spritesheet-v4.webp&description=Review%20a%20public%20sprite%20%2B%20%26%20caf%C3%A9%20%252F.",
+          "invalidRejected": true
+        },
+        {
+          "agent": "codex",
+          "action": "pet-install",
+          "spriteVersionNumber": "2",
+          "iconOnly": false,
+          "href": "codex://pets/install?name=Dewey%20Review%20%2B%20Caf%C3%A9&imageUrl=https%3A%2F%2Fpersistent.oaistatic.com%2Fcodex%2Fpets%2Fv1%2Fdewey-spritesheet-v4.webp&description=Review%20a%20public%20sprite%20%2B%20%26%20caf%C3%A9%20%252F.&spriteVersionNumber=2",
+          "invalidRejected": true
+        },
+        {
+          "agent": "kimi-code",
+          "action": "existing-chat",
+          "target": "QA_saved-session-0123",
+          "iconOnly": false,
+          "href": "kimi-code://sessions/QA_saved-session-0123",
+          "invalidRejected": true
+        },
+        {
+          "agent": "kimi-code",
+          "action": "existing-chat",
+          "target": "kimi-code://sessions/QA_saved-session-0123",
+          "iconOnly": false,
+          "href": "kimi-code://sessions/QA_saved-session-0123",
+          "invalidRejected": true
+        },
+        {
+          "agent": "codex",
+          "action": "pet-install",
+          "iconOnly": true,
+          "href": "codex://pets/install?name=Dewey%20Review%20%2B%20Caf%C3%A9&imageUrl=https%3A%2F%2Fpersistent.oaistatic.com%2Fcodex%2Fpets%2Fv1%2Fdewey-spritesheet-v4.webp&description=Review%20a%20public%20sprite%20%2B%20%26%20caf%C3%A9%20%252F.",
+          "invalidRejected": true
+        },
+        {
+          "agent": "codex",
+          "action": "pet-install",
+          "spriteVersionNumber": "2",
+          "iconOnly": true,
+          "href": "codex://pets/install?name=Dewey%20Review%20%2B%20Caf%C3%A9&imageUrl=https%3A%2F%2Fpersistent.oaistatic.com%2Fcodex%2Fpets%2Fv1%2Fdewey-spritesheet-v4.webp&description=Review%20a%20public%20sprite%20%2B%20%26%20caf%C3%A9%20%252F.&spriteVersionNumber=2",
+          "invalidRejected": true
+        },
+        {
+          "agent": "kimi-code",
+          "action": "existing-chat",
+          "target": "QA_saved-session-0123",
+          "iconOnly": true,
+          "href": "kimi-code://sessions/QA_saved-session-0123",
+          "invalidRejected": true
+        },
+        {
+          "agent": "kimi-code",
+          "action": "existing-chat",
+          "target": "kimi-code://sessions/QA_saved-session-0123",
+          "iconOnly": true,
+          "href": "kimi-code://sessions/QA_saved-session-0123",
+          "invalidRejected": true
+        }
+      ]
+    },
+    {
+      "platform": "desktop",
+      "engine": "webkit",
+      "version": "27.2",
+      "cases": [
+        {
+          "agent": "codex",
+          "action": "pet-install",
+          "iconOnly": false,
+          "href": "codex://pets/install?name=Dewey%20Review%20%2B%20Caf%C3%A9&imageUrl=https%3A%2F%2Fpersistent.oaistatic.com%2Fcodex%2Fpets%2Fv1%2Fdewey-spritesheet-v4.webp&description=Review%20a%20public%20sprite%20%2B%20%26%20caf%C3%A9%20%252F.",
+          "invalidRejected": true
+        },
+        {
+          "agent": "codex",
+          "action": "pet-install",
+          "spriteVersionNumber": "2",
+          "iconOnly": false,
+          "href": "codex://pets/install?name=Dewey%20Review%20%2B%20Caf%C3%A9&imageUrl=https%3A%2F%2Fpersistent.oaistatic.com%2Fcodex%2Fpets%2Fv1%2Fdewey-spritesheet-v4.webp&description=Review%20a%20public%20sprite%20%2B%20%26%20caf%C3%A9%20%252F.&spriteVersionNumber=2",
+          "invalidRejected": true
+        },
+        {
+          "agent": "kimi-code",
+          "action": "existing-chat",
+          "target": "QA_saved-session-0123",
+          "iconOnly": false,
+          "href": "kimi-code://sessions/QA_saved-session-0123",
+          "invalidRejected": true
+        },
+        {
+          "agent": "kimi-code",
+          "action": "existing-chat",
+          "target": "kimi-code://sessions/QA_saved-session-0123",
+          "iconOnly": false,
+          "href": "kimi-code://sessions/QA_saved-session-0123",
+          "invalidRejected": true
+        },
+        {
+          "agent": "codex",
+          "action": "pet-install",
+          "iconOnly": true,
+          "href": "codex://pets/install?name=Dewey%20Review%20%2B%20Caf%C3%A9&imageUrl=https%3A%2F%2Fpersistent.oaistatic.com%2Fcodex%2Fpets%2Fv1%2Fdewey-spritesheet-v4.webp&description=Review%20a%20public%20sprite%20%2B%20%26%20caf%C3%A9%20%252F.",
+          "invalidRejected": true
+        },
+        {
+          "agent": "codex",
+          "action": "pet-install",
+          "spriteVersionNumber": "2",
+          "iconOnly": true,
+          "href": "codex://pets/install?name=Dewey%20Review%20%2B%20Caf%C3%A9&imageUrl=https%3A%2F%2Fpersistent.oaistatic.com%2Fcodex%2Fpets%2Fv1%2Fdewey-spritesheet-v4.webp&description=Review%20a%20public%20sprite%20%2B%20%26%20caf%C3%A9%20%252F.&spriteVersionNumber=2",
+          "invalidRejected": true
+        },
+        {
+          "agent": "kimi-code",
+          "action": "existing-chat",
+          "target": "QA_saved-session-0123",
+          "iconOnly": true,
+          "href": "kimi-code://sessions/QA_saved-session-0123",
+          "invalidRejected": true
+        },
+        {
+          "agent": "kimi-code",
+          "action": "existing-chat",
+          "target": "kimi-code://sessions/QA_saved-session-0123",
+          "iconOnly": true,
+          "href": "kimi-code://sessions/QA_saved-session-0123",
+          "invalidRejected": true
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "engine": "chromium",
+      "version": "158.0.8127.18",
+      "cases": [
+        {
+          "agent": "kimi",
+          "action": "agent-mode",
+          "iconOnly": false,
+          "href": "https://www.kimi.ai/?agent=1"
+        },
+        {
+          "agent": "kimi",
+          "action": "agent-swarm",
+          "iconOnly": false,
+          "href": "https://www.kimi.ai/?agent=1&swarm=1"
+        },
+        {
+          "agent": "kimi",
+          "action": "agent-mode",
+          "iconOnly": true,
+          "href": "https://www.kimi.ai/?agent=1"
+        },
+        {
+          "agent": "kimi",
+          "action": "agent-swarm",
+          "iconOnly": true,
+          "href": "https://www.kimi.ai/?agent=1&swarm=1"
+        }
+      ]
+    },
+    {
+      "platform": "ios",
+      "engine": "webkit",
+      "version": "27.2",
+      "cases": []
+    },
+    {
+      "platform": "android",
+      "engine": "chromium",
+      "version": "158.0.8127.18",
+      "cases": []
+    },
+    {
+      "platform": "web",
+      "engine": "webkit",
+      "version": "27.2",
+      "cases": [
+        {
+          "agent": "kimi",
+          "action": "agent-mode",
+          "iconOnly": false,
+          "href": "https://www.kimi.ai/?agent=1"
+        },
+        {
+          "agent": "kimi",
+          "action": "agent-swarm",
+          "iconOnly": false,
+          "href": "https://www.kimi.ai/?agent=1&swarm=1"
+        },
+        {
+          "agent": "kimi",
+          "action": "agent-mode",
+          "iconOnly": true,
+          "href": "https://www.kimi.ai/?agent=1"
+        },
+        {
+          "agent": "kimi",
+          "action": "agent-swarm",
+          "iconOnly": true,
+          "href": "https://www.kimi.ai/?agent=1&swarm=1"
+        }
+      ]
+    },
+    {
+      "platform": "web",
+      "engine": "chromium",
+      "version": "158.0.8127.18",
+      "cases": [
+        {
+          "agent": "kimi",
+          "action": "agent-mode",
+          "iconOnly": false,
+          "href": "https://www.kimi.ai/?agent=1"
+        },
+        {
+          "agent": "kimi",
+          "action": "agent-swarm",
+          "iconOnly": false,
+          "href": "https://www.kimi.ai/?agent=1&swarm=1"
+        },
+        {
+          "agent": "kimi",
+          "action": "agent-mode",
+          "iconOnly": true,
+          "href": "https://www.kimi.ai/?agent=1"
+        },
+        {
+          "agent": "kimi",
+          "action": "agent-swarm",
+          "iconOnly": true,
+          "href": "https://www.kimi.ai/?agent=1&swarm=1"
+        }
+      ]
+    }
+  ],
+  "accountsUsed": false,
+  "nativeDispatch": false,
+  "bundleSha256": "40d26846cedcaa51fbb8ec2d309ec1349fafc687804e89befafa58cfa255661e",
+  "passed": true
+}
