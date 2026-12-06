@@ -1,0 +1,55 @@
+{
+  "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47614260288/job/145970679399",
+  "workflowCommit": "0dfc97e6c9812dffb22ffe6348bb8f80a90eb40d",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47614260288/artifacts/15971949547",
+  "artifactSha256": "fbc71da68173aad96c05291400d64e1e42b27e43bfcd2366c57c8a54cde01c54",
+  "platform": "Ubuntu 24.04.5 LTS amd64",
+  "signedAptPackage": "cursor 3.33.23-1796366965",
+  "installerSha256": "a749006ac3349fba0f3563412e746d63cfc45ed503b7e7ee57a3b74e2cdfbd80",
+  "aptSigningFingerprint": "380FF4BCDC34A4BD92A3565342A1772E62E492D6",
+  "sdkComparison": {
+    "old": "0.1.80 Cursor",
+    "current": "0.1.81 Grok Build",
+    "outputs": [
+      {
+        "platform": "desktop",
+        "exactUri": "cursor://anysphere.cursor-deeplink/prompt?text=Synthetic%2520prompt%2520%252B%2520%2526%2520sample%2520%25252F%250AExact%2520draft%2520review"
+      },
+      {
+        "platform": "web",
+        "exactUri": "https://cursor.com/link/prompt?text=Synthetic%20prompt%20%2B%20%26%20sample%20%252F%0AExact%20draft%20review"
+      }
+    ]
+  },
+  "stockDesktopHandler": "cursor-url-handler.desktop",
+  "scenario": "cold default XDG in a fresh profile",
+  "receivedExactGioUri": true,
+  "xdgExit": 0,
+  "owningProcessCommandLine": "/usr/share/cursor/grokbuild --open-url cursor://anysphere.cursor-deeplink/prompt?text=Synthetic%2520prompt%2520%252B%2520%2526%2520sample%2520%25252F%250AExact%2520draft%2520review",
+  "window": {
+    "id": "0x00400003",
+    "pid": 4339,
+    "title": "Grok Build Agents"
+  },
+  "visibleDestination": [
+    "Grok Build",
+    "Log In",
+    "Sign Up"
+  ],
+  "externalPromptReviewVisible": false,
+  "screenshot": {
+    "file": "cold-xdg-sign-in.png",
+    "sha256": "e7fb95ca61ad317424a86edfdf9e252abcc0d482105690f7606c135b526b21ba"
+  },
+  "signedIn": false,
+  "clickedReview": false,
+  "submittedPrompt": false,
+  "workflowGate": "The runner flagged the absence of the exact visible prompt review. The owned native sign-in window and exact receiver still verified.",
+  "originalObservation": {
+    "run": "https://github.com/lalalune/agent-deeplinks/actions/runs/47613414515",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47613414515/artifacts/15972354037",
+    "observedExactGioUri": true,
+    "windowObserved": false,
+    "boundary": "Timed out with a path comparison that did not resolve the renamed executable."
+  }
+}
