@@ -62,5 +62,36 @@
     "screenshot": "windows-arm64-0236-cold-tour.png",
     "screenshotSha256": "f5f322885a2b1d256199a71f0d53e53761dc8229442cef3fed1e4dd220d40501"
   },
-  "conclusion": "Windows UI Automation timed out waiting for the transcript and composer. The optional design tour stayed over the selected session."
+  "conclusion": "Windows UI Automation timed out waiting for the transcript and composer. The optional design tour stayed over the selected session.",
+  "selectorFollowUp": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47638032600/job/146045660762",
+    "qaCommit": "bdf8905860a8d28f4ce2541bcdcde534b7fb8260",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47638032600/artifacts/15983002129",
+    "artifactSha256": "58c77fb124a273b5b6ce5d0b5725c8694dbe1d8cd76b41e250bc77bbb668f3b4",
+    "outcome": "failure",
+    "stockInstallSeconds": 225.1,
+    "sameExactColdUriDelivered": true,
+    "nativeBundledGatewayReady": true,
+    "optionalTourDismissedViaOwnedButton": "Let's get to work",
+    "accessibilityTargetTranscriptMarker": "Sable transcript marker 7285",
+    "accessibilityControlMarkerAbsent": true,
+    "composerHitTestPassed": true,
+    "composerEmptyAndWritableValuePatternPassed": false,
+    "postTourScreenshotCaptured": false,
+    "warmDispatchAttempted": false,
+    "modelMetricsRead": false,
+    "promptSubmitted": false,
+    "databaseBefore": {
+      "sessions": 2,
+      "messages": 2,
+      "controlMostRecent": true,
+      "fixtureRowsExact": true
+    },
+    "databaseAfter": {
+      "sessions": 2,
+      "messages": 2,
+      "controlMostRecent": true,
+      "fixtureRowsExact": true
+    }
+  }
 }
