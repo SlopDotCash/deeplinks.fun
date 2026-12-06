@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   stock-intel:
-    runs-on: macos-15-intel
+    runs-on: macos-26-intel
     timeout-minutes: 11
     steps:
       - uses: actions/checkout@v6

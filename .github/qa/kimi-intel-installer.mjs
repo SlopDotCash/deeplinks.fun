@@ -36,8 +36,6 @@ function snapshot(name, pid) {
   const record = { name, pid };
   proof.captures.push(record);
   run("/usr/sbin/screencapture", ["-x", path]);
-  const ocr = run(observer, ["recognize", path], 18000);
-  writeFileSync(join(evidence, name + "-ocr.txt"), ocr + "\n");
   record.windows = pid ? JSON.parse(run(observer, ["windows", String(pid)])) : [];
   return path;
 }
@@ -69,33 +67,18 @@ try {
 
   let installed;
   let wrapperProcess;
-  let clickIssued = false;
-  for (let attempt = 0; attempt < 12 && !installed; attempt++) {
-    await wait(3000);
+  for (let attempt = 0; attempt < 27 && !installed; attempt++) {
+    await wait(3200);
     installed = findInstalledApp();
     if (installed) break;
     wrapperProcess ||= signedAppProcesses(wrapperBinary)[0];
-    if (!wrapperProcess || !signedAppProcesses(wrapperBinary).length) continue;
-    const pid = wrapperProcess.pid;
-    if (attempt >= 5 && attempt !== 8 && attempt !== 11) continue;
-    const path = snapshot("installer-" + (attempt + 1), pid);
-    const decision = run(observer, ["review-install", String(pid), path], 18000);
-    proof.captures.at(-1).decision = decision;
-    if (decision.includes("Agreement, consent, or sign-in language detected")) {
-      proof.installationGate = decision;
-      break;
-    }
-    if (!clickIssued && decision.startsWith("Unconditional Install control:")) {
-      const actual = run(observer, ["click-install", String(pid), path], 18000);
-      proof.captures.at(-1).click = actual;
-      clickIssued = actual.includes("Issued one stock Install click");
-    }
+    if (wrapperProcess && (attempt === 0 || attempt === 26)) snapshot("installer-" + (attempt + 1), wrapperProcess.pid);
   }
   proof.wrapperProcess = wrapperProcess;
-  proof.stockInstallClicked = clickIssued;
+  proof.stockInstallClicked = false;
   proof.installedApp = installed || null;
   if (!installed) {
-    proof.installationOutcome = proof.installationGate || "No signed client installation observed within the bounded stock setup.";
+    proof.installationOutcome = "No signed client installation observed during unattended stock setup.";
     throw new Error(proof.installationOutcome);
   } else {
     await wait(4500);

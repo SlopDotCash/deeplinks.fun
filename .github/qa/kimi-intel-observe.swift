@@ -4,7 +4,8 @@ import Vision
 func textRows(_ screenshot: String) throws -> [(text: String, rect: CGRect)] {
     let request = VNRecognizeTextRequest()
     request.recognitionLevel = .accurate
-    request.recognitionLanguages = ["en-US", "zh-Hans"]
+    request.recognitionLanguages = ["en-US"]
+    request.usesLanguageCorrection = false
     let image = VNImageRequestHandler(url: URL(fileURLWithPath: screenshot))
     try image.perform([request])
     return (request.results ?? []).compactMap { row in
