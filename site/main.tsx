@@ -12,7 +12,10 @@ import "./styles.css";
 
 const REPOSITORY = "https://github.com/SlopDotCash/deeplinks.fun";
 const RELEASE_ZIP = `${REPOSITORY}/releases/latest/download/agent-deeplinks.zip`;
-const INSTALL_CMD = "npm install agent-deeplinks";
+const INSTALL_SOURCES = [
+  { label: "GitHub release", specifier: `${REPOSITORY}/releases/latest/download/agent-deeplinks.tgz` },
+  { label: "npm registry", specifier: "agent-deeplinks" },
+] as const;
 const LIVE_PROMPT = "tell me about deeplinks.fun";
 
 const CODE_SNIPPET = `import { getAgentLink } from "agent-deeplinks"
@@ -750,6 +753,37 @@ function CopyButton({ value, label }: { value: string; label: string }) {
   );
 }
 
+function InstallCommand() {
+  const [source, setSource] = useState<(typeof INSTALL_SOURCES)[number]>(INSTALL_SOURCES[0]);
+
+  return (
+    <>
+      <div className="view-toggle install-source" role="group" aria-label="Install source">
+        {INSTALL_SOURCES.map((option) => (
+          <button
+            key={option.specifier}
+            type="button"
+            className="view-option"
+            aria-pressed={source === option}
+            onClick={() => setSource(option)}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+      <div className="code-bar">
+        <span className="code-prefix" aria-hidden="true">$</span>
+        <code>
+          <span className="tok-cmd">npm</span>{" "}
+          <span className="tok-arg">install</span>{" "}
+          <span className="tok-url">{source.specifier}</span>
+        </code>
+        <CopyButton key={source.specifier} value={`npm install ${source.specifier}`} label="Copy install command" />
+      </div>
+    </>
+  );
+}
+
 function AgentLogo({ agent }: { agent: AgentId }) {
   const hasIcon = Boolean(getAgentIcon(agent));
   return (
@@ -1405,15 +1439,7 @@ function App() {
         )}
 
         <section className="dev-section" aria-label="Install and usage">
-          <div className="code-bar">
-            <span className="code-prefix" aria-hidden="true">$</span>
-            <code>
-              <span className="tok-cmd">npm</span>{" "}
-              <span className="tok-arg">install</span>{" "}
-              <span className="tok-url">agent-deeplinks</span>
-            </code>
-            <CopyButton value={INSTALL_CMD} label="Copy install command" />
-          </div>
+          <InstallCommand />
 
           <div className="code-card">
             <HighlightedSnippet />

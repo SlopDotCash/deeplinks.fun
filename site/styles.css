@@ -363,6 +363,10 @@ pre {
   gap: 12px;
 }
 
+.install-source {
+  justify-self: start;
+}
+
 .code-bar,
 .code-card {
   border-radius: 10px;
@@ -389,10 +393,9 @@ pre {
 .code-bar code {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   font-size: 13px;
+  line-height: 1.5;
   color: #e4e4e7;
 }
 
