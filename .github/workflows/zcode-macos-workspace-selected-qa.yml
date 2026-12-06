@@ -17,13 +17,11 @@ jobs:
             machine: arm64
             release_arch: arm64
             size: 317392912
-            sha256: c4ffabb328cca088ea504baaaa7d7ad51a92eed51c8a92a8428ab77d04b956a1
             sha512: O2WSxGcLfGZW1li1gIxm+zeepEB7zc2JUrgQdGSMYn3d6ZA+bUlFMZ+VvxqF2H2PEotaqf5dG6azd1/CXp2/mg==
           - host: macos-26-intel
             machine: x86_64
             release_arch: x64
             size: 331389646
-            sha256: c9cf5d90361233e963c5a16fa96a3e63b8c453a015b84844431472a529852198
             sha512: EGgHUBa11IR6A3FWuhXhLn+aDbAko2XVH3c18/pQYnS9coL2L1RgbPkjaVz/n/GzjG/3gBehGjpKQXeG8x8wIg==
     runs-on: ${{ matrix.host }}
     timeout-minutes: 14
@@ -31,7 +29,6 @@ jobs:
       MACHINE: ${{ matrix.machine }}
       RELEASE_ARCH: ${{ matrix.release_arch }}
       RELEASE_SIZE: ${{ matrix.size }}
-      RELEASE_SHA256: ${{ matrix.sha256 }}
       RELEASE_SHA512: ${{ matrix.sha512 }}
     steps:
       - uses: actions/checkout@v6
@@ -79,8 +76,10 @@ jobs:
           ' "$output/updater.yml"
           curl -fsSL --proto '=https' --connect-timeout 20 --max-time 180 --max-filesize 340000000 "$base/$name" -o "$root/$name"
           test "$(stat -f %z "$root/$name")" = "$RELEASE_SIZE"
-          printf '%s  %s\n' "$RELEASE_SHA256" "$root/$name" | shasum -a 256 -c | tee "$output/installer-sha256.txt"
-          test "$(openssl dgst -sha512 -binary "$root/$name" | openssl base64 -A)" = "$RELEASE_SHA512"
+          actual_sha512="$(openssl dgst -sha512 -binary "$root/$name" | openssl base64 -A)"
+          test "$actual_sha512" = "$RELEASE_SHA512"
+          printf 'SHA-512 %s\n' "$actual_sha512" | tee "$output/installer-sha512.txt"
+          shasum -a 256 "$root/$name" | tee "$output/installer-sha256.txt"
           hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$root/mount" "$root/$name"
           trap 'hdiutil detach "$root/mount" >/dev/null' EXIT
           app="$root/apps/ZCode.app"
