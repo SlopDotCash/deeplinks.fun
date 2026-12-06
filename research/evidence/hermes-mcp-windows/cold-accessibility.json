@@ -1,0 +1,54 @@
+{
+  "runner": "https://github.com/lalalune/agent-deeplinks/actions/runs/47661330152/job/146119299516",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47661330152/artifacts/15992687555",
+  "artifactSha256": "94c8577ab38dc2fef081599cc42511a3631c413e2619a6ede4f132a82d4c48f2",
+  "workflowCommit": "78e47e96bd7ba65726d8c7e8c57069f83ec3e8ae",
+  "sdkCandidate": "f2fa2006ead9cf8461a303c259fbebf0fe82d4f5",
+  "app": {
+    "runtime": "GitHub-hosted Windows 11 ARM64",
+    "version": "0.23.6+canary.20261204T064749Z",
+    "source": "709cf161f6472271382f0a3e60c6e3e653af7314",
+    "publisherReceipt": "https://hermes-assets.nousresearch.com/releases/tag/canary.20261204T064749Z-v0.23.6/handoff-win32-arm64.json",
+    "downloadableMsix": "https://hermes-assets.nousresearch.com/releases/tag/canary.20261204T064749Z-v0.23.6/HermesBundled-0.23.6%2Bcanary.20261204T064749Z-win-arm64.msix",
+    "sha256": "1c6211fba90722f91ad753beeff139d23c80d87abbc23a3c838b20bbd248a05a",
+    "bytes": 1934901476,
+    "signedBy": "CN=Nous Research Inc., O=Nous Research Inc., L=Austin, S=Texas, C=US",
+    "certificateThumbprint": "48AF9858412D47361B9B08B21FA96C64C6EB0418",
+    "signature": "Valid",
+    "identity": "NousResearch.HermesBundledCanary_26.1204.6.4749_arm64__e60prshbsznhj",
+    "architectureId": "0xAA64",
+    "registeredProtocol": "hermes"
+  },
+  "coldDelivery": {
+    "exactUri": "hermes://mcp/install?name=windows-review-qa&config=eyJ1cmwiOiJodHRwOi8vMTI3LjAuMC4xOjUzMDczL21jcCJ9",
+    "beforeDispatchPids": [],
+    "stockShellAccepted": true,
+    "pid": 1816,
+    "log": "[deeplink] delivered mcp/install"
+  },
+  "uia": {
+    "reviewTitle": "Add MCP server?",
+    "serverName": "windows-review-qa",
+    "serverJson": {
+      "url": "http://127.0.0.1:53073/mcp"
+    },
+    "confirm": "Add server",
+    "cancel": "Cancel",
+    "cancelHitTest": true,
+    "secondsAfterShellDispatch": 6
+  },
+  "nativePixels": {
+    "state": "Connecting boot overlay; review was not visible in the captured pixels",
+    "picture": "initial-connecting.png",
+    "sha256": "b86094406ebf61cc0947e9d450b5019f5647df85d4cc50726bdcbf515fc2a73b"
+  },
+  "sideEffects": {
+    "consentPressed": false,
+    "accountUsed": false,
+    "optionalSetupButtons": [],
+    "pendingLoopbackConnection": false,
+    "persistedServer": false,
+    "scratchConfigBeforeSha256": "02082e780ad5ae84d3c764b1b5ba4876891862c932b0538382dac2f79cd22306",
+    "scratchConfigAfterSha256": "02082e780ad5ae84d3c764b1b5ba4876891862c932b0538382dac2f79cd22306"
+  }
+}
