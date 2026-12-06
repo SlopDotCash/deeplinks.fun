@@ -1,0 +1,157 @@
+{
+  "version": "0.1.98",
+  "tagCommit": "f96d62e25f94d3fcb1330cbdebdddee9881e4312",
+  "githubRelease": "https://github.com/SlopDotCash/deeplinks.fun/releases/tag/v0.1.98",
+  "githubWorkflows": {
+    "ci": {
+      "conclusion": "success",
+      "headSha": "f96d62e25f94d3fcb1330cbdebdddee9881e4312",
+      "status": "completed",
+      "url": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47675323041"
+    },
+    "release": {
+      "conclusion": "success",
+      "headSha": "f96d62e25f94d3fcb1330cbdebdddee9881e4312",
+      "status": "completed",
+      "url": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47675323163"
+    },
+    "npm": {
+      "conclusion": "failure",
+      "headSha": "f96d62e25f94d3fcb1330cbdebdddee9881e4312",
+      "status": "completed",
+      "url": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47675323053"
+    }
+  },
+  "npmRegistry": {
+    "observedLatest": "0.1.97",
+    "exactVersionHttpStatus": 404,
+    "workflowPublishError": "E404 on the registry PUT after the GitHub transfer",
+    "releaseRepositoryMetadata": "git+https://github.com/lalalune/agent-deeplinks.git",
+    "canonicalRepository": "https://github.com/SlopDotCash/deeplinks.fun",
+    "publicationConfirmed": false
+  },
+  "packageTestsPassed": 103,
+  "githubZipSha256": "070f1c724fd71ffd957910dd7eeaa8df67271bf2a9f04755f3c32396a0337ee0",
+  "githubTarballAndZipTarballSha256": "b8434364dfaa35ac2e4291f66ffc1c349d568b7d184a21246c546f600d4f703b",
+  "localAndPublicUncompressedTarSha256": "6b0de4201119f97221a2b2cdefd49e9889d5831b87a319ed74e71a3f99884102",
+  "sitesMatchingZip": [
+    "https://deeplinks.fun/",
+    "https://agent-deeplinks.pages.dev/",
+    "https://931666f6.agent-deeplinks.pages.dev/",
+    "https://playground.agent-deeplinks.pages.dev/",
+    "https://b1d2d906.agent-deeplinks.pages.dev/",
+    "https://af80d401.agent-deeplinks.pages.dev/",
+    "https://release-v098-validation.agent-deeplinks.pages.dev/"
+  ],
+  "assetSha256": {
+    "index.html": "af7c075fa527d9c6b920b0ecf5b39ef7e9a09300ae2ceb91ecd81104da67986a",
+    "assets/index-Dul6ghGp.js": "4cde3b9f252ed3d6c11011dfeb3ff32a9662c9ee2755aa07f3d9e334b5badc1a",
+    "assets/index-BZLJ_uRx.css": "a7f9c3d3799edfcd276a86530e6d5cfe8dc7dc8f0ea4e94419a5b356f210bbcf"
+  },
+  "browserCatalogProfilesPerBuild": 5,
+  "targetedTrustedClicksPerBuild": 12,
+  "controls": [
+    "preview-controls.json",
+    "production-controls.json"
+  ],
+  "matrix": [
+    "preview-matrix.json",
+    "production-matrix.json"
+  ],
+  "freshInstalls": {
+    "zipReact18": {
+      "version": "0.1.98",
+      "react": "18.3.1",
+      "svgExports": 21,
+      "bothReactVariants": true,
+      "destinationsChecked": 158
+    },
+    "publicGitHubTarballReact19": {
+      "version": "0.1.98",
+      "react": "19.3.1",
+      "svgExports": 21,
+      "bothReactVariants": true,
+      "destinationsChecked": 158
+    }
+  },
+  "newSampleHrefs": [
+    {
+      "agent": "antigravity",
+      "platform": "web",
+      "action": "plugin",
+      "href": "https://antigravity.google/docs/marketplace/?plugin=google_maps_platform#browse-marketplace-plugins"
+    },
+    {
+      "agent": "antigravity",
+      "platform": "ios",
+      "action": "plugin",
+      "href": "https://antigravity.google/docs/marketplace/?plugin=google_maps_platform#browse-marketplace-plugins"
+    },
+    {
+      "agent": "antigravity",
+      "platform": "android",
+      "action": "plugin",
+      "href": "https://antigravity.google/docs/marketplace/?plugin=google_maps_platform#browse-marketplace-plugins"
+    },
+    {
+      "agent": "antigravity",
+      "platform": "web",
+      "action": "plugin",
+      "href": "https://antigravity.google/docs/marketplace/?plugin=google_maps_platform#browse-marketplace-plugins"
+    },
+    {
+      "agent": "antigravity",
+      "platform": "desktop",
+      "action": "plugin",
+      "href": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/google_maps_platform"
+    },
+    {
+      "agent": "antigravity",
+      "platform": "desktop",
+      "action": "plugin",
+      "href": "antigravity://plugin/google_maps_platform"
+    },
+    {
+      "agent": "claude-code",
+      "platform": "web",
+      "action": "projects",
+      "href": "https://claude.ai/code/projects/browse#no_universal_links"
+    },
+    {
+      "agent": "claude-code",
+      "platform": "web",
+      "action": "scheduled-tasks",
+      "href": "https://claude.ai/code/routines#no_universal_links"
+    },
+    {
+      "agent": "claude-code",
+      "platform": "ios",
+      "action": "projects",
+      "href": "https://claude.ai/code/projects/browse"
+    },
+    {
+      "agent": "claude-code",
+      "platform": "ios",
+      "action": "scheduled-tasks",
+      "href": "https://claude.ai/code/routines"
+    },
+    {
+      "agent": "claude-code",
+      "platform": "android",
+      "action": "projects",
+      "href": "https://claude.ai/code/projects/browse"
+    },
+    {
+      "agent": "claude-code",
+      "platform": "android",
+      "action": "scheduled-tasks",
+      "href": "https://claude.ai/code/routines"
+    }
+  ],
+  "researchEvidence": {
+    "claudeCodeCloudLists": "../claude-code-cloud-lists/proof.json",
+    "antigravityGoogleMaps": "../antigravity-marketplace-item-ids/maps-proof.json",
+    "zcodeWindowsArm64Workspace": "../zcode-windows-arm64-412-editor-selection/proof.json",
+    "hermesLinuxCanary": "../hermes-mcp-linux-x64/proof.json"
+  }
+}
