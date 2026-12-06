@@ -8,7 +8,7 @@ export type AgentActionId =
   | "cowork" | "add-environment" | "local-web" | "shared-canvas" | "imagine-post" | "published-app" | "remote-computer" | "manage-shares"
   | "existing-chat" | "cowork-session" | "local-plugin" | "pet-install" | "agent-mode" | "agent-swarm" | "website-builder"
   | "slides" | "docs" | "sheets" | "design" | "deep-research" | "3d-make" | "launch-macos"
-  | "scheduled-tasks" | "shared-task" | "artifact" | "session-preview";
+  | "scheduled-tasks" | "scheduled-task" | "shared-task" | "artifact" | "session-preview";
 
 export type AgentActionField =
   | "target" | "tool" | "appPath" | "marketplace" | "marketplacePath" | "mode" | "config" | "prompt" | "content" | "folders" | "files"
@@ -91,8 +91,10 @@ const chatgptSharedTaskId = /^(?:task|shareauto)_[a-zA-Z0-9_-]+$/u;
 const claudeShareDocs = "https://support.claude.com/en/articles/16762437-public-links-for-shared-chats";
 const claudeArtifactDocs = "https://support.claude.com/en/articles/9547008-share-artifacts";
 const claudeCodeArtifactDocs = "https://code.claude.com/docs/en/artifacts#share-an-artifact";
-const claudeArtifactAssociation = "https://claude.ai/.well-known/apple-app-site-association";
+const claudeAppleAssociation = "https://claude.ai/.well-known/apple-app-site-association";
 const claudeArtifactProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-artifacts/proof.json";
+const claudeScheduledDocs = "https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork";
+const claudeScheduledAndProjectProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-scheduled-and-projects/proof.json";
 const claudeArtifactPath = /^\/(?:artifact|public\/artifacts)\/[A-Za-z0-9_-]+\/?$/u;
 const claudeCodeArtifactPath = /^\/(?:code\/)?artifact\/[A-Za-z0-9_-]+\/?$/u;
 const claudeDesktopLinkDocs = "https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link";
@@ -819,13 +821,13 @@ function claudeSavedDestination(path: keyof typeof claudeSavedDestinations, plat
   const webUrl = `https://claude.ai/${path}/`;
   const nativeUrl = path === "cowork" ? undefined : `claude://claude.ai/${path}/`;
   const url = platform === "desktop" && nativeUrl ? nativeUrl : webUrl;
-  const iosHandoff = platform === "ios" && path !== "project";
+  const iosHandoff = platform === "ios";
   const handoff = iosHandoff || platform === "android";
-  const fragment = platform === "web" && path !== "project" ? "#no_universal_links" : "";
+  const fragment = platform === "web" ? "#no_universal_links" : "";
   return {
     id, label: `Open ${name}`, url, behavior: handoff ? "handoff" : "launch",
     evidence: path === "cowork" || iosHandoff ? "source" : "documented",
-    sources: [docs, ...(path === "project" ? [claudeDesktopLinkDocs] : []),
+    sources: [docs, ...(path === "project" ? [claudeDesktopLinkDocs, claudeScheduledAndProjectProof] : []),
       "https://app-site-association.cdn-apple.com/a/v1/claude.ai",
       "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-existing-destinations/browser.json",
       "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-existing-destinations/native.json"],
@@ -842,6 +844,31 @@ function claudeSavedDestination(path: keyof typeof claudeSavedDestinations, plat
   };
 }
 
+function claudeScheduledActions(platform: "web" | "ios" | "android"): readonly ActionDefinition[] {
+  const url = "https://claude.ai/scheduled-task";
+  const sources = [claudeScheduledDocs, claudeAppleAssociation, claudeScheduledAndProjectProof];
+  return [
+    {
+      id: "scheduled-tasks", label: "Open Scheduled in Claude", url,
+      behavior: "launch", evidence: "documented", sources,
+      fields: {}, required: [], inputs: [],
+      note: "Opens the scheduled tasks list for your Claude account.",
+      prepare: () => url + "#no_universal_links",
+    },
+    {
+      id: "scheduled-task", label: "Open a Claude scheduled task", url: url + "/",
+      behavior: platform === "ios" ? "handoff" : "launch", evidence: "source", sources,
+      fields: { target: "" }, required: ["target"],
+      inputs: [input("target", "Copied Claude scheduled task link or ID", url + "/trig_…")],
+      note: "Opens the existing task using the account's access to it.",
+      prepare: ({ target }, base) => {
+        const id = readId(target, /^trig_[A-Za-z0-9_-]+$/u, base);
+        return id ? base + id + (platform === "web" ? "#no_universal_links" : "") : null;
+      },
+    },
+  ];
+}
+
 function claudeArtifact(kind: "claude" | "claude-code", platform: "web" | "ios" | "android"): ActionDefinition {
   const code = kind === "claude-code";
   const name = code ? "Claude Code" : "Claude";
@@ -851,7 +878,7 @@ function claudeArtifact(kind: "claude" | "claude-code", platform: "web" | "ios" 
     id: "artifact", label: `Open a ${name} artifact`, url,
     behavior: platform === "ios" ? "handoff" : "launch",
     evidence: platform === "ios" ? "source" : "verified",
-    sources: [code ? claudeCodeArtifactDocs : claudeArtifactDocs, claudeArtifactAssociation, claudeArtifactProof],
+    sources: [code ? claudeCodeArtifactDocs : claudeArtifactDocs, claudeAppleAssociation, claudeArtifactProof],
     fields: { target: "" }, required: ["target"],
     inputs: [input("target", `Copied ${name} artifact URL`, url + (code ? "code/artifact/…" : "artifact/…"))],
     note: platform === "ios" ? "Clean links match the installed app. Copied draft or view links can open in a browser."
@@ -1729,19 +1756,19 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     })],
   },
   claude: {
-    web: [claudeArtifact("claude", "web"), claudePluginDetails, claudeConnector, claudePlugin,
+    web: [claudeArtifact("claude", "web"), ...claudeScheduledActions("web"), claudePluginDetails, claudeConnector, claudePlugin,
       claudeSavedDestination("chat", "web"), claudeSavedDestination("project", "web"), claudeSavedDestination("cowork", "web"),
       sharedChat({
         url: claudeSharedChat, evidence: "verified", sources: [claudeShareDocs, sharedChatBrowserChecks],
         note: "The public snapshot rendered in iPhone WebKit. Desktop Chromium reached a security verification page. The web fragment excludes iOS handoff.",
       }, "#no_universal_links")],
     desktop: [claudePlugin, claudeCowork, claudeSavedDestination("chat", "desktop"), claudeSavedDestination("project", "desktop")],
-    ios: [claudeArtifact("claude", "ios"), claudeSavedDestination("chat", "ios"), claudeSavedDestination("project", "ios"), claudeSavedDestination("cowork", "ios"), sharedChat({
+    ios: [claudeArtifact("claude", "ios"), ...claudeScheduledActions("ios"), claudeSavedDestination("chat", "ios"), claudeSavedDestination("project", "ios"), claudeSavedDestination("cowork", "ios"), sharedChat({
       url: claudeSharedChat, evidence: "source",
       sources: ["https://claude.ai/.well-known/apple-app-site-association", sharedChatAppleChecks],
       note: "Apple’s production association matches the clean share URL. Opening a shared snapshot in the installed iPhone app still needs a device check.",
     })],
-    android: [claudeArtifact("claude", "android"), claudeAndroidInstall, claudeSavedDestination("chat", "android"), claudeSavedDestination("project", "android"),
+    android: [claudeArtifact("claude", "android"), ...claudeScheduledActions("android"), claudeAndroidInstall, claudeSavedDestination("chat", "android"), claudeSavedDestination("project", "android"),
       claudeSavedDestination("cowork", "android"), sharedChat({
       url: claudeSharedChat, evidence: "source",
       sources: [claudeShareDocs, "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-android-26112419/proof.json"],

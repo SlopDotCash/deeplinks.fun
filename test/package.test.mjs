@@ -77,6 +77,32 @@ test("opens ChatGPT Scheduled and existing shared task previews for web and mobi
   assert.equal(getAgentLink("chatgpt", "desktop", { action: "shared-task", target: "task_" + id }), null);
 });
 
+test("opens the Claude Scheduled list and exact saved tasks and projects", () => {
+  const origin = "https://claude.ai";
+  const schedule = origin + "/scheduled-task";
+  const id = "trig_agent_deeplinks_fixture_00000083";
+  const project = origin + "/project/00000000-0000-4000-8000-000000000080";
+  for (const platform of ["web", "ios", "android"]) {
+    const suffix = platform === "web" ? "#no_universal_links" : "";
+    assert.equal(getAgentLink("claude", platform, { action: "scheduled-tasks" }), schedule + "#no_universal_links");
+    for (const target of [id, schedule + "/" + id, schedule + "/" + id + "#no_universal_links"]) {
+      assert.equal(getAgentLink("claude", platform, { action: "scheduled-task", target }), schedule + "/" + id + suffix);
+    }
+    assert.equal(getAgentLink("claude", platform, { action: "project", target: project }), project + suffix);
+    assert.equal(getAgentLink("claude", platform, { action: "scheduled-task", target: id, prompt: "Draft" }), null);
+  }
+  assert.equal(getAgentRoute("claude", "ios", "project").behavior, "handoff");
+  assert.equal(getAgentRoute("claude", "ios", "scheduled-task").behavior, "handoff");
+  assert.equal(getAgentRoute("claude", "ios", "scheduled-tasks").behavior, "launch");
+  assert.equal(getAgentLink("claude", "desktop", { action: "project", target: project }),
+    project.replace("https://", "claude://"));
+  for (const target of [id.replace("trig_", "task_"), schedule + "/" + id + "/edit", schedule, project,
+    "https://claude.ai.example.org/scheduled-task/" + id, "https://user@claude.ai/scheduled-task/" + id]) {
+    assert.equal(getAgentLink("claude", "web", { action: "scheduled-task", target }), null);
+  }
+  assert.equal(getAgentLink("claude", "desktop", { action: "scheduled-task", target: id }), null);
+});
+
 test("opens Claude artifacts with their copied view and access parameters", () => {
   const legacy = "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611";
   const live = "https://claude.ai/artifact/3TUgMcyvcf37jSPXLGq2UY";
@@ -1129,7 +1155,7 @@ test("opens saved Claude chats and projects without changing their destination",
     const web = `https://claude.ai/${path}/${id}`;
     const desktop = `claude://claude.ai/${path}/${id}`;
     for (const platform of ["web", "desktop", "ios", "android"]) {
-      const expected = platform === "desktop" ? desktop : web + (platform === "web" && path === "chat" ? "#no_universal_links" : "");
+      const expected = platform === "desktop" ? desktop : web + (platform === "web" ? "#no_universal_links" : "");
       for (const target of [id, web, desktop, web + "/", web + "#no_universal_links"]) {
         assert.equal(getAgentLink("claude", platform, { action, target }), expected);
       }
@@ -2201,7 +2227,7 @@ test("opens the correct Google Play listing for Grok and Grok Bot", () => {
 test("discovers supported actions without replacing default routes and uses them through React", () => {
   assert.deepEqual(getAgentActions("chatgpt", "android").map(({ id }) => id), ["scheduled-tasks", "shared-task", "shared-chat"]);
   assert.equal(getAgentLink("chatgpt", "android"), "https://chatgpt.com/open-app");
-  assert.deepEqual(getAgentActions("claude", "android").map(({ id }) => id), ["artifact", "install", "existing-chat", "project", "cowork-session", "shared-chat"]);
+  assert.deepEqual(getAgentActions("claude", "android").map(({ id }) => id), ["artifact", "scheduled-tasks", "scheduled-task", "install", "existing-chat", "project", "cowork-session", "shared-chat"]);
   assert.equal(getAgentLink("claude", "android"), "https://claude.ai/new");
   assert.equal(getAgentLink("claude", "android", { action: "install" }),
     "https://play.google.com/store/apps/details?id=com.anthropic.claude");

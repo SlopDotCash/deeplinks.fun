@@ -205,6 +205,9 @@ const DESTINATION_EXAMPLES: readonly DestinationExample[] = [
   { agent: "claude", label: "Artifact", inputLabel: "Copied Claude artifact URL",
     placeholder: "https://claude.ai/artifact/…", action: "artifact",
     linkLabel: "Open a Claude artifact" },
+  { agent: "claude", label: "Scheduled task", inputLabel: "Copied Claude scheduled task link or ID",
+    placeholder: "https://claude.ai/scheduled-task/trig_…", action: "scheduled-task",
+    linkLabel: "Open a Claude scheduled task" },
   { agent: "claude-code", label: "Artifact", inputLabel: "Copied Claude Code artifact URL",
     placeholder: "https://claude.ai/code/artifact/…", action: "artifact",
     linkLabel: "Open a Claude Code artifact" },
@@ -351,6 +354,10 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     },
   },
   claude: {
+    "scheduled-tasks": {
+      label: "Scheduled",
+      options: () => ({}),
+    },
     install: {
       label: "Google Play",
       options: () => ({}),

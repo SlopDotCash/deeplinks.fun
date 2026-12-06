@@ -1,0 +1,174 @@
+{
+  "checkedOn": "2026-12-06",
+  "providerDocs": "https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork",
+  "sourceAssociation": "https://claude.ai/.well-known/apple-app-site-association",
+  "sourceAppleCDN": "https://app-site-association.cdn-apple.com/a/v1/claude.ai",
+  "productionAssociationIdentical": true,
+  "associationSha256": "bae226e9d31c7f081d9ea10642a961c427b2ffa029649796d88a444fcea477b2",
+  "consumerAppId": "Q6L2SF6YDW.com.anthropic.claude",
+  "associatedPaths": [
+    "/scheduled-task/trig_*",
+    "/project/????????-????-????-????-????????????"
+  ],
+  "signedIn": false,
+  "usedSyntheticIds": true,
+  "taskReadOrWritePerformed": false,
+  "browserChecks": [
+    {
+      "profile": "desktop WebKit",
+      "browser": "27.2",
+      "cases": [
+        {
+          "action": "scheduled-list",
+          "requested": "https://claude.ai/scheduled-task#no_universal_links",
+          "httpStatus": 200,
+          "observed": "authentication",
+          "destinationPath": "/logout",
+          "retainedSignInReturnPath": "/scheduled-task",
+          "authenticationRouteChain": [
+            "/logout",
+            "/login"
+          ]
+        },
+        {
+          "action": "scheduled-item",
+          "requested": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083#no_universal_links",
+          "httpStatus": 200,
+          "observed": "authentication",
+          "destinationPath": "/login",
+          "retainedSignInReturnPath": "/scheduled-task/trig_agent_deeplinks_fixture_00000083",
+          "authenticationRouteChain": [
+            "/login"
+          ]
+        },
+        {
+          "action": "project",
+          "requested": "https://claude.ai/project/00000000-0000-4000-8000-000000000080#no_universal_links",
+          "httpStatus": 200,
+          "observed": "authentication",
+          "destinationPath": "/logout",
+          "retainedSignInReturnPath": "/project/00000000-0000-4000-8000-000000000080",
+          "authenticationRouteChain": [
+            "/logout",
+            "/login"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "desktop Chromium",
+      "browser": "158.0.8127.18",
+      "cases": [
+        {
+          "action": "scheduled-list",
+          "requested": "https://claude.ai/scheduled-task#no_universal_links",
+          "httpStatus": 403,
+          "observed": "web-verification",
+          "destinationPath": "/scheduled-task",
+          "retainedSignInReturnPath": null,
+          "authenticationRouteChain": null
+        },
+        {
+          "action": "scheduled-item",
+          "requested": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083#no_universal_links",
+          "httpStatus": 403,
+          "observed": "web-verification",
+          "destinationPath": "/scheduled-task/trig_agent_deeplinks_fixture_00000083",
+          "retainedSignInReturnPath": null,
+          "authenticationRouteChain": null
+        },
+        {
+          "action": "project",
+          "requested": "https://claude.ai/project/00000000-0000-4000-8000-000000000080#no_universal_links",
+          "httpStatus": 403,
+          "observed": "web-verification",
+          "destinationPath": "/project/00000000-0000-4000-8000-000000000080",
+          "retainedSignInReturnPath": null,
+          "authenticationRouteChain": null
+        }
+      ]
+    },
+    {
+      "profile": "iPhone WebKit",
+      "browser": "27.2",
+      "cases": [
+        {
+          "action": "scheduled-list",
+          "requested": "https://claude.ai/scheduled-task",
+          "httpStatus": 200,
+          "observed": "authentication",
+          "destinationPath": "/logout",
+          "retainedSignInReturnPath": "/scheduled-task",
+          "authenticationRouteChain": [
+            "/logout",
+            "/login"
+          ]
+        },
+        {
+          "action": "scheduled-item",
+          "requested": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083",
+          "httpStatus": 200,
+          "observed": "authentication",
+          "destinationPath": "/logout",
+          "retainedSignInReturnPath": "/scheduled-task/trig_agent_deeplinks_fixture_00000083",
+          "authenticationRouteChain": [
+            "/logout",
+            "/login"
+          ]
+        },
+        {
+          "action": "project",
+          "requested": "https://claude.ai/project/00000000-0000-4000-8000-000000000080",
+          "httpStatus": 200,
+          "observed": "authentication",
+          "destinationPath": "/login",
+          "retainedSignInReturnPath": "/project/00000000-0000-4000-8000-000000000080",
+          "authenticationRouteChain": [
+            "/login"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "Pixel Chromium",
+      "browser": "158.0.8127.18",
+      "cases": [
+        {
+          "action": "scheduled-list",
+          "requested": "https://claude.ai/scheduled-task",
+          "httpStatus": 200,
+          "observed": "authentication",
+          "destinationPath": "/logout",
+          "retainedSignInReturnPath": "/scheduled-task",
+          "authenticationRouteChain": [
+            "/logout",
+            "/login"
+          ]
+        },
+        {
+          "action": "scheduled-item",
+          "requested": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083",
+          "httpStatus": 200,
+          "observed": "authentication",
+          "destinationPath": "/logout",
+          "retainedSignInReturnPath": "/scheduled-task/trig_agent_deeplinks_fixture_00000083",
+          "authenticationRouteChain": [
+            "/logout",
+            "/login"
+          ]
+        },
+        {
+          "action": "project",
+          "requested": "https://claude.ai/project/00000000-0000-4000-8000-000000000080",
+          "httpStatus": 200,
+          "observed": "authentication",
+          "destinationPath": "/login",
+          "retainedSignInReturnPath": "/project/00000000-0000-4000-8000-000000000080",
+          "authenticationRouteChain": [
+            "/login"
+          ]
+        }
+      ]
+    }
+  ]
+}
