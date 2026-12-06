@@ -1,0 +1,93 @@
+{
+  "platform": "Ubuntu 24.04.5 LTS x86_64",
+  "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47639154162/job/146049283160",
+  "qaCommit": "3da62ccca44ef88f5df358431c343b7e92e0a048",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47639154162/artifacts/15982349711",
+  "artifactSha256": "73f8df243996780a7c79ce1accceec042330dbea30aaa7cd30fe95d7ca24f89d",
+  "stockPackage": "OpenCode Desktop 2.4.5 amd64",
+  "binary": "/opt/OpenCode/ai.opencode",
+  "association": "ai.opencode.desktop.desktop",
+  "libraryVersion": "0.1.91",
+  "sdkSource": "https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.91.tgz",
+  "sdkSha256": "3e6ce412cfaccf12d6db044cfb6054af8d4c7eb9aab9270e228b9697e19b7e61",
+  "installer": "https://github.com/anomalyco/opencode/releases/download/v2.4.5/opencode-desktop-linux-amd64.deb",
+  "installerSha256": "a26e0cb1602ce0b1618f4b2128f2a009dadf99435c853c2d6ed0e24278a0f508",
+  "installerBytes": 260941208,
+  "signedReleaseAttestation": {
+    "verified": true,
+    "predicateType": "https://in-toto.io/attestation/release/v0.2",
+    "subject": "opencode-desktop-linux-amd64.deb",
+    "repository": "anomalyco/opencode",
+    "tag": "v2.4.5",
+    "signer": "https://dotcom.releases.github.com",
+    "verifiedTimestamp": "2026-12-04T23:55:09Z"
+  },
+  "loopbackOnly": true,
+  "accountUsed": false,
+  "submitted": false,
+  "messageCounts": [
+    0,
+    0
+  ],
+  "initialWindow": {
+    "pid": 3579,
+    "id": "4194307",
+    "title": "OpenCode",
+    "active": true
+  },
+  "fixtures": [
+    {
+      "title": "Warm Cedar Session",
+      "id": "ses_db5136163ffeA0aElnbVWbukPx"
+    },
+    {
+      "title": "Cold Violet Session",
+      "id": "ses_db5136075ffeQ56U5ha1TcocPm"
+    }
+  ],
+  "dispatches": [
+    {
+      "phase": "warm",
+      "href": "opencode://session/ses_db5136163ffeA0aElnbVWbukPx",
+      "sessionTitle": "Warm Cedar Session",
+      "gioLaunch": {
+        "pid": 3705,
+        "uri": "opencode://session/ses_db5136163ffeA0aElnbVWbukPx",
+        "desktop": "ai.opencode.desktop.desktop"
+      },
+      "beforeDispatchPid": 3579,
+      "receiverWindow": {
+        "pid": 3579,
+        "id": "4194307",
+        "title": "Warm Cedar Session \u00b7 OpenCode",
+        "active": true
+      },
+      "visibleEmptyComposer": true,
+      "filename": "warm.png",
+      "screenshotSha256": "165333b03f694fecdfb131744fe39bbace4cdc9be495dff67649d046884763e3",
+      "sessionTitleVisibleInActiveTabAndBreadcrumb": true
+    },
+    {
+      "phase": "cold",
+      "href": "opencode://session/ses_db5136075ffeQ56U5ha1TcocPm",
+      "sessionTitle": "Cold Violet Session",
+      "gioLaunch": {
+        "pid": 3861,
+        "uri": "opencode://session/ses_db5136075ffeQ56U5ha1TcocPm",
+        "desktop": "ai.opencode.desktop.desktop"
+      },
+      "beforeDispatchPid": null,
+      "receiverWindow": {
+        "pid": 3861,
+        "id": "4194307",
+        "title": "Cold Violet Session \u00b7 OpenCode",
+        "active": true
+      },
+      "visibleEmptyComposer": true,
+      "filename": "cold.png",
+      "screenshotSha256": "67c7f371090a4b05dcc608db8b9ac43cfbf5527f486cac8dc7f3c7e814f6e77d",
+      "sessionTitleVisibleInActiveTabAndBreadcrumb": true
+    }
+  ],
+  "passed": true
+}
