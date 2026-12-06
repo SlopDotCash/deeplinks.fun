@@ -1269,7 +1269,7 @@ const grokImaginePostAndroid = grokImaginePost({
 });
 
 const grokExploreSections = [
-  { value: "", label: "Templates" },
+  { value: "", label: "Suggested" },
   { value: "imagine", label: "Image & Video" },
   { value: "apps", label: "Apps" },
   { value: "docs", label: "Docs" },

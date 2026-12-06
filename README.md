@@ -99,7 +99,7 @@ getAgentLink("chatgpt", "ios", { action: "project", target: projectUrl })
 
 ### Open Grok Explore
 
-Choose **Grok Explore** on Web or Mobile. Select Templates for the full gallery or a category such as Apps, Docs, or Plugins. [Grok Explore](https://grok.com/explore)
+Choose **Grok Explore** on Web or Mobile. Select Suggested for the gallery home or a category such as Apps, Docs, or Plugins. [Grok Explore](https://grok.com/explore)
 
 ```ts
 getAgentLink("grok", "web", { action: "explore", target: "apps" })
