@@ -705,8 +705,9 @@ const openClawCatalogNotes = {
 
 const openClawSharedChat: ActionDefinition = {
   id: "shared-chat", label: "Open an OpenClaw shared chat", url: "https://gateway.example.com/chat/",
-  behavior: "launch", evidence: "documented",
-  sources: ["https://docs.openclaw.ai/web/urls#public-session-transcripts"],
+  behavior: "launch", evidence: "verified",
+  sources: ["https://docs.openclaw.ai/web/urls#public-session-transcripts",
+    "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/openclaw-public-transcript/proof.json"],
   fields: { target: "" }, required: ["target"],
   inputs: [input("target", "Copied OpenClaw public link", "https://gateway.example.com/chat/main/session-01234567")],
   note: "Use Copy public link in OpenClaw. The transcript is readable while public access is enabled for that session.",

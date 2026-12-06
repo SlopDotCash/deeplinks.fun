@@ -1,0 +1,54 @@
+{
+  "gatewayVersion": "2026.12.3",
+  "basePath": "/fixture",
+  "accountUsed": false,
+  "modelRequests": [],
+  "profiles": [
+    {
+      "name": "desktop",
+      "platform": "web",
+      "engine": "158.0.8127.18",
+      "publicPath": "/fixture/chat/main/10af91410ce147049b3762be7b6e3c79",
+      "publicStatus": 200,
+      "privateStatus": 404,
+      "exactVisibleMessage": true,
+      "composerCount": 0,
+      "webSocketCount": 0,
+      "screenshot": "web-public-transcript.png",
+      "screenshotSha256": "692ff185fb7f6da177b9ddb70210ac9fce973552d6db53070b012968de57fbb8"
+    },
+    {
+      "name": "Pixel 9",
+      "platform": "android",
+      "engine": "158.0.8127.18",
+      "publicPath": "/fixture/chat/main/10af91410ce147049b3762be7b6e3c79",
+      "publicStatus": 200,
+      "privateStatus": 404,
+      "exactVisibleMessage": true,
+      "composerCount": 0,
+      "webSocketCount": 0,
+      "screenshot": "android-public-transcript.png",
+      "screenshotSha256": "eb35985dc57ce989775375f8c1f9aec9dd9ad4dc634f13679c16df87601ee115"
+    },
+    {
+      "name": "iPhone 15",
+      "platform": "ios",
+      "engine": "27.2",
+      "publicPath": "/fixture/chat/main/10af91410ce147049b3762be7b6e3c79",
+      "publicStatus": 200,
+      "privateStatus": 404,
+      "exactVisibleMessage": true,
+      "composerCount": 0,
+      "webSocketCount": 0,
+      "screenshot": "ios-public-transcript.png",
+      "screenshotSha256": "d077d7ce70f78287745f76d0e4704102c4c3c686ebed95250797da0d27684a3e"
+    }
+  ],
+  "ephemeralGrantRetained": false,
+  "revocationStatus": 404,
+  "passed": true,
+  "vendorArchiveIntegrity": "sha512-ZEgIm5BgB2z74hJq8xYgOIGgSZLf3mn6nN1rcnNC4nu9nfxQKkO6njgT/zFBiLJ0Ancww/bB/rumvY7nN3DTgA==",
+  "vendorArchive": "https://registry.npmjs.org/openclaw/-/openclaw-2026.12.3.tgz",
+  "fixtureMethod": "Official CLI sessions.create, chat.inject, and session.publicShare.set on a disposable loopback-only Gateway. Fresh browser profiles issued only same-origin GET and HEAD requests. The fixture used synthetic messages and persisted no grant in the evidence. Browser device names describe emulation profiles.",
+  "sdkCommit": "2db4284"
+}

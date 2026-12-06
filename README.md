@@ -252,6 +252,10 @@ getAgentLink("opencode", "desktop", { action: "existing-chat", target: "ses_exam
 
 Choose **Mobile → iOS → OpenCode → App Store** in the Playground, or use `getAgentLink("opencode", "ios", { action: "install" })`. The companion app requires iOS 26 or later and a reachable OpenCode 2.x server. Use `opencode pair` to get a one-time connection link. [OpenCode Mobile](https://opencode.ai/mobile) · [App Store](https://apps.apple.com/us/app/opencode/id6788226734)
 
+### OpenClaw public transcripts
+
+Use **OpenClaw → Shared chat** in the web or mobile Playground with the URL from **Copy public link**. The link opens the transcript while public access is enabled on the Gateway. [OpenClaw public transcripts](https://docs.openclaw.ai/web/urls#public-session-transcripts)
+
 ### OpenCode on Android
 
 In the Android playground, choose **OpenCode → Server pairing** and enter a link from `opencode pair` or OpenCode's **Copy/Share** action. OpenCode shows a confirmation before pairing. [OpenCode pairing guide](https://opencode.ai/docs/cli/commands#pair)
