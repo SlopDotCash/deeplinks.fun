@@ -1,0 +1,161 @@
+{
+  "version": "0.1.94",
+  "tagCommit": "4c73e43159570def094da4a2e71eb88c2f333783",
+  "githubWorkflows": {
+    "ci": "https://github.com/lalalune/agent-deeplinks/actions/runs/47658643059",
+    "npm": "https://github.com/lalalune/agent-deeplinks/actions/runs/47658642836",
+    "release": "https://github.com/lalalune/agent-deeplinks/actions/runs/47658642867"
+  },
+  "npm": "https://www.npmjs.com/package/agent-deeplinks/v/0.1.94",
+  "github": "https://github.com/lalalune/agent-deeplinks/releases/tag/v0.1.94",
+  "githubZipSha256": "c58ed5da33ac78da699f09d9b78d31190e27223fb97d8e6eaaa41544383abb21",
+  "registryGitHubAndZipTarballSha256": "01f81603058ff734949974cc600346f2664a0afeb7fc49e1599bbf10c25e917b",
+  "packageTestsPassed": 97,
+  "browserCatalogProfilesPerBuild": 5,
+  "mobileStoreClicksPerBuild": 22,
+  "cloudflareMethod": "Authenticated Wrangler Pages direct deployment",
+  "sitesMatchingZip": [
+    "https://deeplinks.fun/",
+    "https://agent-deeplinks.pages.dev/",
+    "https://c3e802a9.agent-deeplinks.pages.dev/",
+    "https://playground.agent-deeplinks.pages.dev/",
+    "https://f73408ed.agent-deeplinks.pages.dev/",
+    "https://ac754594.agent-deeplinks.pages.dev/",
+    "https://release-v094-validation.agent-deeplinks.pages.dev/"
+  ],
+  "assetSha256": {
+    "index.html": "14b4032a977aa02429245d0bfdf773afdc93b72ee4dbc1be4299797b95189fa1",
+    "assets/index-C486ygcR.js": "dbb7db65251858ce87baf93d2a284dd79c1e67f9ad6de8ceb6cd52e5673193ae",
+    "assets/index-BZLJ_uRx.css": "a7f9c3d3799edfcd276a86530e6d5cfe8dc7dc8f0ea4e94419a5b356f210bbcf"
+  },
+  "previewControls": "preview-controls.json",
+  "productionControls": "production-controls.json",
+  "registryReactInstall": {
+    "version": "0.1.94",
+    "react": "19.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinationsChecked": 91,
+    "invalidSignatures": 0,
+    "missingSignatures": 0
+  },
+  "zipReactInstall": {
+    "version": "0.1.94",
+    "react": "18.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinationsChecked": 91
+  },
+  "releaseAndNativeSampleHrefs": [
+    {
+      "agent": "opencode",
+      "platform": "android",
+      "action": "install",
+      "href": "https://play.google.com/store/apps/details?id=ai.opencode.mobilecode"
+    },
+    {
+      "agent": "grok-bot",
+      "platform": "ios",
+      "href": "grokbot://app/v1/prompt?text=tell%20me%20about%20deeplinks.fun"
+    },
+    {
+      "agent": "opencode",
+      "platform": "desktop",
+      "action": "existing-chat",
+      "href": "opencode://session/ses_db4601f78ffesjoqRf0D19AKrt"
+    },
+    {
+      "agent": "opencode",
+      "platform": "desktop",
+      "action": "existing-chat",
+      "href": "opencode://session/ses_db4601e1effexqh1534OwZRoni"
+    },
+    {
+      "agent": "zcode",
+      "platform": "desktop",
+      "href": "zcode://workspace/open?path=D%3A%5Ca%5C_temp%5CZCodeWarm412"
+    },
+    {
+      "agent": "grok-build",
+      "platform": "ios",
+      "action": "install",
+      "href": "https://apps.apple.com/us/app/grok-build/id6767085653"
+    },
+    {
+      "agent": "cursor",
+      "platform": "ios",
+      "action": "install",
+      "href": "https://apps.apple.com/us/app/grok-build/id6767085653"
+    },
+    {
+      "agent": "grok",
+      "platform": "ios",
+      "action": "install",
+      "href": "https://apps.apple.com/us/app/grok/id6670324846"
+    },
+    {
+      "agent": "meta-muse",
+      "platform": "ios",
+      "action": "install",
+      "href": "https://apps.apple.com/us/app/muse-from-meta/id6760173601"
+    },
+    {
+      "agent": "meta-muse",
+      "platform": "android",
+      "action": "install",
+      "href": "https://play.google.com/store/apps/details?id=com.facebook.aura"
+    },
+    {
+      "agent": "kimi",
+      "platform": "ios",
+      "action": "install",
+      "href": "https://apps.apple.com/us/app/kimi-your-personal-ai-agent/id6474233312"
+    },
+    {
+      "agent": "kimi",
+      "platform": "android",
+      "action": "install",
+      "href": "https://play.google.com/store/apps/details?id=com.moonshot.kimichat"
+    },
+    {
+      "agent": "claude",
+      "platform": "ios",
+      "href": "https://claude.ai/new"
+    },
+    {
+      "agent": "claude-code",
+      "platform": "ios",
+      "href": "claude://code/new?q=tell%20me%20about%20deeplinks.fun"
+    },
+    {
+      "agent": "chatgpt",
+      "platform": "ios",
+      "href": "https://chatgpt.com/#native"
+    },
+    {
+      "agent": "codex",
+      "platform": "ios",
+      "href": "https://chatgpt.com/app/codex"
+    },
+    {
+      "agent": "t3-code",
+      "platform": "desktop",
+      "href": "t3code://threads/f2c996f2-dd45-4744-b179-d73f254ce749/thread%3Aproject%3A99400858-1b74-40a3-8434-e60c464e45b4%3Af11bf470-9b2e-4afd-992a-744c9f12baa6"
+    },
+    {
+      "agent": "t3-code",
+      "platform": "desktop",
+      "href": "t3code://threads/f2c996f2-dd45-4744-b179-d73f254ce749/thread%3Aproject%3A99400858-1b74-40a3-8434-e60c464e45b4%3Af11bf470-9b2e-4afd-992a-744c9f12baa6?prompt=T3%20Apple%20Silicon%20cold%20saved%20thread%20%2B%20%26%20literal%20%252F%20caf%C3%A9%20%E2%98%83%0ASecond%20line%20stays%20unsent"
+    }
+  ],
+  "evidence": {
+    "stores": "../mobile-store-links/proof.json",
+    "physicalIphone": "../grok-muse-physical-ios/proof.json",
+    "openCodeAndroidStorefront": "../opencode-android-0825/distribution-proof.json",
+    "openCodeAndroidStoreHandoff": "../opencode-android-play-install/proof.json",
+    "currentIntelKimi": "../kimi-work-intel-331/proof.json",
+    "currentAppleSiliconT3Code": "../t3-macos-014-arm64-saved-thread/proof.json",
+    "windowsSecondaryOpenCodeServer": "../opencode-windows-x64-245-secondary-session/proof.json",
+    "windowsWarmZCodeWorkspace": "../zcode-windows-412-warm-workspace/proof.json"
+  }
+}
