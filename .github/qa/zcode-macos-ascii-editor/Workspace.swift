@@ -63,7 +63,6 @@ final class Workspace: XCTestCase {
         dispatch.waitUntilExit()
         XCTAssertEqual(dispatch.terminationStatus, 0)
         Thread.sleep(forTimeInterval: 8)
-        let before = try frame("review")
         let app = XCUIApplication(bundleIdentifier: bundle)
         let dialog = app.dialogs.firstMatch
         XCTAssertTrue(dialog.waitForExistence(timeout: 25), "The signed app must own a native dialog")
@@ -72,6 +71,12 @@ final class Workspace: XCTestCase {
         }
         let question = "Open this folder in ZCode?"
         XCTAssertTrue(texts.contains { $0.contains(question) }, "The AX dialog must contain the folder-review title")
+        for _ in 0..<4 {
+            let probe = try frame("review-settling", save: false)
+            if probe.contains(question) && probe.contains(target) { break }
+            Thread.sleep(forTimeInterval: 1)
+        }
+        let before = try frame("review")
         XCTAssertTrue(before.contains(question), "The screen must display the folder-review title")
         XCTAssertTrue(before.contains(target), "Vision must read the exact one-line scratch path")
         let open = visibleButton("Open folder", in: dialog.buttons)
