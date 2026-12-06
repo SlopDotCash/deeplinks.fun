@@ -1,16 +1,16 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 
 const root = realpathSync(process.argv[2]);
 const output = join(root, 'evidence');
-const fixture = join(root, 'workspace/QA workspace + & café');
+const fixture = realpathSync(readFileSync(join(root, 'fixture.txt'), 'utf8').trim());
 const uri = readFileSync(join(output, 'url.txt'), 'utf8').trim();
 const app = join(root, 'apps/ZCode.app');
 const runner = join(root, 'observe');
-const run = (path, argv) => execFileSync(path, argv, {encoding: 'utf8', timeout: 14000}).trim();
+const run = (path, argv, timeout = 14000) => execFileSync(path, argv, {encoding: 'utf8', timeout}).trim();
 const bin = join(app, 'Contents/MacOS', run('/usr/bin/plutil', ['-extract', 'CFBundleExecutable', 'raw', join(app, 'Contents/Info.plist')]));
 const profiles = {
   HOME: 'home',
@@ -40,10 +40,16 @@ function publish() {
 
 async function observe(name, recognize) {
   const screenshot = join(output, name + '.png');
+  let recognitionTimeouts = 0;
   for (let attempt = 0; attempt < 16; attempt++) {
-    await wait(attempt === 0 ? 1800 : 1500);
+    await wait(attempt === 0 ? 6500 : 1500);
     run('/usr/sbin/screencapture', ['-x', screenshot]);
-    const text = run(runner, ['recognize', screenshot]).normalize('NFC');
+    let text;
+    try { text = run(runner, ['recognize', screenshot], 35000).normalize('NFC'); }
+    catch (error) {
+      if (error.code !== 'ETIMEDOUT' || ++recognitionTimeouts >= 2) throw error;
+      continue;
+    }
     writeFileSync(join(output, name + '-ocr.txt'), text + '\n');
     if (recognize(text)) {
       proof.captures[name] = true;
@@ -65,10 +71,8 @@ function click(label, screenshot) {
 }
 try {
   run('/usr/bin/open', [...appEnv, uri]);
-  // The exact URL and resolved target are checked above. Vision can omit a slash at a wrapped line.
-  const compact = value => value.replace(/[\s/]+/gu, '');
   const review = await observe('review', text => text.includes('Open this folder in ZCode?') &&
-    text.includes('Open folder') && text.includes('Cancel') && compact(text).includes(compact(fixture)));
+    text.includes('Open folder') && text.includes('Cancel') && text.split('\n').includes(fixture.normalize('NFC')));
   const [pid] = owned();
   assert.ok(pid, 'The app with the verified path must own a running process');
   proof.ownerPid = pid;
@@ -77,7 +81,7 @@ try {
   click('Use API key', signIn);
   const skip = await observe('api-key-skip', text => /API key/iu.test(text) && /^(?:Skip)$/imu.test(text));
   click('Skip', skip);
-  await observe('selected-workspace', text => text.includes('QA workspace + & café') && !/Login with Browser/iu.test(text));
+  await observe('selected-workspace', text => text.includes(basename(fixture).normalize('NFC')) && !/Login with Browser/iu.test(text));
   assert.deepEqual(readdirSync(fixture), ['qa-local-only.txt']);
 } finally {
   publish();

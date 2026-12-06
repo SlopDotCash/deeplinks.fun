@@ -44,8 +44,10 @@ jobs:
           set -euo pipefail
           root="$(cd "$RUNNER_TEMP" && pwd -P)/zcode-folder"
           output="$root/evidence"
-          mkdir -p "$output" "$root/mount" "$root/apps" "$root/sdk" "$root/workspace/QA workspace + & café"
-          printf 'Disposable local workspace fixture\n' > "$root/workspace/QA workspace + & café/qa-local-only.txt"
+          fixture="$(mktemp -d /private/tmp/zqa.XXXXXX)/QA + & café"
+          mkdir -p "$output" "$root/mount" "$root/apps" "$root/sdk" "$fixture"
+          printf '%s\n' "$fixture" > "$root/fixture.txt"
+          printf 'Disposable local workspace fixture\n' > "$fixture/qa-local-only.txt"
           mkdir -m 700 "$root"/{home,zcode-home,zcode-data,desktop-home,desktop-user,desktop-session}
           sw_vers | tee "$output/system.txt"
           uname -m | tee -a "$output/system.txt"
@@ -62,7 +64,7 @@ jobs:
           const root = process.argv[2];
           assert.equal(JSON.parse(readFileSync(join(root, 'sdk/package/package.json'), 'utf8')).version, '0.1.83');
           const { getAgentLink } = await import(pathToFileURL(join(root, 'sdk/package/dist/index.js')));
-          const directory = realpathSync(join(root, 'workspace/QA workspace + & café'));
+          const directory = realpathSync(readFileSync(join(root, 'fixture.txt'), 'utf8').trim());
           const uri = getAgentLink('zcode', 'desktop', { directory });
           assert.equal(new URL(uri).searchParams.get('path'), directory);
           console.log(uri);
