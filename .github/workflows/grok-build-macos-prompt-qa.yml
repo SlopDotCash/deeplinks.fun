@@ -53,7 +53,7 @@ jobs:
           test "$(plutil -extract CFBundleShortVersionString raw "$info" | tee "$out/version.txt")" = 3.33.23
           executable=$(plutil -extract CFBundleExecutable raw "$info")
           id=$(plutil -extract CFBundleIdentifier raw "$info")
-          plutil -extract CFBundleURLTypes json "$info" > "$out/url-types.json"
+          plutil -extract CFBundleURLTypes json -o "$out/url-types.json" "$info"
           grep -Fq '"cursor"' "$out/url-types.json"
           lipo -archs "$app/Contents/MacOS/$executable" | tee "$out/architectures.txt" | grep -wq arm64
           codesign --verify --strict --deep "$app"
