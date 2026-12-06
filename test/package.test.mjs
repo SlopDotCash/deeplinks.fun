@@ -14,6 +14,7 @@ test("opens Claude Duet’s browser, iOS handoff, public waitlist, and official 
   const standaloneRoutes = {
     web: "https://claude.ai/duet#no_universal_links",
     ios: "https://claude.ai/duet",
+    android: "https://claude.ai/duet",
   };
   const stores = {
     ios: "https://apps.apple.com/us/app/claude-duet-by-anthropic/id6803276000",
@@ -24,10 +25,11 @@ test("opens Claude Duet’s browser, iOS handoff, public waitlist, and official 
     assert.equal(getAgentLink(agent, platform), href);
     assert.equal(getAgentLink(agent, platform, { prompt: special }), null);
   }
-  assert.equal(getAgentRoute(agent, "ios").behavior, "handoff");
-  assert.equal(getAgentRoute(agent, "ios").evidence, "source");
+  for (const platform of ["ios", "android"]) {
+    assert.equal(getAgentRoute(agent, platform).behavior, "handoff");
+    assert.equal(getAgentRoute(agent, platform).evidence, "source");
+  }
   assert.equal(getAgentLink(agent, "desktop"), null);
-  assert.equal(getAgentLink(agent, "android"), null);
   assert.equal(getAgentLink(agent, "web", { action: "install" }), null);
   for (const platform of ["web", "ios", "android"]) {
     const cases = [[{ action: "waitlist" }, waitlist]];

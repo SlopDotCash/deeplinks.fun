@@ -587,6 +587,16 @@ const catalog = {
         ],
         note: "Anthropic associates this path with the installed Duet app on iOS. Service access requires an invitation.",
       },
+      android: {
+        url: "https://claude.ai/duet",
+        behavior: "handoff",
+        evidence: "source",
+        sources: [
+          "https://claude.ai/.well-known/assetlinks.json",
+          "https://github.com/SlopDotCash/deeplinks.fun/blob/main/research/evidence/claude-duet-public/proof.json",
+        ],
+        note: "The publisher-signed app declares this exact App Link. Device dispatch is unverified. Service access requires an invitation.",
+      },
     },
   },
   "claude-code": {
