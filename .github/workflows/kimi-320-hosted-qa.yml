@@ -1,0 +1,91 @@
+name: Kimi publisher APK Android handoff QA
+on:
+  push:
+    branches: [codex/kimi-320-hosted-qa]
+permissions:
+  contents: read
+jobs:
+  arm-native:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify exact artifacts and package URLs
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          qa="$RUNNER_TEMP/kimi-320-qa"
+          mkdir -p "$qa"/{evidence,library}
+          test "$(uname -m)" = aarch64
+          cd "$qa"
+          image='docker.io/redroid/redroid@sha256:dc2024a999dd0acb1112a23cddc9537ec8cb60a0dbe5a87ce9fbd75a2f5e94d2'
+          timeout 220 docker pull --platform linux/arm64 "$image" > evidence/image-pull.txt 2>&1 &
+          image_pid=$!
+          download='https://appsupport.moonshot.cn/api/app/pkg/latest/android/download'
+          printf '%s\n' "$download" > evidence/apk-source.txt
+          curl -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 100 --max-filesize 120000000 \
+            -w 'resolved=%{url_effective} status=%{http_code} bytes=%{size_download}\n' "$download" -o kimi.apk >> evidence/apk-source.txt &
+          apk_pid=$!
+          curl -fsS --proto '=https' --max-time 40 --max-filesize 4000000 \
+            https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.83.tgz -o library.tgz &
+          package_pid=$!
+          curl -fsS --proto '=https' --connect-timeout 15 --max-time 110 --max-filesize 210000000 \
+            https://dl.google.com/android/repository/commandlinetools-linux-15859902_latest.zip -o tools.zip &
+          tools_pid=$!
+          sudo apt-get update -qq > apt-update.log 2>&1
+          sudo apt-get install -y --no-install-recommends adb dnsmasq-base > apt-tools.log 2>&1
+          sudo modprobe binder_linux devices=binder,hwbinder,vndbinder
+          for module in iptable_filter ip6table_filter iptable_raw ip6table_raw iptable_mangle ip6table_mangle iptable_nat ip6table_nat; do
+            sudo modprobe "$module"
+          done
+          for pid in "$apk_pid" "$package_pid" "$tools_pid" "$image_pid"; do wait "$pid"; done
+          sha256sum --check <<'HASH' | tee evidence/download-digests.txt
+          5f842f63736e515de0dd6837953a550b13bc5caab8e5a0c9a5a430b3e9cc2ba5  kimi.apk
+          291506b06d5677fe084649f228b74066760c92a9be5148b1926beb73c7bbf664  library.tgz
+          4e4c464f145a7512b57d088ac6c278c03c9eea610886b35a5e0804e74eedf583  tools.zip
+          HASH
+          curl -fsS --proto '=https' --max-time 25 https://kimi.onelink.me/.well-known/assetlinks.json -o evidence/onelink-assetlinks.json
+          signer=$(jq -r '.[] | select(.target.package_name == "com.moonshot.kimichat" and (.relation | index("delegate_permission/common.handle_all_urls"))) | .target.sha256_cert_fingerprints[] | gsub(":"; "") | ascii_downcase' evidence/onelink-assetlinks.json)
+          test "$signer" = ffe237c0e032ca5d2ee217d685edf253382ac7c54316b5b7b7b099e40dbbec3b
+          unzip -q tools.zip -d tools
+          mkdir -p sdk/cmdline-tools
+          mv tools/cmdline-tools sdk/cmdline-tools/latest
+          manager="$qa/sdk/cmdline-tools/latest/bin/sdkmanager"
+          set +o pipefail
+          yes | "$manager" --sdk_root="$qa/sdk" --licenses > sdk-license.log
+          set -o pipefail
+          "$manager" --sdk_root="$qa/sdk" 'build-tools;36.0.0' > evidence/sdk-install.txt 2>&1
+          sdk/build-tools/36.0.0/apksigner verify --min-sdk-version 35 --max-sdk-version 35 --verbose --print-certs kimi.apk > evidence/apk-signature.txt
+          grep -Fx 'Verified using v2 scheme (APK Signature Scheme v2): true' evidence/apk-signature.txt
+          grep -Fx "Signer #1 certificate SHA-256 digest: $signer" evidence/apk-signature.txt
+          tar -xzf library.tgz -C library
+          test "$(node -p 'require("./library/package/package.json").version')" = 0.1.83
+          node --input-type=module > evidence/links.tsv <<'NODE'
+          import assert from 'node:assert/strict';
+          import { getAgentLink } from './library/package/dist/index.js';
+          const prompt = 'Kimi Android QA & café + %2F';
+          const launch = getAgentLink('kimi', 'android');
+          const draft = getAgentLink('kimi', 'android', { prompt, allowExperimental: true });
+          assert.equal(launch, 'https://kimi.onelink.me/BZg1/');
+          assert.equal(new URL(draft).searchParams.get('prompt'), prompt);
+          assert.equal(new URL(draft).searchParams.get('auto_send'), 'false');
+          console.log(`onelink\t${launch}`);
+          console.log(`draft\t${draft}`);
+          console.log('remote-control\tkimi://action/open_remote_control');
+          NODE
+      - name: Open exact published links with stock Android
+        run: bash .github/qa/kimi-320-hosted.sh "$RUNNER_TEMP/kimi-320-qa"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: kimi-320-official-native
+          path: ${{ runner.temp }}/kimi-320-qa/evidence/
+          if-no-files-found: warn
+          retention-days: 30
