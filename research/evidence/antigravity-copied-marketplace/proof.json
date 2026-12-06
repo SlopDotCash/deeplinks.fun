@@ -1,0 +1,343 @@
+{
+  "checkedAtUtc": "2026-12-06",
+  "packageVersion": "0.1.90",
+  "preview": "https://bc85b583.agent-deeplinks.pages.dev/",
+  "localMacBundle": {
+    "version": "2.38.0",
+    "os": "macOS 26.2",
+    "architecture": "arm64",
+    "identifier": "com.google.antigravity",
+    "teamIdentifier": "EQHXZ8M8AV",
+    "deepStrictSignatureVerified": true,
+    "declaredScheme": "antigravity",
+    "launched": false
+  },
+  "desktopChecks": "Trusted button activation with external protocol navigation prevented",
+  "nativeDetailNeedsSignIn": true,
+  "profiles": [
+    {
+      "profile": "Desktop Chromium",
+      "platform": "web",
+      "browser": "158.0.8127.18",
+      "checks": [
+        {
+          "agent": "antigravity",
+          "action": "marketplace",
+          "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "highlighted": false,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "iconOnly": false,
+          "configured": true,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "article": "#plugin-partner-stripe"
+        },
+        {
+          "agent": "antigravity",
+          "action": "marketplace",
+          "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "highlighted": false,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "iconOnly": true,
+          "configured": true,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "article": "#plugin-partner-stripe"
+        }
+      ]
+    },
+    {
+      "profile": "Pixel Chromium",
+      "platform": "android",
+      "browser": "158.0.8127.18",
+      "checks": [
+        {
+          "agent": "antigravity",
+          "action": "marketplace",
+          "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "highlighted": false,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "iconOnly": false,
+          "configured": true,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "article": "#plugin-partner-stripe"
+        },
+        {
+          "agent": "antigravity",
+          "action": "marketplace",
+          "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "highlighted": false,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "iconOnly": true,
+          "configured": true,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "article": "#plugin-partner-stripe"
+        }
+      ]
+    },
+    {
+      "profile": "iPhone WebKit",
+      "platform": "ios",
+      "browser": "27.2",
+      "checks": [
+        {
+          "agent": "antigravity",
+          "action": "marketplace",
+          "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "highlighted": false,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "iconOnly": false,
+          "configured": true,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "article": "#plugin-partner-stripe"
+        },
+        {
+          "agent": "antigravity",
+          "action": "marketplace",
+          "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "highlighted": false,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "iconOnly": true,
+          "configured": true,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "article": "#plugin-partner-stripe"
+        }
+      ]
+    },
+    {
+      "profile": "Desktop Chromium native controls",
+      "platform": "desktop",
+      "browser": "158.0.8127.18",
+      "checks": [
+        {
+          "agent": "antigravity",
+          "action": "marketplace",
+          "href": "antigravity://customizations/marketplaces",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "iconOnly": false,
+          "configured": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "antigravity",
+          "action": "skill",
+          "href": "antigravity://customizations/marketplaces/antigravity-plugins-official/skills/firebase-basics",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "antigravity",
+          "action": "skill",
+          "href": "antigravity://customizations/marketplaces/antigravity-plugins-official/skills/firebase-basics",
+          "iconOnly": false,
+          "configured": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "antigravity",
+          "action": "marketplace",
+          "href": "antigravity://customizations/marketplaces",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "iconOnly": true,
+          "configured": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "antigravity",
+          "action": "skill",
+          "href": "antigravity://customizations/marketplaces/antigravity-plugins-official/skills/firebase-basics",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "antigravity",
+          "action": "skill",
+          "href": "antigravity://customizations/marketplaces/antigravity-plugins-official/skills/firebase-basics",
+          "iconOnly": true,
+          "configured": true,
+          "trustedClick": true
+        }
+      ]
+    }
+  ]
+}
