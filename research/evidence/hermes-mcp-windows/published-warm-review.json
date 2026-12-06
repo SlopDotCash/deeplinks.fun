@@ -1,0 +1,47 @@
+{
+  "run": "https://github.com/lalalune/agent-deeplinks/actions/runs/47666574668/job/146135797814",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47666574668/artifacts/15995342939",
+  "artifactSha256": "abf6c90c99a4dfdae0babf1bf4d8764fa0a6358059cff7b2d8ad7894153aa538",
+  "qaCommit": "3514fb278d06ffc20edb0d320e26ef0037894768",
+  "npm": {
+    "version": "0.1.95",
+    "tarballSha256": "744b8c93f4dc174523be28b237449200f7657b1719aaa94b7b025bd1627db13d"
+  },
+  "app": {
+    "runtime": "GitHub-hosted Windows 11 ARM64",
+    "version": "0.23.6+canary.20261204T064749Z",
+    "vendorSource": "709cf161f6472271382f0a3e60c6e3e653af7314",
+    "installerSha256": "1c6211fba90722f91ad753beeff139d23c80d87abbc23a3c838b20bbd248a05a",
+    "packageFullName": "NousResearch.HermesBundledCanary_26.1204.6.4749_arm64__e60prshbsznhj",
+    "signature": "Valid"
+  },
+  "startedWith": "hermes://launch",
+  "gatewayReadyBeforeDispatch": true,
+  "optionalSetupAction": "Skip setup",
+  "usedAccount": false,
+  "promptSubmitted": false,
+  "exactWarmUrl": "hermes://mcp/install?name=windows-review-qa&config=eyJ1cmwiOiJodHRwOi8vMTI3LjAuMC4xOjU2NTY4L21jcCJ9",
+  "stockShellAccepted": true,
+  "sameOwnedPid": 7184,
+  "sameOwnedWindow": 197314,
+  "mcpDeliveryLogCount": 1,
+  "review": {
+    "title": "Add MCP server?",
+    "name": "windows-review-qa",
+    "json": {
+      "url": "http://127.0.0.1:56568/mcp"
+    },
+    "confirmButton": "Add server",
+    "cancelButton": "Cancel",
+    "cancelHitTest": true,
+    "installationConfirmed": false
+  },
+  "capturedVia": "PrintWindow from the signed app owned HWND at the final checkpoint",
+  "screenshot": "published-warm-review.png",
+  "screenshotSha256": "9e32a21b05cf7b03fef28057db21c186cbd20e51e1ae41b232192e322a0756df",
+  "limitations": [
+    "The separately required whole-desktop foreground capture did not complete; the hosted job is marked failed.",
+    "The final comparison of the warmed scratch config and pending loopback socket was skipped on that error path.",
+    "The test did not activate either review control."
+  ]
+}
