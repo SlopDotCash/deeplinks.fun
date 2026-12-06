@@ -1,0 +1,79 @@
+{
+  "observedAtUtc": "2026-12-06T17:08:06Z",
+  "scope": "Read-only inspection of an official desktop distribution and public browser route for a synthetic Project ID",
+  "documentation": {
+    "source": "https://docs.grok.com/build/agents-window/agent/projects#who-can-join",
+    "sharingMinimumDesktopVersion": "3.26.13",
+    "roleAccess": {
+      "owner": ["Copy link", "Invite teammates", "Reset Share Link", "Remove members"],
+      "member": ["Copy link", "Invite teammates", "Leave Project"],
+      "recipient": "Same Grok Build team and access to the Project repository"
+    },
+    "joiningUnavailable": ["Personal account", "Different team", "Privacy Mode (Legacy)", "Self-hosted Project", "Archived Project"]
+  },
+  "desktopStatic": {
+    "platform": "macOS ARM64",
+    "version": "3.33.23",
+    "distribution": "https://downloads.cursor.com/production/2e11a4762cfadb754c867325465bb36973a214ed/darwin/arm64/GrokBuild-darwin-arm64.dmg",
+    "diskImageSha256": "00d6a6c7cb2e41a8489a9220bcd75812ca6730c130037ef93d6bf1aee3c6a528",
+    "bundleId": "com.todesktop.230313mzl4w4u92",
+    "teamIdentifier": "VDXQ22DGB9",
+    "codesignStrictExitCode": 0,
+    "source": "Contents/Resources/app/out/vs/workbench/workbench.glass.main.js",
+    "sourceSha256": "e4095a715a7ef0d9e1cf7be77e1bca18e368e916079aab5edcc492586766596d",
+    "zeroBasedByteOffsets": {
+      "productionWebsiteConstant": 7972687,
+      "productionWebsiteAssignment": 8186648,
+      "shareUrlParserAndFormatter": 36231052,
+      "nativeJoinPathDispatch": 37003511,
+      "nativeJoinQueryHandler": 37010150,
+      "signInAndMembershipReview": 37248150,
+      "getShareLinkThenFormat": 37525802
+    },
+    "copiedUrlTemplate": "https://cursor.com/projects/join/<projectBcId>#<token>",
+    "nativeJoinUriTemplate": "cursor://anysphere.cursor-deeplink/join-project?project=<projectBcId>&token=<token>",
+    "projectIdPattern": "^bc-[A-Za-z0-9-]{1,252}$",
+    "opaqueShareTokenPattern": "^[A-Za-z0-9_-]{43}$",
+    "newMembershipRequiresConfirm": true
+  },
+  "web": {
+    "syntheticTokenFreeUrl": "https://cursor.com/projects/join/bc-agent-deeplinks-fixture-dec-2026",
+    "desktopAndIphoneUserAgentHttpStatus": 200,
+    "redirects": 0,
+    "documentTitle": "Join a Project",
+    "clientChunk": "https://cursor.com/_next/static/immutable/chunks/022396ltdw5yj.js",
+    "clientChunkSha256": "89541b32a385f227c2c8398cb70adf96238ed8cc870f3e81ac71b93aa50679c1",
+    "reaSelectedChunkEvidenceId": "ev_c8a6abf7e49b1608bdfe11e5a32f2bb9da3a459cc0601b25c39abe7bec80d8aa",
+    "clientStatic": {
+      "validShapeFragmentReadLocallyAndRemovedFromAddressBar": true,
+      "mobileBrowserFallbackTemplate": "/agents/<projectBcId>",
+      "mobileBrowserFallbackPreservesShareToken": false
+    },
+    "browserChecks": {
+      "browser": "Headless Chrome 158.0.8127.108 in separate fresh signed-out profiles",
+      "desktop": {
+        "fragment": "#not-an-invite",
+        "visibleHeading": "This link is incomplete",
+        "visibleActionLinks": []
+      },
+      "iphoneUserAgent": {
+        "fragmentDescription": "not-a-real-project-invite padded on the right with underscores to 43 characters",
+        "visibleHeading": "Joining a Project",
+        "visibleLinks": { "Open in browser": "/agents/bc-agent-deeplinks-fixture-dec-2026" },
+        "clickedBrowserFallback": false
+      }
+    }
+  },
+  "appleAssociation": {
+    "source": "https://app-site-association.cdn-apple.com/a/v1/cursor.com",
+    "sha256": "1fd82cba35d84c8af5c07f6241a3461721c75e1cf9c5815fbd0a32e7d7f2ce8f",
+    "productionBuildPathMatchForCopiedProjectUrl": false
+  },
+  "runtimeBoundaries": {
+    "installedDesktopDispatchObserved": false,
+    "installedMobileDispatchObserved": false,
+    "usedExistingProjectOrTeamAccount": false,
+    "usedProviderIssuedToken": false,
+    "createdInviteOrJoined": false
+  }
+}
