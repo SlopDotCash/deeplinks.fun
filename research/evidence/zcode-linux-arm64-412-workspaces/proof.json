@@ -1,0 +1,70 @@
+{
+  "checkedAt": "2026-12-06T19:12:00Z",
+  "platform": "Ubuntu 24.04.5 LTS ARM64 disposable QEMU guest with Xvfb and Openbox",
+  "app": {
+    "package": "zcode 4.1.2-11125",
+    "architecture": "Debian arm64; installed executable is a native AArch64 ELF",
+    "officialDownloadPage": "https://zcode.z.ai/en/docs/install#download",
+    "stableUpdater": "https://zcode.z.ai/api/v1/releases/electron/manifest?platform=linux-aarch64&channel=1",
+    "installer": "https://cdn-zcode.z.ai/zcode/electron/releases/4.1.2/linux-arm64/ZCode-4.1.2-linux-arm64.deb",
+    "installerBytes": 205084704,
+    "installerSha256": "d149b53dcb5af44c8b65975bc703b305396898fc84a7fd6f810c2f35900c6f97",
+    "stableUpdaterInstallerSha512Base64": "dj/eMB/fis4+CKxMyYO5x+D27bwDpiJnso244UB/clZxl9xy8kN+oMCNElS4/5FEu3F2e6UwJbA+BTEP8+XVlQ==",
+    "validation": "Exact size and publisher manifest SHA-512 matched on host and guest before apt installed the unmodified DEB. No separate Linux code signature was verified."
+  },
+  "sdk": {
+    "version": "0.1.103",
+    "releaseTarball": "https://github.com/SlopDotCash/deeplinks.fun/releases/download/v0.1.103/agent-deeplinks.tgz",
+    "tarballSha256": "ed663216ecd5c313914caad165fa2962388a03e481d64c35010bc896428c8b01",
+    "call": "getAgentLink(\"zcode\", \"desktop\", { directory })",
+    "firstUrl": "zcode://workspace/open?path=%2Fhome%2Fubuntu%2Fzcode-412-rt%2FZCLinuxFirst",
+    "secondUrl": "zcode://workspace/open?path=%2Fhome%2Fubuntu%2Fzcode-412-rt%2FZCLinuxSecond"
+  },
+  "registration": {
+    "beforeInstall": "GIO reported no default application and xdg-mime returned no desktop file",
+    "afterInstallBeforeFirstLaunch": "GIO and xdg-mime both resolved zcode.desktop without user overrides",
+    "stockDesktopFile": "/usr/share/applications/zcode.desktop",
+    "exec": "/opt/ZCode/zcode %U",
+    "mimeType": "x-scheme-handler/zcode",
+    "dispatch": "gio open with each exact SDK URI in the isolated desktop session"
+  },
+  "cold": {
+    "windowPid": 3875,
+    "reviewPath": "/home/ubuntu/zcode-412-rt/ZCLinuxFirst",
+    "review": "Open this folder in ZCode? with Open folder and Cancel before editor startup",
+    "onboarding": "Open folder, Use API key to reveal the optional Skip for now control, Skip for now, Escape at the occupation screen",
+    "editor": "ZCLinuxFirst was listed in Projects and selected in the empty composer without manual folder selection"
+  },
+  "draft": {
+    "text": "ZCode Linux ARM64 draft + & café literal %2F\nKeep this draft unsent.",
+    "source": "Pasted into the first workspace using the isolated X11 clipboard",
+    "comparison": "Replaced the clipboard with a sentinel before each editor copy, then compared the copied UTF-8 bytes to the fixture",
+    "sha256BeforeWarmReview": "efc06449a335f21bd9ed2a88b1d2f1e2107bf571eaccfc9cc86a4cbc1948fd69",
+    "sha256AfterReopeningFirstEditor": "efc06449a335f21bd9ed2a88b1d2f1e2107bf571eaccfc9cc86a4cbc1948fd69",
+    "sha256AfterStableWarmCancel": "efc06449a335f21bd9ed2a88b1d2f1e2107bf571eaccfc9cc86a4cbc1948fd69"
+  },
+  "warm": {
+    "initialAttempt": "The original process displayed the second-folder review over the first editor and exited during the attempt. A replacement process displayed the signed-out welcome screen. After using Skip for now again, the first workspace and exact draft returned. The process transition cause was not determined.",
+    "stableRetry": "The initial GIO launch inherited its SSH output channel. The replacement GIO launch redirected both output streams to /dev/null. It was allowed to settle in the first editor before both subsequent warm dispatches.",
+    "stableWindowPid": 5107,
+    "reviewPath": "/home/ubuntu/zcode-412-rt/ZCLinuxSecond",
+    "afterCancel": "The same process kept ZCLinuxFirst selected and ZCLinuxSecond absent. A new copy of the unsent draft matched the original bytes.",
+    "afterSecondReviewApproval": "The same process listed both Projects and automatically selected ZCLinuxSecond in the empty composer."
+  },
+  "finalVisibleState": {
+    "tasks": "No tasks yet for both projects",
+    "models": "No model available",
+    "scratchFolderEntries": 0,
+    "accountsUsed": false,
+    "credentialsEntered": false,
+    "promptSubmitted": false,
+    "manualProjectSelection": false
+  },
+  "screenshotsSha256": {
+    "after-approval.png": "234ca152cf3183ed787177ca52d906f247579c3d464b61fc22b17738505c3c84",
+    "after-cancel.png": "516ebbd24d133f05fe94cfb53860594b39bdd8264486854e82caed723bc74e68",
+    "cold-review.png": "b0d6ee33fa2fee14cfd72964bd2c094946442bcb2d640a184af766f0e87e3dc7",
+    "first-editor.png": "0f8207b0761d991bf127804e5b5602fae2d84056a59768b739156322151c6fc1",
+    "warm-review.png": "0c0977de96975c29f90d9a1749fc5fe5e734385bbf6d3d8f831411866d887173"
+  }
+}
