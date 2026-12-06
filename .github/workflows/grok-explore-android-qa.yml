@@ -1,0 +1,64 @@
+name: Grok Explore stock ARM64 Android browser QA
+on:
+  push:
+    branches: [codex/grok-explore-android-qa]
+permissions:
+  contents: read
+jobs:
+  arm-native-browser:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Pin stock Android and the current npm comparator
+        shell: bash
+        run: |
+          set -euo pipefail
+          qa="$RUNNER_TEMP/grok-explore-qa"
+          mkdir -p "$qa/"{evidence,library}
+          cd "$qa"
+          image='docker.io/redroid/redroid@sha256:dc2024a999dd0acb1112a23cddc9537ec8cb60a0dbe5a87ce9fbd75a2f5e94d2'
+          timeout 220 docker pull --platform linux/arm64 "$image" > evidence/image-pull.txt 2>&1 &
+          image_pid=$!
+          curl -fsS --proto '=https' --max-time 40 --max-filesize 2000000 \
+            https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.95.tgz -o package.tgz
+          echo '744b8c93f4dc174523be28b237449200f7657b1719aaa94b7b025bd1627db13d  package.tgz' | sha256sum --check | tee evidence/sdk-sha256.txt
+          tar -xzf package.tgz -C library
+          node --input-type=module > evidence/sdk-comparator.json <<'NODE'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          import { getAgentLink } from './library/package/dist/index.js';
+          const version = JSON.parse(readFileSync('library/package/package.json','utf8')).version;
+          assert.equal(version, '0.1.95');
+          const androidAppRoute = getAgentLink('grok', 'android');
+          assert.equal(androidAppRoute, 'https://grok.com/');
+          console.log(JSON.stringify({version,androidAppRoute}));
+          NODE
+          printf '%s\t%s\t%s\n' \
+            landing https://grok.com/explore?stay_in_browser=true 'Templates, apps, and Bots to start from.' \
+            apps https://grok.com/explore/apps?stay_in_browser=true 'Apps templates' \
+            plugins https://grok.com/explore/plugins?stay_in_browser=true 'Plugins and connectors' \
+            > evidence/links.tsv
+          curl -fsS --proto '=https' --max-time 15 https://grok.com/.well-known/assetlinks.json -o evidence/assetlinks.json
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends adb dnsmasq-base
+          sudo modprobe binder_linux devices=binder,hwbinder,vndbinder
+          for module in iptable_filter ip6table_filter iptable_raw ip6table_raw iptable_mangle ip6table_mangle iptable_nat ip6table_nat; do
+            sudo modprobe "$module"
+          done
+          wait "$image_pid"
+      - name: Open Grok Explore in stock Android browser
+        run: bash .github/qa/grok-explore-android.sh "$RUNNER_TEMP/grok-explore-qa"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: grok-explore-stock-android
+          path: ${{ runner.temp }}/grok-explore-qa/evidence/
+          if-no-files-found: warn
+          retention-days: 30
