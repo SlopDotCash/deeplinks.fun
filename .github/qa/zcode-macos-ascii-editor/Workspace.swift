@@ -109,14 +109,15 @@ final class Workspace: XCTestCase {
         XCTAssertTrue(login.contains { $0.localizedCaseInsensitiveContains("Login with Browser") || $0.localizedCaseInsensitiveContains("Welcome to ZCode") })
         print("ZCODE_SIGN_IN_BOUNDARY observed=true")
         apiKey.click()
-        let skipButton = visibleButton("Skip", in: app.buttons)
-        let skipLink = visibleButton("Skip", in: app.links)
+        let skipTitle = "Skip for now"
+        let skipButton = visibleButton(skipTitle, in: app.buttons)
+        let skipLink = visibleButton(skipTitle, in: app.links)
         var optionalSkip: XCUIElement?
         for _ in 0..<7 {
             Thread.sleep(forTimeInterval: 2)
             let panel = try frame("api-key-loading", save: false)
             if panel.contains(where: { $0.localizedCaseInsensitiveContains("API key") })
-                && panel.contains(where: { $0.caseInsensitiveCompare("Skip") == .orderedSame }) {
+                && panel.contains(where: { $0.caseInsensitiveCompare(skipTitle) == .orderedSame }) {
                 optionalSkip = [skipButton, skipLink].first { $0.exists && $0.isHittable }
                 if optionalSkip != nil { break }
             }
