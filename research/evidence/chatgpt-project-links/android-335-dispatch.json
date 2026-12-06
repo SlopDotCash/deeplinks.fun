@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-06",
+  "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47670246436/job/146147468598",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47670246436/artifacts/15996735920",
+  "artifactSha256": "58ed4e10c4cd29ab8c73ac9f79ef7fce98d0e4d12c0f9bf8ee0707b637833302",
+  "exactSdkRelease": "0.1.96",
+  "publishedTarballSha256": "95cad6d85cbb1e8918d15e02d11199a3b8b983ad8ae7fd8e6367555148bb8e5e",
+  "requestedUrl": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project",
+  "syntheticProjectId": true,
+  "runtime": "Disposable redroid ARM64 Android 15 API 35",
+  "androidPackage": {
+    "package": "com.openai.chatgpt",
+    "version": "1.2026.335",
+    "build": 2633521,
+    "mirrorUrl": "https://d.apkpure.net/b/APK/com.openai.chatgpt?version=latest",
+    "xapkSha256": "eaef41ab1dda17ab974bdcb1cdbac53029a8377b4eb2fccad28a9b56eac3509d",
+    "xapkBytes": 147539872,
+    "publisherIdentityUrl": "https://chatgpt.com/.well-known/assetlinks.json",
+    "publisherCertificateSha256": "b24f4bfbb3cf293f938703b9d87027c1102cc36dc4fa206910e08927db40473c",
+    "verifiedApkCount": 20,
+    "apkSha256": {
+      "com.openai.chatgpt.apk": "7b5d28370b1da37a4de256ccfd29436fd96749d65d020b270c4fc8517b78b1d8",
+      "config.ar.apk": "916d9e1958c32c130596c0d0f3bc3e98e0bde09edb3e1d5f9d6cf0683ee4d013",
+      "config.arm64_v8a.apk": "1e47f5677c7c3e80235d6bc2f32a9d2cf7b15be4a883690ae87361d80c9e365e",
+      "config.de.apk": "7b195f573c45a964ad6c780d334e044c0aea32abacc1194cebebbba7850b8caa",
+      "config.en.apk": "fd80173d8b0b952098acc7213acfee201cdd2e1cc10fad2766eab2959bbc5551",
+      "config.es.apk": "5c88f4a47a07f80396281a33fca2aedb21cd9c85d9c83e4f1946670803cf3270",
+      "config.fr.apk": "7f51976c9f0e9f15852c104531c24e6c6331f2e54caa1b237ad7104bce787c08",
+      "config.hi.apk": "7bdf9d63e30b27a1106eac3d2e816c8f13b13eaa2516d0cbd4585390fedf25a3",
+      "config.in.apk": "ff8d1a720658de9d944ec78cd69710689902631b760add95773b0ada3ee9b1cd",
+      "config.it.apk": "8b388d9457677a72420fc78f57b48510f0c1c43321ad99a79f12ee56bf770b4b",
+      "config.ja.apk": "b0177b8d0195e5283aef29ff170c2b03b33dc2c70cb5d5dc1128302fc32c2b7e",
+      "config.ko.apk": "7c05110de46e6517329e0558172c9b59fbec7ffb6f1d982d6c22773478bce03f",
+      "config.my.apk": "de56a55238dccfb773b25d9090590049c6a35608aab2913391fcb7882c138274",
+      "config.pt.apk": "72848a45fc9c384b648e2ea86e1f35b0d6d3ae5bdca58a153c2032e7b6d02cb6",
+      "config.ru.apk": "1cbc71fc9c5734c08f622dfe6193c1563dc4d86758ea2de19a8a12da20520931",
+      "config.th.apk": "9903895568f966a169439e2b9f6ae32a4e18821f9d74d170efdbfd3b5d4ecd60",
+      "config.tr.apk": "83354d7f5b36eec74bbe3a5954fd1f64f7364a77c8ce811462c01ce823fd0c61",
+      "config.vi.apk": "60f90ee24127e01eb7e35f18a279c62cf6f51069429ba5960954b68e1c807944",
+      "config.xxhdpi.apk": "ebdeb04d590e89db930d70d74f7fc9c582c714f8558ee59d75f19f98209f6fbd",
+      "config.zh.apk": "3af8d1da3c4c60bcededa04386d4864e7a89de3f338e49966e2a92ea5ca32070"
+    },
+    "installedSplits": [
+      "com.openai.chatgpt.apk",
+      "config.arm64_v8a.apk",
+      "config.en.apk",
+      "config.xxhdpi.apk"
+    ]
+  },
+  "signedManifest": {
+    "activity": "com.openai.chatgpt/.ChatGptDeeplinkActivity",
+    "exported": true,
+    "autoVerify": true,
+    "scheme": "https",
+    "host": "chatgpt.com",
+    "pathPrefix": "/g/"
+  },
+  "stockVerification": {
+    "domain": "chatgpt.com",
+    "state": "verified",
+    "owner": "com.openai.chatgpt"
+  },
+  "packageManager": {
+    "beforeInstall": "org.chromium.webview_shell/.WebViewBrowserActivity",
+    "afterInstallQueryCandidates": [
+      "com.openai.chatgpt/.ChatGptDeeplinkActivity",
+      "org.chromium.webview_shell/.WebViewBrowserActivity"
+    ],
+    "afterInstallResolveActivity": "android/com.android.internal.app.ResolverActivity",
+    "afterInstallRestrictedChatGPTQuery": "com.openai.chatgpt/.ChatGptDeeplinkActivity"
+  },
+  "actualIntent": {
+    "action": "android.intent.action.VIEW",
+    "categories": [
+      "android.intent.category.BROWSABLE"
+    ],
+    "packageForced": false,
+    "componentForced": false,
+    "coldLaunch": true,
+    "activity": "com.openai.chatgpt/.MainActivity",
+    "topResumed": "com.openai.chatgpt/.MainActivity",
+    "processId": 2019,
+    "totalTimeMs": 437
+  },
+  "nativeDestination": {
+    "visibleLabels": [
+      "Log in or create an account",
+      "Continue with Google",
+      "Log in another way"
+    ],
+    "screenshot": "android-335-project-sign-in.png",
+    "screenshotSha256": "29a47c245579a3e087576db303f49a7fbbc5d514332c3469016d1d68dab455eb"
+  },
+  "boundary": "One stock system dispatch. The test used a synthetic project and left all sign-in, terms, and permission controls untouched. No project access was attempted."
+}
