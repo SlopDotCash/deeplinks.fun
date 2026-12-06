@@ -36,7 +36,7 @@ jobs:
             "$vendor/T3-Code-0.1.14-arm64.dmg" -o T3-Code-0.1.14-arm64.dmg &
           desktop_download=$!
           curl -fsSL --proto '=https' --max-time 30 \
-            https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.91.tgz \
+            https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.92.tgz \
             -o agent-deeplinks.tgz
           curl -fsSL --proto '=https' --max-time 20 --max-filesize 30000 \
             "$vendor/latest-mac.yml" -o evidence/updater.yml
@@ -44,7 +44,7 @@ jobs:
           test "$(stat -f %z T3-Code-0.1.14-arm64.dmg)" = 235875887
           printf '%s  %s\n' \
             4b81fb43d00d960cec2f18440b865b8a4a18cefb3a2360242eb32dfb12d61893 T3-Code-0.1.14-arm64.dmg \
-            3e6ce412cfaccf12d6db044cfb6054af8d4c7eb9aab9270e228b9697e19b7e61 agent-deeplinks.tgz |
+            89621152ba5f09d96e820c42c8e0144c8ab7dea4892b1a4276545811c93eae1e agent-deeplinks.tgz |
             tee evidence/expected-sha256.txt | shasum -a 256 -c
           openssl dgst -sha512 -binary T3-Code-0.1.14-arm64.dmg | openssl base64 -A > evidence/vendor-updater-sha512.txt
           grep -Fxq "lTpkD8Ug58+Z3tlUX/tbwFeGifCs4R2+2omA0XoeuwGi0KQdzUVQvdNd2k45aqZrfRJCbgcVVy/wcS/pVLh60g==" evidence/vendor-updater-sha512.txt

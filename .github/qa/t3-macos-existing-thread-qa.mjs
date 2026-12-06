@@ -18,7 +18,7 @@ const identity = join(process.env.T3CODE_HOME, 'userdata', 'environment-id');
 let debugPort = 14637;
 const bundledRoot = "t3code://app/#/";
 const marker = 'T3 Apple Silicon cold saved thread + & literal %2F café ☃\nSecond line stays unsent';
-const proof = { release: 'agent-deeplinks@0.1.91', t3: '0.1.14 macOS ARM64', desktopBinary,
+const proof = { release: 'agent-deeplinks@0.1.92', t3: '0.1.14 macOS ARM64', desktopBinary,
   accountUsed: false, osHome: 'disposable GitHub-hosted runner', providerSubmission: false };
 const expectedCounts = { threads: 1, runs: 0, provider_sessions: 0, provider_turns: 0 };
 let phase = 'disposable Git fixture and provider binary check';
@@ -239,16 +239,30 @@ async function state(environmentId, threadId, expected) {
       const box = skipButtons[0].getBoundingClientRect();
       skipAgent = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
     }
-    const editor = [...document.querySelectorAll('[contenteditable=true],textarea')].find(candidate =>
+    const candidates = [...document.querySelectorAll('[contenteditable=true],textarea')].filter(candidate =>
       visible(candidate) && (candidate.isContentEditable ||
-      (candidate.tagName === 'TEXTAREA' && !candidate.disabled && !candidate.readOnly)) &&
-      ((candidate.value ?? candidate.innerText).trimEnd() === ${JSON.stringify(expected)}));
+      (candidate.tagName === 'TEXTAREA' && !candidate.disabled && !candidate.readOnly)));
+    const expected = ${JSON.stringify(expected)};
+    const editor = candidates.find(candidate => (candidate.value ?? candidate.innerText).trimEnd() === expected);
+    const lines = expected.split(${JSON.stringify('\n')});
+    const matchingDraftEditors = expected ? candidates.filter(candidate =>
+      lines.every(line => (candidate.value ?? candidate.innerText).includes(line))) : [];
+    const draftEditor = matchingDraftEditors.length === 1 ? matchingDraftEditors[0] : null;
     return { packaged: location.protocol === 't3code:' && location.host === 'app', root: route.pathname === '/',
       draftRoute: route.pathname.startsWith('/draft/'), observedRoute: route.pathname,
       matchesThread, hasRetainedPromptQuery: route.searchParams.has('prompt'), title: document.title,
       visibleHeading: body.includes('New thread'), hasText: Boolean(body.trim()), visiblePanels: body.trim().length > 25,
       logoOnly: body.trim().length <= 25 && !editor, editableExact: Boolean(editor),
       observedEditorValue: editor ? (editor.value ?? editor.innerText).trimEnd() : null,
+      draftEditor: draftEditor ? {
+        rawVisibleText: draftEditor.value ?? draftEditor.innerText,
+        element: draftEditor.tagName,
+        blocks: [...draftEditor.children].map(node => ({ tag: node.tagName, text: node.innerText })),
+        coordinates: (() => {
+          const box = draftEditor.getBoundingClientRect();
+          return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+        })(),
+      } : null,
       sawLinkNotice: body.includes('Prompt added from a link'), skipAgent };
   })()` });
   return request.result?.value ?? {};
@@ -265,6 +279,31 @@ async function observeRenderer(environmentId, threadId, draft, predicate, deadli
     await wait(600);
   }
   return latest;
+}
+
+async function copyDraft(coordinates) {
+  await renderer.ask('Input.dispatchMouseEvent', { type: 'mousePressed', ...coordinates, button: 'left', clickCount: 1 });
+  await renderer.ask('Input.dispatchMouseEvent', { type: 'mouseReleased', ...coordinates, button: 'left', clickCount: 1 });
+  const focus = await renderer.ask('Runtime.evaluate', { returnByValue: true, expression:
+    'Boolean(document.activeElement?.isContentEditable || document.activeElement?.tagName === "TEXTAREA")' });
+  assert.equal(focus.result?.value, true, 'The visible composer did not receive focus');
+  execFileSync('/usr/bin/pbcopy', { input: '' });
+  for (const key of [
+    { key: 'a', code: 'KeyA', windowsVirtualKeyCode: 65, command: 'selectAll' },
+    { key: 'c', code: 'KeyC', windowsVirtualKeyCode: 67, command: 'copy' },
+  ]) {
+    const { command, ...input } = key;
+    const event = { ...input, modifiers: 4 };
+    await renderer.ask('Input.dispatchKeyEvent', { ...event, type: 'rawKeyDown', commands: [command] });
+    await renderer.ask('Input.dispatchKeyEvent', { ...event, type: 'keyUp' });
+  }
+  const deadline = Date.now() + 3500;
+  while (Date.now() < deadline) {
+    const copied = execFileSync('/usr/bin/pbpaste', { encoding: 'utf8', timeout: 1500 });
+    if (copied !== '') return copied;
+    await wait(100);
+  }
+  return '';
 }
 
 async function saveFrame(label) {
@@ -426,13 +465,27 @@ try {
   renderer = await attachRenderer();
   await renderer.ask('Runtime.enable');
   proof.draft = await observeRenderer(environmentId, threadId, marker, observed =>
-    observed.matchesThread && !observed.hasRetainedPromptQuery && observed.editableExact, 55000);
+    observed.matchesThread && !observed.hasRetainedPromptQuery && observed.draftEditor, 55000);
   proof.draftFrame = await saveFrame('04-cold-existing-thread-draft');
-  assert.ok(proof.draft.matchesThread && !proof.draft.hasRetainedPromptQuery && proof.draft.editableExact,
+  assert.ok(proof.draft.matchesThread && !proof.draft.hasRetainedPromptQuery && proof.draft.draftEditor,
     'The exact existing thread and editable draft did not appear');
-  assert.equal(proof.draft.observedEditorValue, marker);
+  try {
+    proof.copiedEditorValue = await copyDraft(proof.draft.draftEditor.coordinates);
+  } catch (error) {
+    proof.copyDiagnostic = (error.message || error.name).split('\n')[0].slice(0, 160);
+  }
+  const { rawVisibleText, blocks } = proof.draft.draftEditor;
+  if (proof.copiedEditorValue === marker) {
+    proof.exactDraftObservation = 'native clipboard';
+  } else if (rawVisibleText === marker) {
+    proof.exactDraftObservation = 'unmodified rendered editor text';
+  } else if (blocks.length === 2 && blocks.every(block => block.tag === 'P' || block.tag === 'DIV') &&
+    blocks.map(block => block.text).join('\n') === marker) {
+    proof.exactDraftObservation = 'two exact rendered editor blocks';
+  }
+  assert.ok(proof.exactDraftObservation, 'The stock composer did not expose the exact two-line draft');
   console.log('::notice title=T3 Mac ARM64 cold destination::' + JSON.stringify({
-    exactDraft: proof.draft.observedEditorValue, editable: proof.draft.editableExact,
+    exactDraft: marker, observation: proof.exactDraftObservation, editable: Boolean(proof.draft.draftEditor),
     threadMatched: proof.draft.matchesThread, pid: appPid, window: proof.draftFrame.ownedWindowId,
   }).replaceAll('%', '%25'));
   proof.result = 'cold-native-existing-thread-draft-visible';
