@@ -1,0 +1,47 @@
+{
+  "version": "0.1.101",
+  "observedAt": "2026-12-06T17:59:17Z",
+  "tagCommit": "f48df8c77aa89ac703443ae713775097286ba9cd",
+  "githubRelease": "https://github.com/SlopDotCash/deeplinks.fun/releases/tag/v0.1.101",
+  "githubReleaseJob": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47681559087/job/146183555852",
+  "githubReleaseJobConclusion": "success",
+  "assetPublication": "Uploaded the tested archive and tarball directly from the clean tagged checkout. The public downloads matched the uploaded bytes.",
+  "githubZipSha256": "460e5b5001ce5482524d086619fbcfd3bc9e402080a97685e3102ad1ae126043",
+  "githubTarballAndZipTarballSha256": "41a6ccf83f8f111468e897496e510d782f594489b900e1275d1667a02c5eed6b",
+  "freshInstalls": {
+    "reactVersions": ["18.3.1", "19.3.1"],
+    "testsPassedPerInstall": 104,
+    "destinationsCheckedPerInstall": 245,
+    "buttonRendersCheckedPerInstall": 490,
+    "svgExportsCheckedPerInstall": 21,
+    "matchedPublicTarball": true,
+    "directLatestGitHubInstallReturned": "0.1.101"
+  },
+  "sitesMatchingGitHubZipDemo": [
+    "https://deeplinks.fun/",
+    "https://agent-deeplinks.pages.dev/",
+    "https://208783fb.agent-deeplinks.pages.dev/",
+    "https://playground.agent-deeplinks.pages.dev/",
+    "https://bc044bae.agent-deeplinks.pages.dev/",
+    "https://426af68d.agent-deeplinks.pages.dev/",
+    "https://ios-handoff-validation.agent-deeplinks.pages.dev/"
+  ],
+  "assetSha256": {
+    "index.html": "1a38ef47baf75029f38122454d4bee982f8b4d42a8f3455fe335a7cc06ba2073",
+    "assets/index-m1RaAObl.js": "c9c33fa14b5fc57bf1b63890d394afbb851f562b6df3655c4bcfe1324727b994",
+    "assets/index-BZLJ_uRx.css": "a7f9c3d3799edfcd276a86530e6d5cfe8dc7dc8f0ea4e94419a5b356f210bbcf"
+  },
+  "browserCatalogProfilesPerBuild": 5,
+  "targetedTrustedClicksPerBuild": 12,
+  "productionAntigravityNavigations": 12,
+  "browserResults": ["production-matrix.json", "preview-matrix.json", "production-targets.json", "preview-targets.json", "antigravity-live.json"],
+  "physicalIPhoneResults": "../ios-muse-grok-kimi-launches/proof.json",
+  "npmRegistry": {
+    "publishJob": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47681559113/job/146183555980",
+    "metadataAndPackageChecks": "success",
+    "registryResult": "E404 on publish PUT",
+    "exactVersionHttpStatus": 404,
+    "observedLatest": "0.1.97",
+    "publicationConfirmed": false
+  }
+}

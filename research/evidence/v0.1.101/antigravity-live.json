@@ -1,0 +1,127 @@
+{
+  "origin": "https://deeplinks.fun/",
+  "browser": "158.0.8127.18",
+  "scope": "Trusted Playground clicks opened Google’s download page. No installer was downloaded or run.",
+  "results": [
+    {
+      "os": "mac",
+      "tab": "Web",
+      "style": "Icons + names",
+      "href": "https://antigravity.google/download/#antigravity-2",
+      "visibleDownloads": [
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/darwin-arm/Antigravity.dmg",
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/darwin-x64/Antigravity.dmg"
+      ]
+    },
+    {
+      "os": "mac",
+      "tab": "Web",
+      "style": "Icons only",
+      "href": "https://antigravity.google/download/#antigravity-2",
+      "visibleDownloads": [
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/darwin-arm/Antigravity.dmg",
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/darwin-x64/Antigravity.dmg"
+      ]
+    },
+    {
+      "os": "mac",
+      "tab": "Desktop",
+      "style": "Icons + names",
+      "href": "https://antigravity.google/download/#antigravity-2",
+      "visibleDownloads": [
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/darwin-arm/Antigravity.dmg",
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/darwin-x64/Antigravity.dmg"
+      ]
+    },
+    {
+      "os": "mac",
+      "tab": "Desktop",
+      "style": "Icons only",
+      "href": "https://antigravity.google/download/#antigravity-2",
+      "visibleDownloads": [
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/darwin-arm/Antigravity.dmg",
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/darwin-x64/Antigravity.dmg"
+      ]
+    },
+    {
+      "os": "windows",
+      "tab": "Web",
+      "style": "Icons + names",
+      "href": "https://antigravity.google/download/#antigravity-2",
+      "visibleDownloads": [
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/windows-x64/Antigravity-x64.exe",
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/windows-arm/Antigravity-arm64.exe"
+      ]
+    },
+    {
+      "os": "windows",
+      "tab": "Web",
+      "style": "Icons only",
+      "href": "https://antigravity.google/download/#antigravity-2",
+      "visibleDownloads": [
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/windows-x64/Antigravity-x64.exe",
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/windows-arm/Antigravity-arm64.exe"
+      ]
+    },
+    {
+      "os": "windows",
+      "tab": "Desktop",
+      "style": "Icons + names",
+      "href": "https://antigravity.google/download/#antigravity-2",
+      "visibleDownloads": [
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/windows-x64/Antigravity-x64.exe",
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/windows-arm/Antigravity-arm64.exe"
+      ]
+    },
+    {
+      "os": "windows",
+      "tab": "Desktop",
+      "style": "Icons only",
+      "href": "https://antigravity.google/download/#antigravity-2",
+      "visibleDownloads": [
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/windows-x64/Antigravity-x64.exe",
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/windows-arm/Antigravity-arm64.exe"
+      ]
+    },
+    {
+      "os": "linux",
+      "tab": "Web",
+      "style": "Icons + names",
+      "href": "https://antigravity.google/download/#antigravity-2",
+      "visibleDownloads": [
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/linux-x64/Antigravity.tar.gz",
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/linux-arm/Antigravity.tar.gz"
+      ]
+    },
+    {
+      "os": "linux",
+      "tab": "Web",
+      "style": "Icons only",
+      "href": "https://antigravity.google/download/#antigravity-2",
+      "visibleDownloads": [
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/linux-x64/Antigravity.tar.gz",
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/linux-arm/Antigravity.tar.gz"
+      ]
+    },
+    {
+      "os": "linux",
+      "tab": "Desktop",
+      "style": "Icons + names",
+      "href": "https://antigravity.google/download/#antigravity-2",
+      "visibleDownloads": [
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/linux-x64/Antigravity.tar.gz",
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/linux-arm/Antigravity.tar.gz"
+      ]
+    },
+    {
+      "os": "linux",
+      "tab": "Desktop",
+      "style": "Icons only",
+      "href": "https://antigravity.google/download/#antigravity-2",
+      "visibleDownloads": [
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/linux-x64/Antigravity.tar.gz",
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/linux-arm/Antigravity.tar.gz"
+      ]
+    }
+  ]
+}

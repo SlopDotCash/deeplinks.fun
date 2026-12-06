@@ -1,0 +1,88 @@
+{
+  "origin": "https://deeplinks.fun/",
+  "asset": "/assets/index-m1RaAObl.js",
+  "scope": "Intercepted trusted clicks before destination navigation.",
+  "results": [
+    {
+      "profile": "desktop Chromium",
+      "browser": "158.0.8127.18",
+      "tab": "Web",
+      "taps": [
+        {
+          "name": "Antigravity: Download desktop app",
+          "href": "https://antigravity.google/download/#antigravity-2",
+          "style": "Icons + names"
+        },
+        {
+          "name": "Antigravity: Download desktop app",
+          "href": "https://antigravity.google/download/#antigravity-2",
+          "style": "Icons only"
+        }
+      ]
+    },
+    {
+      "profile": "desktop Chromium",
+      "browser": "158.0.8127.18",
+      "tab": "Desktop",
+      "taps": [
+        {
+          "name": "Antigravity: Download desktop app",
+          "href": "https://antigravity.google/download/#antigravity-2",
+          "style": "Icons + names"
+        },
+        {
+          "name": "Antigravity: Download desktop app",
+          "href": "https://antigravity.google/download/#antigravity-2",
+          "style": "Icons only"
+        }
+      ]
+    },
+    {
+      "profile": "iPhone 15 WebKit",
+      "browser": "27.2",
+      "tab": "Mobile",
+      "taps": [
+        {
+          "name": "Open Meta Muse",
+          "href": "https://applink.muse.ai/",
+          "style": "Icons + names"
+        },
+        {
+          "name": "Grok Bot: Marketplace plugin",
+          "href": "https://x.ai/bot/plugin/674",
+          "style": "Icons + names"
+        },
+        {
+          "name": "Open Grok",
+          "href": "https://grok.com/",
+          "style": "Icons + names"
+        },
+        {
+          "name": "Open Kimi",
+          "href": "https://kimi.onelink.me/BZg1/",
+          "style": "Icons + names"
+        },
+        {
+          "name": "Open Meta Muse",
+          "href": "https://applink.muse.ai/",
+          "style": "Icons only"
+        },
+        {
+          "name": "Grok Bot: Marketplace plugin",
+          "href": "https://x.ai/bot/plugin/674",
+          "style": "Icons only"
+        },
+        {
+          "name": "Open Grok",
+          "href": "https://grok.com/",
+          "style": "Icons only"
+        },
+        {
+          "name": "Open Kimi",
+          "href": "https://kimi.onelink.me/BZg1/",
+          "style": "Icons only"
+        }
+      ]
+    }
+  ]
+}
