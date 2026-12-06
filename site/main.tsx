@@ -529,7 +529,7 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     "deep-research": { label: "Deep Research", options: () => ({}) },
     "3d-make": { label: "3D Make", options: () => ({}) },
     "published-app": {
-      label: "Published site",
+      label: "Crewbench example",
       options: () => ({ target: "https://afmckjglo24bk.ok.kimi.link/" }),
     },
     "shared-chat": {
