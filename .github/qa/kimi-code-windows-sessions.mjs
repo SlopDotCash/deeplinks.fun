@@ -68,7 +68,7 @@ try {
     }
     assert.notEqual(result[0].id, result[1].id);
     writeFileSync(fixturesFile, JSON.stringify(result));
-    console.log(JSON.stringify(result));
+    console.log(JSON.stringify({ sessions: result }));
   } else {
     assert.equal(mode, 'audit');
     const saved = JSON.parse(readFileSync(fixturesFile, 'utf8'));
@@ -78,7 +78,7 @@ try {
       await assertNoTurns(row.id);
       row.turnsAfter = 0;
     }
-    console.log(JSON.stringify(saved));
+    console.log(JSON.stringify({ sessions: saved }));
   }
 } finally {
   child.kill();

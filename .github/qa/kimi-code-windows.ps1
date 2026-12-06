@@ -248,7 +248,7 @@ try {
   if (@(Get-OwnedProcesses).Count) { throw 'Kimi Code remained running before fixture seeding.' }
 
   $record.stage = 'create two idle sessions through the bundled CLI loopback API'
-  $record.sessions = @(Invoke-Fixtures 'seed' $project)
+  $record.sessions = (Invoke-Fixtures 'seed' $project).sessions
   if ($record.sessions.Count -ne 2) { throw 'The official CLI did not seed both idle sessions.' }
 
   $record.stage = 'cold Shell dispatch using the bare local session ID'
@@ -266,6 +266,7 @@ try {
   $quartz = $record.sessions[1]
   $record.warm = [ordered]@{ url = $quartz.url; existingPid = $cold.Process.ProcessId }
   Start-Process -FilePath $quartz.url -ErrorAction Stop
+  Start-Sleep -Seconds 3
   $warm = Wait-OwnedWindow $cold.Process.ProcessId
   $record.warm.windowHandle = $warm.Handle.ToInt64()
   if ($record.warm.windowHandle -ne $record.cold.windowHandle) { throw 'Warm dispatch did not preserve the original native window.' }
@@ -273,7 +274,7 @@ try {
   Stop-OwnedProcesses
 
   $record.stage = 'audit both original sessions for zero turns'
-  $record.after = @(Invoke-Fixtures 'audit' $project)
+  $record.after = (Invoke-Fixtures 'audit' $project).sessions
   if ($record.after.Count -ne 2 -or @(Get-ChildItem -LiteralPath $project -Force).Count -ne 0) {
     throw 'The original idle sessions or empty workspace could not be verified.'
   }
