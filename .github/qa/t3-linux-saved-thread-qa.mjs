@@ -285,12 +285,13 @@ try {
       return editor ? (editor.value ?? editor.innerText).trimEnd() : null;
     });
     assert.equal(value, "", "The saved thread's warm composer must remain an empty editable control");
-    const landedWindow = foreground(desktop.pid);
-    assert.equal(landedWindow?.id, warmWindow.id);
+    proof.warmRenderer = { launch: warmLaunch, exactSavedThread: true, composerText: value, baselineRoute: baseline };
+    const landedWindow = await eventually("The saved thread is not visible in its original owned X11 window", 10000,
+      () => ownedX11Windows(owned()).find(window => window.pid === desktop.pid &&
+        Number(window.id) === Number(warmWindow.id) && window.mapState === "IsViewable"));
     assert.deepEqual(projection(), seed);
-    proof.warmSavedThread = { launch: warmLaunch, unchangedOwner: landedWindow, exactSavedThread: true,
-      composerText: value, baselineRoute: baseline };
-    check("scrot", ["--overwrite", join(evidence, "warm-existing-thread-blank.png")]);
+    assert.ok(captureX11Window(landedWindow.id, join(evidence, "warm-existing-thread-blank.png")));
+    proof.warmSavedThread = { ...proof.warmRenderer, unchangedOwner: landedWindow };
 
   } catch (error) {
     proof.warmObserverFailure = error.message.split("\n")[0].replaceAll(scratch, "<scratch>").slice(0, 260);
