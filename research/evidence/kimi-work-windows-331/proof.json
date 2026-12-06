@@ -1,0 +1,75 @@
+{
+  "checkedAtUtc": "2026-12-06",
+  "platform": {
+    "os": "Windows Server 2025 Datacenter",
+    "architecture": "x64",
+    "environment": "GitHub-hosted"
+  },
+  "workflow": {
+    "runId": 47636701660,
+    "jobId": 146041443916,
+    "head": "c018ef15ccb32b46b48aad1d646a2fd4d83dd2a4",
+    "artifactId": 15981797710,
+    "artifactSha256": "fab40bf6bbdab69aabad911e316abe328ce2c05ac62534a9a57b76f411b1f7ea",
+    "originalProofSha256": "cf9a37a17a363a9fedec502a3bbfd056b9ab579f798da1e7576df0122290cb1d"
+  },
+  "desktop": {
+    "publishedVersion": "3.2.31",
+    "installedVersion": "3.2.31.42",
+    "publisherReleaseNotes": "https://www.kimi.com/en/help/kimi-work/release-notes#3231-2026-12-04",
+    "publisherDownloadPage": "https://www.kimi.com/en/products/kimi-work",
+    "publisherWindowsEndpoint": "https://appsupport.moonshot.cn/api/app/pkg/latest/windows/download",
+    "installerUrl": "https://kimi-img.moonshot.cn/app/download/windows/kimi_3.2.31.exe",
+    "installerBytes": 450354368,
+    "installerSha256": "265034bcee13d2e409e3fb3e6c3d4e121fc5345885062875c7b0db2668eeb875",
+    "installerSignature": {
+      "status": "Valid",
+      "publisher": "CN=北京月之暗面科技有限公司, O=北京月之暗面科技有限公司, S=北京市, C=CN, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.3=CN, SERIALNUMBER=91110108MACG2KBH8F"
+    },
+    "installedSignature": {
+      "status": "Valid",
+      "publisher": "CN=北京月之暗面科技有限公司, O=北京月之暗面科技有限公司, S=北京市, C=CN, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.3=CN, SERIALNUMBER=91110108MACG2KBH8F",
+      "executableSha256": "c8a34c27c50901084ba22479356ed8693928d832a3b993448a7c80e30cd50dec"
+    },
+    "stockShellRegistration": "\"D:\\a\\_temp\\kimi-work-render\\installed\\Kimi.exe\" -- \"%1\""
+  },
+  "sdk": {
+    "version": "0.1.90",
+    "tarball": "https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.90.tgz",
+    "tarballSha256": "c4b42a53107d74add304fec505be636bb484366e991642ac07d44ca9ab196b32",
+    "agent": "kimi",
+    "platform": "desktop",
+    "exactUrl": "kimi-work://home"
+  },
+  "cold": {
+    "processAbsentBeforeDispatch": true,
+    "shellDeliveredUri": "kimi-work://home/",
+    "processCommandLine": "\"D:\\a\\_temp\\kimi-work-render\\installed\\Kimi.exe\" -- \"kimi-work://home/\"",
+    "pid": 2008,
+    "windowHandle": 131550,
+    "ui": {
+      "workSurfaceVisible": true,
+      "nativeSignInVisible": true,
+      "agreementVisiblyUnchecked": true
+    },
+    "screenshot": "cold-work.png",
+    "screenshotSha256": "1d3357c80cd39c929da31d72f16c2b9be873311d0e408e9f40ceb4e82d016442"
+  },
+  "warm": {
+    "sameWindow": true,
+    "originalWasMinimized": true,
+    "originalStillRunning": true,
+    "originalWasRestored": true,
+    "pid": 2008,
+    "windowHandle": 131550,
+    "ui": {
+      "workSurfaceVisible": true,
+      "nativeSignInVisible": true,
+      "agreementVisiblyUnchecked": true
+    },
+    "screenshot": "warm-work.png",
+    "screenshotSha256": "b3cc278332fb32e408090cf01b08710163a9d8e53c63aafd251e27d1532748b6"
+  },
+  "usedAccount": false,
+  "enteredFormInput": false
+}
