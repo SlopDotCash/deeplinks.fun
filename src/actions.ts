@@ -58,6 +58,7 @@ const grokMobileAssociation = "https://app-site-association.cdn-apple.com/a/v1/x
 const antigravityPlugins = "https://antigravity.google/docs/build-plugins#share-deep-links-to-your-plugin";
 const antigravityMarketplaceDocs = "https://antigravity.google/docs/marketplace/#open-plugins-with-deep-links";
 const antigravityMarketplaceProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/antigravity-copied-marketplace/proof.json";
+const antigravityDesktopMarketplaceProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/antigravity-2380-signed-in/proof.json";
 const antigravityNativeEntry = /^antigravity:\/\/(?:plugin\/([a-z0-9-]+)(?:\?marketplace=([a-z0-9-]+))?|customizations\/marketplaces\/([a-z0-9-]+)\/(plugins|skills)\/([a-z0-9-]+))$/u;
 const antigravitySessionDocs = "https://antigravity.google/docs/remote-control/#enable-remote-control-in-an-active-session-remote-control";
 const cursorCustomizationName = /^(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$)(?!.*\.\.)[a-z0-9_.-]{1,100}$/iu;
@@ -617,11 +618,11 @@ const antigravityIdeOpen: ActionDefinition = {
 
 const antigravityMarketplace: ActionDefinition = {
   id: "marketplace", label: "Browse Antigravity Marketplace", url: "antigravity://customizations/marketplaces",
-  behavior: "launch", evidence: "documented",
+  behavior: "launch", evidence: "verified",
   sources: [antigravityMarketplaceDocs, antigravityPlugins,
-    "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/antigravity-2352-chrome-cold/proof.json"],
+    antigravityDesktopMarketplaceProof],
   fields: {}, required: [], inputs: [],
-  note: "Stock Chrome launched signed Antigravity 2.35.2 to its welcome screen. The Marketplace tab requires a signed-in account.",
+  note: "Opened Customizations → Marketplace in the signed-in macOS app. Marketplace requires sign-in.",
   prepare: (_fields, url) => url,
 };
 
@@ -665,10 +666,10 @@ const antigravityWebPlugin: ActionDefinition = {
 
 const antigravityPlugin: ActionDefinition = {
   id: "plugin", label: "Open marketplace plugin", url: "antigravity://plugin/",
-  behavior: "launch", evidence: "documented", sources: [antigravityPlugins],
+  behavior: "launch", evidence: "verified", sources: [antigravityPlugins, antigravityDesktopMarketplaceProof],
   fields: { target: "", marketplace: "" }, required: ["target"],
   inputs: [input("target", "Plugin name or copied native link", "firebase"), input("marketplace", "Marketplace", "antigravity-plugins-partners")],
-  note: "Opens the plugin’s details in the signed-in app. Leave marketplace blank for Google’s catalog.",
+  note: "Opened the exact Firebase and Stripe details in the signed-in macOS app. Leave marketplace blank for Google’s catalog.",
   prepare: ({ target, marketplace }, url) => {
     if (!target || unsafeCharacters.test(target) || (marketplace && !slug.test(marketplace))) return null;
     const value = target.trim();
@@ -680,10 +681,10 @@ const antigravityPlugin: ActionDefinition = {
 
 const antigravitySkill: ActionDefinition = {
   id: "skill", label: "Open marketplace skill", url: "antigravity://customizations/marketplaces/",
-  behavior: "launch", evidence: "documented", sources: [antigravityPlugins],
+  behavior: "launch", evidence: "documented", sources: [antigravityPlugins, antigravityDesktopMarketplaceProof],
   fields: { target: "", marketplace: "" }, required: ["target"],
-  inputs: [input("target", "Skill name or copied native link", "firebase-basics"), input("marketplace", "Marketplace", "antigravity-plugins-official")],
-  note: "Provide the marketplace with a skill name, or paste the native skill link. Viewing the skill requires sign-in.",
+  inputs: [input("target", "Standalone skill name or native link"), input("marketplace", "Marketplace", "antigravity-plugins-official")],
+  note: "Use a standalone Marketplace skill link. For a skill bundled in a plugin, open the plugin’s Skills tab.",
   prepare: ({ target, marketplace }, url) => {
     if (!target || unsafeCharacters.test(target) || (marketplace && !slug.test(marketplace))) return null;
     const value = target.trim();

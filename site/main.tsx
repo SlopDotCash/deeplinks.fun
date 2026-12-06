@@ -232,8 +232,8 @@ const DESTINATION_EXAMPLES: readonly DestinationExample[] = [
   { agent: "antigravity", label: "Marketplace plugin", inputLabel: "Antigravity plugin name or copied link",
     placeholder: "firebase", action: "plugin", linkLabel: "Open an Antigravity Marketplace plugin" },
   { agent: "antigravity", label: "Marketplace skill", inputLabel: "Copied Antigravity skill link",
-    placeholder: "antigravity://customizations/marketplaces/antigravity-plugins-official/skills/firebase-basics",
-    action: "skill", platform: "desktop", linkLabel: "Open an Antigravity Marketplace skill" },
+    placeholder: "antigravity://customizations/marketplaces/…/skills/…", action: "skill", platform: "desktop",
+    linkLabel: "Open an Antigravity Marketplace skill", note: "Paste a standalone Marketplace skill link. For a bundled skill, open its plugin and choose Skills." },
   { agent: "kimi", label: "Shared chat", inputLabel: "Kimi share link or ID",
     placeholder: "https://www.kimi.ai/share/…", action: "shared-chat" },
   { agent: "kimi", label: "Kimi+ assistant", inputLabel: "Kimi+ assistant ID or URL",
@@ -478,10 +478,6 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
         platform === "desktop"
           ? { target: "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe" }
           : { target: "firebase" },
-    },
-    skill: {
-      label: "Marketplace skill",
-      options: () => ({ target: "firebase-basics", marketplace: "antigravity-plugins-official" }),
     },
     "remote-session": {
       label: "Remote session",

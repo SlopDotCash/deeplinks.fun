@@ -1,0 +1,47 @@
+{
+  "checkedOnUtc": "2026-12-06",
+  "environment": {
+    "os": "macOS 26.2",
+    "architecture": "arm64",
+    "appVersion": "18.35363.2",
+    "bundleId": "com.anthropic.claudefordesktop",
+    "signer": "Anthropic PBC",
+    "teamIdentifier": "Q6L2SF6YDW",
+    "signatureVerifiedWithDeepStrictCheck": true,
+    "existingSignedInApp": true,
+    "browser": "Google Chrome 158.0.8127.108",
+    "playground": "https://deeplinks.fun/",
+    "playgroundRelease": "0.1.90"
+  },
+  "localFolder": {
+    "href": "claude://code/new?q=Native%20link%20test%20%2B%20caf%C3%A9%20%26%20%252F.%0ALeave%20this%20draft%20unsent.&folder=%2Fprivate%2Ftmp%2Fagent-deeplinks-antigravity-native.UPHQJB%2FClaude%20Code%20QA%20Caf%C3%A9%20%2B%20%26",
+    "review": "Trust this workspace?",
+    "exactScratchFolderDisplayedBeforeApproval": true,
+    "onlyEmptyScratchFolderApproved": true,
+    "exactScratchFolderSelectedAfterApproval": true,
+    "exactEditableDraft": "Native link test + café & %2F.\nLeave this draft unsent.",
+    "externalPromptCautionVisible": true,
+    "draftClearedAfterObservation": true,
+    "leftScratchWorkspace": true,
+    "scratchFolderStillEmpty": true
+  },
+  "sshReview": {
+    "href": "claude://code/new?q=Review%20this%20local-only%20SSH%20fixture.&ssh_host=127.0.0.1&ssh_port=49717&ssh_folder=%2Ftmp%2Fclaude-link-qa",
+    "review": "Add SSH connection",
+    "observedHost": "127.0.0.1",
+    "observedPort": "49717",
+    "remoteFolderEncoded": "/tmp/claude-link-qa",
+    "remoteFolderShownInConnectionReview": false,
+    "reviewCanceled": true,
+    "connectionAdded": false,
+    "listenerAcceptedConnections": 0,
+    "draftClearedAfterCancel": true
+  },
+  "browserAlwaysAllowChecked": false,
+  "promptSubmitted": false,
+  "method": "Exact links from the production Playground in Chrome, one-time OS handoff, and native accessibility observation scoped to the scratch controls. Private account and workspace details were excluded.",
+  "firstPartyDocumentation": [
+    "https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link",
+    "https://code.claude.com/docs/en/desktop#open-an-ssh-session-from-a-link"
+  ]
+}

@@ -306,7 +306,7 @@ const pluginChatUrl = getAgentLink("codex", "desktop", {
 
 See [research/plugin-links.md](research/plugin-links.md) for all supported action IDs, parameters, and provider requirements.
 
-Use **Antigravity → Marketplace plugin** with the name or native link from a Google Marketplace card. Pass it as `target` with `action: "plugin"`. Select Desktop to keep a copied native link, or select Web, iOS, or Android to open the matching public browser card. Use `action: "skill"` with a copied desktop skill link, or supply the skill name and its `marketplace`. [Google Marketplace link formats](https://antigravity.google/docs/build-plugins/#share-deep-links-to-your-plugin)
+Use **Antigravity → Marketplace plugin** with the name or native link from a Google Marketplace card. Pass it as `target` with `action: "plugin"`. Select Desktop to keep a copied native link, or select Web, iOS, or Android to open the matching public browser card. Use `action: "skill"` for a standalone Marketplace skill link, or supply that skill name and its `marketplace`. For a skill bundled in a plugin, open the plugin’s **Skills** tab. [Google Marketplace link formats](https://antigravity.google/docs/build-plugins/#share-deep-links-to-your-plugin)
 
 Use **Codex → Local plugin** or `getAgentLink("codex", "desktop", { action: "local-plugin", target: "my-plugin", marketplacePath: "/absolute/path/.agents/plugins/marketplace.json" })` to open a plugin in a local marketplace. Add `mode: "share"` to open the app’s share flow. The file must exist on the recipient’s computer. The `chatgpt` desktop target supports the same action. [OpenAI local plugin links](https://learn.chatgpt.com/docs/reference/commands#local-plugin)
 

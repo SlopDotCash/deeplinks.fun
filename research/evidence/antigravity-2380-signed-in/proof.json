@@ -1,0 +1,56 @@
+{
+  "checkedOnUtc": "2026-12-06",
+  "environment": {
+    "os": "macOS 26.2",
+    "architecture": "arm64",
+    "application": "Google Antigravity 2.38.0",
+    "bundleId": "com.google.antigravity",
+    "teamIdentifier": "EQHXZ8M8AV",
+    "signatureVerifiedWithDeepStrictCheck": true,
+    "existingSignedInApp": true,
+    "browser": "Google Chrome",
+    "playgroundUrl": "https://deeplinks.fun/",
+    "playgroundRelease": "0.1.90"
+  },
+  "cases": [
+    {
+      "control": "Antigravity: Marketplace",
+      "buttonStyle": "Icons + names",
+      "href": "antigravity://customizations/marketplaces",
+      "result": "Customizations heading, Marketplace and Installed links, Search customizations field, and public Firebase and Stripe cards"
+    },
+    {
+      "control": "Antigravity: Marketplace plugin",
+      "buttonStyle": "Icons + names",
+      "href": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+      "result": "Stripe main detail heading"
+    },
+    {
+      "control": "Open an Antigravity Marketplace plugin",
+      "buttonStyle": "Icons only",
+      "href": "antigravity://plugin/firebase",
+      "result": "Firebase main detail heading with Overview selected"
+    },
+    {
+      "control": "Open Antigravity",
+      "buttonStyle": "Icons + names",
+      "href": "antigravity://open?prompt=tell%20me%20about%20deeplinks.fun",
+      "result": "Exact editable Home composer value: tell me about deeplinks.fun",
+      "composerWasEmptyBeforeDispatch": true,
+      "composerClearedAfterObservation": true
+    },
+    {
+      "control": "Antigravity: Marketplace skill",
+      "buttonStyle": "Icons + names",
+      "href": "antigravity://customizations/marketplaces/antigravity-plugins-official/skills/firebase-basics",
+      "result": "Fallback to Customizations Marketplace browse; no individual skill opened",
+      "separateUiPath": "Firebase plugin → Skills → /firebase-basics opened the read-only skill preview"
+    }
+  ],
+  "observation": "Trusted Chrome Playground clicks with macOS accessibility observations. The browser showed its one-time Open Antigravity confirmation with Always allow unchecked. Private sidebar content and identifiers were excluded from this record.",
+  "promptSubmitted": false,
+  "pluginInstalled": false,
+  "skillInstalled": false,
+  "priorConversationRestored": true,
+  "firstPartyDocumentation": "https://antigravity.google/docs/build-plugins/#share-deep-links-to-your-plugin"
+}
