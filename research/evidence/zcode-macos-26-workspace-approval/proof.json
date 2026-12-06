@@ -50,5 +50,27 @@
   "screenshots": {
     "review.png": "280dd2fc03a88b977ae5bbf7d109234e5ecdfbeb2e3bcd8655c2b4d2d821aa17",
     "after-approval.png": "550029c83de832f646b7803fc84a1bc2977f73b53261b8b6b433fa8de6406368"
+  },
+  "optionalSignInCheckpoint": {
+    "qaCommit": "aa3ad4dfd29f5c3d6c2155fe6cc558e5e1699c8a",
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47623296896/job/145999022433",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47623296896/artifacts/15975629655",
+    "artifactSha256": "cb57c9c41ead6d1eacdc7b6af589fe7dae6d9aaf2f9784dc0829fbdb0898a839",
+    "exactUri": "zcode://workspace/open?path=%2Fprivate%2Ftmp%2Fzebra6896",
+    "decodedFolder": "/private/tmp/zebra6896",
+    "pid": 5082,
+    "approvalClicked": true,
+    "loginReady": true,
+    "openedApiKeyPanel": true,
+    "apiKeyFieldEmpty": true,
+    "visibleOptionalControl": "Skip for now",
+    "skipClicked": false,
+    "editorSelectionVerified": false,
+    "accountUsed": false,
+    "consentAccepted": false,
+    "promptSubmitted": false,
+    "source": "https://github.com/zai-org/ZCode/blob/v4.0.0/packages/ui/src/login/LoginApiKeyForm.tsx#L124-L131",
+    "screenshot": "api-key-panel.png",
+    "screenshotSha256": "fcd65421a4e652cdf375c80ecb6668aaac5d5f3a60222b903651a3211fa6900f"
   }
 }
