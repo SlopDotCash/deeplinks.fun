@@ -4,6 +4,10 @@
   "tagCommit": "10e3e174bbc91171d099b4b7ff10839ea8f208f6",
   "githubRelease": "https://github.com/SlopDotCash/deeplinks.fun/releases/tag/v0.1.103",
   "githubReleaseWorkflow": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47685783864",
+  "hostedReleaseBuild": {
+    "job": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47685783864/job/146196865061",
+    "conclusion": "success"
+  },
   "assetPublication": "Uploaded the tested archive and tarball directly from the clean tagged checkout. The standalone tarball, embedded tarball, and public demo passed byte comparisons.",
   "githubZipSha256": "84161c91f86e034932ca02fc7f40febe002e46983a0d556b8c239648aea44772",
   "githubTarballAndZipTarballSha256": "ed663216ecd5c313914caad165fa2962388a03e481d64c35010bc896428c8b01",
@@ -31,6 +35,10 @@
   "browserResults": ["preview-matrix.json", "production-matrix.json", "preview-selector.json", "production-selector.json"],
   "productionInstallResults": "production-installs.json",
   "productionInstallVersions": {"GitHub release":"0.1.103","npm registry":"0.1.97"},
+  "nativeFollowUp": [
+    "../opencode-android-0825-copied-session/proof.json",
+    "../hermes-linux-xdg/arm64-appimage-receipt.json"
+  ],
   "npmRegistry": {
     "publishJob": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47685783806/job/146196864863",
     "registryResult": "E404 on publish PUT",
