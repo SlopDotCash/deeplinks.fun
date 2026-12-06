@@ -1,0 +1,101 @@
+{
+  "observedUtc": "2026-12-06T14:19:41Z",
+  "runner": "https://github.com/lalalune/agent-deeplinks/actions/runs/47660174314/job/146115677889",
+  "qaCommit": "b6f45974389e107cecffa284273656bafd781e49",
+  "artifact": "kimi-320-public-links-native",
+  "npm": {
+    "version": "0.1.94",
+    "tarballSha256": "01f81603058ff734949974cc600346f2664a0afeb7fc49e1599bbf10c25e917b"
+  },
+  "android": {
+    "api": 35,
+    "release": "15",
+    "abi": "arm64-v8a",
+    "runtime": "Disposable redroid ARM64 without native bridge",
+    "stockBrowser": "org.chromium.webview_shell 1.0",
+    "webView": "com.android.webview 128.0.6613.88"
+  },
+  "apk": {
+    "package": "com.moonshot.kimichat",
+    "version": "3.2.0",
+    "build": 391,
+    "download": "https://appsupport.moonshot.cn/api/app/pkg/latest/android/download",
+    "resolvedDownload": "https://kimi-img.moonshot.cn/app/download/android/kimi_3.2.0.apk",
+    "sha256": "5f842f63736e515de0dd6837953a550b13bc5caab8e5a0c9a5a430b3e9cc2ba5",
+    "signingScheme": "APK Signature Scheme v2",
+    "signingCertSha256": "ffe237c0e032ca5d2ee217d685edf253382ac7c54316b5b7b7b099e40dbbec3b",
+    "signerAssociation": "https://kimi.onelink.me/.well-known/assetlinks.json"
+  },
+  "fixtures": {
+    "publicChat": "https://www.uneiaparjour.fr/kimi-k2/",
+    "assistantGallery": "https://www.kimi.com/kimiplus-square/zh"
+  },
+  "stockIntent": "ACTION_VIEW with CATEGORY_BROWSABLE and no component or package restriction",
+  "positiveResolverControl": {
+    "url": "https://kimi.onelink.me/BZg1/",
+    "candidate": "com.moonshot.kimichat/.MainActivity",
+    "dispatched": false
+  },
+  "cases": [
+    {
+      "exactSdkUrl": "https://www.kimi.ai/share/d1qvs6d96bk3t9j9ble0",
+      "browserAddress": "https://www.kimi.ai/share/d1qvs6d96bk3t9j9ble0",
+      "defaultActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "topResumedActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "kimiRestrictedQuery": "No activities found",
+      "kimiProcessAfter": "no PID",
+      "visibleTitle": "Educational Multiplication Game: Farm Themed Multiplication Tables",
+      "publishedTranscriptVisible": true,
+      "openAppBannerVisible": true,
+      "screenshot": "global-base-share-screen.png",
+      "screenshotSha256": "2f4f20fbf0513be46fd2f73545e570f53c7ef873999b114c9b0ea88b91f6c7f3"
+    },
+    {
+      "exactSdkUrl": "https://www.kimi.ai/share/en/d1qvs6d96bk3t9j9ble0",
+      "browserAddress": "https://www.kimi.ai/share/en/d1qvs6d96bk3t9j9ble0",
+      "defaultActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "topResumedActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "kimiRestrictedQuery": "No activities found",
+      "kimiProcessAfter": "no PID",
+      "visibleTitle": "Educational Multiplication Game: Farm Themed Multiplication Tables",
+      "publishedTranscriptVisible": true,
+      "openAppBannerVisible": true
+    },
+    {
+      "exactSdkUrl": "https://www.kimi.com/share/d1qvs6d96bk3t9j9ble0",
+      "browserAddress": "https://www.kimi.com/share/d1qvs6d96bk3t9j9ble0",
+      "defaultActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "topResumedActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "kimiRestrictedQuery": "No activities found",
+      "kimiProcessAfter": "no PID",
+      "visibleTitle": "Educational Multiplication Game: Farm Themed Multiplication Tables",
+      "publishedTranscriptVisible": true,
+      "openAppBannerVisible": true
+    },
+    {
+      "exactSdkUrl": "https://www.kimi.com/share/en/d1qvs6d96bk3t9j9ble0",
+      "browserAddress": "https://www.kimi.com/share/en/d1qvs6d96bk3t9j9ble0",
+      "defaultActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "topResumedActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "kimiRestrictedQuery": "No activities found",
+      "kimiProcessAfter": "no PID",
+      "visibleTitle": "Educational Multiplication Game: Farm Themed Multiplication Tables",
+      "publishedTranscriptVisible": true,
+      "openAppBannerVisible": true
+    },
+    {
+      "exactSdkUrl": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0",
+      "browserAddress": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0",
+      "defaultActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "topResumedActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "kimiRestrictedQuery": "No activities found",
+      "kimiProcessAfter": "no PID",
+      "visibleTitle": "Chat with Kimi 001号小客服",
+      "composerText": "",
+      "composerPlaceholder": "Ask anything, or task an agent…",
+      "screenshot": "plus-assistant-screen.png",
+      "screenshotSha256": "04a6150ff9ace2651ab0294bda3175e0c8932151dab9b3b0dff830903b35cef5"
+    }
+  ],
+  "scope": "Fresh disposable guest; publisher egress allowlist; URL dispatch and public browser content. Kimi app stayed stopped on all five openings. The transcript banner was left untouched in this run. No sign-in, app terms selection or prompt entry or submission."
+}
