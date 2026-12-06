@@ -11,7 +11,6 @@ const uri = readFileSync(join(output, 'url.txt'), 'utf8').trim();
 const app = join(root, 'apps/ZCode.app');
 const runner = join(root, 'observe');
 const run = (path, argv, timeout = 14000) => execFileSync(path, argv, {encoding: 'utf8', timeout}).trim();
-const bin = join(app, 'Contents/MacOS', run('/usr/bin/plutil', ['-extract', 'CFBundleExecutable', 'raw', join(app, 'Contents/Info.plist')]));
 const profiles = {
   HOME: 'home',
   ZCODE_HOME: 'zcode-home',
@@ -22,10 +21,7 @@ const profiles = {
 };
 const appEnv = Object.entries(profiles).flatMap(([key, directory]) => ['--env', key + '=' + join(root, directory)]);
 for (const key of ['ZAI_API_KEY', 'ZHIPUAI_API_KEY', 'ANTHROPIC_API_KEY', 'OPENAI_API_KEY']) appEnv.push('--env', key + '=');
-const owned = () => run('/bin/ps', ['-axww', '-o', 'pid=,command=']).split('\n').flatMap(line => {
-  const fields = line.match(/^\s*(\d+)\s+(.+)$/u);
-  return fields && (fields[2] === bin || fields[2].startsWith(bin + ' ')) ? [Number(fields[1])] : [];
-});
+const owned = () => run(runner, ['owner', app]).split('\n').filter(Boolean).map(Number);
 
 assert.equal(new URL(uri).searchParams.get('path'), fixture);
 assert.equal(realpathSync(run(runner, ['resolve', uri])), app);

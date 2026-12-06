@@ -20,6 +20,13 @@ func rows(_ screenshot: String) throws -> [(text: String, rect: CGRect)] {
 if mode == "resolve", let uri = URL(string: args[2]) {
     guard let handler = NSWorkspace.shared.urlForApplication(toOpen: uri) else { exit(1) }
     print(handler.path)
+} else if mode == "owner" {
+    let expected = URL(fileURLWithPath: args[2]).resolvingSymlinksInPath().path
+    for app in NSRunningApplication.runningApplications(withBundleIdentifier: "dev.zcode.app") {
+        if app.bundleURL?.resolvingSymlinksInPath().path == expected {
+            print(app.processIdentifier)
+        }
+    }
 } else if mode == "recognize" {
     for row in try rows(args[2]) { print(row.text) }
 } else if mode == "click" {
