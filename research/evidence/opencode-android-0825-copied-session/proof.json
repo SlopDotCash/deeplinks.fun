@@ -1,0 +1,65 @@
+{
+  "checkedOn": "2026-12-06",
+  "publisherApk": {
+    "url": "https://github.com/anomalyco/opencode-android/releases/download/v0.8.25/opencode-android.apk",
+    "version": "0.8.25",
+    "build": 1070,
+    "digestSha256": "655c4680508e0e9aba6c871ad80f5c4e8a450fdf9f9d4354ca7d9bf15d7d2254",
+    "signerSha256": "20f14410393ac82a006493a4d3f2deaf4b348d391ab174b240c1ab1efec29441",
+    "distribution": "Official GitHub sideload APK",
+    "playSourceStamp": false
+  },
+  "emulator": {
+    "version": "16",
+    "api": 36,
+    "abi": "arm64-v8a",
+    "profile": "Disposable Android SDK emulator"
+  },
+  "sdk": {
+    "release": "https://github.com/SlopDotCash/deeplinks.fun/releases/tag/v0.1.102",
+    "tarballSha256": "73dbfc1d94afa5dc655e2b9863bb6705e9be6132c21aa5204380c3d209104d04",
+    "platform": "android",
+    "sessionInput": "Actual ID from the installed app\u2019s stock Copy Session ID menu"
+  },
+  "server": {
+    "release": "https://github.com/anomalyco/opencode/releases/tag/v2.4.5",
+    "version": "opencode v2.4.5",
+    "darwinArm64ZipSha256": "97077ee772f5ec5f6a5ab9c8365b1022c3fe83368f4aec83d38eb544dfb3400e",
+    "developerId": "Anomaly Innovations, Inc. (5NZ4Q7NXJ4)",
+    "bindAddress": "127.0.0.1",
+    "emulatorHostAlias": "10.0.2.2",
+    "nativePairingConfirmed": true
+  },
+  "nativeClipboardProducer": "https://github.com/anomalyco/opencode-android/blob/v0.8.25/feature/session/src/main/kotlin/ai/opencode/feature/session/SessionSheetFeature.kt#L271-L276",
+  "method": {
+    "copy": "Tapped the stock More menu\u2019s Copy Session ID row after verifying the row in the native screenshot",
+    "paste": "Used the native Android Paste popup in the second idle session and read back the actual editable value with UI Automator",
+    "reopen": "Sent ordinary untargeted Android ACTION_VIEW / BROWSABLE intents generated from that clipboard value",
+    "coldReportedByAndroid": "COLD",
+    "activity": "ai.opencode.mobilecode/ai.opencode.app.MainActivity"
+  },
+  "roundTrip": {
+    "copiedThroughNativeMenu": true,
+    "nativePasteReadFromSeparateUnsentComposer": "ses_db35eddd7ffeERl0NU5nOfcjxa",
+    "serverFixtureSessionId": "ses_db35eddd7ffeERl0NU5nOfcjxa",
+    "copiedIdMatchedServerFixture": true,
+    "urlFromActualCopy": "opencode://session/ses_db35eddd7ffeERl0NU5nOfcjxa",
+    "controlSession": "OpenCode A Target idle session",
+    "destinationTitle": "OpenCode A Default idle session",
+    "warmSameProcess": true,
+    "coldNewProcess": true,
+    "restoredEditableComposerEmpty": true,
+    "databaseBeforeAndAfter": {
+      "session_v2": 2,
+      "session_message": 0,
+      "account": 0
+    },
+    "screenshots": {
+      "copy-menu.png": "d63dca0800b80c1b79115093fa39066945c17056585deb8a065255ffb5d4735b",
+      "pasted-native-copy.png": "71cfaa42c07929fe866fb8ab3e0dc8f26a802e9aacedfc4ab3dc550dff12a4ec",
+      "warm-copy-restore.png": "343ea9380fcaf33d3962c07d0a43b09544713b973f5bd8aa3e85bde838fd90a0",
+      "cold-copy-restore.png": "a347f0a7a5ec7e82b7c3534b9a7b82c9746e0412405854902db28786c520effa"
+    }
+  },
+  "scope": "Only a fresh emulator and scratch loopback server were used. No account or provider credentials were configured. The clipboard fixture was never sent."
+}
