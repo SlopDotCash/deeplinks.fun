@@ -206,7 +206,9 @@ try {
   assert.equal(proof.filePresentAfterChoice, action === "rule", "Unexpected scratch home file outcome");
   if (action === "rule") {
     proof.writtenRule = readFileSync(file, "utf8");
-    assert.equal(proof.writtenRule, marker, "Approved rule did not save the exact text");
+    const expectedRule = "---\nalwaysApply: true\n---\n\n" + marker + "\n";
+    assert.equal(proof.writtenRule, expectedRule, "Approved rule body or always-apply frontmatter differed");
+    proof.ruleUsesAlwaysApplyFrontmatter = true;
     writeFileSync(join(evidence, "approved-rule.mdc"), proof.writtenRule);
     proof.reviewApproved = true;
   }
