@@ -563,6 +563,8 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     design: { label: "Design", options: () => ({}) },
     "deep-research": { label: "Deep Research", options: () => ({}) },
     "3d-make": { label: "3D Make", options: () => ({}) },
+    marketplace: { label: "Plugins", options: () => ({}) },
+    skills: { label: "Skill Store", options: () => ({}) },
     "assistant-gallery": { label: "Explore Kimi+", options: () => ({}) },
     assistant: { label: "Kimi+ assistant example", options: () => ({ target: "conphm0t7laghegf9jv0" }) },
     "published-app": {

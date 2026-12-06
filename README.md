@@ -350,6 +350,8 @@ Use **Kimi → Published site** with the `https://<name>.ok.kimi.link/` address 
 
 The Web tab also links to Kimi’s dedicated Slides, Docs, Sheets, Design, Deep Research, and 3D Make tools. Use the corresponding action `slides`, `docs`, `sheets`, `design`, `deep-research`, or `3d-make` to open a tool directly. [Kimi workspace checks](research/evidence/kimi-web-tools/proof.json)
 
+Choose **Kimi → Plugins** or **Kimi → Skill Store** on Web, iOS, or Android. Use `getAgentLink("kimi", platform, { action: "marketplace" })` for Plugins and `action: "skills"` for the Skill Store. Kimi asks signed-out visitors to sign in at the catalog URL. [Kimi Plugins](https://www.kimi.ai/features/plugins) · [Kimi Skills](https://www.kimi.ai/features/skills) · [Browser and Android checks](research/evidence/kimi-catalogs/proof.json)
+
 Use **Kimi → Explore Kimi+** to browse public assistants, or paste an assistant link under **Kimi+ assistant**. In your app, use `action: "assistant-gallery"` for the English gallery, add `target: "zh"` for Simplified Chinese, or use `action: "assistant"` with the assistant URL or ID. The links are available on Web, iOS, and Android. [Kimi+ gallery](https://www.kimi.com/kimiplus-square/en)
 
 Use **Kimi Code → Remote Control device or session** for a link copied from Kimi Code Desktop, `kimi rc`, or the CLI’s `/remote-control` command. Pass it to `getAgentLink("kimi-code", platform, { action: "remote-computer", target: copiedUrl })` on web, iOS, or Android. Sign in with the same Kimi account and region as the host. [Kimi Code Remote Control](https://www.kimi.com/code/docs/en/kimi-code-cli/guides/remote-control.html)

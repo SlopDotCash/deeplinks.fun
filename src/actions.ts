@@ -102,6 +102,7 @@ const claudeArtifactDocs = "https://support.claude.com/en/articles/9547008-share
 const claudeCodeArtifactDocs = "https://code.claude.com/docs/en/artifacts#share-an-artifact";
 const claudeAppleAssociation = "https://claude.ai/.well-known/apple-app-site-association";
 const claudeArtifactProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-artifacts/proof.json";
+const claudeAndroidArtifactProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-android-artifacts/proof.json";
 const claudeScheduledDocs = "https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork";
 const claudeScheduledAndProjectProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-scheduled-and-projects/proof.json";
 const claudeArtifactPath = /^\/(?:artifact|public\/artifacts)\/[A-Za-z0-9_-]+\/?$/u;
@@ -965,13 +966,15 @@ function claudeArtifact(kind: "claude" | "claude-code", platform: "web" | "ios" 
   const path = code ? claudeCodeArtifactPath : claudeArtifactPath;
   return {
     id: "artifact", label: `Open a ${name} artifact`, url,
-    behavior: platform === "ios" ? "handoff" : "launch",
+    behavior: platform === "web" ? "launch" : "handoff",
     evidence: platform === "ios" ? "source" : "verified",
-    sources: [code ? claudeCodeArtifactDocs : claudeArtifactDocs, claudeAppleAssociation, claudeArtifactProof],
+    sources: [code ? claudeCodeArtifactDocs : claudeArtifactDocs, claudeAppleAssociation, claudeArtifactProof,
+      ...(platform === "android" ? [claudeAndroidArtifactProof] : [])],
     fields: { target: "" }, required: ["target"],
     inputs: [input("target", `Copied ${name} artifact URL`, url + (code ? "code/artifact/…" : "artifact/…"))],
     note: platform === "ios" ? "Clean links match the installed app. Copied draft or view links can open in a browser."
-      : "Opens the shared artifact with its existing access settings and preserves the copied view or version.",
+      : platform === "android" ? "Verified app links can open installed Claude. In a signed-out app they reached Claude sign-in."
+      : "Preserves the copied view or version. On Android, the system may open installed Claude even with the browser-only fragment.",
     prepare: ({ target }) => {
       const link = target && readLink(target.trim(), url);
       if (!link || !path.test(link.pathname)) return null;
@@ -1572,6 +1575,20 @@ const kimiWebToolActions = ([
   prepare: (_fields, url) => url,
 }));
 
+const kimiCatalogActions = ([
+  { id: "marketplace", label: "Open Kimi Plugins", url: "https://www.kimi.ai/plugins",
+    source: "https://www.kimi.ai/features/plugins" },
+  { id: "skills", label: "Open Kimi Skill Store", url: "https://www.kimi.ai/skills",
+    source: "https://www.kimi.ai/features/skills" },
+] satisfies (Pick<ActionDefinition, "id" | "label" | "url"> & { source: string })[]).map<ActionDefinition>(({ source, ...action }) => ({
+  ...action,
+  sources: [source, "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/kimi-catalogs/proof.json"],
+  behavior: "launch", evidence: "verified",
+  fields: {}, required: [], inputs: [],
+  note: "Opens the catalog in a browser. Kimi asks signed-out visitors to sign in.",
+  prepare: (_fields, url) => url,
+}));
+
 const kimiShareId = /^(?:[a-z0-9]{20}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/iu;
 const kimiShareLocales: Readonly<Record<string, readonly string[]>> = {
   "https://www.kimi.ai": ["ar", "zh-hans", "zh-hant", "en", "fr", "de", "id", "it", "ja", "ko", "pt-br", "ru", "es-419", "th", "tr", "vi"],
@@ -2012,9 +2029,10 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     android: [zcodeSharedChat, zcodeManageShares, zcodeRemoteComputer],
   },
   kimi: {
-    web: [kimiAgentMode, kimiAgentSwarm, kimiWebsiteBuilder, ...kimiWebToolActions, kimiPlusGallery, kimiPlusAssistant, kimiSharedChat, kimiPublishedSite],
-    ios: [kimiPlusGallery, kimiPlusAssistant, kimiSharedChat, kimiPublishedSite, kimiIosInstall],
-    android: [kimiPlusGallery, kimiPlusAssistant, kimiSharedChat, kimiPublishedSite, kimiAndroidInstall],
+    web: [kimiAgentMode, kimiAgentSwarm, kimiWebsiteBuilder, ...kimiWebToolActions, ...kimiCatalogActions,
+      kimiPlusGallery, kimiPlusAssistant, kimiSharedChat, kimiPublishedSite],
+    ios: [...kimiCatalogActions, kimiPlusGallery, kimiPlusAssistant, kimiSharedChat, kimiPublishedSite, kimiIosInstall],
+    android: [...kimiCatalogActions, kimiPlusGallery, kimiPlusAssistant, kimiSharedChat, kimiPublishedSite, kimiAndroidInstall],
   },
   "kimi-code": {
     desktop: [kimiCodeSavedSession],

@@ -1,0 +1,97 @@
+{
+  "checkedOn": "2026-12-06",
+  "hostedJob": "https://github.com/lalalune/agent-deeplinks/actions/runs/47673156768/job/146156766355",
+  "qaCommit": "08d045dd3b41da35a4aa6bde36049b093bb5ad01",
+  "rawArchive": {
+    "url": "https://github.com/lalalune/agent-deeplinks/actions/runs/47673156768/artifacts/15997497576",
+    "sha256": "59fcc33b53eb4d488f67f7b46d09d3e12e54155340410c890a0df804e2414717"
+  },
+  "runtime": {
+    "os": "Android 15",
+    "sdk": 35,
+    "abi": "arm64-v8a",
+    "package": "com.anthropic.claude",
+    "version": "1.261203.19",
+    "versionCode": 26120319,
+    "publisherAssociation": "https://claude.ai/.well-known/assetlinks.json",
+    "associationState": "verified",
+    "signingCertificateSha256": "305a1e8a432e5ec0c612b2465359c3b88e3c95d6253599ac6088562b818b64a0",
+    "apkSha256": {
+      "com.anthropic.claude-26120319-config.arm64_v8a.apk": "674941e791163a8ea8b8b15d73dbaff3760b141ef2a704add640fc8ffad15f90",
+      "com.anthropic.claude-26120319-config.xxhdpi.apk": "62917253f23e55f5b9b1584f0bbfd097170bc913ac97930cb2def060cf9e9dda",
+      "com.anthropic.claude-26120319.apk": "95e06798b3544360847ddd9ae3639b71b73bb71457b0c1cf3563e91a69acf25a"
+    }
+  },
+  "inputLibrary": {
+    "registryVersion": "0.1.96",
+    "sha256": "95cad6d85cbb1e8918d15e02d11199a3b8b983ad8ae7fd8e6367555148bb8e5e"
+  },
+  "exactStockUntargetedViewIntents": [
+    {
+      "case": "native-new-control",
+      "exactPublishedUrl": "https://claude.ai/new",
+      "resolveActivity": "android/com.android.internal.app.ResolverActivity",
+      "firstStartedActivity": "com.anthropic.claude/.mainactivity.MainActivity",
+      "launchState": "COLD",
+      "activityAfterFiveSeconds": "com.anthropic.claude/.mainactivity.MainActivity",
+      "observedVisibleText": [
+        "The AI for problem solvers",
+        "Continue with Google"
+      ]
+    },
+    {
+      "case": "native-legacy-artifact",
+      "exactPublishedUrl": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611",
+      "resolveActivity": "android/com.android.internal.app.ResolverActivity",
+      "firstStartedActivity": "com.anthropic.claude/.mainactivity.MainActivity",
+      "launchState": "COLD",
+      "activityAfterFiveSeconds": "com.anthropic.claude/.mainactivity.MainActivity",
+      "observedVisibleText": [
+        "The AI for problem solvers",
+        "Continue with Google"
+      ]
+    },
+    {
+      "case": "native-modern-artifact",
+      "exactPublishedUrl": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw",
+      "resolveActivity": "android/com.android.internal.app.ResolverActivity",
+      "firstStartedActivity": "com.anthropic.claude/.mainactivity.MainActivity",
+      "launchState": "COLD",
+      "activityAfterFiveSeconds": "com.anthropic.claude/.mainactivity.MainActivity",
+      "observedVisibleText": [
+        "The AI for problem solvers",
+        "Continue with Google"
+      ]
+    },
+    {
+      "case": "native-code-view",
+      "exactPublishedUrl": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview",
+      "resolveActivity": "android/com.android.internal.app.ResolverActivity",
+      "firstStartedActivity": "com.anthropic.claude/.mainactivity.MainActivity",
+      "launchState": "COLD",
+      "activityAfterFiveSeconds": "com.anthropic.claude/.mainactivity.MainActivity",
+      "observedVisibleText": [
+        "The AI for problem solvers",
+        "Continue with Google"
+      ]
+    },
+    {
+      "case": "web-modern-flag",
+      "exactPublishedUrl": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw#no_universal_links",
+      "resolveActivity": "android/com.android.internal.app.ResolverActivity",
+      "firstStartedActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "launchState": "COLD",
+      "activityAfterFiveSeconds": "com.anthropic.claude/.mainactivity.MainActivity",
+      "observedVisibleText": [
+        "The AI for problem solvers",
+        "Continue with Google"
+      ]
+    }
+  ],
+  "representativeScreenshot": {
+    "path": "code-artifact-sign-in.png",
+    "case": "native-code-view",
+    "sha256": "c8bce82389ce8c0b36279c93d8f612b48b765efc60fcd94aed021523322c5c7d"
+  },
+  "scope": "Each tested link reached native Claude sign-in. The app was signed out throughout. No artifact rendering or restored post-login destination was observed. The modern URL with the Apple browser-only fragment started in the Android WebView browser and ended in Claude."
+}

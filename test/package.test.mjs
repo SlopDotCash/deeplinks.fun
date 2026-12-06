@@ -119,6 +119,7 @@ test("opens Claude artifacts with their copied view and access parameters", () =
       assert.equal(getAgentLink(agent, "web", { action: "artifact", target, prompt: "Do this" }), null);
     }
     assert.equal(getAgentRoute(agent, "ios", "artifact").behavior, "handoff");
+    assert.equal(getAgentRoute(agent, "android", "artifact").behavior, "handoff");
   }
   for (const target of [
     live.replace("https://", "http://"), live.replace("https://", "https://user@"),
@@ -2112,6 +2113,26 @@ test("opens Kimi web Agent modes and dedicated tools with empty composers", () =
     for (const iconOnly of [true, false]) {
       const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "kimi", platform: "web", options, iconOnly }));
       assert.ok(markup.includes(`href="${url.replaceAll("&", "&amp;")}"`));
+    }
+  }
+});
+
+test("opens Kimi Plugins and Skill Store in desktop and mobile browsers", () => {
+  const destinations = {
+    marketplace: "https://www.kimi.ai/plugins",
+    skills: "https://www.kimi.ai/skills",
+  };
+  for (const [action, url] of Object.entries(destinations)) {
+    const options = { action };
+    assert.equal(getAgentLink("kimi", "desktop", options), null);
+    for (const platform of ["web", "ios", "android"]) {
+      assert.equal(getAgentLink("kimi", platform, options), url);
+      assert.equal(getAgentRoute("kimi", platform, action).behavior, "launch");
+      assert.equal(getAgentLink("kimi", platform, { ...options, prompt: "Unsent example" }), null);
+      for (const iconOnly of [true, false]) {
+        const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "kimi", platform, options, iconOnly }));
+        assert.ok(markup.includes(`href="${url}"`));
+      }
     }
   }
 });
