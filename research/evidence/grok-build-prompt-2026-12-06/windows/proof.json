@@ -1,0 +1,73 @@
+{
+  "observedAtUtc": "2026-12-06",
+  "testedRoutes": {
+    "warm": {
+      "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47617566356/job/145981079156",
+      "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47617566356/artifacts/15973759299",
+      "artifactSha256": "d47eeb3e30a24037822dca3c9208a2555770758fa119bb0d67a5dbb153b983e2",
+      "os": "Windows Server 2025 Datacenter",
+      "windowsVersion": "Microsoft Windows NT 10.0.26100.0",
+      "nativeAppVersion": "3.33.23",
+      "nativeProductName": "Grok Build",
+      "installerAuthenticode": "Valid",
+      "executableAuthenticode": "Valid",
+      "publisher": "CN=\"Anysphere, Inc.\", O=\"Anysphere, Inc.\", L=San Francisco, S=California, C=US",
+      "officialSystemInstaller": "https://downloads.cursor.com/production/2e11a4762cfadb754c867325465bb36973a214ed/win32/x64/system-setup/CursorSetup-x64-3.33.23.exe",
+      "installerSha256": "54a6c18c28776d4a48d104c2376ef2038ba7d8aa6d2c2f114b7dc792f5de6dad",
+      "library": "agent-deeplinks@0.1.82",
+      "librarySha256": "286533b47829db482337ca557a8ddd5ebde82d23232e7c72f7d3fb21612fd934",
+      "stockWindowsHandlerCommand": "\"D:\\a\\_temp\\grok-build-win82\\installed\\Cursor.exe\" --open-url -- \"%1\"",
+      "exactUri": "cursor://anysphere.cursor-deeplink/prompt?text=Synthetic%2520prompt%2520%252B%2520%2526%2520sample%2520%25252F%250AExact%2520draft%2520review",
+      "stockShellAccepted": true,
+      "exactUriInShellProcess": true,
+      "nativeWindowTitle": "Grok Build [Administrator]",
+      "nativeWindowProcessId": 3592,
+      "nativeWindowHandle": 131638,
+      "exactReviewText": "Synthetic prompt + & sample %2F\nExact draft review",
+      "reviewChoices": [
+        "Cancel",
+        "Create Chat"
+      ],
+      "reusedOriginalProcessAndWindow": true,
+      "usedAccount": false,
+      "submittedPrompt": false,
+      "clickedReview": false,
+      "screenshot": "warm-native-review.png",
+      "screenshotSha256": "3f8e967522d08cddf5383a60df630ae2c81cbcf86aa3b899dde8875e2db93bb7"
+    },
+    "cold": {
+      "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47617566356/job/145981079360",
+      "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47617566356/artifacts/15973483655",
+      "artifactSha256": "82791db727a0e2f999036d00a2aa43c21d0841dcf1f14a13e06235ad88af4411",
+      "os": "Windows Server 2025 Datacenter",
+      "windowsVersion": "Microsoft Windows NT 10.0.26100.0",
+      "nativeAppVersion": "3.33.23",
+      "nativeProductName": "Grok Build",
+      "installerAuthenticode": "Valid",
+      "executableAuthenticode": "Valid",
+      "publisher": "CN=\"Anysphere, Inc.\", O=\"Anysphere, Inc.\", L=San Francisco, S=California, C=US",
+      "officialSystemInstaller": "https://downloads.cursor.com/production/2e11a4762cfadb754c867325465bb36973a214ed/win32/x64/system-setup/CursorSetup-x64-3.33.23.exe",
+      "installerSha256": "54a6c18c28776d4a48d104c2376ef2038ba7d8aa6d2c2f114b7dc792f5de6dad",
+      "library": "agent-deeplinks@0.1.82",
+      "librarySha256": "286533b47829db482337ca557a8ddd5ebde82d23232e7c72f7d3fb21612fd934",
+      "stockWindowsHandlerCommand": "\"D:\\a\\_temp\\grok-build-win82\\installed\\Cursor.exe\" --open-url -- \"%1\"",
+      "exactUri": "cursor://anysphere.cursor-deeplink/prompt?text=Synthetic%2520prompt%2520%252B%2520%2526%2520sample%2520%25252F%250AExact%2520draft%2520review",
+      "stockShellAccepted": true,
+      "exactUriInShellProcess": true,
+      "nativeWindowTitle": "Grok Build Agents",
+      "nativeWindowProcessId": 2352,
+      "nativeWindowHandle": 655390,
+      "signInVisible": true,
+      "visibleChoices": [
+        "Log In",
+        "Sign Up"
+      ],
+      "externalPromptReviewVisible": false,
+      "usedAccount": false,
+      "submittedPrompt": false,
+      "clickedReview": false,
+      "screenshot": "cold-native-sign-in.png",
+      "screenshotSha256": "9bcd66f02879a80761017557ba494bccd3941f79c3e159fd94ad36ab32cea80d"
+    }
+  }
+}
