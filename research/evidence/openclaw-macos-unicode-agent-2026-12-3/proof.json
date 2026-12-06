@@ -1,0 +1,56 @@
+{
+  "checkedAtUtc": "2026-12-06T16:09:17Z",
+  "run": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47670986530/job/146149792669",
+    "commit": "292c47c0b2fe41a1942c528559c338a83ca5f707",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47670986530/artifacts/15997100682",
+    "artifactSha256": "3266a7bb387c3a7131a9781fac690f592f7a7c07ccc151dbd1f05aa2f0bc92f4",
+    "conclusion": "success"
+  },
+  "sdk": {
+    "publicNpmVersion": "0.1.96",
+    "npmTarballSha256": "95cad6d85cbb1e8918d15e02d11199a3b8b983ad8ae7fd8e6367555148bb8e5e",
+    "npmTarballSha512": "PAloX+eNt0B9AVVjXJcDGqICubLL2zW4A25o+0FoeYE9EbFnL5C3qbGoMVYyvTxsjhPV7PcGX6RA5bR/pvhA5A==",
+    "exactHref": "openclaw://agent?message=OpenClaw%20review%20%E2%80%94%20caf%C3%A9%20%E2%98%83%EF%B8%8F%0ASecond%20line%20%2B%20%26%20%252F%20%E6%9D%B1%E4%BA%AC%20%F0%9F%A7%AA",
+    "exactMessage": "OpenClaw review — café ☃️\nSecond line + & %2F 東京 🧪"
+  },
+  "app": {
+    "publisherZip": "https://github.com/openclaw/openclaw/releases/download/v2026.12.3/OpenClaw-2026.12.3-arm64.zip",
+    "publisherZipSha256": "9fdae57a6528fd3eaf099440bd2cba6e245f9d7bab5f20702c765bb485bd0c37",
+    "bundleIdentifier": "ai.openclaw.mac",
+    "deepStrictSignatureVerified": true,
+    "signingTeam": "FWJYW4S8P8",
+    "gatekeeper": "Notarized Developer ID",
+    "host": "Apple Silicon macOS 26.7.2 (25G332)",
+    "appVersion": "2026.12.3",
+    "dispatch": "Default stock Launch Services URL handler",
+    "taggedHandler": "https://github.com/openclaw/openclaw/blob/v2026.12.3/apps/macos/Sources/OpenClaw/DeepLinks.swift"
+  },
+  "gateway": {
+    "version": "2026.12.3",
+    "transport": "direct loopback",
+    "configuredAuth": "none",
+    "stateBeforeDispatch": "connected",
+    "transcriptFiles": 0,
+    "userMessages": 0,
+    "assistantMessages": 0,
+    "loopbackModelRequests": 0
+  },
+  "nativeConfirmation": {
+    "title": "Run OpenClaw agent?",
+    "fullBodyAccessibilityValue": "Run the agent with this message?\n\nOpenClaw review — café ☃️\nSecond line + & %2F 東京 🧪\n\nURL:\nopenclaw://agent?message=OpenClaw%20review%20%E2%80%94%20caf%C3%A9%20%E2%98%83%EF%B8%8F%0ASecond%20line%20%2B%20%26%20%252F%20%E6%9D%B1%E4%BA%AC%20%F0%9F%A7%AA",
+    "fullBodyUtf8Sha256": "aeee21516172668be799940643a73c381ccb83db8aede2515bc450629e04f322",
+    "buttons": [
+      "Run",
+      "Cancel"
+    ],
+    "verifiedNonemptyFrames": [
+      "title",
+      "body",
+      "Run",
+      "Cancel"
+    ],
+    "activatedButtons": [],
+    "evidenceBoundary": "XCTest accessibility verified the exact body and native frames. The app-scoped screenshot attachment shows the OpenClaw menu bar without the dialog."
+  }
+}
