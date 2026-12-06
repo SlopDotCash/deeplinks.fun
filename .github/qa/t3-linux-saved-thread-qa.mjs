@@ -264,10 +264,9 @@ try {
     const baselineMarker = "ARM64 baseline draft stays unsent";
     const baseline = getAgentLink("t3-code", "desktop", { prompt: baselineMarker });
     check("xdg-open", [baseline]);
-    const editor = page.locator("[contenteditable=true][data-lexical-editor=true]").filter({ visible: true }).first();
-    await page.waitForFunction(expected => [...document.querySelectorAll("[contenteditable=true][data-lexical-editor=true]")]
-      .some(node => node.getBoundingClientRect().width > 0 && node.innerText === expected), baselineMarker, { timeout: 35000 });
-    assert.notEqual(page.url(), "t3code://app/#/" + threadPath);
+    await page.getByText(baselineMarker, { exact: true }).waitFor({ state: "visible", timeout: 22000 });
+    assert.match(new URL(page.url()).hash, /^#\/draft\//u);
+    check("scrot", ["--overwrite", join(evidence, "warm-before-saved-thread.png")]);
     const warmWindow = await eventually("The signed app did not own its warm foreground window", 12000,
       () => foreground(desktop.pid));
 
@@ -279,9 +278,13 @@ try {
       const parts = new URL(location.href).hash.slice(1).split("?")[0].split("/").filter(Boolean).map(decodeURIComponent);
       return parts[0] === environmentId && parts[1] === threadId;
     }, { environmentId, threadId }, { timeout: 35000 });
-    await editor.waitFor({ timeout: 8500 });
-    const value = await editor.evaluate(node => node.innerText.trim());
-    assert.equal(value, "", "The saved thread's warm composer must remain blank");
+    const value = await page.evaluate(() => {
+      const editor = [...document.querySelectorAll("[contenteditable=true],textarea")].find(node =>
+        node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" &&
+        (node.isContentEditable || (node.tagName === "TEXTAREA" && !node.disabled && !node.readOnly)));
+      return editor ? (editor.value ?? editor.innerText).trimEnd() : null;
+    });
+    assert.equal(value, "", "The saved thread's warm composer must remain an empty editable control");
     const landedWindow = foreground(desktop.pid);
     assert.equal(landedWindow?.id, warmWindow.id);
     assert.deepEqual(projection(), seed);
@@ -290,7 +293,7 @@ try {
     check("scrot", ["--overwrite", join(evidence, "warm-existing-thread-blank.png")]);
 
   } catch (error) {
-    proof.warmObserverFailure = error.name;
+    proof.warmObserverFailure = error.message.split("\n")[0].replaceAll(scratch, "<scratch>").slice(0, 260);
     proof.warmCheckpoint = proof.lastStage;
     if (foreground(desktop.pid)) check("scrot", ["--overwrite", join(evidence, "warm-last-visible.png")]);
   }
