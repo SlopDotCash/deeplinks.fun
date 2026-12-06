@@ -72,5 +72,29 @@
     "source": "https://github.com/zai-org/ZCode/blob/v4.0.0/packages/ui/src/login/LoginApiKeyForm.tsx#L124-L131",
     "screenshot": "api-key-panel.png",
     "screenshotSha256": "fcd65421a4e652cdf375c80ecb6668aaac5d5f3a60222b903651a3211fa6900f"
+  },
+  "signedOutOnboardingCheckpoint": {
+    "qaCommit": "958453dba50337f3a6ff4087e457fd9f32c985dd",
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47624159059/job/146001711961",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47624159059/artifacts/15976608959",
+    "artifactSha256": "5b9f133ad6597096e1a4e006452d2e88bfe61c6920cad7fdc3a809e59664ac25",
+    "exactUri": "zcode://workspace/open?path=%2Fprivate%2Ftmp%2Fzebra9059",
+    "decodedFolder": "/private/tmp/zebra9059",
+    "pid": 7344,
+    "approvalClicked": true,
+    "openedApiKeyPanel": true,
+    "skipClicked": "Skip for now",
+    "visibleNextHeading": "What do you do?",
+    "visibleNextPrompt": "Choose the closest match to your everyday work.",
+    "onboardingFramesCaptured": 5,
+    "onboardingSelectionMade": false,
+    "editorSelectionVerified": false,
+    "accountUsed": false,
+    "credentialEntered": false,
+    "consentAccepted": false,
+    "promptSubmitted": false,
+    "source": "https://github.com/zai-org/ZCode/blob/v4.0.0/packages/ui/src/login/LoginApiKeyForm.tsx#L124-L131",
+    "screenshot": "first-run-onboarding.png",
+    "screenshotSha256": "ce535333c1a0b7e4b72198e17864b25bccffc46893134bffac937b770cf84097"
   }
 }
