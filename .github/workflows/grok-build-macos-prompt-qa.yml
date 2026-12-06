@@ -1,0 +1,83 @@
+name: Current signed Grok Build prompt on macOS
+on:
+  push:
+    branches: [codex/dec6-grok-build-macos-warm-native-qa]
+permissions:
+  contents: read
+jobs:
+  stock-launch:
+    runs-on: macos-15
+    timeout-minutes: 11
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [warm, cold]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify current official ARM64 disk image, app signature, and npm release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$(uname -m)" = arm64
+          scratch="$RUNNER_TEMP/grok-build-prompt"
+          out="$scratch/evidence"
+          mkdir -p "$out" "$scratch/sdk" "$scratch/mount" "$HOME/Applications"
+          { sw_vers; uname -m; } > "$out/system.txt"
+          channel='https://api2.cursor.sh/updates/download/golden/darwin-arm64/cursor/3.33'
+          download='https://downloads.cursor.com/production/2e11a4762cfadb754c867325465bb36973a214ed/darwin/arm64/GrokBuild-darwin-arm64.dmg'
+          test "$(curl -fsSI --proto '=https' --max-time 20 "$channel" | tr -d '\r' | awk 'tolower($1)=="location:" { print $2 }')" = "$download"
+          curl -fsSL --proto '=https' --retry 1 --connect-timeout 15 --max-time 160 --max-filesize 330000000 -D "$scratch/headers.txt" "$download" -o "$scratch/GrokBuild.dmg"
+          test "$(stat -f %z "$scratch/GrokBuild.dmg")" = 305488254
+          printf '%s  %s\n' 00d6a6c7cb2e41a8489a9220bcd75812ca6730c130037ef93d6bf1aee3c6a528 "$scratch/GrokBuild.dmg" | shasum -a 256 -c | tee "$out/dmg-check.txt"
+          tr -d '\r' < "$scratch/headers.txt" | grep -iFx 'etag: "075a5cb433a8437b953f38fcec1e3b2f-37"'
+          { printf '%s\n' "$channel" "$download"; shasum -a 256 "$scratch/GrokBuild.dmg"; } > "$out/official-download.txt"
+          curl -fsSL --proto '=https' --max-time 35 --max-filesize 400000 https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.81.tgz -o "$scratch/library.tgz"
+          printf '%s  %s\n' 0fa38c231245b2a4fb1b0ac723aaf00f4a27726f7e21c9c70e5543cecbf45101 "$scratch/library.tgz" | shasum -a 256 -c | tee "$out/sdk-check.txt"
+          tar -xzf "$scratch/library.tgz" -C "$scratch/sdk"
+          hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$scratch/mount" "$scratch/GrokBuild.dmg"
+          trap 'hdiutil detach "$scratch/mount" >/dev/null' EXIT
+          shopt -s nullglob
+          apps=("$scratch/mount/"*.app)
+          test "${#apps[@]}" = 1
+          app="$HOME/Applications/Grok Build.app"
+          test ! -e "$app"
+          ditto "${apps[0]}" "$app"
+          info="$app/Contents/Info.plist"
+          test "$(plutil -extract CFBundleShortVersionString raw "$info" | tee "$out/version.txt")" = 3.33.23
+          executable=$(plutil -extract CFBundleExecutable raw "$info")
+          id=$(plutil -extract CFBundleIdentifier raw "$info")
+          plutil -extract CFBundleURLTypes json "$info" > "$out/url-types.json"
+          grep -Fq '"cursor"' "$out/url-types.json"
+          lipo -archs "$app/Contents/MacOS/$executable" | tee "$out/architectures.txt" | grep -wq arm64
+          codesign --verify --strict --deep "$app"
+          codesign -dv --verbose=4 "$app" 2>&1 | tee "$out/codesign.txt"
+          grep -Fx 'TeamIdentifier=VDXQ22DGB9' "$out/codesign.txt"
+          spctl --assess --type execute --verbose=4 "$app" 2>&1 | tee "$out/gatekeeper.txt"
+          grep -Fx 'source=Notarized Developer ID' "$out/gatekeeper.txt"
+          /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$app"
+          printf '%s\n' "$id" > "$scratch/app-id.txt"
+          printf '%s\n' "$executable" > "$scratch/app-executable.txt"
+          printf '%s\n' "$id" > "$out/bundle-id.txt"
+          xcrun swiftc .github/qa/grok-build-prompt-macos.swift -o "$scratch/observe"
+      - name: Observe exact published prompt in the signed macOS app
+        shell: bash
+        env:
+          QA_SCENARIO: ${{ matrix.scenario }}
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/grok-build-prompt"
+          node .github/qa/grok-build-prompt-macos.mjs "$scratch" "$HOME/Applications/Grok Build.app" "$(cat "$scratch/app-id.txt")" "$(cat "$scratch/app-executable.txt")" "$QA_SCENARIO"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: grok-build-macos-prompt-${{ matrix.scenario }}
+          path: ${{ runner.temp }}/grok-build-prompt/evidence/
+          if-no-files-found: error
+          retention-days: 30
