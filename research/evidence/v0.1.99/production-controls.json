@@ -1,0 +1,117 @@
+{
+  "site": "https://deeplinks.fun/",
+  "scope": "Trusted clicks intercepted before leaving the Playground. Provider navigation was checked separately.",
+  "profiles": [
+    {
+      "profile": "Desktop Chromium",
+      "platform": "web",
+      "engineVersion": "158.0.8127.18",
+      "module": "/assets/index-Dw9X9mzd.js",
+      "sha256": "16bd7b49ace48145fef5f570abfa435f7f15ac300e56e5cd8ee2b57dc50e8716",
+      "controls": [
+        {
+          "agent": "claude-code",
+          "action": "projects",
+          "expected": "https://claude.ai/code/projects/browse#no_universal_links",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude-code",
+          "action": "scheduled-tasks",
+          "expected": "https://claude.ai/code/routines#no_universal_links",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude-code",
+          "action": "projects",
+          "expected": "https://claude.ai/code/projects/browse#no_universal_links",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude-code",
+          "action": "scheduled-tasks",
+          "expected": "https://claude.ai/code/routines#no_universal_links",
+          "iconOnly": true,
+          "trustedClick": true
+        }
+      ]
+    },
+    {
+      "profile": "iPhone WebKit",
+      "platform": "ios",
+      "engineVersion": "27.2",
+      "module": "/assets/index-Dw9X9mzd.js",
+      "sha256": "16bd7b49ace48145fef5f570abfa435f7f15ac300e56e5cd8ee2b57dc50e8716",
+      "controls": [
+        {
+          "agent": "claude-code",
+          "action": "projects",
+          "expected": "https://claude.ai/code/projects/browse",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude-code",
+          "action": "scheduled-tasks",
+          "expected": "https://claude.ai/code/routines",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude-code",
+          "action": "projects",
+          "expected": "https://claude.ai/code/projects/browse",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude-code",
+          "action": "scheduled-tasks",
+          "expected": "https://claude.ai/code/routines",
+          "iconOnly": true,
+          "trustedClick": true
+        }
+      ]
+    },
+    {
+      "profile": "Pixel Chromium",
+      "platform": "android",
+      "engineVersion": "158.0.8127.18",
+      "module": "/assets/index-Dw9X9mzd.js",
+      "sha256": "16bd7b49ace48145fef5f570abfa435f7f15ac300e56e5cd8ee2b57dc50e8716",
+      "controls": [
+        {
+          "agent": "claude-code",
+          "action": "projects",
+          "expected": "https://claude.ai/code/projects/browse",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude-code",
+          "action": "scheduled-tasks",
+          "expected": "https://claude.ai/code/routines",
+          "iconOnly": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude-code",
+          "action": "projects",
+          "expected": "https://claude.ai/code/projects/browse",
+          "iconOnly": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "claude-code",
+          "action": "scheduled-tasks",
+          "expected": "https://claude.ai/code/routines",
+          "iconOnly": true,
+          "trustedClick": true
+        }
+      ]
+    }
+  ]
+}

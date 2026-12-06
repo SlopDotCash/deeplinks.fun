@@ -1,0 +1,65 @@
+{
+  "version": "0.1.99",
+  "observedAt": "2026-12-06T17:08:09+00:00",
+  "tagCommit": "e7f7ad902f368b1506ea5712ae54dea25f6c124a",
+  "repository": "https://github.com/SlopDotCash/deeplinks.fun",
+  "githubRelease": "https://github.com/SlopDotCash/deeplinks.fun/releases/tag/v0.1.99",
+  "githubReleaseWorkflow": {
+    "url": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47675755967",
+    "conclusion": "success"
+  },
+  "ciBuildJob": {
+    "url": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47675755793",
+    "conclusion": "success"
+  },
+  "githubZipSha256": "40cca915155765a54babc21814e1f6e1f2c4e06513f579676cdcedcb8e353046",
+  "githubTarballAndZipTarballSha256": "cd6fea4f97b81403f1edf27f631bff082063c168f765caa3c22fd24508b26aca",
+  "freshInstalls": {
+    "zipReact18": {
+      "version": "0.1.99",
+      "react": "18.3.1",
+      "svgExports": 21,
+      "bothReactVariants": true,
+      "destinationsChecked": 158
+    },
+    "publicGitHubTarballReact19": {
+      "version": "0.1.99",
+      "react": "19.3.1",
+      "svgExports": 21,
+      "bothReactVariants": true,
+      "destinationsChecked": 158
+    }
+  },
+  "packageTestsPassed": 103,
+  "sitesMatchingGitHubZipDemo": [
+    "https://deeplinks.fun/",
+    "https://agent-deeplinks.pages.dev/",
+    "https://f0b9df19.agent-deeplinks.pages.dev/",
+    "https://playground.agent-deeplinks.pages.dev/",
+    "https://c3401a58.agent-deeplinks.pages.dev/",
+    "https://48762b77.agent-deeplinks.pages.dev/",
+    "https://repo-move-validation.agent-deeplinks.pages.dev/"
+  ],
+  "assetSha256": {
+    "index.html": "111b0213b89a8acbb280a7e3c76c233ddbd791f16d9ff3796065ee2fb0cb8b19",
+    "assets/index-Dw9X9mzd.js": "16bd7b49ace48145fef5f570abfa435f7f15ac300e56e5cd8ee2b57dc50e8716",
+    "assets/index-BZLJ_uRx.css": "a7f9c3d3799edfcd276a86530e6d5cfe8dc7dc8f0ea4e94419a5b356f210bbcf"
+  },
+  "browserCatalogProfilesPerBuild": 5,
+  "targetedTrustedClicksPerBuild": 12,
+  "controls": [
+    "preview-controls.json",
+    "production-controls.json"
+  ],
+  "matrix": [
+    "preview-matrix.json",
+    "production-matrix.json"
+  ],
+  "npmRegistry": {
+    "workflow": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47675755922",
+    "workflowStatusWhenChecked": "queued",
+    "observedLatest": "0.1.97",
+    "exactVersionHttpStatus": 404,
+    "publicationConfirmed": false
+  }
+}
