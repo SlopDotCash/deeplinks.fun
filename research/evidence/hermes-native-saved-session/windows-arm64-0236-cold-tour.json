@@ -1,0 +1,66 @@
+{
+  "run": "https://github.com/lalalune/agent-deeplinks/actions/runs/47636497619/job/146040789422",
+  "qaCommit": "3a221c84195017f566a3231b1a42ef2a693937d9",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47636497619/artifacts/15982841923",
+  "artifactSha256": "8e697faf019019f5f6db093bf2023be5e4d0ad0cd4de3365157278e4d2872da6",
+  "publisherReceipt": "https://hermes-assets.nousresearch.com/releases/tag/canary.20261204T064749Z-v0.23.6/handoff-win32-arm64.json",
+  "nativeRelease": {
+    "system": "Hosted Windows 11 ARM64",
+    "version": "0.23.6+canary.20261204T064749Z",
+    "sourceCommit": "709cf161f6472271382f0a3e60c6e3e653af7314",
+    "installedMachineId": "0xAA64",
+    "appxPackage": "NousResearch.HermesBundledCanary_26.1204.6.4749_arm64__e60prshbsznhj",
+    "asset": "https://hermes-assets.nousresearch.com/releases/tag/canary.20261204T064749Z-v0.23.6/HermesBundled-0.23.6%2Bcanary.20261204T064749Z-win-arm64.msix",
+    "assetBytes": 1934901476,
+    "assetSha256": "1c6211fba90722f91ad753beeff139d23c80d87abbc23a3c838b20bbd248a05a",
+    "signature": "Valid",
+    "publisher": "CN=Nous Research Inc., O=Nous Research Inc., L=Austin, S=Texas, C=US",
+    "stockInstallSeconds": 352.6,
+    "scheme": "hermes"
+  },
+  "library": {
+    "version": "0.1.90",
+    "tarballSha256": "c4b42a53107d74add304fec505be636bb484366e991642ac07d44ca9ab196b32"
+  },
+  "fixture": {
+    "nativeBundledGatewayReady": true,
+    "home": "Disposable hosted Windows profile",
+    "localProvider": {
+      "provider": "Local llama.cpp b12800",
+      "contextLength": 65536,
+      "model": "qwen3.5-0.8b-qa",
+      "listener": "loopback only"
+    },
+    "providerWasConfigured": true,
+    "inferenceMetricsRead": false,
+    "appAccount": false,
+    "promptSubmitted": false,
+    "databaseBefore": {
+      "sessions": 2,
+      "messages": 2,
+      "controlMostRecent": true,
+      "fixtureRowsExact": true
+    },
+    "databaseAfter": {
+      "sessions": 2,
+      "messages": 2,
+      "controlMostRecent": true,
+      "fixtureRowsExact": true
+    }
+  },
+  "coldObservation": {
+    "exactUri": "hermes://open/20261129_193301_a7f6d2",
+    "preexistingReceiverPids": [],
+    "stockShellAccepted": true,
+    "exactSessionDeliveryLogged": true,
+    "visibleSelectedSessionTitle": "Sable scratch session",
+    "otherVisibleUnselectedSession": "Pearl scratch session",
+    "visibleOverlay": "Hermes got a new look",
+    "visibleTranscriptVerified": false,
+    "composerVerified": false,
+    "warmDispatchAttempted": false,
+    "screenshot": "windows-arm64-0236-cold-tour.png",
+    "screenshotSha256": "f5f322885a2b1d256199a71f0d53e53761dc8229442cef3fed1e4dd220d40501"
+  },
+  "conclusion": "Windows UI Automation timed out waiting for the transcript and composer. The optional design tour stayed over the selected session."
+}
