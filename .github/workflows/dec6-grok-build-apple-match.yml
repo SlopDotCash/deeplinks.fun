@@ -1,0 +1,65 @@
+name: Grok Build retail iOS association after the Cursor rename
+
+on:
+  push:
+    branches: [codex/dec6-grok-build-apple-match]
+
+permissions:
+  contents: read
+
+jobs:
+  apple-association:
+    runs-on: macos-26
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify publication and run Apple's production rule matcher
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/grok-build-ios-evidence"
+          mkdir -p "$evidence"
+          cd "$evidence"
+          sw_vers > macos.txt
+          curl -fsSL --proto '=https' --max-time 20 --max-filesize 300000 https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.80.tgz -o sdk.tgz
+          printf '%s  %s\n' 48efd0848e91421c81348163cc7c4bd725870ccfc9fcff300601bcdd6dbdb3de sdk.tgz | shasum -a 256 -c
+          tar -xzf sdk.tgz
+          for domain in grok.com cursor.com; do
+            curl -fsSL --proto '=https' --max-time 20 --max-filesize 160000 "https://$domain/.well-known/apple-app-site-association" -o "$domain-origin.json"
+            curl -fsSL --proto '=https' --max-time 20 --max-filesize 160000 "https://app-site-association.cdn-apple.com/a/v1/$domain" -o "$domain-apple.json"
+            cmp <(jq -S . "$domain-origin.json") <(jq -S . "$domain-apple.json")
+          done
+          curl -fsSL --proto '=https' --max-time 15 --max-filesize 100000 'https://itunes.apple.com/lookup?id=6767085653&country=us' |
+            jq -e '.results[0] | select(.trackId==6767085653 and .namespace? == null and .trackName=="Grok Build" and .bundleId=="co.anysphere.cursor") | {trackId,trackName,bundleId,version,minimumOsVersion,currentVersionReleaseDate,sellerName,trackViewUrl}' > app-store.json
+          node --input-type=module > links.tsv <<'JS'
+          import assert from 'node:assert/strict';
+          import {getAgentLink} from './package/dist/index.js';
+          const id='bc-01234567-89ab-4cde-8f01-23456789abcd';
+          for (const [agent,domain,root,team] of [
+            ['cursor', 'cursor.com', '/agents', '/t/fixture/agents'],
+            ['grok-build','grok.com','/build/agents','/build/t/fixture'],
+          ]) {
+            const options=[['inbox',{},root],['cloud-agent',{cloudAgent:id},agent==='cursor'?root+'/'+id:'/build/'+id],['team-cloud-agent',{cloudAgent:'https://'+domain+team+'/'+id},team+'/'+id]];
+            for (const [key, opts, path] of options) {
+              const contact = getAgentLink(agent,'ios',opts);
+              assert.equal(contact,'https://'+domain+path);
+              console.log([agent+'-'+key,domain,contact].join('\t'));
+            }
+          }
+          JS
+          while IFS=$'\t' read -r key domain url; do
+            printf '%s\n' "$url" > "$key.txt"
+            sudo -n /usr/bin/swcutil verify -d "$domain" -j "$domain-apple.json" -u "$url" >> "$key.txt" 2>&1
+            cat "$key.txt"
+            grep -Eiq 'match(es|ed).*co\.anysphere\.cursor|co\.anysphere\.cursor.*match(es|ed)' "$key.txt"
+          done < links.tsv
+          rm -rf package sdk.tgz
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: grok-build-retail-ios-association
+          path: ${{ runner.temp }}/grok-build-ios-evidence
+          if-no-files-found: error
