@@ -1,0 +1,35 @@
+{
+  "observedAt": "2026-12-06",
+  "libraryArtifact": {
+    "url": "https://github.com/SlopDotCash/deeplinks.fun/releases/download/v0.1.106/agent-deeplinks.tgz",
+    "sha256": "c7b32be7ff9400b22ae1da16ca536318282159adc055d5bfd2b02d9505b41384",
+    "emittedUrl": "https://claude.ai/duet"
+  },
+  "signedX86Fixture": {
+    "versionName": "1.261201.8",
+    "versionCode": 26120108,
+    "minimumAndroidApi": 32,
+    "mirror": "https://d.apkpure.net/b/XAPK/com.anthropic.aibo?nc=x86&sv=32&versionCode=26120108",
+    "xapkSha256": "018b36ceb651fbb7573e9a0f821ac251ba27957a15ada689846cad55a6c3a6dd",
+    "memberSha256": {
+      "com.anthropic.aibo.apk": "c817d0ad589b6cb1ad29fdb62132aabfff90a91382d3bc06106d3778ef3668f2",
+      "config.mdpi.apk": "c7934954cd9df5d3d1c68c07ba23bcad345525235edf45b1adc516efca652da7",
+      "config.x86.apk": "d8aad52506f3cd8bab4139512b831a842c52bb9f0f480ba833866b8ff5fc089a"
+    },
+    "verifiedV3AndSourceStampOnAllMembers": true,
+    "certificateSha256": "de0f4cd467c36b12f3f77bec39695f14829893f7d0d55e992a80a4b166d51498",
+    "certificateMatchesPublishedAssociation": "https://claude.ai/.well-known/assetlinks.json",
+    "baseMatchesArm64Delivery": true,
+    "nativeLibraryAbi": "x86",
+    "x86_64Queries": "The explicit x86_64 mirror request returned HTTP 403. The mixed ABI request returned the x86 split."
+  },
+  "hostedArm64Medium": {
+    "runsOn": "ubuntu-24.04-arm",
+    "guest": "Android 15 API 35 arm64-v8a on Linux ReDroid",
+    "image": "docker.io/redroid/redroid@sha256:dc2024a999dd0acb1112a23cddc9537ec8cb60a0dbe5a87ce9fbd75a2f5e94d2",
+    "project": "https://github.com/remote-android/redroid-doc",
+    "previousSuccessfulMainClaudeRun": "https://github.com/lalalune/agent-deeplinks/actions/runs/47673156768/job/146156766355",
+    "previousRunEvidenceFile": "../claude-android-artifacts/proof.json",
+    "duetRunStarted": false
+  }
+}
