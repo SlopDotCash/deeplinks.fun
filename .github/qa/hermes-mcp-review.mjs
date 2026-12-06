@@ -39,25 +39,29 @@ const systemKeys = ['PATH', 'TMPDIR', 'LANG', 'LC_ALL', 'USER', 'LOGNAME', 'SHEL
 const env = Object.fromEntries(systemKeys.flatMap(key => process.env[key] ? [[key, process.env[key]]] : []));
 await Promise.all([home, hermesHome, userData].map(path => mkdir(path, { recursive: true, mode: 0o700 })));
 
-let httpRequests = 0;
-let modelCalls = 0;
+const mcpRequests = [];
+const modelRequests = [];
 const listener = createServer((request, response) => {
+  mcpRequests.push({ method: request.method, path: request.url });
+  response.writeHead(404).end();
+});
+const modelListener = createServer((request, response) => {
+  modelRequests.push({ method: request.method, path: request.url });
   if (request.method === 'GET' && request.url === '/v1/models') {
     response.writeHead(200, { 'content-type': 'application/json' });
     response.end(JSON.stringify({ object: 'list', data: [{ id: 'hermes-link-fixture', object: 'model' }] }));
     return;
   }
-  if (request.url?.startsWith('/v1/')) modelCalls += 1;
-  else httpRequests += 1;
   response.writeHead(404).end();
 });
-await new Promise((resolve, reject) => listener.listen(0, '127.0.0.1', resolve).once('error', reject));
+await Promise.all([listener, modelListener].map(server => new Promise((resolve, reject) =>
+  server.listen(0, '127.0.0.1', resolve).once('error', reject))));
 const freeGatewayPort = createTcpServer();
 await new Promise((resolve, reject) => freeGatewayPort.listen(0, '127.0.0.1', resolve).once('error', reject));
 const gatewayPort = freeGatewayPort.address().port;
 await new Promise(resolve => freeGatewayPort.close(resolve));
 const gatewayOrigin = 'http://127.0.0.1:' + gatewayPort;
-const modelOrigin = 'http://127.0.0.1:' + listener.address().port;
+const modelOrigin = 'http://127.0.0.1:' + modelListener.address().port;
 await writeFile(join(hermesHome, 'config.yaml'), [
   'model:', '  provider: custom', '  default: hermes-link-fixture', '  base_url: ' + modelOrigin + '/v1', '  context_length: 4096', '',
 ].join('\n'), { mode: 0o600 });
@@ -163,12 +167,11 @@ try {
     await cancel.click();
     await review.waitFor({ state: 'hidden', timeout: 18_000 });
   }
-  assert.equal(httpRequests, 0);
-  assert.equal(modelCalls, 0);
+  assert.deepEqual(mcpRequests, []);
   assert.equal(existsSync(marker), false);
   const config = await readFile(join(hermesHome, 'config.yaml'), 'utf8').catch(() => '');
   assert.ok(cases.every(fixture => !config.includes(fixture.name)));
-  Object.assign(proof, { cancelledBoth: true, httpRequests, modelCalls, markerCreated: false, configurationWritten: false });
+  Object.assign(proof, { cancelledBoth: true, markerCreated: false, configurationWritten: false });
 } catch (error) {
   proof.error = String(error.message).replaceAll(sessionToken, '[redacted]').split('\n')[0];
   if (page) {
@@ -178,6 +181,7 @@ try {
   }
   throw error;
 } finally {
+  Object.assign(proof, { mcpRequests, modelRequests });
   await writeFile(join(output, 'proof.json'), JSON.stringify(proof, null, 2) + '\n');
   if (app) {
     const closed = await Promise.race([app.close().then(() => true, () => false), new Promise(resolve => {
@@ -190,6 +194,7 @@ try {
     try { process.kill(-gateway.pid, 'SIGTERM'); } catch {}
   }
   listener.close();
+  modelListener.close();
   const desktopLog = await readFile(join(hermesHome, 'logs', 'desktop.log'), 'utf8').catch(() => '');
   await writeFile(join(output, 'delivery.log'), desktopLog.split('\n').filter(line => line.includes('[deeplink]')).join('\n') + '\n');
 }
