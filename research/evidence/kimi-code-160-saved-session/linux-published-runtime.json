@@ -1,0 +1,88 @@
+{
+  "source": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47616683664/job/145978292313",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47616683664/artifacts/15974270012",
+    "artifactSha256": "16624c9e9b9f61de9c102cfcda36fdfd2a7d130bd356982eef6350d51923c369",
+    "qaCommit": "9ec179b1c05e3022480297bbffadfdf762d6804e"
+  },
+  "sdk": {
+    "version": "0.1.82",
+    "sha256": "286533b47829db482337ca557a8ddd5ebde82d23232e7c72f7d3fb21612fd934"
+  },
+  "desktop": {
+    "version": "1.6.0",
+    "platform": "Ubuntu 24.04 x64",
+    "stockHandler": "kimi-code.desktop",
+    "release": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.0",
+    "debSha256": "784c262e026657ccfa818016c3bbb5d025a0964af44f3b248d68657fd8d078b7",
+    "debUpdaterSha512": "ldsJQhLSCg4gDfRqcwUK0a754iU6j9xiVTmNQfLYdKynN8EYk/Xp08woaZOQMMYNi4+cUAwro7+RgTmDaOIBQQ=="
+  },
+  "fixture": {
+    "sessionStore": "Two idle sessions created by the vendor CLI 2.9.0 loopback API",
+    "networkNamespaceInterfaces": [
+      "lo"
+    ],
+    "workspaceRemainedEmpty": true,
+    "sessions": {
+      "north": {
+        "id": "session_bb20d2a8-6527-4166-9a81-af07cd1ecc7c",
+        "title": "North Loom Session",
+        "beforeTurns": 0,
+        "afterTurns": 0
+      },
+      "quartz": {
+        "id": "session_a7e6374e-4dd7-4ab4-9ac1-8326e020f702",
+        "title": "Quartz Hill Session",
+        "beforeTurns": 0,
+        "afterTurns": 0
+      }
+    },
+    "signedIn": false,
+    "messagesSent": false
+  },
+  "navigation": {
+    "cold": {
+      "processAbsent": true,
+      "uri": "kimi-code://sessions/session_bb20d2a8-6527-4166-9a81-af07cd1ecc7c",
+      "shell": {
+        "code": 0,
+        "signal": null
+      },
+      "pid": 3590,
+      "exactArguments": true,
+      "inputForm": "bare saved-session ID",
+      "windowId": "4194306",
+      "visibleSelectedRow": "North Loom Session",
+      "emptyComposer": true
+    },
+    "warm": {
+      "pid": 3590,
+      "uri": "kimi-code://sessions/session_a7e6374e-4dd7-4ab4-9ac1-8326e020f702",
+      "shell": {
+        "code": 0,
+        "signal": null
+      },
+      "inputForm": "canonical copied-format URI",
+      "windowId": "4194306",
+      "visibleSelectedRow": "Quartz Hill Session",
+      "previousRowUnselected": "North Loom Session",
+      "emptyComposer": true
+    }
+  },
+  "firstRunActions": {
+    "trustedOnlyEmptyScratchWorkspace": true,
+    "skippedOptionalWelcomeCustomization": true
+  },
+  "selectedRowsConfirmedByIndependentScreenshotInspection": true,
+  "actualAppCopyMenuActivated": false,
+  "screenshots": {
+    "cold": {
+      "path": "published-cold-session.png",
+      "sha256": "edcdd90d87d12cf3d8589fec6e1cf33985b7da5e89a22f41e7ec1e08c2e11d5d"
+    },
+    "warm": {
+      "path": "published-warm-session.png",
+      "sha256": "d941138ef82fde9e3e4173a3c73684762f19b4ee7b34ad222040d1cd2e00f236"
+    }
+  }
+}
