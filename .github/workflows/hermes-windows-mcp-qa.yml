@@ -19,13 +19,16 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - name: Build the exact candidate SDK
+      - name: Verify and unpack the exact published SDK
         shell: pwsh
         run: |
-          npm ci --ignore-scripts
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          npm run build:package
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $archive = Join-Path $env:RUNNER_TEMP 'agent-deeplinks-0.1.95.tgz'
+          $sdk = Join-Path $env:RUNNER_TEMP 'hermes-mcp-sdk'
+          New-Item -ItemType Directory -Path $sdk | Out-Null
+          curl.exe --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 2000000 --output $archive https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.95.tgz
+          if ($LASTEXITCODE -ne 0 -or (Get-FileHash -Algorithm SHA256 -LiteralPath $archive).Hash.ToLowerInvariant() -cne '744b8c93f4dc174523be28b237449200f7657b1719aaa94b7b025bd1627db13d') { throw 'Published SDK digest mismatch' }
+          tar.exe -xzf $archive -C $sdk
+          if ($LASTEXITCODE -ne 0) { throw 'Published SDK extraction failed' }
       - name: Compile the native window observer before downloading the MSIX
         shell: powershell
         run: |
@@ -39,14 +42,14 @@ jobs:
           }, $true))
           if ($source.Count -ne 1) { throw 'Exactly one native window observer is required.' }
           Add-Type -TypeDefinition $source[0].Value -ErrorAction Stop
-      - name: Open exact candidate MCP review in the signed canary
+      - name: Open exact published MCP review in the warm signed canary
         shell: powershell
         run: ./.github/qa/hermes-windows-mcp.ps1
       - name: Preserve owned-window and confirmation results
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: hermes-windows-mcp-foreground
+          name: hermes-windows-mcp-published-warm
           path: ${{ runner.temp }}/hermes-windows-mcp/evidence
           if-no-files-found: warn
           retention-days: 14

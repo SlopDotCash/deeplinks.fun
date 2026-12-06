@@ -22,7 +22,8 @@ $record = [ordered]@{
   vendorSourceCommit = '709cf161f6472271382f0a3e60c6e3e653af7314'
   promptSubmitted = $false
   mcpAccepted = $false
-  candidateCommit = 'f2fa200'
+  sdkVersion = '0.1.95'
+  sdkSha256 = '744b8c93f4dc174523be28b237449200f7657b1719aaa94b7b025bd1627db13d'
   optionalDismissals = @()
 }
 New-Item -ItemType Directory -Path $evidence, $homePath -Force | Out-Null
@@ -279,13 +280,14 @@ try {
   $userHermesHomeSet = $true
   $configPath = Join-Path $homePath 'config.yaml'
   'mcp_servers: {}' | Set-Content -LiteralPath $configPath -Encoding ASCII
-  $record.profileConfigBeforeSha256 = (Get-FileHash -LiteralPath $configPath -Algorithm SHA256).Hash.ToLowerInvariant()
 
   $sink = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 0)
   $sink.Start()
   $serverName = 'windows-review-qa'
   $endpoint = 'http://127.0.0.1:' + $sink.LocalEndpoint.Port + '/mcp'
-  $sdkEntry = Join-Path (Get-Location) 'dist/index.js'
+  $sdkEntry = Join-Path $env:RUNNER_TEMP 'hermes-mcp-sdk/package/dist/index.js'
+  $installedSdk = Get-Content -Raw -LiteralPath (Join-Path $env:RUNNER_TEMP 'hermes-mcp-sdk/package/package.json') | ConvertFrom-Json
+  if ($installedSdk.version -cne $record.sdkVersion) { throw 'Unexpected published SDK version.' }
   $generate = @'
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
@@ -298,25 +300,24 @@ console.log(href);
 '@
   $uri = & node --input-type=module -e $generate $sdkEntry $serverName $endpoint
   if ($LASTEXITCODE -ne 0 -or $uri -notlike 'hermes://mcp/install?name=*') {
-    throw 'Candidate SDK failed to produce the exact documented MCP review link.'
+    throw 'Published SDK failed to produce the exact documented MCP review link.'
   }
   $record.fixtureName = $serverName
   $record.fixtureEndpoint = $endpoint
-  $record.exactCandidateUri = $uri
+  $record.exactPublishedUri = $uri
   $record.coldPids = @(Get-OwnedProcesses | Select-Object -ExpandProperty ProcessId)
   if ($record.coldPids.Count -ne 0) { throw 'Cold dispatch requires no Hermes process from the installed package.' }
 
-  $stage = 'launch through stock Windows Shell'
-  Start-Process -FilePath $uri -ErrorAction Stop
-  $record.shellAccepted = $true
+  $stage = 'start stock Hermes and wait for optional first-run setup'
+  $record.coldLaunchUri = 'hermes://launch'
+  Start-Process -FilePath $record.coldLaunchUri -ErrorAction Stop
   $clock = [Diagnostics.Stopwatch]::StartNew()
   $handle = [IntPtr]::Zero
   $reviewTitle = 'Add MCP server?'
   $reviewButton = 'Add server'
   $tourButton = "Let's get to work"
-  $chooseLater = "I'll choose a provider later"
-  $initialReviewRecorded = $false
   $record.gatewayReady = $false
+  $record.sentWhileWarm = $false
   do {
     $main = @(Get-OwnedProcesses | ForEach-Object { Get-Process -Id $_.ProcessId -ErrorAction SilentlyContinue } |
       Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero } | Select-Object -First 1)
@@ -327,6 +328,39 @@ console.log(href);
     $text = $view -join [Environment]::NewLine
     if ($text -match '(?i)agree to|accept terms|allow permissions|sign in to continue') {
       throw 'The signed app requested account or permission setup.'
+    }
+    if (!$record.sentWhileWarm) {
+      $logs = @(Get-DesktopLog @($homePath))
+      $record.gatewayReady = @($logs | Where-Object { $_ -match '\[backend\] Hermes gateway is ready' }).Count -gt 0
+      if ($record.gatewayReady -and 'Set up your agent' -in $view -and 'Skip setup' -notin $record.optionalDismissals) {
+        $null = Save-OwnedWindow $handle 'optional-setup.png'
+        $button = Get-HitTestedControl $handle 'Skip setup' '^ControlType\.Button$'
+        $invoke = $null
+        if ($button -and $button.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$invoke)) {
+          $invoke.Invoke()
+          $record.optionalDismissals += 'Skip setup'
+        }
+        Start-Sleep -Seconds 2
+        continue
+      }
+      if ($record.gatewayReady -and 'Set up your agent' -notin $view -and 'Skip setup' -in $record.optionalDismissals -and
+          ('Chats' -in $view -or 'No chats yet' -in $view)) {
+        $record.preDispatchPid = $main[0].Id
+        $record.preDispatchWindow = $handle.ToInt64()
+        $record.profileConfigBeforeSha256 = (Get-FileHash -LiteralPath $configPath -Algorithm SHA256).Hash.ToLowerInvariant()
+        $record.preDispatchNativeMcpDeliveries = @($logs | Where-Object { $_ -match '\[deeplink\] delivered mcp/install' }).Count
+        if ($record.preDispatchNativeMcpDeliveries -ne 0) { throw 'MCP was already delivered before the warm trigger.' }
+        $stage = 'dispatch exact published MCP URL through warm stock Windows Shell'
+        Start-Process -FilePath $uri -ErrorAction Stop
+        $record.sentWhileWarm = $true
+        $record.shellAccepted = $true
+        $record.warmDispatchSeconds = [Math]::Round($clock.Elapsed.TotalSeconds, 1)
+      }
+      Start-Sleep -Seconds 2
+      continue
+    }
+    if ($main[0].Id -ne $record.preDispatchPid -or $handle.ToInt64() -ne $record.preDispatchWindow) {
+      throw 'Warm dispatch did not remain in the same owned process and window.'
     }
     if ($reviewTitle -in $view) {
       $record.reviewVisible = $true
@@ -345,12 +379,6 @@ console.log(href);
       $record.confirmVisible = $reviewButton -in $view
       $record.cancelVisible = 'Cancel' -in $view
       $record.reviewJsonVisible = 'Server JSON' -in $view
-      if (!$initialReviewRecorded) {
-        $record.elapsedToReviewUia = [Math]::Round($clock.Elapsed.TotalSeconds, 1)
-        $null = Save-OwnedWindow $handle 'initial-owned-surface.png'
-        $initialReviewRecorded = $true
-      }
-      $record.gatewayReady = @(Get-DesktopLog @($homePath) | Where-Object { $_ -match '\[backend\] Hermes gateway is ready' }).Count -gt 0
       $record.cancelHitTested = [bool](Get-HitTestedControl $handle 'Cancel' '^ControlType\.Button$')
       if ($record.gatewayReady -and $record.reviewEndpointVisible -and $record.exactServerName -and $record.confirmVisible -and
           $record.cancelVisible -and $record.reviewJsonVisible -and $record.cancelHitTested -and
@@ -366,28 +394,6 @@ console.log(href);
       }
     }
 
-    if ($text -match 'Hermes got a new look' -and $tourButton -notin $record.optionalDismissals) {
-      $root = [System.Windows.Automation.AutomationElement]::FromHandle($handle)
-      $type = [System.Windows.Automation.PropertyCondition]::new(
-        [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
-        [System.Windows.Automation.ControlType]::Button)
-      foreach ($button in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $type)) {
-        $label = ([string]$button.Current.Name -replace '[\u2018\u2019]', "'").Trim()
-        if ($label -cne $tourButton -or $button.Current.IsOffscreen -or !$button.Current.IsEnabled) { continue }
-        $invoke = $null
-        if (!$button.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$invoke)) { continue }
-        $invoke.Invoke()
-        $record.optionalDismissals += $tourButton
-        break
-      }
-    } elseif ($chooseLater -notin $record.optionalDismissals -and $text -match 'choose a provider later') {
-      $button = Get-HitTestedControl $handle $chooseLater '^ControlType\.Button$' -OptionalProviderButton
-      $invoke = $null
-      if ($button -and $button.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$invoke)) {
-        $invoke.Invoke()
-        $record.optionalDismissals += $chooseLater
-      }
-    }
     Start-Sleep -Seconds 2
   } while ($clock.Elapsed.TotalSeconds -lt 250)
 
@@ -396,16 +402,18 @@ console.log(href);
     $record.boundaryCapture = Save-OwnedWindow $handle 'review-unconfirmed.png'
     throw 'Exact HTTP MCP review did not meet the owned-window proof.'
   }
-  $record.elapsedToReview = [Math]::Round($clock.Elapsed.TotalSeconds, 1)
-  $stage = 'confirm review caused no install'
-  $record.scratchLog = @(Get-DesktopLog @($homePath)).Count -gt 0
+  $record.secondsAfterWarmDispatch = [Math]::Round($clock.Elapsed.TotalSeconds - $record.warmDispatchSeconds, 1)
+  $stage = 'check exact delivery and untouched review side effects'
+  $record.warmNativeMcpDeliveries = @(Get-DesktopLog @($homePath) | Where-Object { $_ -match '\[deeplink\] delivered mcp/install' }).Count
+  if ($record.warmNativeMcpDeliveries -ne 1) { throw 'Warm MCP delivery was not logged exactly once.' }
   $record.loopbackConnectionPending = $sink.Pending()
   $record.profileConfigAfterSha256 = (Get-FileHash -LiteralPath $configPath -Algorithm SHA256).Hash.ToLowerInvariant()
   $record.fixtureInAnyScratchConfig = [bool](@(
     Get-ChildItem -LiteralPath $homePath -Filter config.yaml -Recurse -File -ErrorAction SilentlyContinue |
       Select-String -SimpleMatch $serverName
   ).Count)
-  if ($record.loopbackConnectionPending -or $record.fixtureInAnyScratchConfig) {
+  if ($record.loopbackConnectionPending -or $record.fixtureInAnyScratchConfig -or
+      $record.profileConfigBeforeSha256 -cne $record.profileConfigAfterSha256) {
     throw 'Review unexpectedly attempted a connection or persisted the fixture.'
   }
   $stage = 'complete'
