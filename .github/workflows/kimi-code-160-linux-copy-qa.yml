@@ -74,13 +74,13 @@ jobs:
         shell: bash
         run: |
           scratch="$(mktemp -d "$RUNNER_TEMP/kimi-code-linux-XXXXXX")"
-          mkdir -m 700 "$scratch/home" "$scratch/config" "$scratch/data" "$scratch/cache" "$scratch/state" "$scratch/runtime"
+          mkdir -m 700 "$scratch/config" "$scratch/data" "$scratch/cache" "$scratch/state" "$scratch/runtime"
           sudo unshare --net -- bash -c '
             ip link set lo up
             test "$(ip -o link show | wc -l)" -eq 1
             ip -o link show > "$4/kimi-code-qa-results/network.txt"
             exec runuser -u "$1" -- env -i \
-              PATH="$2:/usr/local/bin:/usr/bin:/bin" HOME="$3/home" \
+              PATH="$2:/usr/local/bin:/usr/bin:/bin" \
               XDG_CONFIG_HOME="$3/config" XDG_DATA_HOME="$3/data" XDG_CACHE_HOME="$3/cache" \
               XDG_STATE_HOME="$3/state" XDG_RUNTIME_DIR="$3/runtime" XDG_CURRENT_DESKTOP=GNOME \
               XDG_DATA_DIRS=/usr/local/share:/usr/share KIMI_CODE_HOME="$3/state/kimi-code" \
