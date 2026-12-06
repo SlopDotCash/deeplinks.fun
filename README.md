@@ -332,6 +332,8 @@ Use **Grok Bot → Settings** on desktop to open a pane such as Appearance. Pass
 
 Use **Grok → Imagine post** to open a shared creation. Pass the copied Imagine post link or its UUID to `getAgentLink("grok", "web", { action: "imagine-post", target: copiedPostUrl })`. Use `"ios"` or `"android"` to request a handoff to the installed app. [Public Imagine example](https://grok.com/imagine/post/8d29841d-c4d9-4029-88e0-341a1c7dc019)
 
+Use **ChatGPT → Scheduled** to open the signed-in scheduled task list. Use **ChatGPT → Shared scheduled task** with a link copied from **Scheduled → Share**. In code, call `getAgentLink("chatgpt", "web", { action: "shared-task", target: copiedTaskUrl })`. The preview lets an eligible recipient review the task before scheduling a copy. For an iPhone handoff, use `"ios"`. [OpenAI scheduled task sharing](https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt)
+
 Use **Grok → Published app** with a `https://<name>.grok.me/` address from Grok Build Mode. Pass it to `getAgentLink("grok", "web", { action: "published-app", target: copiedAppUrl })` to open the app in a browser. [Grok Build Mode publishing](https://x.ai/news/grok-build-for-everyone#publish-to-a-link-share-it-anywhere) · [Tiny City example](https://tiny-city.grok.me/)
 
 Use **T3 Code → Pull request** or pass `{ action: "pull-request", target: "owner/repo#123", prompt: "Review the changes." }` to `getAgentLink("t3-code", platform, options)`. The target can also be a GitHub pull request URL. The prompt is optional. T3 Code can open a linked thread or offer a new draft for the connected project. [T3 Code pull request link parser](https://github.com/pingdotgg/t3code/blob/v0.1.13/packages/shared/src/promptLinks.ts)

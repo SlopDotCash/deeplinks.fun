@@ -52,6 +52,31 @@ test("keeps issued T3 pairing credentials in a browser fragment or native wrappe
   }
 });
 
+test("opens ChatGPT Scheduled and existing shared task previews for web and mobile", () => {
+  const origin = "https://chatgpt.com";
+  const id = "00112233445566778899aabbccddeeff";
+  for (const platform of ["web", "ios", "android"]) {
+    const suffix = platform === "ios" ? "" : "?no_universal_links=1";
+    assert.equal(getAgentLink("chatgpt", platform, { action: "scheduled-tasks" }), origin + "/scheduled" + suffix);
+    for (const prefix of ["task", "shareauto"]) {
+      const target = prefix + "_" + id;
+      const expected = origin + "/s/" + target;
+      for (const reference of [target, expected, expected + "?utm_source=chatgpt.com"]) {
+        assert.equal(getAgentLink("chatgpt", platform, { action: "shared-task", target: reference }), expected + suffix);
+      }
+    }
+    assert.equal(getAgentRoute("chatgpt", platform, "shared-task").behavior, platform === "ios" ? "handoff" : "launch");
+    for (const target of [id, "task_", "TASK_" + id, "cx_" + id, "http://chatgpt.com/s/task_" + id,
+      origin + "/codex/tasks/task_" + id, origin + "/s/task_" + id + "/child",
+      "https://chatgpt.com.example.org/s/task_" + id, "https://user@chatgpt.com/s/task_" + id]) {
+      assert.equal(getAgentLink("chatgpt", platform, { action: "shared-task", target }), null);
+    }
+    assert.equal(getAgentLink("chatgpt", platform, { action: "shared-task", target: "task_" + id, prompt: "draft" }), null);
+  }
+  assert.equal(getAgentLink("chatgpt", "desktop", { action: "scheduled-tasks" }), null);
+  assert.equal(getAgentLink("chatgpt", "desktop", { action: "shared-task", target: "task_" + id }), null);
+});
+
 test("opens a hosted T3 pairing review for the exact HTTPS backend and a fragment token", () => {
   const base = "https://app.t3.codes/pair";
   const target = "https://t3.example.com:8443/pair#token=fixture_%2B%26%25";

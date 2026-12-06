@@ -7,7 +7,8 @@ export type AgentActionId =
   | "settings" | "add-ssh-host" | "skills" | "automations" | "command" | "rule" | "pull-request" | "marketplace" | "install" | "ide-open"
   | "cowork" | "add-environment" | "local-web" | "shared-canvas" | "imagine-post" | "published-app" | "remote-computer" | "manage-shares"
   | "existing-chat" | "cowork-session" | "local-plugin" | "pet-install" | "agent-mode" | "agent-swarm" | "website-builder"
-  | "slides" | "docs" | "sheets" | "design" | "deep-research" | "3d-make" | "launch-macos";
+  | "slides" | "docs" | "sheets" | "design" | "deep-research" | "3d-make" | "launch-macos"
+  | "scheduled-tasks" | "shared-task";
 
 export type AgentActionField =
   | "target" | "tool" | "appPath" | "marketplace" | "marketplacePath" | "mode" | "config" | "prompt" | "content" | "folders" | "files"
@@ -83,6 +84,10 @@ const t3PullRequestOwner = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/u;
 const t3PullRequestRepository = /^(?!\.+$)[A-Za-z0-9._-]{1,100}$/u;
 const t3PromptLimit = 8_000;
 const chatgptShareDocs = "https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt";
+const chatgptScheduledDocs = "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt";
+const chatgptScheduledApple = "https://chatgpt.com/.well-known/apple-app-site-association";
+const chatgptScheduledProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/chatgpt-scheduled-tasks/proof.json";
+const chatgptSharedTaskId = /^(?:task|shareauto)_[a-zA-Z0-9_-]+$/u;
 const claudeShareDocs = "https://support.claude.com/en/articles/16762437-public-links-for-shared-chats";
 const claudeDesktopLinkDocs = "https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link";
 const claudeCoworkPromptLimit = 14_000;
@@ -823,6 +828,33 @@ const customGpt = pathAction({
   note: "Legacy route. OpenAI lists December 11, 2026 as the standard retirement date for custom GPTs.",
 }, /^g-[a-z0-9]+(?:-[a-z0-9-]+)?$/iu);
 
+function chatgptScheduledActions(platform: "web" | "ios" | "android"): readonly ActionDefinition[] {
+  const ios = platform === "ios";
+  const suffix = ios ? "" : "?no_universal_links=1";
+  const behavior = ios ? "handoff" : "launch";
+  return [
+    {
+      id: "scheduled-tasks", label: "Open Scheduled in ChatGPT", url: "https://chatgpt.com/scheduled",
+      behavior, evidence: "source", sources: [chatgptScheduledDocs, chatgptScheduledApple, chatgptScheduledProof],
+      fields: {}, required: [], inputs: [],
+      note: ios ? "Opens the Scheduled destination in an eligible installed ChatGPT app. The signed-in task list still needs a device check."
+        : "ChatGPT asks you to sign in before showing your scheduled tasks.",
+      prepare: (_fields, url) => url + suffix,
+    },
+    {
+      id: "shared-task", label: "Open a shared ChatGPT task", url: "https://chatgpt.com/s/",
+      behavior, evidence: "source", sources: [chatgptShareDocs, chatgptScheduledApple, chatgptScheduledProof],
+      fields: { target: "" }, required: ["target"],
+      inputs: [input("target", "Copied ChatGPT scheduled task link or ID", "https://chatgpt.com/s/task_…")],
+      note: "Opens the task preview. Scheduling a copy requires sign-in and the recipient's approval.",
+      prepare: ({ target }, url) => {
+        const id = readId(target, chatgptSharedTaskId, url);
+        return id ? url + id + suffix : null;
+      },
+    },
+  ];
+}
+
 const geminiGem = pathAction({
   id: "gem", label: "Open Gem", url: "https://gemini.google.com/gem/",
   behavior: "launch", evidence: "documented",
@@ -1497,7 +1529,7 @@ const cursorActions = {
 
 const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly ActionDefinition[]>>>> = {
   chatgpt: {
-    web: [chatgptApp(chatgptPlugins, false), chatgptPlugin, chatgptPluginInstall, chatgptPluginChat, customGpt,
+    web: [chatgptApp(chatgptPlugins, false), chatgptPlugin, chatgptPluginInstall, chatgptPluginChat, customGpt, ...chatgptScheduledActions("web"),
       sharedChat({
         url: chatgptSharedChat, evidence: "verified", sources: [chatgptShareDocs, sharedChatBrowserChecks],
         note: "The public conversation rendered in desktop Chromium and iPhone WebKit. The web query excludes iOS handoff. Android may still open ChatGPT.",
@@ -1507,13 +1539,13 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
       ...chatgptApp("chatgpt://plugins/", true),
       sources: [appSpec, "https://github.com/openai/mcp-extensions/issues/56"],
       note: "Opens the global app entrypoint in ChatGPT for iOS 1.2026.307 or newer. Leave marketplace blank for plugins published to ChatGPT.",
-    }, sharedChat({
+    }, ...chatgptScheduledActions("ios"), sharedChat({
       url: chatgptSharedChat, evidence: "verified",
       sources: ["https://chatgpt.com/.well-known/apple-app-site-association", sharedChatAppleChecks,
         "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/openai-claude-physical-ios/proof.json"],
       note: "The exact public share opened its matching transcript in ChatGPT 1.2026.321 after a Safari tap on a physical iPhone.",
     })],
-    android: [sharedChat({
+    android: [...chatgptScheduledActions("android"), sharedChat({
       url: chatgptSharedChat, evidence: "source",
       sources: ["https://github.com/lalalune/agent-deeplinks/actions/runs/45686687701/artifacts/15056028598", chatgptShareDocs],
       note: "The signed Android app accepted the share link. The offline test reached the splash screen, and in-app conversation rendering still needs a connected run.",

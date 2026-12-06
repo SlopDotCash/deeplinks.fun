@@ -189,6 +189,9 @@ const DESTINATION_EXAMPLES: readonly DestinationExample[] = [
     note: "Viewing requires access to the Cursor team that published the canvas." },
   { agent: "chatgpt", label: "Shared chat", inputLabel: "ChatGPT share link or ID",
     placeholder: "https://chatgpt.com/share/…", action: "shared-chat" },
+  { agent: "chatgpt", label: "Shared scheduled task", inputLabel: "Copied ChatGPT scheduled task link or ID",
+    placeholder: "https://chatgpt.com/s/task_…", action: "shared-task",
+    linkLabel: "Open a shared ChatGPT task" },
   { agent: "codex", label: "Shared chat", inputLabel: "Codex share link or ID",
     placeholder: "https://chatgpt.com/s/cx_…", action: "shared-chat" },
   { agent: "codex", label: "Cloud task", inputLabel: "Cloud task ID or URL",
@@ -272,6 +275,10 @@ const DESTINATION_EXAMPLES: readonly DestinationExample[] = [
 
 const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, ActionExampleSpec>>>> = {
   chatgpt: {
+    "scheduled-tasks": {
+      label: "Scheduled",
+      options: () => ({}),
+    },
     app: {
       label: "Plugin app",
       options: () => ({
