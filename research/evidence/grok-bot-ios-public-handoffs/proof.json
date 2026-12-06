@@ -1,0 +1,270 @@
+{
+  "checkedOnUtc": "2026-12-06",
+  "npmVersion": "0.1.97",
+  "npmTarballSha256": "2ed7644c130453bb279ac896da352af517da090eb37e92af868b74fbb0a74058",
+  "storefront": {
+    "Grok Build": {
+      "trackId": 6767085653,
+      "bundleId": "co.anysphere.cursor",
+      "version": "1.21.1",
+      "minimumOsVersion": "26.0",
+      "currentVersionReleaseDate": "2026-12-02T18:34:41Z",
+      "trackViewUrl": "https://apps.apple.com/us/app/grok-build/id6767085653?uo=4"
+    },
+    "Grok Bot": {
+      "trackId": 6794501026,
+      "bundleId": "co.anysphere.sand",
+      "version": "1.30.0",
+      "minimumOsVersion": "18.0",
+      "currentVersionReleaseDate": "2026-12-04T15:53:19Z",
+      "trackViewUrl": "https://apps.apple.com/us/app/grok-bot/id6794501026?uo=4"
+    },
+    "Muse from Meta": {
+      "trackId": 6760173601,
+      "bundleId": "com.facebook.hatch",
+      "version": "19.0",
+      "minimumOsVersion": "18.0",
+      "currentVersionReleaseDate": "2026-12-05T19:36:40Z",
+      "trackViewUrl": "https://apps.apple.com/us/app/muse-from-meta/id6760173601?uo=4"
+    }
+  },
+  "associationMethod": "Compared the Apple CDN and vendor origin JSON. Independently checked the tested first matching path and query components. No installed app dispatch or Apple matcher execution.",
+  "canonicalAssociationJsonSha256": {
+    "cursor.com": "826be16af7ba03e1d180ca80e6400a4b7bf388ebdc98e030194e78a77a1f2f65",
+    "grok.com": "329342066db347c94e1108fad9bfd86e586be5eefa5909675db5030441b504ce",
+    "x.ai": "cafe83ddb767180f3f6c9946a678f1cec2d307bf8c7d8019dbddf906bbad0f21",
+    "muse.ai": "f5a87d9898ade0172c75b09da141401671d929ef250b17f1d101d56701a46f26",
+    "agent.meta.ai": "f5a87d9898ade0172c75b09da141401671d929ef250b17f1d101d56701a46f26",
+    "applink.muse.ai": "03dddc0987e03c11b64d9d8303286c45ce29e0056aadb46b89247db55cca2a62"
+  },
+  "cases": [
+    {
+      "agent": "grok-bot",
+      "kind": "plugin",
+      "href": "https://x.ai/bot/plugin/674",
+      "http": {
+        "status": 200,
+        "redirect": null,
+        "publicAppAnchors": [
+          "grokbot://app/v1/plugin/add?id=674"
+        ]
+      },
+      "association": {
+        "appIds": [
+          "DCNK4UB866.co.anysphere.sand",
+          "N66CZ3Y3BX.co.anysphere.sand"
+        ],
+        "firstMatchingRules": [
+          {
+            "/": "/bot/plugin/?*"
+          }
+        ],
+        "claimedForBundle": true
+      }
+    },
+    {
+      "agent": "grok-bot",
+      "kind": "team-bot",
+      "href": "https://x.ai/bot/agent/3f937d36-4777-4c7c-9139-a8a48a38c7fe",
+      "http": {
+        "status": 200,
+        "redirect": null,
+        "publicAppAnchors": [
+          "grokbot://app/v1/agent?id=3f937d36-4777-4c7c-9139-a8a48a38c7fe"
+        ]
+      },
+      "association": {
+        "appIds": [
+          "DCNK4UB866.co.anysphere.sand",
+          "N66CZ3Y3BX.co.anysphere.sand"
+        ],
+        "firstMatchingRules": [
+          {
+            "/": "/bot/agent/?*"
+          }
+        ],
+        "claimedForBundle": true
+      }
+    },
+    {
+      "agent": "grok-bot",
+      "kind": "bot-template",
+      "href": "https://x.ai/bot/W4Z5pvEm6UgCml48Ig4dT/thoth",
+      "http": {
+        "status": 200,
+        "redirect": null,
+        "publicAppAnchors": [
+          "grokbot://app/v1/bot-template?id=W4Z5pvEm6UgCml48Ig4dT"
+        ]
+      },
+      "association": {
+        "appIds": [
+          "DCNK4UB866.co.anysphere.sand",
+          "N66CZ3Y3BX.co.anysphere.sand"
+        ],
+        "firstMatchingRules": [
+          {
+            "/": "/bot/?????????????????????/*"
+          }
+        ],
+        "claimedForBundle": true
+      }
+    },
+    {
+      "agent": "grok-bot",
+      "kind": "bot-template",
+      "href": "https://x.ai/bot/AZKaQOsjrAa51Nb4xvTur",
+      "http": {
+        "status": 200,
+        "redirect": null,
+        "publicAppAnchors": [
+          "grokbot://app/v1/bot-template?id=AZKaQOsjrAa51Nb4xvTur"
+        ]
+      },
+      "association": {
+        "appIds": [
+          "DCNK4UB866.co.anysphere.sand",
+          "N66CZ3Y3BX.co.anysphere.sand"
+        ],
+        "firstMatchingRules": [
+          {
+            "/": "/bot/?????????????????????"
+          }
+        ],
+        "claimedForBundle": true
+      }
+    },
+    {
+      "agent": "grok-bot",
+      "kind": "bot-marketplace",
+      "href": "https://grok.com/marketplace/bots/projects-manager?stay_in_browser=true",
+      "http": {
+        "status": 200,
+        "redirect": null,
+        "publicAppAnchors": [
+          "https://x.ai/bot/AZKaQOsjrAa51Nb4xvTur"
+        ]
+      },
+      "consumerGrokExclusion": [
+        {
+          "/": "/*",
+          "?": {
+            "stay_in_browser": "true"
+          },
+          "exclude": true
+        }
+      ]
+    }
+  ],
+  "teamInviteExclusion": {
+    "syntheticHref": "https://x.ai/bot/agent/3f937d36-4777-4c7c-9139-a8a48a38c7fe/invite",
+    "firstMatchingRules": [
+      {
+        "/": "/bot/agent/*/invite",
+        "exclude": true
+      }
+    ]
+  },
+  "muse": {
+    "packageIOS": {
+      "href": "https://applink.muse.ai/",
+      "association": {
+        "appIds": [
+          "T84QZS65DQ.com.facebook.hatch",
+          "3NW3KR6Q88.com.facebook.hatch"
+        ],
+        "firstMatchingRules": [
+          {
+            "/": "/*"
+          },
+          {
+            "/": "/*"
+          }
+        ],
+        "claimedForBundle": true
+      },
+      "http": {
+        "status": 302,
+        "redirect": "https://apps.apple.com/app/id6760173601",
+        "publicAppAnchors": []
+      }
+    },
+    "nativeChatCandidate": {
+      "href": "https://agent.meta.ai/chat",
+      "association": {
+        "appIds": [
+          "T84QZS65DQ.com.facebook.hatch",
+          "3NW3KR6Q88.com.facebook.hatch"
+        ],
+        "firstMatchingRules": [
+          {
+            "/": "/chat"
+          },
+          {
+            "/": "/chat"
+          }
+        ],
+        "claimedForBundle": true
+      },
+      "http": {
+        "status": 302,
+        "redirect": "https://muse.ai/chat?",
+        "publicAppAnchors": []
+      }
+    },
+    "browserOnly": {
+      "href": "https://muse.ai/chat?nr=1",
+      "association": {
+        "appIds": [
+          "T84QZS65DQ.com.facebook.hatch",
+          "3NW3KR6Q88.com.facebook.hatch"
+        ],
+        "firstMatchingRules": [
+          {
+            "?": {
+              "nr": "1"
+            },
+            "exclude": true,
+            "caseSensitive": false
+          },
+          {
+            "?": {
+              "nr": "1"
+            },
+            "exclude": true,
+            "caseSensitive": false
+          }
+        ],
+        "claimedForBundle": false
+      },
+      "http": {
+        "status": 307,
+        "redirect": "https://muse.ai/?nr=1",
+        "publicAppAnchors": []
+      }
+    },
+    "appleStoreFallback": {
+      "status": 301,
+      "redirect": "itms-appss://apps.apple.com/app/id6760173601",
+      "publicAppAnchors": []
+    }
+  },
+  "boundary": "Signed-out HTTP and public association checks. No app was installed or launched. No Apple or provider authentication or model interaction.",
+  "availability": {
+    "simulatorRuntimeVersionsAvailable": [
+      "26.4",
+      "18.1"
+    ],
+    "simulatorBooted": false,
+    "checkedExistingSimulatorBundles": 8,
+    "matchingTargetSimulatorBundles": [],
+    "checkedVendorPublicDistribution": [
+      "https://docs.grok.com/build/agents-window/cloud-agent/mobile",
+      "https://docs.grok.com/grok-bot/mobile",
+      "https://ai.meta.com/muse/download"
+    ],
+    "publicSimulatorBuildFound": false,
+    "qualifyingPublicTestFlightInvitationFound": false,
+    "appleRetailInstallBoundary": "https://developer.apple.com/library/archive/documentation/IDEs/Conceptual/iOS_Simulator_Guide/InteractingwiththeiOSSimulator/InteractingwiththeiOSSimulator.html"
+  }
+}
