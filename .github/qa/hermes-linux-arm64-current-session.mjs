@@ -57,9 +57,10 @@ const gatewayPort=await freePort();
 const modelOrigin='http://127.0.0.1:'+modelPort;
 const gatewayOrigin='http://127.0.0.1:'+gatewayPort;
 const modelID='qwen3.5-0.8b-qa';
+const modelContext=65536;
 const proof={stage:'prepare', appVersion:'0.23.6+canary.20261204T064749Z', plainExtractedPublisherBinary:true,
   distribution:'Linux diagnostic AppImage', libraryVersion:'0.1.85', arch:process.arch, chromiumSandbox:false,
-  fixtures:sessionFixtures, model: { name:modelID, configuredContext:65536 }, noExternalAccount:true, noPromptSubmitted:true, cases:[]};
+  fixtures:sessionFixtures, model: { name:modelID, configuredContext:modelContext }, noExternalAccount:true, noPromptSubmitted:true, cases:[]};
 const persist=()=>writeFileSync(join(output,'proof.json'),JSON.stringify(proof,null,2)+'\n');
 function spawnLoopback(executable,args,env,label) {
   const log=openSync(join(scratch,label+'.log'),'w',0o600);
@@ -119,7 +120,7 @@ try {
   assert.deepEqual(proof.databaseBefore.sessions.map(row=>row.id),sessionFixtures.map(row=>row.id));
   assert.equal(proof.databaseBefore.messages.length,2);
   writeFileSync(join(isolated.HERMES_HOME,'config.yaml'),[
-    'model:','  provider: custom','  default: '+modelID,'  base_url: '+modelOrigin+'/v1','  context_length: 4096','',
+    'model:','  provider: custom','  default: '+modelID,'  base_url: '+modelOrigin+'/v1','  context_length: '+modelContext,'',
   ].join('\n'),{mode:0o600});
 
   proof.stage='loopback model';
@@ -127,7 +128,7 @@ try {
   const modelBin=execFileSync('/usr/bin/find',[join(scratch,'model-server'),'-type','f','-name','llama-server'],{encoding:'utf8'}).trim();
   assert.ok(modelBin && !modelBin.includes('\n'));
   model=spawnLoopback(modelBin,['--host','127.0.0.1','--port',String(modelPort),'--model',join(scratch,'model.gguf'),
-    '--alias',modelID,'--threads','2','--n-gpu-layers','0','--ctx-size','65536','--parallel','1','--no-warmup','--metrics'],isolated,'model');
+    '--alias',modelID,'--threads','2','--n-gpu-layers','0','--ctx-size',String(modelContext),'--parallel','1','--no-warmup','--metrics'],isolated,'model');
   await poll(async()=>{
     if (model.exitCode!==null) throw Error('The loopback model process exited');
     const reply=await fetch(modelOrigin+'/v1/models',{signal:AbortSignal.timeout(1500)}).catch(()=>null);
