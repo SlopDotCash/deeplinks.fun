@@ -107,6 +107,8 @@ const openCodePairingUrl = /^([A-Za-z]+:\/\/[^/@\\?#]+)\/auth\/connect\/([A-Za-z
 const openCodePairingCode = /^[A-Za-z0-9_-]+$/u;
 const openCodeNativePairingUrl = /^opencode(?:-ios)?:\/\/pair\?([^#]+)$/iu;
 const openCodePairingOrigin = /^https?:\/\/[^/@\\?#%\s]+\/?$/iu;
+const openClawIosStore = "https://apps.apple.com/us/app/openclaw/id6780396132";
+const openClawMobileStoreProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/openclaw-mobile-stores/proof.json";
 const clawHubPackageName = /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/u;
 const openClawCatalogSources = [
   "https://github.com/openclaw/openclaw/blob/v2026.11.10/apps/linux/src-tauri/src/deep_links.rs",
@@ -969,6 +971,11 @@ const grokBotAndroidInstall = googlePlayInstall("Grok Bot", "ai.x.grok.bot", [
   "https://docs.x.ai/grok-bot/mobile#requirements",
   "https://play.google.com/store/apps/details?id=ai.x.grok.bot",
 ]);
+const openClawAndroidInstall = googlePlayInstall("OpenClaw", "ai.openclaw.app", [
+  "https://docs.openclaw.ai/platforms/android",
+  "https://play.google.com/store/apps/details?id=ai.openclaw.app",
+  openClawMobileStoreProof,
+]);
 const grokSharedChat = "https://grok.com/share/";
 function grokImaginePost(
   route: Pick<ActionDefinition, "evidence" | "sources" | "note">,
@@ -1594,7 +1601,16 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
   },
   hermes: { desktop: [hermesSkill, hermesCatalogPlugin] },
   openclaw: {
-    web: [openClawSharedChat], ios: [openClawSharedChat], android: [openClawSharedChat],
+    web: [openClawSharedChat],
+    ios: [openClawSharedChat, {
+      id: "install", label: "Get OpenClaw on the App Store", url: openClawIosStore,
+      behavior: "handoff", evidence: "verified",
+      sources: ["https://docs.openclaw.ai/platforms/ios", openClawIosStore, openClawMobileStoreProof],
+      fields: {}, required: [], inputs: [],
+      note: "Opens the official App Store listing. OpenClaw requires iOS or iPadOS 26.2 or later and a reachable Gateway.",
+      prepare: (_fields, url) => url,
+    }],
+    android: [openClawSharedChat, openClawAndroidInstall],
     desktop: [openClawCatalogInstall("plugin"), openClawCatalogInstall("skill"), openClawCatalogInstall("template")],
   },
   "t3-code": {

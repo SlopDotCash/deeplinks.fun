@@ -165,6 +165,28 @@ test("opens the official iPhone OpenCode App Store listing", () => {
   }
 });
 
+test("opens the official OpenClaw mobile store listings as explicit install actions", () => {
+  const options = { action: "install" };
+  const stores = {
+    ios: "https://apps.apple.com/us/app/openclaw/id6780396132",
+    android: "https://play.google.com/store/apps/details?id=ai.openclaw.app",
+  };
+  for (const [platform, href] of Object.entries(stores)) {
+    assert.equal(getAgentLink("openclaw", platform, options), href);
+    assert.equal(getAgentRoute("openclaw", platform, options.action).behavior, "handoff");
+    assert.notEqual(getAgentLink("openclaw", platform), href);
+    assert.equal(getAgentLink("openclaw", platform, { ...options, prompt: special }), null);
+    assert.equal(getAgentLink("openclaw", platform, { ...options, target: "https://example.com/" }), null);
+    for (const iconOnly of [true, false]) {
+      const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "openclaw", platform, options, iconOnly }));
+      assert.ok(markup.includes(`href="${href}"`));
+    }
+  }
+  for (const platform of ["web", "desktop"]) {
+    assert.equal(getAgentLink("openclaw", platform, options), null);
+  }
+});
+
 test("preserves all server addresses from OpenCode Android Copy/Share pairing links", () => {
   const source = "opencode-ios://pair?code=qa_Code-123&url=https://remote.example.com" +
     "&url=http://192.168.0.20:4096&url=http://[fd12::2]:4096/&name=QA%20Lab%20%2B%20Caf%C3%A9";

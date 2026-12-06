@@ -189,6 +189,8 @@ Append `:line:column` to a file path to position the cursor. [Antigravity IDE ru
 
 ### OpenClaw Gateway sessions
 
+On Mobile, choose **OpenClaw → Install** to open the official store listing for iOS or Android. Pass `{ action: "install" }` to `getAgentLink("openclaw", platform, options)` to use the same destination in your app. [iOS setup](https://docs.openclaw.ai/platforms/ios) · [Android setup](https://docs.openclaw.ai/platforms/android)
+
 Choose **Configure OpenClaw** in the Web or Android playground and enter your Gateway address. Sign in to the Gateway in the same tab, then go back and paste a session link copied from OpenClaw. You can add an unsent draft to a Chat or Dashboard session. Use Focus and Beam links with an empty draft. [OpenClaw URL guide](https://docs.openclaw.ai/web/urls) · [Live playground](https://deeplinks.fun/)
 
 On Desktop, choose **OpenClaw → Mac Gateway** to stage an HTTPS Gateway address and optional display name in the Mac app. Review both fields in **Add Gateway**, then choose **Connect**. [OpenClaw Mac Gateway guide](https://docs.openclaw.ai/platforms/mac/remote#open-the-mac-app-from-a-website)

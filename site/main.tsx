@@ -474,6 +474,10 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     },
   },
   openclaw: {
+    install: {
+      label: "Install",
+      options: () => ({}),
+    },
     "plugin-install": {
       label: "ClawHub plugin",
       options: () => ({ target: "@openclaw/discord" }),
