@@ -1214,6 +1214,16 @@ const claudeAndroidInstall = googlePlayInstall("Claude", "com.anthropic.claude",
   "https://support.claude.com/en/articles/9612887-install-claude-for-android",
   "https://github.com/lalalune/agent-deeplinks/actions/runs/45494428908/artifacts/14967049982",
 ]);
+const claudeIosInstall = appStoreInstall("Claude", "https://apps.apple.com/us/app/claude-by-anthropic/id6473753684", "18", [
+  "https://support.claude.com/en/articles/9266462-install-claude-for-ios",
+]);
+const chatgptMobileInstallDocs = "https://help.openai.com/en/articles/20001723-using-the-new-experience-in-the-chatgpt-mobile-app#install-the-app-and-sign-in";
+const chatgptIosInstall = appStoreInstall("ChatGPT", "https://apps.apple.com/us/app/chatgpt/id6448311069", "18", [
+  chatgptMobileInstallDocs,
+]);
+const chatgptAndroidInstall = googlePlayInstall("ChatGPT", "com.openai.chatgpt", [
+  chatgptMobileInstallDocs, "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+]);
 const grokAndroidInstall = googlePlayInstall("Grok", "ai.x.grok", [
   "https://grok.com/download",
   "https://play.google.com/store/apps/details?id=ai.x.grok",
@@ -1916,15 +1926,16 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
       sources: ["https://chatgpt.com/.well-known/apple-app-site-association", sharedChatAppleChecks,
         "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/openai-claude-physical-ios/proof.json"],
       note: "The exact public share opened its matching transcript in ChatGPT 1.2026.321 after a Safari tap on a physical iPhone.",
-    })],
+    }), chatgptIosInstall],
     android: [chatgptProject("android"), ...chatgptScheduledActions("android"), sharedChat({
       url: chatgptSharedChat, evidence: "source",
       sources: ["https://github.com/lalalune/agent-deeplinks/actions/runs/45686687701/artifacts/15056028598", chatgptShareDocs],
       note: "The signed Android app accepted the share link. The offline test reached the splash screen, and in-app conversation rendering still needs a connected run.",
-    })],
+    }), chatgptAndroidInstall],
   },
   codex: {
-    web: [codexSharedChat], desktop: codexDesktopActions, ios: [codexSharedChat], android: [codexSharedChat],
+    web: [codexSharedChat], desktop: codexDesktopActions,
+    ios: [codexSharedChat, chatgptIosInstall], android: [codexSharedChat, chatgptAndroidInstall],
   },
   grok: {
     web: [sharedChat({
@@ -2034,7 +2045,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
       url: claudeSharedChat, evidence: "source",
       sources: ["https://claude.ai/.well-known/apple-app-site-association", sharedChatAppleChecks],
       note: "Apple’s production association matches the clean share URL. Opening a shared snapshot in the installed iPhone app still needs a device check.",
-    })],
+    }), claudeIosInstall],
     android: [claudeArtifact("claude", "android"), ...claudeScheduledActions("android"), claudeAndroidInstall, claudeSavedDestination("chat", "android"), claudeSavedDestination("project", "android"),
       claudeSavedDestination("cowork", "android"), sharedChat({
       url: claudeSharedChat, evidence: "source",
@@ -2044,8 +2055,8 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
   },
   "claude-code": {
     web: [...claudeCodeLists("web"), claudeArtifact("claude-code", "web")],
-    ios: [...claudeCodeLists("ios"), claudeArtifact("claude-code", "ios")],
-    android: [...claudeCodeLists("android"), claudeArtifact("claude-code", "android")],
+    ios: [...claudeCodeLists("ios"), claudeArtifact("claude-code", "ios"), claudeIosInstall],
+    android: [...claudeCodeLists("android"), claudeArtifact("claude-code", "android"), claudeAndroidInstall],
   },
   zcode: {
     web: [zcodeSharedChat, zcodeManageShares, zcodeLocalWeb, zcodeRemoteComputer],

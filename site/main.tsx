@@ -302,6 +302,7 @@ const DESTINATION_EXAMPLES: readonly DestinationExample[] = [
 
 const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, ActionExampleSpec>>>> = {
   chatgpt: {
+    install: { label: "Install", options: () => ({}) },
     "scheduled-tasks": {
       label: "Scheduled",
       options: () => ({}),
@@ -341,6 +342,7 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     },
   },
   codex: {
+    install: { label: "Install ChatGPT", options: () => ({}) },
     plugin: {
       label: "Plugin details",
       options: () => ({ target: "openai-developers@openai-curated" }),
@@ -372,7 +374,7 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
       options: () => ({}),
     },
     install: {
-      label: "Google Play",
+      label: "Install",
       options: () => ({}),
     },
     plugin: {
@@ -389,6 +391,7 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     },
   },
   "claude-code": {
+    install: { label: "Install Claude", options: () => ({}) },
     projects: { label: "Projects", options: () => ({}) },
     "scheduled-tasks": { label: "Scheduled", options: () => ({}) },
   },

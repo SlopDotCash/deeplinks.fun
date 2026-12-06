@@ -1603,10 +1603,18 @@ test("opens Grok Bot Marketplace pages without invoking template import", () => 
   assert.equal(getAgentRoute("grok-bot", "desktop", action), null);
 });
 
-test("opens the official store listings for Grok Build, Grok, Grok Bot, Muse, and Kimi", () => {
+test("opens official mobile store listings through explicit install actions", () => {
   const options = { action: "install" };
   const grokBuildStore = "https://apps.apple.com/us/app/grok-build/id6767085653";
   const cases = [
+    ...["chatgpt", "codex"].flatMap((agent) => [
+      [agent, "ios", "https://apps.apple.com/us/app/chatgpt/id6448311069"],
+      [agent, "android", "https://play.google.com/store/apps/details?id=com.openai.chatgpt"],
+    ]),
+    ...["claude", "claude-code"].flatMap((agent) => [
+      [agent, "ios", "https://apps.apple.com/us/app/claude-by-anthropic/id6473753684"],
+      [agent, "android", "https://play.google.com/store/apps/details?id=com.anthropic.claude"],
+    ]),
     ["grok-build", "ios", grokBuildStore],
     ["cursor", "ios", grokBuildStore],
     ["grok", "ios", "https://apps.apple.com/us/app/grok/id6670324846"],
@@ -2480,7 +2488,7 @@ test("opens the correct Google Play listing for Grok and Grok Bot", () => {
 });
 
 test("discovers supported actions without replacing default routes and uses them through React", () => {
-  assert.deepEqual(getAgentActions("chatgpt", "android").map(({ id }) => id), ["project", "scheduled-tasks", "shared-task", "shared-chat"]);
+  assert.deepEqual(getAgentActions("chatgpt", "android").map(({ id }) => id), ["project", "scheduled-tasks", "shared-task", "shared-chat", "install"]);
   assert.equal(getAgentLink("chatgpt", "android"), "https://chatgpt.com/open-app");
   assert.deepEqual(getAgentActions("claude", "android").map(({ id }) => id), ["artifact", "scheduled-tasks", "scheduled-task", "install", "existing-chat", "project", "cowork-session", "shared-chat"]);
   assert.equal(getAgentLink("claude", "android"), "https://claude.ai/new");

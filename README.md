@@ -58,7 +58,9 @@ const icon = getAgentIcon("claude") // data:image/svg+xml,...
 - Opt-in flags: pass `allowExperimental: true` for unconfirmed prompt routes (`claude`, `gemini`, `grok`, `meta-ai`, `kimi` Android) and `allowSend: true` for routes that auto-submit (`perplexity`).
 - Helpers: `browserOnly: true` appends `#no_universal_links` on supported web routes; `getHermesSkillLink("official/security/1password")` builds Hermes Desktop skill installs; `getOpenCodeAndroidPairingLink(url)` converts OpenCode CLI and in-app Copy/Share pairing URLs to `opencode://pair`.
 
-On Android, Claude's default link opens the installed app through its HTTPS App Link. Use `shared-chat` for a public Claude share. Use `getAgentLink("claude", "android", { action: "install" })` to open Google Play, or use the same action with `"grok"` or `"grok-bot"` for their listings.
+On Android, Claude's default link opens the installed app through its HTTPS App Link. Use `shared-chat` for a public Claude share.
+
+On the Playground's **Mobile** tab, choose **Install** for ChatGPT or Claude to open the store listing for your platform. In the SDK, use `getAgentLink("chatgpt", platform, { action: "install" })` or the same action with `"claude"`. The `"codex"` and `"claude-code"` IDs open the store listing for their respective host apps. [ChatGPT mobile installation](https://help.openai.com/en/articles/20001723-using-the-new-experience-in-the-chatgpt-mobile-app#install-the-app-and-sign-in) · [Claude for iOS](https://support.claude.com/en/articles/9266462-install-claude-for-ios) · [Claude for Android](https://support.claude.com/en/articles/9612887-install-claude-for-android)
 
 ### Connect a T3 Code mobile environment
 
