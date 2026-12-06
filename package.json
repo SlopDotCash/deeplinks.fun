@@ -1,15 +1,15 @@
 {
   "name": "agent-deeplinks",
-  "version": "0.1.98",
+  "version": "0.1.99",
   "description": "Evidence-backed deep links for AI agents with SVG icons and React helpers.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://deeplinks.fun",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lalalune/agent-deeplinks.git"
+    "url": "git+https://github.com/SlopDotCash/deeplinks.fun.git"
   },
-  "bugs": "https://github.com/lalalune/agent-deeplinks/issues",
+  "bugs": "https://github.com/SlopDotCash/deeplinks.fun/issues",
   "keywords": [
     "agents",
     "deeplinks",

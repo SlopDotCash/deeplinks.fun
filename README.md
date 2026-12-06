@@ -35,7 +35,7 @@ Try Desktop & Mobile native links (`claude://`, `cursor://`, `codex://`, `ghapp:
 npm install agent-deeplinks
 ```
 
-The [GitHub release ZIP](https://github.com/lalalune/agent-deeplinks/releases/latest/download/agent-deeplinks.zip) includes the npm tarball, SVGs, and static shadcn/ui demo. The playground offers icon-only and labeled buttons. Workspace and self-hosted examples accept your folder or server address.
+The [GitHub release ZIP](https://github.com/SlopDotCash/deeplinks.fun/releases/latest/download/agent-deeplinks.zip) includes the npm tarball, SVGs, and static shadcn/ui demo. The playground offers icon-only and labeled buttons. Workspace and self-hosted examples accept your folder or server address.
 
 ## Quick start
 

@@ -22,11 +22,16 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org/
           package-manager-cache: false
-      - name: Verify release tag
+      - name: Verify release tag and repository
         run: |
           version=$(node -p 'require("./package.json").version')
           if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
             echo "Tag $GITHUB_REF_NAME does not match package version $version."
+            exit 1
+          fi
+          package_repository=$(node -p 'require("./package.json").repository.url')
+          if [[ "$package_repository" != "git+https://github.com/${GITHUB_REPOSITORY}.git" ]]; then
+            echo "::error::package.json repository.url must match the GitHub repository for npm trusted publishing."
             exit 1
           fi
       - name: Build and test package

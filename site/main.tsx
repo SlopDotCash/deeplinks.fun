@@ -10,7 +10,7 @@ import { AgentIcon } from "../src/react.js";
 import { Button } from "./components/ui/button.js";
 import "./styles.css";
 
-const REPOSITORY = "https://github.com/lalalune/agent-deeplinks";
+const REPOSITORY = "https://github.com/SlopDotCash/deeplinks.fun";
 const RELEASE_ZIP = `${REPOSITORY}/releases/latest/download/agent-deeplinks.zip`;
 const INSTALL_CMD = "npm install agent-deeplinks";
 const LIVE_PROMPT = "tell me about deeplinks.fun";
