@@ -1,0 +1,76 @@
+{
+  "verifiedAtUtc": "2026-12-06T15:51:38Z",
+  "run": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47668620130/job/146142264769",
+    "commit": "abaf33e0552b999d2709a9e0111b031cc10bca7b",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47668620130/artifacts/15996455994",
+    "artifactSha256": "cb1c7b6a1f48be924ca514a39ddb557d2da61eadcb03b6554397cd744c6c44de",
+    "conclusion": "success"
+  },
+  "sdk": {
+    "url": "openclaw://dashboard",
+    "archiveSha256": "744b8c93f4dc174523be28b237449200f7657b1719aaa94b7b025bd1627db13d",
+    "npmVersion": "0.1.95"
+  },
+  "hub": {
+    "os": "Microsoft Windows NT 10.0.26100.0",
+    "architecture": "x64",
+    "publishedStableVersion": "2026.12.1",
+    "installedFileVersion": "2026.12.1.0",
+    "installerUrl": "https://github.com/openclaw/openclaw-windows-node/releases/download/v2026.12.1/OpenClawCompanion-Setup-x64.exe",
+    "installerBytes": 174176736,
+    "installerSha256": "aed0244c217945a354586161e6d349fe53da2acff4507a57820cfe335a4f19a8",
+    "installerAuthenticode": "Valid",
+    "installedAuthenticode": "Valid",
+    "publisher": "OpenClaw Foundation",
+    "registeredShellCommand": "\"D:\\a\\_temp\\openclaw-hub-qa\\installed\\OpenClaw.Tray.WinUI.exe\" \"%1\""
+  },
+  "gateway": {
+    "runtime": {
+      "registryUrl": "https://registry.npmjs.org/openclaw/-/openclaw-2026.12.3.tgz",
+      "npmIntegritySha512": "ZEgIm5BgB2z74hJq8xYgOIGgSZLf3mn6nN1rcnNC4nu9nfxQKkO6njgT/zFBiLJ0Ancww/bB/rumvY7nN3DTgA==",
+      "version": "OpenClaw 2026.12.3 (c690870)"
+    },
+    "loopbackOrigin": "http://127.0.0.1:52478",
+    "hubShowedConnectedBeforeShutdown": "Connected",
+    "operatorRole": [
+      "operator"
+    ],
+    "operatorScopes": [
+      "operator.admin",
+      "operator.pairing"
+    ],
+    "fixtureApprovalMatchedOwnHubRequest": true,
+    "readyAtColdLaunch": true,
+    "hadControlUiClientBeforeDispatch": false,
+    "oneNewControlUiBrowserConnected": true,
+    "pendingDevicesAfter": 0,
+    "modelRequests": 0,
+    "nodeCapabilitiesEnabled": false,
+    "usedExternalAccount": false
+  },
+  "coldShellDispatch": {
+    "previousHubProcessPid": 7360,
+    "hubProcessCountBeforeDispatch": 0,
+    "newHubProcessPid": 9536,
+    "actualArguments": [
+      "D:\\a\\_temp\\openclaw-hub-qa\\installed\\OpenClaw.Tray.WinUI.exe",
+      "openclaw://dashboard/"
+    ]
+  },
+  "browser": {
+    "stockSignedEdge": true,
+    "freshDisposableProfile": true,
+    "observationListenerLoopbackOnly": true,
+    "windowsHttpResolverUnmodified": true,
+    "blankTabAndNoDashboardBeforeDispatch": true,
+    "oneExactGatewayTab": true,
+    "visibleLabels": [
+      "Sessions",
+      "Message Assistant",
+      "Connected"
+    ],
+    "editableComposer": true,
+    "pairingOrSignInVisible": false
+  }
+}
