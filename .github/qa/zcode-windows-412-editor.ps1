@@ -1,0 +1,666 @@
+$ErrorActionPreference = 'Stop'
+$scratch = Join-Path $env:RUNNER_TEMP 'zcode-windows-412-editor'
+$install = Join-Path $scratch 'installed'
+$evidence = Join-Path $scratch 'evidence'
+$installer = Join-Path $scratch 'ZCode-4.1.2-win-x64.exe'
+$workspaceName = 'ZCodeLinkDestination412'
+$workspace = Join-Path $env:RUNNER_TEMP $workspaceName
+$binary = $null
+New-Item -ItemType Directory -Path $evidence, $workspace -Force | Out-Null
+$record = [ordered]@{
+  stage = 'preflight'
+  os = (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion').ProductName
+  defaultFreshVMProfile = $true
+  ordinaryLaunchArguments = @()
+  signedIn = $false
+  credentialsEntered = $false
+  promptSubmitted = $false
+  editorSelected = $false
+  optionalSteps = @()
+  sdkVersion = '0.1.88'
+  sdkSha256 = 'ee71e48dad011d9da03e5290db68d942681bc7362c5724f2919aa407202a4203'
+  captureBounds = [ordered]@{}
+  confirmedFolderOpen = $false
+  stockWarmDispatch = $false
+  reviewAccessibility = $false
+}
+Add-Type -AssemblyName WindowsBase, UIAutomationClient, UIAutomationTypes, System.Drawing, System.Windows.Forms
+
+Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+using System.Text;
+public static class ZCodeShellQA {
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    private struct ShellInfo {
+        public uint size;
+        public uint mask;
+        public IntPtr owner;
+        public string verb;
+        public string file;
+        public string parameters;
+        public string directory;
+        public int show;
+        public IntPtr instance;
+        public IntPtr idList;
+        public string className;
+        public IntPtr classKey;
+        public uint hotkey;
+        public IntPtr iconOrMonitor;
+        public IntPtr process;
+    }
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool ShellExecuteExW(ref ShellInfo info);
+    [DllImport("kernel32.dll", SetLastError = true)]
+    public static extern uint GetProcessId(IntPtr process);
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool GetExitCodeProcess(IntPtr process, out uint exitCode);
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool CloseHandle(IntPtr handle);
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool QueryFullProcessImageNameW(IntPtr process, uint flags, StringBuilder filename, ref int size);
+    public static IntPtr Open(string url) {
+        var info = new ShellInfo {
+            size = (uint)Marshal.SizeOf<ShellInfo>(), mask = 0x40 | 0x100,
+            file = url, verb = "open", show = 1
+        };
+        if (!ShellExecuteExW(ref info)) throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
+        return info.process;
+    }
+    public static string ReadImageName(IntPtr process) {
+        var name = new StringBuilder(32768);
+        int size = name.Capacity;
+        return QueryFullProcessImageNameW(process, 0, name, ref size) ? name.ToString() : null;
+    }
+}
+'@
+
+Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+using System.Text;
+
+public static class ZCodeQAWnd {
+  [StructLayout(LayoutKind.Sequential)]
+  public struct Rect { public int Left, Top, Right, Bottom; }
+  private delegate bool EnumWindowsCallback(IntPtr window, IntPtr data);
+
+  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr window, out Rect bounds);
+  [DllImport("user32.dll")] private static extern bool EnumWindows(EnumWindowsCallback callback, IntPtr data);
+  [DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr window);
+  [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr window);
+  [DllImport("user32.dll")] private static extern IntPtr GetWindow(IntPtr window, uint command);
+  [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr window, out uint processId);
+  [DllImport("user32.dll", CharSet=CharSet.Unicode)] private static extern int GetWindowText(IntPtr window, StringBuilder text, int size);
+  [DllImport("user32.dll", CharSet=CharSet.Unicode)] private static extern int GetClassName(IntPtr window, StringBuilder text, int size);
+
+  public static string Caption(IntPtr window) {
+    var text = new StringBuilder(512);
+    GetWindowText(window, text, text.Capacity);
+    return text.ToString();
+  }
+
+  public static string WindowClass(IntPtr window) {
+    var text = new StringBuilder(256);
+    GetClassName(window, text, text.Capacity);
+    return text.ToString();
+  }
+
+  public static bool IsOwnedBy(IntPtr window, IntPtr owner, uint expectedPid) {
+    if (window == IntPtr.Zero || !IsWindowVisible(window)) return false;
+    uint processId;
+    GetWindowThreadProcessId(window, out processId);
+    if (processId != expectedPid) return false;
+    for (int depth = 0; window != IntPtr.Zero && depth < 8; depth++) {
+      if (window == owner) return true;
+      window = GetWindow(window, 4); // GW_OWNER, not the next unrelated window.
+    }
+    return false;
+  }
+
+  public static IntPtr FindReview(IntPtr owner, uint expectedPid) {
+    IntPtr result = IntPtr.Zero;
+    EnumWindows((window, data) => {
+      if (window == owner || WindowClass(window) != "#32770" ||
+          Caption(window) != "Open external ZCode link?" ||
+          !IsOwnedBy(window, owner, expectedPid)) return true;
+      result = window;
+      return false;
+    }, IntPtr.Zero);
+    return result;
+  }
+}
+'@
+
+function Save-CompositedWindow([IntPtr]$Handle, [IntPtr]$Owner, [uint32]$ProcessId, [string]$Filename) {
+  if (![ZCodeQAWnd]::IsOwnedBy($Handle, $Owner, $ProcessId) -or
+      ![ZCodeQAWnd]::IsOwnedBy([ZCodeQAWnd]::GetForegroundWindow(), $Owner, $ProcessId)) { return $false }
+  $bounds = New-Object ZCodeQAWnd+Rect
+  if (![ZCodeQAWnd]::GetWindowRect($Handle, [ref]$bounds)) { return $false }
+  $width = $bounds.Right - $bounds.Left
+  $height = $bounds.Bottom - $bounds.Top
+  $screen = [System.Windows.Forms.SystemInformation]::VirtualScreen
+  if ($width -lt 45 -or $height -lt 35 -or $width -gt 3840 -or $height -gt 2160 -or
+      $bounds.Left -lt $screen.Left -or $bounds.Top -lt $screen.Top -or
+      $bounds.Right -gt $screen.Right -or $bounds.Bottom -gt $screen.Bottom) { return $false }
+  $bitmap = New-Object Drawing.Bitmap($width, $height)
+  $graphics = [Drawing.Graphics]::FromImage($bitmap)
+  try {
+    $graphics.CopyFromScreen($bounds.Left, $bounds.Top, 0, 0, $bitmap.Size)
+    $bitmap.Save((Join-Path $evidence $Filename), [Drawing.Imaging.ImageFormat]::Png)
+    $record.captureBounds[$Filename] = [ordered]@{ left = $bounds.Left; top = $bounds.Top; width = $width; height = $height }
+    return $true
+  } catch {
+    $record.captureError = $_.Exception.Message
+    return $false
+  } finally {
+    $graphics.Dispose()
+    $bitmap.Dispose()
+  }
+}
+
+
+function Get-OwnedProcesses {
+  if (!$binary) { return }
+  Get-Process -Name $binary.BaseName -ErrorAction SilentlyContinue |
+    Where-Object { $_.Path -ieq $binary.FullName }
+}
+
+function Get-ProtocolCommand {
+  $key = 'Registry::HKEY_CLASSES_ROOT\zcode\shell\open\command'
+  if (Test-Path -LiteralPath $key) { return (Get-Item -LiteralPath $key).GetValue('') }
+}
+
+function Get-NativeWindows {
+  $ui = [System.Windows.Automation.AutomationElement]::RootElement
+  foreach ($app in @(Get-OwnedProcesses)) {
+    try {
+      $pidFilter = [System.Windows.Automation.PropertyCondition]::new(
+        [System.Windows.Automation.AutomationElement]::ProcessIdProperty, $app.Id)
+      foreach ($window in $ui.FindAll([System.Windows.Automation.TreeScope]::Children, $pidFilter)) {
+        $current = $window.Current
+        if ($current.IsOffscreen -or $current.NativeWindowHandle -eq 0 -or
+            $current.BoundingRectangle.Width -lt 50 -or $current.BoundingRectangle.Height -lt 40) { continue }
+        $labels = @($current.Name)
+        $signinHit = $false
+        $projectSidebar = $false
+        $projectSelector = $false
+        $emptyComposer = $false
+        $children = $window.FindAll([System.Windows.Automation.TreeScope]::Descendants,
+          [System.Windows.Automation.Condition]::TrueCondition)
+        for ($i = 0; $i -lt [Math]::Min($children.Count, 600); $i++) {
+          try {
+            $child = $children.Item($i)
+            $data = $child.Current
+            if ($data.IsOffscreen) { continue }
+            $windowBox = $current.BoundingRectangle
+            $childBox = $data.BoundingRectangle
+            $relativeLeft = ($childBox.Left - $windowBox.Left) / $windowBox.Width
+            if ($data.Name -ceq $workspaceName -or $data.Name -ceq $workspace) {
+              if ($relativeLeft -ge 0 -and $relativeLeft -lt 0.27) { $projectSidebar = $true }
+              elseif ($relativeLeft -ge 0.27 -and $relativeLeft -lt 0.82) { $projectSelector = $true }
+            }
+            if (!$emptyComposer -and $relativeLeft -gt 0.25 -and $childBox.Width -gt 160 -and
+                $data.ControlType -eq [System.Windows.Automation.ControlType]::Edit) {
+              $value = $null
+              $text = $null
+              if ($child.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$value)) {
+                if ([string]::IsNullOrWhiteSpace($value.Current.Value)) { $emptyComposer = $true }
+              } elseif ($child.TryGetCurrentPattern([System.Windows.Automation.TextPattern]::Pattern, [ref]$text)) {
+                if ([string]::IsNullOrWhiteSpace($text.DocumentRange.GetText(32))) { $emptyComposer = $true }
+              }
+            }
+            if (!$data.Name) { continue }
+            $labels += $data.Name
+            if ($data.Name -match '(?i)^(log\s*in|sign\s*in) (with|via) (the )?browser$|^use api key$' -and $data.IsEnabled) {
+              $point = New-Object System.Windows.Point
+              if ($child.TryGetClickablePoint([ref]$point)) {
+                $hit = [System.Windows.Automation.AutomationElement]::FromPoint($point)
+                $walker = [System.Windows.Automation.TreeWalker]::RawViewWalker
+                $target = $child.GetRuntimeId() -join '.'
+                for ($depth = 0; $hit -and $depth -lt 6; $depth++) {
+                  if (($hit.GetRuntimeId() -join '.') -eq $target) { $signinHit = $true; break }
+                  $hit = $walker.GetParent($hit)
+                }
+              }
+            }
+          } catch {}
+        }
+        [ordered]@{
+          pid = $app.Id
+          handle = $current.NativeWindowHandle
+          title = $current.Name
+          labels = @($labels | Where-Object { $_ } | Select-Object -Unique)
+          loginControlHitTest = $signinHit
+          projectSidebar = $projectSidebar
+          projectSelector = $projectSelector
+          emptyComposer = $emptyComposer
+        }
+      }
+    } catch {}
+  }
+}
+
+function Save-Checkpoint([string]$Stage, $Window) {
+  $record.stage = $Stage
+  if ($Window) {
+    $record.lastVisibleLabels = @($Window.labels | Select-Object -First 35)
+  }
+  $record | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $evidence 'proof.json') -Encoding UTF8
+  $annotation = [ordered]@{ stage = $Stage; pid = $Window.pid; labels = $record.lastVisibleLabels; editorSelected = $record.editorSelected }
+  Write-Host ('::notice title=ZCode Windows 4.1.2::' + (($annotation | ConvertTo-Json -Depth 4 -Compress).Replace('%','%25')))
+}
+
+function Invoke-OwnedLabel([IntPtr]$Handle, [IntPtr]$Owner, [uint32]$OwnerPid, [string]$Name) {
+  if ($Name -cnotin @('Open folder','Use API key','Skip for now')) { throw 'Unexpected local control' }
+  if (![ZCodeQAWnd]::IsOwnedBy($Handle, $Owner, $OwnerPid) -or
+      ![ZCodeQAWnd]::IsOwnedBy([ZCodeQAWnd]::GetForegroundWindow(), $Owner, $OwnerPid)) { return $false }
+  $root = [System.Windows.Automation.AutomationElement]::FromHandle($Handle)
+  $filter = [System.Windows.Automation.PropertyCondition]::new(
+    [System.Windows.Automation.AutomationElement]::NameProperty, $Name)
+  $nodes = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $filter)
+  $walker = [System.Windows.Automation.TreeWalker]::RawViewWalker
+  $matches = @()
+  foreach ($node in $nodes) {
+    $data = $node.Current
+    if ($data.Name -cne $Name -or $data.IsOffscreen -or !$data.IsEnabled -or
+        $data.ControlType.ProgrammaticName -cnotin @('ControlType.Button','ControlType.Hyperlink')) { continue }
+    $point = New-Object System.Windows.Point
+    if (!$node.TryGetClickablePoint([ref]$point)) { continue }
+    $hit = [System.Windows.Automation.AutomationElement]::FromPoint($point)
+    $target = $node.GetRuntimeId() -join '.'
+    $invocation = $null
+    for ($depth = 0; $hit -and $depth -lt 6; $depth++) {
+      if (($hit.GetRuntimeId() -join '.') -eq $target) {
+        if ($node.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$invocation)) {
+          $matches += $invocation
+        }
+        break
+      }
+      $hit = $walker.GetParent($hit)
+    }
+  }
+  if ($matches.Count -ne 1 -or ![ZCodeQAWnd]::IsOwnedBy([ZCodeQAWnd]::GetForegroundWindow(), $Owner, $OwnerPid)) {
+    return $false
+  }
+  $matches[0].Invoke()
+  return $true
+}
+
+function Pixel-Lightness($Bitmap, [int]$X, [int]$Y) {
+  $pixel = $Bitmap.GetPixel($X, $Y)
+  return ($pixel.R + $pixel.G + $pixel.B) / 3.0
+}
+
+function Test-StockCloseGlyph([string]$Filename, [int]$X, [int]$Y) {
+  $image = [Drawing.Bitmap]::new($Filename)
+  try {
+    if ($X -lt 12 -or $Y -lt 12 -or $X -ge ($image.Width - 12) -or $Y -ge ($image.Height - 12)) { return $false }
+    for ($dy = -2; $dy -le 2; $dy++) {
+      for ($dx = -2; $dx -le 2; $dx++) {
+        $cx = $X + $dx
+        $cy = $Y + $dy
+        if ((Pixel-Lightness $image $cx $cy) -lt 90) { continue }
+        foreach ($step in @(2, 3, 4)) {
+          $arms = @(
+            (Pixel-Lightness $image ($cx - $step) ($cy - $step)),
+            (Pixel-Lightness $image ($cx + $step) ($cy - $step)),
+            (Pixel-Lightness $image ($cx - $step) ($cy + $step)),
+            (Pixel-Lightness $image ($cx + $step) ($cy + $step))
+          )
+          $dark = @(
+            (Pixel-Lightness $image ($cx - 6) $cy),
+            (Pixel-Lightness $image ($cx + 6) $cy),
+            (Pixel-Lightness $image $cx ($cy - 6)),
+            (Pixel-Lightness $image $cx ($cy + 6))
+          )
+          if (@($arms | Where-Object { $_ -ge 46 }).Count -eq 4 -and
+              @($dark | Where-Object { $_ -lt 60 }).Count -eq 4) { return $true }
+        }
+      }
+    }
+    return $false
+  } finally {
+    $image.Dispose()
+  }
+}
+
+$promoSubtitle = 'Bring ideas to life with smoother design, development, and collaboration across tasks.'
+
+function Dismiss-StockPromo($Window) {
+  if ($Window.title -ne 'ZCode' -or $Window.labels -notcontains 'Introducing' -or
+      $Window.labels -notcontains $promoSubtitle -or $Window.labels -notcontains 'Get started' -or
+      $Window.labels -notcontains 'Close') { return $false }
+  $record.promoDismissalGate = 'Exact artwork-independent promo copy matched'
+  $handle = [IntPtr]$Window.handle
+  $bounds = New-Object ZCodeQAWnd+Rect
+  if (![ZCodeQAWnd]::GetWindowRect($handle, [ref]$bounds)) { return $false }
+  $root = [System.Windows.Automation.AutomationElement]::FromHandle($handle)
+  if ($root.Current.ProcessId -ne $Window.pid) { return $false }
+  $capture = 'promo-before-dismissal.png'
+  if (![ZCodeQAWnd]::IsOwnedBy([ZCodeQAWnd]::GetForegroundWindow(), $handle, $Window.pid)) {
+    [void][ZCodeQAWnd]::SetForegroundWindow($handle)
+    Start-Sleep -Milliseconds 300
+  }
+  if (!(Save-CompositedWindow $handle $handle $Window.pid $capture)) { return $false }
+  $record.promoDismissalGate = 'Native promo image captured'
+  $closeName = [System.Windows.Automation.PropertyCondition]::new(
+    [System.Windows.Automation.AutomationElement]::NameProperty, 'Close')
+  $buttons = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $closeName)
+  $walker = [System.Windows.Automation.TreeWalker]::RawViewWalker
+  for ($i = 0; $i -lt $buttons.Count; $i++) {
+    $button = $buttons.Item($i)
+    $properties = $button.Current
+    if ($properties.IsOffscreen -or !$properties.IsEnabled -or
+        $properties.ControlType.ProgrammaticName -ne 'ControlType.Button') { continue }
+    $rect = $properties.BoundingRectangle
+    $x = [int][Math]::Round($rect.Left + $rect.Width / 2 - $bounds.Left)
+    $y = [int][Math]::Round($rect.Top + $rect.Height / 2 - $bounds.Top)
+    $relativeX = $x / ($bounds.Right - $bounds.Left)
+    $relativeY = $y / ($bounds.Bottom - $bounds.Top)
+    # The promo-close button sits inside its centered card. Window close is in the frame's far right.
+    if ($relativeX -lt 0.59 -or $relativeX -gt 0.84 -or $relativeY -lt 0.085 -or $relativeY -gt 0.22 -or
+        $rect.Width -lt 14 -or $rect.Width -gt 50 -or $rect.Height -lt 14 -or $rect.Height -gt 50) { continue }
+    $record.promoDismissalGate = 'Owned accessible Close lies within modal bounds'
+    $point = New-Object System.Windows.Point
+    if (!$button.TryGetClickablePoint([ref]$point)) { continue }
+    $hit = [System.Windows.Automation.AutomationElement]::FromPoint($point)
+    $controlId = $button.GetRuntimeId() -join '.'
+    $match = $false
+    for ($depth = 0; $hit -and $depth -lt 6; $depth++) {
+      if (($hit.GetRuntimeId() -join '.') -eq $controlId) { $match = $true; break }
+      $hit = $walker.GetParent($hit)
+    }
+    if (!$match) { continue }
+    $record.promoDismissalGate = 'Modal Close passed native hit test'
+    $saved = $record.captureBounds[$capture]
+    $imageX = $x + $bounds.Left - $saved.left
+    $imageY = $y + $bounds.Top - $saved.top
+    if (!(Test-StockCloseGlyph (Join-Path $evidence $capture) $imageX $imageY)) {
+      $record.promoGlyphChecked = $false
+      return $false
+    }
+    $record.promoGlyphChecked = $true
+    $record.promoDismissalGate = 'Owned hit-tested Close verified by native screenshot glyph'
+    $record.promoControl = [ordered]@{ name = $properties.Name; pid = $Window.pid; x = $x; y = $y; hitTest = $true }
+    $invoke = $null
+    if (!$button.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$invoke)) { return $false }
+    $invoke.Invoke()
+    return $true
+  }
+  return $false
+}
+
+
+try {
+  if ($env:PROCESSOR_ARCHITECTURE -ne 'AMD64') { throw 'Runner is not x64.' }
+  if (Get-ProtocolCommand) { throw 'Fresh runner already has a zcode protocol assignment.' }
+  foreach ($root in @($env:APPDATA, $env:LOCALAPPDATA, $env:USERPROFILE)) {
+    if (Get-ChildItem -LiteralPath $root -Directory -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^.?zcode' }) {
+      throw 'Fresh runner already has ZCode state.'
+    }
+  }
+  if (@(Get-ChildItem -LiteralPath $workspace -Force).Count -gt 0) { throw 'Requested fixture is not empty.' }
+
+  $record.stage = 'official installer'
+  $base = 'https://cdn-zcode.z.ai/zcode/electron/releases/4.1.2/windows-x64'
+  $sha512 = 'Ex4biyO+U9WYwkbRhJu8l/d0Hl6cXn/WtHbzEj/2vG4nuoT9+7V6qIua02OMaBWfNMPw+1RYadpCDHvrOyeDmA=='
+  $record.manifestUrl = 'https://zcode.z.ai/api/v1/releases/electron/manifest?platform=windows-x86_64&channel=1'
+  $record.downloadUrl = "$base/ZCode-4.1.2-win-x64.exe"
+  $descriptor = Join-Path $scratch 'latest.yml'
+  & curl.exe --fail --silent --show-error --location --proto '=https' --max-time 18 --max-filesize 30000 --output $descriptor $record.manifestUrl
+  if ($LASTEXITCODE -ne 0) { throw 'Official updater descriptor fetch failed.' }
+  $metadata = Get-Content -LiteralPath $descriptor -Raw
+  if ($metadata -notmatch '(?m)^version:\s*4\.1\.2\s*$' -or !$metadata.Contains($record.downloadUrl) -or !$metadata.Contains($sha512)) { throw 'Vendor stable updater does not pin the documented 4.1.2 installer.' }
+  & curl.exe --fail --silent --show-error --location --proto '=https' --connect-timeout 20 --max-time 120 --max-filesize 239000000 --output $installer $record.downloadUrl
+  if ($LASTEXITCODE -ne 0) { throw 'Official ZCode artifact download failed.' }
+  $record.installerBytes = (Get-Item -LiteralPath $installer).Length
+  $inputStream = [IO.File]::OpenRead($installer)
+  $hash = [Security.Cryptography.SHA512]::Create()
+  try { $record.installerSha512 = [Convert]::ToBase64String($hash.ComputeHash($inputStream)) }
+  finally { $hash.Dispose(); $inputStream.Dispose() }
+  if ($record.installerBytes -ne 238663304 -or $record.installerSha512 -cne $sha512) { throw 'Installer bytes did not match vendor metadata.' }
+  $signature = Get-AuthenticodeSignature -LiteralPath $installer
+  $record.authenticode = $signature.Status.ToString()
+  $record.signer = $signature.SignerCertificate.Subject
+  if ($signature.Status -ne 'Valid' -or $record.signer -notmatch '91110108MA01KP2T5U') { throw 'Installer is not authentically Zhipu-signed.' }
+  Write-Host 'Verified exact official ZCode 4.1.2 installer and Zhipu Authenticode.'
+
+  $record.stage = 'stock install'
+  $setup = Start-Process -FilePath $installer -ArgumentList @('/S', "/D=$install") -PassThru
+  if (!$setup.WaitForExit(110000) -or $setup.ExitCode -ne 0) { throw 'Stock installer did not finish successfully.' }
+  $candidates = @($install, (Join-Path $env:LOCALAPPDATA 'Programs\ZCode'), (Join-Path $env:ProgramFiles 'ZCode'))
+  $binary = $candidates | ForEach-Object {
+    Get-ChildItem -LiteralPath $_ -Filter 'ZCode.exe' -File -ErrorAction SilentlyContinue
+  } | Where-Object { $_.VersionInfo.ProductVersion -match '^4\.1\.2(\D|$)' } | Select-Object -First 1
+  if (!$binary) { throw 'Installed ZCode 4.1.2 executable not found.' }
+  $record.executable = $binary.FullName
+  $record.appVersion = $binary.VersionInfo.ProductVersion
+  $signedExecutable = Get-AuthenticodeSignature -LiteralPath $binary.FullName
+  $record.executableAuthenticode = $signedExecutable.Status.ToString()
+  $record.executableSigner = $signedExecutable.SignerCertificate.Subject
+  if ($signedExecutable.Status -ne 'Valid' -or $record.executableSigner -notmatch '91110108MA01KP2T5U') {
+    throw 'The installed ZCode 4.1.2 executable is not authentically Zhipu-signed.'
+  }
+  foreach ($key in 'ZAI_API_KEY','ZHIPUAI_API_KEY','ANTHROPIC_API_KEY','OPENAI_API_KEY','GLM_API_KEY','AZURE_OPENAI_API_KEY') {
+    Remove-Item -LiteralPath "Env:$key" -ErrorAction SilentlyContinue
+  }
+
+  $record.stage = 'ordinary startup'
+  $env:ELECTRON_ENABLE_LOGGING = '1'
+  $env:ELECTRON_LOG_FILE = Join-Path $scratch 'electron.log'
+  $ordinary = @(Get-OwnedProcesses) | Select-Object -First 1
+  $record.launchSource = 'stock installed executable, no arguments'
+  if (!$ordinary) {
+    $launch = @{
+      FilePath = $binary.FullName
+      WorkingDirectory = $binary.DirectoryName
+      PassThru = $true
+      RedirectStandardOutput = Join-Path $scratch 'ordinary-stdout.txt'
+      RedirectStandardError = Join-Path $scratch 'ordinary-stderr.txt'
+    }
+    $ordinary = Start-Process @launch
+  } else {
+    $record.launchSource = 'stock installer started its ordinary executable'
+  }
+  $record.ordinaryPid = $ordinary.Id
+  $clock = [Diagnostics.Stopwatch]::StartNew()
+  $signin = $null
+  $record.promoDismissed = $false
+  $record.promoVisible = $false
+  $windows = @()
+  do {
+    $windows = @(Get-NativeWindows)
+    $signin = $windows | Where-Object { $_.loginControlHitTest } | Select-Object -First 1
+    if ($signin) { break }
+    $promo = $windows | Where-Object { $_.labels -contains 'Introducing' -and $_.labels -contains 'Get started' } | Select-Object -First 1
+    if ($promo) {
+      $record.promoVisible = $true
+      if (!$record.promoDismissed) { $record.promoDismissed = Dismiss-StockPromo $promo }
+    }
+    $ordinary.Refresh()
+    if ($ordinary.HasExited -and @(Get-OwnedProcesses).Count -eq 0) {
+      $record.ordinaryExitCode = $ordinary.ExitCode
+      $record.ordinaryExitHex = ('0x{0:X8}' -f $ordinary.ExitCode)
+      break
+    }
+    Start-Sleep -Seconds 2
+  } while ($clock.Elapsed.TotalSeconds -lt 70)
+  $record.ordinaryWaitSeconds = [Math]::Round($clock.Elapsed.TotalSeconds, 1)
+  $record.baselineWindows = $windows
+  $record.registrationAfterFirstLaunch = Get-ProtocolCommand
+  if (!$signin) {
+    $record.result = 'The ordinary signed app never exposed a hit-tested sign-in window. The warm URI was not sent.'
+    $lastWindow = $windows | Select-Object -First 1
+    if ($lastWindow) { [void](Save-CompositedWindow ([IntPtr]$lastWindow.handle) ([IntPtr]$lastWindow.handle) $lastWindow.pid 'ordinary-startup-gate.png') }
+    throw $record.result
+  }
+  $record.baselineScreenCapture = Save-CompositedWindow ([IntPtr]$signin.handle) ([IntPtr]$signin.handle) $signin.pid 'before-warm-screen.png'
+  if (!$record.registrationAfterFirstLaunch -or !$record.registrationAfterFirstLaunch.Contains('%1') -or
+      $record.registrationAfterFirstLaunch.IndexOf($binary.FullName, [StringComparison]::OrdinalIgnoreCase) -lt 0) {
+    throw 'The first ordinary launch did not register the stock zcode protocol for this exact app.'
+  }
+  Write-Host 'Observed the hit-tested signed-out ZCode app before dispatch.'
+
+  $record.stage = 'warm Shell handoff'
+  $code = 'import {getAgentLink} from "agent-deeplinks"; const directory = process.argv[2]; const link = getAgentLink("zcode","desktop",{directory}); if (link !== "zcode://workspace/open?path=" + encodeURIComponent(directory) || new URL(link).searchParams.get("path") !== directory) process.exit(1); console.log(link);'
+  $generator = Join-Path $scratch 'workspace-link.mjs'
+  $code | Set-Content -LiteralPath $generator -Encoding UTF8
+  $link = (& node $generator $workspace).Trim()
+  if ($LASTEXITCODE -ne 0 -or !$link) { throw 'The library did not generate the exact requested workspace URI.' }
+  $record.workspace = $workspace
+  $record.url = $link
+  $record.warmPrimaryPid = $signin.pid
+  $handle = [ZCodeShellQA]::Open($link)
+  $record.stockWarmDispatch = $true
+  try {
+    $relayPid = $null
+    if ($handle -ne [IntPtr]::Zero) {
+      $relayPid = [ZCodeShellQA]::GetProcessId($handle)
+      $record.relayPid = $relayPid
+      $record.relayExecutable = [ZCodeShellQA]::ReadImageName($handle)
+      if ($record.relayExecutable -and $record.relayExecutable -ine $binary.FullName) {
+        throw 'The Shell process was not the installed stock ZCode.'
+      }
+    }
+    $clock.Restart()
+    $reviewWindow = $null
+    $windowsAfter = @()
+    do {
+      if ($relayPid -and !$record.exactRelayArgv) {
+        $row = Get-CimInstance Win32_Process -Filter "ProcessId = $relayPid" -ErrorAction SilentlyContinue
+        if ($row.CommandLine) { $record.exactRelayArgv = $row.CommandLine.Contains($link) }
+      }
+      $windowsAfter = @(Get-NativeWindows)
+      $reviewWindow = $windowsAfter | Where-Object {
+        ($_.labels -join ' ') -match '(?i)Open (external ZCode link|this folder in ZCode)' -and
+        ($_.labels -join ' ').Contains($workspace) -and $_.labels -contains 'Open folder' -and $_.labels -contains 'Cancel'
+      } | Select-Object -First 1
+      if ($reviewWindow) {
+        $record.reviewAccessibility = $true
+        $owner = [IntPtr]$signin.handle
+        $popup = [ZCodeQAWnd]::FindReview($owner, $signin.pid)
+        if ($popup -ne [IntPtr]::Zero) {
+          $record.nativeDialogHandle = $popup.ToInt64()
+          $record.nativeDialogCaption = [ZCodeQAWnd]::Caption($popup)
+          $record.nativeDialogClass = [ZCodeQAWnd]::WindowClass($popup)
+          $record.reviewCapture = Save-CompositedWindow $popup $owner $signin.pid 'workspace-native-dialog.png'
+          if ($record.reviewCapture) { $record.reviewCaptureKind = 'Exact owned Win32 dialog screen rectangle'; break }
+        }
+        $record.reviewCapture = Save-CompositedWindow $owner $owner $signin.pid 'workspace-composited-screen.png'
+        if ($record.reviewCapture) { $record.reviewCaptureKind = 'Foreground-owned composited screen region'; break }
+      }
+      Start-Sleep -Seconds 2
+    } while ($clock.Elapsed.TotalSeconds -lt 40)
+    if ($handle -ne [IntPtr]::Zero) {
+      [uint32]$exitCode = 0
+      if ([ZCodeShellQA]::GetExitCodeProcess($handle, [ref]$exitCode)) { $record.relayExitCode = $exitCode }
+    }
+    $record.warmWaitSeconds = [Math]::Round($clock.Elapsed.TotalSeconds, 1)
+    $record.windowsAfter = $windowsAfter
+    if (!$reviewWindow) {
+      $record.result = 'Warm Shell dispatch returned. Exact workspace confirmation was not observed.'
+      $lastWindow = $windowsAfter | Select-Object -First 1
+      if ($lastWindow) { [void](Save-CompositedWindow ([IntPtr]$lastWindow.handle) ([IntPtr]$signin.handle) $signin.pid 'after-warm-gate.png') }
+      throw $record.result
+    }
+    Save-Checkpoint 'exact scratch folder review' $reviewWindow
+    if (!$record.reviewCapture) { throw 'The native folder review was not captured before approval.' }
+    $owner = [IntPtr]$signin.handle
+    $reviewHandle = if ($record.nativeDialogHandle) { [IntPtr]$record.nativeDialogHandle } else { [IntPtr]$reviewWindow.handle }
+    $record.stage = 'approve the witnessed scratch folder in the stock review'
+    if (!(Invoke-OwnedLabel $reviewHandle $owner $signin.pid 'Open folder')) {
+      throw 'The exact Open folder control did not pass the owned modal hit test.'
+    }
+    $record.confirmedFolderOpen = $true
+    Save-Checkpoint 'approved only the empty scratch folder' $reviewWindow
+
+    $record.stage = 'observe optional signed-out setup and selected editor'
+    $clock.Restart()
+    $lastEditor = $null
+    $seenSignIn = $false
+    while ($clock.Elapsed.TotalSeconds -lt 115) {
+      $foreground = [ZCodeQAWnd]::GetForegroundWindow()
+      $appWindow = Get-NativeWindows | Where-Object {
+        $_.pid -eq $signin.pid -and [ZCodeQAWnd]::IsOwnedBy($foreground, [IntPtr]$_.handle, $_.pid)
+      } | Select-Object -First 1
+      if (!$appWindow) {
+        Start-Sleep -Milliseconds 900
+        continue
+      }
+      $lastEditor = $appWindow
+      $record.lastVisibleLabels = @($appWindow.labels | Select-Object -First 35)
+      $labels = $appWindow.labels
+      if (@($labels | Where-Object { $_ -cin @('Accept terms','I agree','Agree and continue','Authorize','Grant access','Allow access') }).Count) {
+        throw 'The signed-out app reached an authorization, terms, or permission control.'
+      }
+      $appHandle = [IntPtr]$appWindow.handle
+      if ($appWindow.projectSidebar -and $appWindow.projectSelector -and $appWindow.emptyComposer -and
+          $labels -contains 'Projects' -and $labels -contains 'No tasks yet' -and
+          ($labels -match '^No model available') -and !$appWindow.loginControlHitTest) {
+        $record.editorSelected = $true
+        $record.editorWindow = $appWindow
+        $record.editorCapture = Save-CompositedWindow $appHandle $appHandle $appWindow.pid 'editor.png'
+        Save-Checkpoint 'exact scratch folder selected with empty composer and no model' $appWindow
+        break
+      }
+      $isSignIn = $labels -contains 'Use API key' -and
+        ($labels -contains 'Login with Browser' -or $labels -contains 'Welcome to ZCode')
+      if ($isSignIn -and !$seenSignIn) {
+        $seenSignIn = $true
+        [void](Save-CompositedWindow $appHandle $appHandle $appWindow.pid 'signed-out-after-approval.png')
+        Save-Checkpoint 'folder approved and signed-out ZCode visible' $appWindow
+      }
+      if ($isSignIn -and $record.optionalSteps -notcontains 'open-optional-api-key-panel' -and
+          (Invoke-OwnedLabel $appHandle $appHandle $appWindow.pid 'Use API key')) {
+        $record.optionalSteps += 'open-optional-api-key-panel'
+        Save-Checkpoint 'opened local access panel without filling any field' $appWindow
+      } elseif ($labels -contains 'Skip for now' -and $labels -contains 'Continue' -and $labels -contains 'Cancel' -and
+        $record.optionalSteps -contains 'open-optional-api-key-panel' -and $record.optionalSteps -notcontains 'skip-provider-setup') {
+        [void](Save-CompositedWindow $appHandle $appHandle $appWindow.pid 'optional-provider-panel.png')
+        if (Invoke-OwnedLabel $appHandle $appHandle $appWindow.pid 'Skip for now') {
+          $record.optionalSteps += 'skip-provider-setup'
+          Save-Checkpoint 'selected optional Skip for now without entering credentials' $appWindow
+        }
+      } elseif ($labels -contains 'What do you do?' -and
+          $labels -contains 'Choose the closest match to your everyday work.' -and
+          $record.optionalSteps -contains 'skip-provider-setup' -and $record.optionalSteps -notcontains 'dismiss-occupation') {
+        [void](Save-CompositedWindow $appHandle $appHandle $appWindow.pid 'occupation-before-escape.png')
+        if (![ZCodeQAWnd]::IsOwnedBy([ZCodeQAWnd]::GetForegroundWindow(), $appHandle, $appWindow.pid)) {
+          throw 'The vendor-documented onboarding Escape lost the signed foreground window.'
+        }
+        [System.Windows.Forms.SendKeys]::SendWait('{ESC}')
+        $record.optionalSteps += 'dismiss-occupation'
+        Save-Checkpoint 'dismissed optional occupation with Escape' $appWindow
+      }
+      Start-Sleep -Milliseconds 1100
+    }
+    if (!$record.editorSelected -or !$record.editorCapture) {
+      if ($lastEditor) {
+        $finalHandle = [IntPtr]$lastEditor.handle
+        [void](Save-CompositedWindow $finalHandle $finalHandle $lastEditor.pid 'terminal-app-window.png')
+        Save-Checkpoint 'selected editor assertion unresolved' $lastEditor
+      }
+      throw 'The signed editor did not satisfy the exact folder, empty composer, and model-free checks.'
+    }
+    $record.result = 'The signed editor showed the exact scratch workspace selected after the Windows Shell link.'
+  } finally {
+    if ($handle -ne [IntPtr]::Zero) { [void][ZCodeShellQA]::CloseHandle($handle) }
+  }
+  $record.workspaceFilesAfter = @(Get-ChildItem -LiteralPath $workspace -Force).Count
+  if ($record.workspaceFilesAfter -ne 0) { throw 'The empty fixture was unexpectedly changed.' }
+  $record.stage = 'complete'
+  Write-Host $record.result
+} catch {
+  $record.error = $_.Exception.Message
+  Save-Checkpoint $record.stage $null
+  throw
+} finally {
+  $record | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $evidence 'proof.json') -Encoding UTF8
+  try { Get-OwnedProcesses | Stop-Process -Force -ErrorAction SilentlyContinue } catch {}
+}
