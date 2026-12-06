@@ -56,6 +56,8 @@ const grokAndroidPluginCheck = "https://github.com/lalalune/agent-deeplinks/blob
 const grokMobileAssociation = "https://app-site-association.cdn-apple.com/a/v1/x.ai";
 const antigravityPlugins = "https://antigravity.google/docs/build-plugins#share-deep-links-to-your-plugin";
 const antigravityMarketplaceDocs = "https://antigravity.google/docs/marketplace/#open-plugins-with-deep-links";
+const antigravityMarketplaceProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/antigravity-copied-marketplace/proof.json";
+const antigravityNativeEntry = /^antigravity:\/\/(?:plugin\/([a-z0-9-]+)(?:\?marketplace=([a-z0-9-]+))?|customizations\/marketplaces\/([a-z0-9-]+)\/(plugins|skills)\/([a-z0-9-]+))$/u;
 const antigravitySessionDocs = "https://antigravity.google/docs/remote-control/#enable-remote-control-in-an-active-session-remote-control";
 const cursorCustomizationName = /^(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$)(?!.*\.\.)[a-z0-9_.-]{1,100}$/iu;
 const cursorDeeplinkDocs = "https://docs.grok.com/build/agents-window/reference/deeplinks";
@@ -629,32 +631,63 @@ const antigravityWebMarketplace: ActionDefinition = {
   note: "Opens Google's public Marketplace catalog in a browser.",
 };
 
+function readAntigravityNativeEntry(href: string, kind: "plugins" | "skills") {
+  const [, shortName, shortMarketplace, detailMarketplace, detailKind, detailName] = antigravityNativeEntry.exec(href) ?? [];
+  const name = shortName ?? detailName;
+  const marketplace = shortMarketplace ?? detailMarketplace;
+  if (!name || !slug.test(name) || (marketplace && !slug.test(marketplace)) || (detailKind ?? "plugins") !== kind) return null;
+  return { name, marketplace, href };
+}
+
 const antigravityWebPlugin: ActionDefinition = {
   id: "plugin", label: "Open marketplace plugin", url: "https://antigravity.google/docs/marketplace/",
-  behavior: "launch", evidence: "documented", sources: [antigravityPlugins],
+  behavior: "launch", evidence: "verified", sources: [antigravityPlugins, antigravityMarketplaceProof],
   fields: { target: "" }, required: ["target"],
-  inputs: [input("target", "Plugin name", "firebase")],
-  prepare: ({ target }, url) => target && slug.test(target)
-    ? `${url}?plugin=${target}#browse-marketplace-plugins` : null,
+  inputs: [input("target", "Plugin name or copied Antigravity link", "firebase")],
+  note: "Opens the selected card in Google’s public browser catalog.",
+  prepare: ({ target }, url) => {
+    if (!target || unsafeCharacters.test(target)) return null;
+    const value = target.trim();
+    let name = slug.test(value) ? value : readAntigravityNativeEntry(value, "plugins")?.name;
+    if (!name) {
+      const link = readLink(value, url);
+      if (!link || link.pathname.replace(/\/$/u, "") !== "/docs/marketplace") return null;
+      const [plugin, duplicate] = link.searchParams.getAll("plugin");
+      if (!plugin || duplicate !== undefined || !slug.test(plugin)) return null;
+      name = plugin;
+    }
+    return `${url}?plugin=${name}#browse-marketplace-plugins`;
+  },
 };
 
 const antigravityPlugin: ActionDefinition = {
   id: "plugin", label: "Open marketplace plugin", url: "antigravity://plugin/",
   behavior: "launch", evidence: "documented", sources: [antigravityPlugins],
-  fields: { target: "", marketplace: "marketplace" }, required: ["target"],
-  inputs: [input("target", "Plugin name", "firebase"), input("marketplace", "Marketplace", "antigravity-plugins-partners")],
+  fields: { target: "", marketplace: "" }, required: ["target"],
+  inputs: [input("target", "Plugin name or copied native link", "firebase"), input("marketplace", "Marketplace", "antigravity-plugins-partners")],
   note: "Opens the plugin’s details in the signed-in app. Leave marketplace blank for Google’s catalog.",
-  prepare: ({ target, marketplace }, url) =>
-    target && slug.test(target) && (!marketplace || slug.test(marketplace)) ? `${url}${target}` : null,
+  prepare: ({ target, marketplace }, url) => {
+    if (!target || unsafeCharacters.test(target) || (marketplace && !slug.test(marketplace))) return null;
+    const value = target.trim();
+    if (slug.test(value)) return `${url}${value}${marketplace ? `?marketplace=${marketplace}` : ""}`;
+    const entry = readAntigravityNativeEntry(value, "plugins");
+    return entry && (!marketplace || marketplace === entry.marketplace) ? entry.href : null;
+  },
 };
 
 const antigravitySkill: ActionDefinition = {
   id: "skill", label: "Open marketplace skill", url: "antigravity://customizations/marketplaces/",
   behavior: "launch", evidence: "documented", sources: [antigravityPlugins],
-  fields: { target: "", marketplace: "" }, required: ["target", "marketplace"],
-  inputs: [input("target", "Skill name"), input("marketplace", "Marketplace", "antigravity-plugins-partners")],
-  prepare: ({ target, marketplace }, url) => target && marketplace && slug.test(target) && slug.test(marketplace)
-    ? `${url}${marketplace}/skills/${target}` : null,
+  fields: { target: "", marketplace: "" }, required: ["target"],
+  inputs: [input("target", "Skill name or copied native link", "firebase-basics"), input("marketplace", "Marketplace", "antigravity-plugins-official")],
+  note: "Provide the marketplace with a skill name, or paste the native skill link. Viewing the skill requires sign-in.",
+  prepare: ({ target, marketplace }, url) => {
+    if (!target || unsafeCharacters.test(target) || (marketplace && !slug.test(marketplace))) return null;
+    const value = target.trim();
+    if (marketplace && slug.test(value)) return `${url}${marketplace}/skills/${value}`;
+    const entry = readAntigravityNativeEntry(value, "skills");
+    return entry && (!marketplace || marketplace === entry.marketplace) ? entry.href : null;
+  },
 };
 
 const antigravityRemoteSession: ActionDefinition = {
@@ -1700,8 +1733,8 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
   antigravity: {
     web: [antigravityWebMarketplace, antigravityWebPlugin, antigravityRemoteSession],
     desktop: [antigravityMarketplace, antigravityPlugin, antigravitySkill, antigravityIdeOpen],
-    ios: [antigravityRemoteSession],
-    android: [antigravityRemoteSession],
+    ios: [antigravityWebMarketplace, antigravityWebPlugin, antigravityRemoteSession],
+    android: [antigravityWebMarketplace, antigravityWebPlugin, antigravityRemoteSession],
   },
   hermes: { desktop: [hermesSkill, hermesCatalogPlugin] },
   openclaw: {

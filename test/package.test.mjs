@@ -1531,6 +1531,50 @@ test("opens Grok Bot Marketplace pages without invoking template import", () => 
   assert.equal(getAgentRoute("grok-bot", "desktop", action), null);
 });
 
+test("opens copied Antigravity Marketplace links on the selected surface", () => {
+  const browse = "https://antigravity.google/docs/marketplace/";
+  const native = "antigravity://customizations/marketplaces";
+  const official = "antigravity-plugins-official";
+  const partners = "antigravity-plugins-partners";
+  const short = `antigravity://plugin/stripe?marketplace=${partners}`;
+  const partner = `${native}/${partners}/plugins/stripe`;
+  const firebase = `${native}/${official}/plugins/firebase`;
+  const skill = `${native}/${official}/skills/firebase-basics`;
+
+  for (const platform of ["web", "ios", "android"]) {
+    assert.equal(getAgentLink("antigravity", platform, { action: "marketplace" }), `${browse}#browse-marketplace-plugins`);
+    for (const target of ["stripe", short, partner, `${browse}?plugin=stripe&utm_source=example#original`]) {
+      const options = { action: "plugin", target };
+      const href = `${browse}?plugin=stripe#browse-marketplace-plugins`;
+      assert.equal(getAgentLink("antigravity", platform, options), href);
+      for (const iconOnly of [true, false]) {
+        const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "antigravity", platform, options, iconOnly }));
+        assert.ok(markup.includes(`href="${href}"`));
+      }
+    }
+    for (const target of [skill, `${browse}?plugin=stripe&plugin=firebase`, `${browse}?plugin=sl%2Fash`,
+      "https://antigravity.google.example/docs/marketplace/?plugin=stripe",
+      "https://someone@antigravity.google/docs/marketplace/?plugin=stripe"]) {
+      assert.equal(getAgentLink("antigravity", platform, { action: "plugin", target }), null);
+    }
+    assert.equal(getAgentLink("antigravity", platform, { action: "skill", target: skill }), null);
+  }
+  for (const target of [short, partner, firebase, "antigravity://plugin/firebase"]) {
+    assert.equal(getAgentLink("antigravity", "desktop", { action: "plugin", target }), target);
+  }
+  assert.equal(getAgentLink("antigravity", "desktop", { action: "plugin", target: partner, marketplace: partners }), partner);
+  assert.equal(getAgentLink("antigravity", "desktop", { action: "plugin", target: partner, marketplace: official }), null);
+  assert.equal(getAgentLink("antigravity", "desktop", { action: "plugin", target: "stripe", marketplace: partners }), short);
+  assert.equal(getAgentLink("antigravity", "desktop", { action: "skill", target: skill }), skill);
+  assert.equal(getAgentLink("antigravity", "desktop", { action: "skill", target: "firebase-basics", marketplace: official }), skill);
+  assert.equal(getAgentLink("antigravity", "desktop", { action: "skill", target: "firebase-basics" }), null);
+  assert.equal(getAgentLink("antigravity", "desktop", { action: "skill", target: partner }), null);
+  for (const target of [skill, `${short}&marketplace=${official}`, `${partner}#fragment`, `${native}/${partners}/plugins/../stripe`,
+    "antigravity://plugin/-stripe", "antigravity://name@plugin/stripe", "antigravity://plugin/stripe\n"]) {
+    assert.equal(getAgentLink("antigravity", "desktop", { action: "plugin", target }), null);
+  }
+});
+
 test("opens Codex snapshots in the browser without treating them as local threads", () => {
   const target = "cx_00000000000080008000000000000000";
   const url = `https://chatgpt.com/s/${target}`;

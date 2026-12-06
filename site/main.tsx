@@ -229,6 +229,11 @@ const DESTINATION_EXAMPLES: readonly DestinationExample[] = [
     placeholder: "https://bot-team-kanban-example-2ncd.pages.grok.bot/", action: "bot-page" },
   { agent: "grok-bot", label: "Settings", inputLabel: "Settings ID or copied Grok Bot link",
     placeholder: "appearance", action: "settings", platform: "desktop" },
+  { agent: "antigravity", label: "Marketplace plugin", inputLabel: "Antigravity plugin name or copied link",
+    placeholder: "firebase", action: "plugin", linkLabel: "Open an Antigravity Marketplace plugin" },
+  { agent: "antigravity", label: "Marketplace skill", inputLabel: "Copied Antigravity skill link",
+    placeholder: "antigravity://customizations/marketplaces/antigravity-plugins-official/skills/firebase-basics",
+    action: "skill", platform: "desktop", linkLabel: "Open an Antigravity Marketplace skill" },
   { agent: "kimi", label: "Shared chat", inputLabel: "Kimi share link or ID",
     placeholder: "https://www.kimi.ai/share/…", action: "shared-chat" },
   { agent: "kimi", label: "Published site", inputLabel: "Published Kimi site URL",
@@ -469,12 +474,12 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
       label: "Marketplace plugin",
       options: (platform) =>
         platform === "desktop"
-          ? { target: "stripe", marketplace: "antigravity-plugins-partners" }
+          ? { target: "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe" }
           : { target: "firebase" },
     },
     skill: {
       label: "Marketplace skill",
-      options: () => ({ target: "sample", marketplace: "antigravity-plugins-partners" }),
+      options: () => ({ target: "firebase-basics", marketplace: "antigravity-plugins-official" }),
     },
     "remote-session": {
       label: "Remote session",
