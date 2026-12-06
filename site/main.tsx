@@ -519,7 +519,7 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     },
     "template-install": {
       label: "ClawHub template",
-      options: () => ({ target: "@openclaw/travel-copilot" }),
+      options: () => ({ target: "@jjjhenriksen/travel-copilot" }),
     },
   },
   opencode: {

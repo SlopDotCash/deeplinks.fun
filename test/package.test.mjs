@@ -947,7 +947,7 @@ test("builds OpenClaw desktop ClawHub review links for valid package names", () 
   for (const [action, family] of actions) {
     const route = getAgentRoute("openclaw", "desktop", action);
     assert.equal(route.behavior, "confirm");
-    assert.equal(route.evidence, action === "skill-install" ? "source" : "verified");
+    assert.equal(route.evidence, "verified");
     assert.deepEqual(route.fields, { target: "name" });
     const base = `openclaw://${family}/install?name=`;
     for (const [target, encoded] of [

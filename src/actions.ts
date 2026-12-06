@@ -794,14 +794,21 @@ const hermesSkill: ActionDefinition = {
 
 const openClawCatalogChecks = {
   plugin: [],
-  skill: ["https://github.com/lalalune/agent-deeplinks/actions/runs/45697986978/job/139500313326"],
-  template: ["https://github.com/lalalune/agent-deeplinks/actions/runs/45695622934/artifacts/15060241920"],
+  skill: [
+    "https://github.com/lalalune/agent-deeplinks/actions/runs/45697986978/job/139500313326",
+    "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/openclaw-macos-weather-2026-12-3/proof.json",
+  ],
+  template: [
+    "https://docs.clawhub.ai/jjjhenriksen/templates/travel-copilot",
+    "https://github.com/lalalune/agent-deeplinks/actions/runs/45695622934/artifacts/15060241920",
+    "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/openclaw-macos-travel-template-2026-12-3/proof.json",
+  ],
 };
 
 const openClawCatalogNotes = {
   plugin: "The signed Linux AppImage opened the exact Discord plugin review in a connected Gateway using public ClawHub metadata. Installation is a separate action.",
-  skill: "The signed Linux AppImage opened the Skills list with its bundled Gateway UI. It opened the named Weather review when connected to the source-built Control UI containing OpenClaw’s skill-page change.",
-  template: "The signed Linux AppImage opened the Travel Copilot review with experimental workspace templates enabled in the Gateway and its published archive available. Adding the template is a separate action.",
+  skill: "The signed macOS app opened the named Weather review. On Linux, the named review needs a Gateway UI with OpenClaw’s skill-page change.",
+  template: "Signed macOS and Linux clients opened Travel Copilot with workspace templates enabled in the Gateway and its published archive available. Adding the template is a separate action.",
 } as const;
 
 const openClawSharedChat: ActionDefinition = {
@@ -859,7 +866,7 @@ const openClawSessionPreview: ActionDefinition = {
 function openClawCatalogInstall(kind: "plugin" | "skill" | "template"): ActionDefinition {
   return {
     id: `${kind}-install`, label: `Review ClawHub ${kind}`, url: `openclaw://${kind}s/install`,
-    behavior: "confirm", evidence: kind === "skill" ? "source" : "verified",
+    behavior: "confirm", evidence: "verified",
     sources: [
       ...openClawCatalogSources,
       ...openClawCatalogChecks[kind],
@@ -1393,6 +1400,7 @@ const kimiAgentSwarmDocs = "https://www.kimi.ai/help/agent/agent-swarm";
 const kimiAgentModeProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/kimi-web-agent-modes/proof.json";
 const kimiPlusGalleryUrl = "https://www.kimi.com/kimiplus-square/";
 const kimiPlusProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/kimi-plus-browser/proof.json";
+const kimiAndroidPublicLinkProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/kimi-android-320-public-links/proof.json";
 const kimiPlusId = /^[a-z0-9]{20}$/u;
 
 const kimiPlusGallery: ActionDefinition = {
@@ -1407,7 +1415,7 @@ const kimiPlusGallery: ActionDefinition = {
 
 const kimiPlusAssistant: ActionDefinition = {
   id: "assistant", label: "Open Kimi+ assistant", url: "https://www.kimi.com/kimiplus/",
-  behavior: "launch", evidence: "verified", sources: [`${kimiPlusGalleryUrl}zh`, kimiPlusProof],
+  behavior: "launch", evidence: "verified", sources: [`${kimiPlusGalleryUrl}zh`, kimiPlusProof, kimiAndroidPublicLinkProof],
   fields: { target: "" }, required: ["target"],
   inputs: [input("target", "Kimi+ assistant ID or URL", "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0")],
   note: "Opens a public Kimi+ assistant with an empty browser composer.",
@@ -1511,10 +1519,12 @@ const kimiSharedChat: ActionDefinition = {
     "https://www.kimi.com/share/d1qvs6d96bk3t9j9ble0",
     "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/kimi-public-share/proof.json",
     "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/kimi-android-stock-share/proof.json",
+    kimiAndroidPublicLinkProof,
+    "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/kimi-android-320-public-links/open-app-banner.json",
   ],
   fields: { target: "" }, required: ["target"],
   inputs: [input("target", "Conversation share link or ID", "https://www.kimi.com/share/d1qvs6d96bk3t9j9ble0")],
-  note: "Opens a public Kimi share in the browser. Pasted links keep the original regional website and language when supplied.",
+  note: "Opens a public Kimi share in the browser and preserves the copied website and language. On Android, the share page’s Open App button can launch installed Kimi.",
   prepare: ({ target }, url) => {
     if (!target || unsafeCharacters.test(target)) return null;
     const original = parseUrl(target.trim());
