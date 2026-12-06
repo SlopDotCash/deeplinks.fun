@@ -1,0 +1,924 @@
+{
+  "version": "0.1.92",
+  "tagCommit": "cf68a51650ca6caa05c0e90526f9d8d05f9a9e2f",
+  "ci": "https://github.com/lalalune/agent-deeplinks/actions/runs/47640028588",
+  "registryPublication": "https://github.com/lalalune/agent-deeplinks/actions/runs/47640028728",
+  "releaseWorkflow": "https://github.com/lalalune/agent-deeplinks/actions/runs/47640028709",
+  "npm": "https://www.npmjs.com/package/agent-deeplinks/v/0.1.92",
+  "release": "https://github.com/lalalune/agent-deeplinks/releases/tag/v0.1.92",
+  "zip": "https://github.com/lalalune/agent-deeplinks/releases/download/v0.1.92/agent-deeplinks.zip",
+  "packageTestsPassed": 97,
+  "previewAndProductionBrowserProfiles": 5,
+  "grokBotTargetedClicksPerBuild": 22,
+  "targetedBrowserProfiles": 3,
+  "previewControls": "preview-controls.json",
+  "productionControls": "production-controls.json",
+  "cloudflareMethod": "Authenticated Wrangler Pages deployment",
+  "production": "https://deeplinks.fun/",
+  "productionDeployment": "https://d25bf476.agent-deeplinks.pages.dev/",
+  "playgroundAliasDeployment": "https://85da12d8.agent-deeplinks.pages.dev/",
+  "previewDeployment": "https://246995eb.agent-deeplinks.pages.dev/",
+  "sitesMatchingZip": [
+    "https://deeplinks.fun/",
+    "https://agent-deeplinks.pages.dev/",
+    "https://d25bf476.agent-deeplinks.pages.dev/",
+    "https://playground.agent-deeplinks.pages.dev/",
+    "https://85da12d8.agent-deeplinks.pages.dev/",
+    "https://246995eb.agent-deeplinks.pages.dev/",
+    "https://release-v092-validation.agent-deeplinks.pages.dev/"
+  ],
+  "productionAndZipAssetSha256": {
+    "index.html": "d14b5c5758720277bd45671e61bbedaa64cd4e3f7dc3ade12fc7eb47167bb0e2",
+    "assets/index-CF0MpSJS.js": "1fdffb90ca7fcb8653c38ad43ae268081de4ec705553349144b202dfd1ecdad1",
+    "assets/index-BZLJ_uRx.css": "a7f9c3d3799edfcd276a86530e6d5cfe8dc7dc8f0ea4e94419a5b356f210bbcf"
+  },
+  "registryGitHubAndZipTarballSha256": "89621152ba5f09d96e820c42c8e0144c8ab7dea4892b1a4276545811c93eae1e",
+  "githubZipSha256": "2d19c7b92604fd841af1048502208e530963bacd05b0ba1dd1c651bd1b47f455",
+  "freshRegistryReactInstall": {
+    "version": "0.1.92",
+    "react": "19.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "agent": "opencode",
+        "platform": "desktop",
+        "action": "existing-chat",
+        "href": "opencode://session/ses_db5136163ffeA0aElnbVWbukPx"
+      },
+      {
+        "agent": "opencode",
+        "platform": "desktop",
+        "action": "existing-chat",
+        "href": "opencode://session/ses_db5136075ffeQ56U5ha1TcocPm"
+      },
+      {
+        "agent": "zcode",
+        "platform": "desktop",
+        "href": "zcode://workspace/open?path=%2Fprivate%2Ftmp%2Fzebra2679"
+      },
+      {
+        "agent": "zcode",
+        "platform": "desktop",
+        "href": "zcode://workspace/open?path=%2Fprivate%2Ftmp%2Ffinch2679"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "web",
+        "action": "bot-marketplace",
+        "href": "https://grok.com/marketplace?stay_in_browser=true"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "web",
+        "action": "bot-marketplace",
+        "href": "https://grok.com/marketplace/engineering?stay_in_browser=true"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "web",
+        "action": "bot-marketplace",
+        "href": "https://grok.com/marketplace/bots/projects-manager?stay_in_browser=true"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "ios",
+        "action": "bot-marketplace",
+        "href": "https://grok.com/marketplace?stay_in_browser=true"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "ios",
+        "action": "bot-marketplace",
+        "href": "https://grok.com/marketplace/engineering?stay_in_browser=true"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "ios",
+        "action": "bot-marketplace",
+        "href": "https://grok.com/marketplace/bots/projects-manager?stay_in_browser=true"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "android",
+        "action": "bot-marketplace",
+        "href": "https://grok.com/marketplace?stay_in_browser=true"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "android",
+        "action": "bot-marketplace",
+        "href": "https://grok.com/marketplace/engineering?stay_in_browser=true"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "android",
+        "action": "bot-marketplace",
+        "href": "https://grok.com/marketplace/bots/projects-manager?stay_in_browser=true"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "ios",
+        "action": "install",
+        "href": "https://apps.apple.com/us/app/grok-bot/id6794501026"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "android",
+        "action": "install",
+        "href": "https://play.google.com/store/apps/details?id=ai.x.grok.bot"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "desktop",
+        "href": "antigravity://open?prompt=tell%20me%20about%20deeplinks.fun"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "desktop",
+        "action": "plugin",
+        "href": "antigravity://plugin/firebase"
+      },
+      {
+        "agent": "claude-code",
+        "platform": "desktop",
+        "href": "claude://code/new?q=Native%20link%20test%20%2B%20caf%C3%A9%20%26%20%252F.%0ALeave%20this%20draft%20unsent.&folder=%2Ftmp%2FClaude%20Code%20QA%20Caf%C3%A9%20%2B%20%26"
+      },
+      {
+        "agent": "claude-code",
+        "platform": "desktop",
+        "href": "claude://code/new?q=Review%20this%20local-only%20SSH%20fixture.&ssh_host=127.0.0.1&ssh_port=49717&ssh_folder=%2Ftmp%2Fclaude-link-qa"
+      },
+      {
+        "agent": "kimi",
+        "platform": "desktop",
+        "href": "kimi-work://home"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "web",
+        "action": "plugin",
+        "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "web",
+        "action": "marketplace",
+        "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/en"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/zh"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "assistant",
+        "href": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "ios",
+        "action": "plugin",
+        "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "ios",
+        "action": "marketplace",
+        "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins"
+      },
+      {
+        "agent": "kimi",
+        "platform": "ios",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/en"
+      },
+      {
+        "agent": "kimi",
+        "platform": "ios",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/zh"
+      },
+      {
+        "agent": "kimi",
+        "platform": "ios",
+        "action": "assistant",
+        "href": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "android",
+        "action": "plugin",
+        "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "android",
+        "action": "marketplace",
+        "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins"
+      },
+      {
+        "agent": "kimi",
+        "platform": "android",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/en"
+      },
+      {
+        "agent": "kimi",
+        "platform": "android",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/zh"
+      },
+      {
+        "agent": "kimi",
+        "platform": "android",
+        "action": "assistant",
+        "href": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "desktop",
+        "action": "plugin",
+        "href": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "desktop",
+        "action": "skill",
+        "href": "antigravity://customizations/marketplaces/antigravity-plugins-official/skills/firebase-basics"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "ios",
+        "action": "install",
+        "href": "https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "android",
+        "action": "install",
+        "href": "https://play.google.com/store/apps/details?id=com.t3tools.t3code"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "desktop",
+        "action": "skill-install",
+        "href": "openclaw://skills/install?name=%40steipete%2Fweather"
+      },
+      {
+        "agent": "kimi-code",
+        "platform": "desktop",
+        "action": "existing-chat",
+        "href": "kimi-code://sessions/session_03aaa961-a105-4301-90a6-822c667267b4"
+      },
+      {
+        "agent": "claude",
+        "platform": "web",
+        "action": "scheduled-tasks",
+        "href": "https://claude.ai/scheduled-task#no_universal_links"
+      },
+      {
+        "agent": "claude",
+        "platform": "web",
+        "action": "scheduled-task",
+        "href": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083#no_universal_links"
+      },
+      {
+        "agent": "claude",
+        "platform": "ios",
+        "action": "scheduled-task",
+        "href": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083"
+      },
+      {
+        "agent": "claude",
+        "platform": "ios",
+        "action": "project",
+        "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080"
+      },
+      {
+        "agent": "opencode",
+        "platform": "desktop",
+        "action": "existing-chat",
+        "href": "opencode://session/ses_db55cae6dffeKMQkXGSTDJBE1W"
+      },
+      {
+        "agent": "opencode",
+        "platform": "desktop",
+        "action": "existing-chat",
+        "href": "opencode://session/ses_db55cad3effeGB2A684MfpQTBs"
+      },
+      {
+        "agent": "claude",
+        "platform": "web",
+        "action": "artifact",
+        "href": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611#no_universal_links"
+      },
+      {
+        "agent": "claude",
+        "platform": "ios",
+        "action": "artifact",
+        "href": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw"
+      },
+      {
+        "agent": "claude-code",
+        "platform": "web",
+        "action": "artifact",
+        "href": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview"
+      },
+      {
+        "agent": "claude-code",
+        "platform": "android",
+        "action": "artifact",
+        "href": "https://claude.ai/artifact/LmH8e52HVrHcSSsVgHMmx4#overview"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "web",
+        "action": "session-preview",
+        "href": "https://gateway.example.invalid/share/chat/main/session-01234567"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "ios",
+        "action": "session-preview",
+        "href": "https://gateway.example.invalid/share/dashboard/main/session-01234567"
+      },
+      {
+        "agent": "chatgpt",
+        "platform": "web",
+        "action": "scheduled-tasks",
+        "href": "https://chatgpt.com/scheduled?no_universal_links=1"
+      },
+      {
+        "agent": "chatgpt",
+        "platform": "ios",
+        "action": "scheduled-tasks",
+        "href": "https://chatgpt.com/scheduled"
+      },
+      {
+        "agent": "chatgpt",
+        "platform": "android",
+        "action": "shared-task",
+        "href": "https://chatgpt.com/s/task_00112233445566778899aabbccddeeff?no_universal_links=1"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "published-app",
+        "href": "https://afmckjglo24bk.ok.kimi.link/"
+      },
+      {
+        "agent": "kimi",
+        "platform": "ios",
+        "action": "published-app",
+        "href": "https://sd5xj6umgmf2w.ok.kimi.link/"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "ios",
+        "action": "install",
+        "href": "https://apps.apple.com/us/app/openclaw/id6780396132"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "android",
+        "action": "install",
+        "href": "https://play.google.com/store/apps/details?id=ai.openclaw.app"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "slides",
+        "href": "https://www.kimi.ai/slides"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "docs",
+        "href": "https://www.kimi.ai/docs"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "sheets",
+        "href": "https://www.kimi.ai/sheets"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "design",
+        "href": "https://www.kimi.ai/design"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "deep-research",
+        "href": "https://www.kimi.ai/deep-research"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "3d-make",
+        "href": "https://www.kimi.ai/en/make3d"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "web",
+        "action": "server-pair",
+        "href": "https://t3.example.invalid/pair#token=fixture-only"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "desktop",
+        "action": "server-pair",
+        "href": "t3code://pair?pairingUrl=https%3A%2F%2Ft3.example.invalid%2Fpair%23token%3Dfixture-only"
+      },
+      {
+        "agent": "gemini",
+        "platform": "desktop",
+        "action": "launch-macos",
+        "href": "googlegemini://"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "web",
+        "action": "hosted-server-pair",
+        "href": "https://app.t3.codes/pair?host=https%3A%2F%2Ft3.example.invalid#token=fixture-only"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "web",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "android",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "ios",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      }
+    ],
+    "invalidSignatures": 0,
+    "missingSignatures": 0
+  },
+  "freshZipReactInstall": {
+    "version": "0.1.92",
+    "react": "18.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "agent": "opencode",
+        "platform": "desktop",
+        "action": "existing-chat",
+        "href": "opencode://session/ses_db5136163ffeA0aElnbVWbukPx"
+      },
+      {
+        "agent": "opencode",
+        "platform": "desktop",
+        "action": "existing-chat",
+        "href": "opencode://session/ses_db5136075ffeQ56U5ha1TcocPm"
+      },
+      {
+        "agent": "zcode",
+        "platform": "desktop",
+        "href": "zcode://workspace/open?path=%2Fprivate%2Ftmp%2Fzebra2679"
+      },
+      {
+        "agent": "zcode",
+        "platform": "desktop",
+        "href": "zcode://workspace/open?path=%2Fprivate%2Ftmp%2Ffinch2679"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "web",
+        "action": "bot-marketplace",
+        "href": "https://grok.com/marketplace?stay_in_browser=true"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "web",
+        "action": "bot-marketplace",
+        "href": "https://grok.com/marketplace/engineering?stay_in_browser=true"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "web",
+        "action": "bot-marketplace",
+        "href": "https://grok.com/marketplace/bots/projects-manager?stay_in_browser=true"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "ios",
+        "action": "bot-marketplace",
+        "href": "https://grok.com/marketplace?stay_in_browser=true"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "ios",
+        "action": "bot-marketplace",
+        "href": "https://grok.com/marketplace/engineering?stay_in_browser=true"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "ios",
+        "action": "bot-marketplace",
+        "href": "https://grok.com/marketplace/bots/projects-manager?stay_in_browser=true"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "android",
+        "action": "bot-marketplace",
+        "href": "https://grok.com/marketplace?stay_in_browser=true"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "android",
+        "action": "bot-marketplace",
+        "href": "https://grok.com/marketplace/engineering?stay_in_browser=true"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "android",
+        "action": "bot-marketplace",
+        "href": "https://grok.com/marketplace/bots/projects-manager?stay_in_browser=true"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "ios",
+        "action": "install",
+        "href": "https://apps.apple.com/us/app/grok-bot/id6794501026"
+      },
+      {
+        "agent": "grok-bot",
+        "platform": "android",
+        "action": "install",
+        "href": "https://play.google.com/store/apps/details?id=ai.x.grok.bot"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "desktop",
+        "href": "antigravity://open?prompt=tell%20me%20about%20deeplinks.fun"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "desktop",
+        "action": "plugin",
+        "href": "antigravity://plugin/firebase"
+      },
+      {
+        "agent": "claude-code",
+        "platform": "desktop",
+        "href": "claude://code/new?q=Native%20link%20test%20%2B%20caf%C3%A9%20%26%20%252F.%0ALeave%20this%20draft%20unsent.&folder=%2Ftmp%2FClaude%20Code%20QA%20Caf%C3%A9%20%2B%20%26"
+      },
+      {
+        "agent": "claude-code",
+        "platform": "desktop",
+        "href": "claude://code/new?q=Review%20this%20local-only%20SSH%20fixture.&ssh_host=127.0.0.1&ssh_port=49717&ssh_folder=%2Ftmp%2Fclaude-link-qa"
+      },
+      {
+        "agent": "kimi",
+        "platform": "desktop",
+        "href": "kimi-work://home"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "web",
+        "action": "plugin",
+        "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "web",
+        "action": "marketplace",
+        "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/en"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/zh"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "assistant",
+        "href": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "ios",
+        "action": "plugin",
+        "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "ios",
+        "action": "marketplace",
+        "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins"
+      },
+      {
+        "agent": "kimi",
+        "platform": "ios",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/en"
+      },
+      {
+        "agent": "kimi",
+        "platform": "ios",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/zh"
+      },
+      {
+        "agent": "kimi",
+        "platform": "ios",
+        "action": "assistant",
+        "href": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "android",
+        "action": "plugin",
+        "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "android",
+        "action": "marketplace",
+        "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins"
+      },
+      {
+        "agent": "kimi",
+        "platform": "android",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/en"
+      },
+      {
+        "agent": "kimi",
+        "platform": "android",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/zh"
+      },
+      {
+        "agent": "kimi",
+        "platform": "android",
+        "action": "assistant",
+        "href": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "desktop",
+        "action": "plugin",
+        "href": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "desktop",
+        "action": "skill",
+        "href": "antigravity://customizations/marketplaces/antigravity-plugins-official/skills/firebase-basics"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "ios",
+        "action": "install",
+        "href": "https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "android",
+        "action": "install",
+        "href": "https://play.google.com/store/apps/details?id=com.t3tools.t3code"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "desktop",
+        "action": "skill-install",
+        "href": "openclaw://skills/install?name=%40steipete%2Fweather"
+      },
+      {
+        "agent": "kimi-code",
+        "platform": "desktop",
+        "action": "existing-chat",
+        "href": "kimi-code://sessions/session_03aaa961-a105-4301-90a6-822c667267b4"
+      },
+      {
+        "agent": "claude",
+        "platform": "web",
+        "action": "scheduled-tasks",
+        "href": "https://claude.ai/scheduled-task#no_universal_links"
+      },
+      {
+        "agent": "claude",
+        "platform": "web",
+        "action": "scheduled-task",
+        "href": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083#no_universal_links"
+      },
+      {
+        "agent": "claude",
+        "platform": "ios",
+        "action": "scheduled-task",
+        "href": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083"
+      },
+      {
+        "agent": "claude",
+        "platform": "ios",
+        "action": "project",
+        "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080"
+      },
+      {
+        "agent": "opencode",
+        "platform": "desktop",
+        "action": "existing-chat",
+        "href": "opencode://session/ses_db55cae6dffeKMQkXGSTDJBE1W"
+      },
+      {
+        "agent": "opencode",
+        "platform": "desktop",
+        "action": "existing-chat",
+        "href": "opencode://session/ses_db55cad3effeGB2A684MfpQTBs"
+      },
+      {
+        "agent": "claude",
+        "platform": "web",
+        "action": "artifact",
+        "href": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611#no_universal_links"
+      },
+      {
+        "agent": "claude",
+        "platform": "ios",
+        "action": "artifact",
+        "href": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw"
+      },
+      {
+        "agent": "claude-code",
+        "platform": "web",
+        "action": "artifact",
+        "href": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview"
+      },
+      {
+        "agent": "claude-code",
+        "platform": "android",
+        "action": "artifact",
+        "href": "https://claude.ai/artifact/LmH8e52HVrHcSSsVgHMmx4#overview"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "web",
+        "action": "session-preview",
+        "href": "https://gateway.example.invalid/share/chat/main/session-01234567"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "ios",
+        "action": "session-preview",
+        "href": "https://gateway.example.invalid/share/dashboard/main/session-01234567"
+      },
+      {
+        "agent": "chatgpt",
+        "platform": "web",
+        "action": "scheduled-tasks",
+        "href": "https://chatgpt.com/scheduled?no_universal_links=1"
+      },
+      {
+        "agent": "chatgpt",
+        "platform": "ios",
+        "action": "scheduled-tasks",
+        "href": "https://chatgpt.com/scheduled"
+      },
+      {
+        "agent": "chatgpt",
+        "platform": "android",
+        "action": "shared-task",
+        "href": "https://chatgpt.com/s/task_00112233445566778899aabbccddeeff?no_universal_links=1"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "published-app",
+        "href": "https://afmckjglo24bk.ok.kimi.link/"
+      },
+      {
+        "agent": "kimi",
+        "platform": "ios",
+        "action": "published-app",
+        "href": "https://sd5xj6umgmf2w.ok.kimi.link/"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "ios",
+        "action": "install",
+        "href": "https://apps.apple.com/us/app/openclaw/id6780396132"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "android",
+        "action": "install",
+        "href": "https://play.google.com/store/apps/details?id=ai.openclaw.app"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "slides",
+        "href": "https://www.kimi.ai/slides"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "docs",
+        "href": "https://www.kimi.ai/docs"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "sheets",
+        "href": "https://www.kimi.ai/sheets"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "design",
+        "href": "https://www.kimi.ai/design"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "deep-research",
+        "href": "https://www.kimi.ai/deep-research"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "3d-make",
+        "href": "https://www.kimi.ai/en/make3d"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "web",
+        "action": "server-pair",
+        "href": "https://t3.example.invalid/pair#token=fixture-only"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "desktop",
+        "action": "server-pair",
+        "href": "t3code://pair?pairingUrl=https%3A%2F%2Ft3.example.invalid%2Fpair%23token%3Dfixture-only"
+      },
+      {
+        "agent": "gemini",
+        "platform": "desktop",
+        "action": "launch-macos",
+        "href": "googlegemini://"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "web",
+        "action": "hosted-server-pair",
+        "href": "https://app.t3.codes/pair?host=https%3A%2F%2Ft3.example.invalid#token=fixture-only"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "web",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "android",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "ios",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      }
+    ]
+  },
+  "nativeEvidence": {
+    "claudeCoworkMac": "../claude-cowork-macos-signed-in/proof.json",
+    "openCodeLinuxAMD64": "../opencode-linux-x64-245-saved-session/proof.json",
+    "zcodeAppleSilicon": "../zcode-macos-412-workspaces/proof.json"
+  }
+}

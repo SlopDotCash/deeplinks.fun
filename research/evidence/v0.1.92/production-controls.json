@@ -1,0 +1,222 @@
+{
+  "site": "https://deeplinks.fun/",
+  "profiles": [
+    {
+      "profile": "Desktop Chromium",
+      "platform": "web",
+      "engineVersion": "158.0.8127.18",
+      "bundle": "/assets/index-CF0MpSJS.js",
+      "assetSha256": "1fdffb90ca7fcb8653c38ad43ae268081de4ec705553349144b202dfd1ecdad1",
+      "checks": [
+        {
+          "action": "bot-marketplace",
+          "iconOnly": false,
+          "href": "https://grok.com/marketplace?stay_in_browser=true",
+          "trustedClick": true,
+          "heading": "Bot Marketplace",
+          "title": "Bot Marketplace | Grok"
+        },
+        {
+          "action": "bot-marketplace",
+          "iconOnly": false,
+          "href": "https://grok.com/marketplace/engineering?stay_in_browser=true",
+          "target": "https://x.ai/bot/marketplace/engineering/?stay_in_browser=false#inert",
+          "trustedClick": true,
+          "heading": "Bot Marketplace",
+          "title": "Engineering · Bot Marketplace | Grok"
+        },
+        {
+          "action": "bot-marketplace",
+          "iconOnly": false,
+          "href": "https://grok.com/marketplace/bots/projects-manager?stay_in_browser=true",
+          "target": "https://grok.com/marketplace/bots/projects-manager?ref=inert#drop",
+          "trustedClick": true,
+          "heading": "Projects Manager",
+          "title": "Projects Manager · Bot Marketplace | Grok"
+        },
+        {
+          "action": "bot-marketplace",
+          "iconOnly": true,
+          "href": "https://grok.com/marketplace?stay_in_browser=true",
+          "trustedClick": true,
+          "heading": "Bot Marketplace",
+          "title": "Bot Marketplace | Grok"
+        },
+        {
+          "action": "bot-marketplace",
+          "iconOnly": true,
+          "href": "https://grok.com/marketplace/engineering?stay_in_browser=true",
+          "target": "https://x.ai/bot/marketplace/engineering/?stay_in_browser=false#inert",
+          "trustedClick": true,
+          "heading": "Bot Marketplace",
+          "title": "Engineering · Bot Marketplace | Grok"
+        },
+        {
+          "action": "bot-marketplace",
+          "iconOnly": true,
+          "href": "https://grok.com/marketplace/bots/projects-manager?stay_in_browser=true",
+          "target": "https://grok.com/marketplace/bots/projects-manager?ref=inert#drop",
+          "trustedClick": true,
+          "heading": "Projects Manager",
+          "title": "Projects Manager · Bot Marketplace | Grok"
+        }
+      ]
+    },
+    {
+      "profile": "Pixel 9 Chromium",
+      "platform": "android",
+      "engineVersion": "158.0.8127.18",
+      "bundle": "/assets/index-CF0MpSJS.js",
+      "assetSha256": "1fdffb90ca7fcb8653c38ad43ae268081de4ec705553349144b202dfd1ecdad1",
+      "checks": [
+        {
+          "action": "bot-marketplace",
+          "iconOnly": false,
+          "href": "https://grok.com/marketplace?stay_in_browser=true",
+          "trustedClick": true,
+          "heading": "Bot Marketplace",
+          "title": "Bot Marketplace | Grok"
+        },
+        {
+          "action": "bot-marketplace",
+          "iconOnly": false,
+          "href": "https://grok.com/marketplace/engineering?stay_in_browser=true",
+          "target": "https://x.ai/bot/marketplace/engineering/?stay_in_browser=false#inert",
+          "trustedClick": true,
+          "heading": "Bot Marketplace",
+          "title": "Engineering · Bot Marketplace | Grok"
+        },
+        {
+          "action": "bot-marketplace",
+          "iconOnly": false,
+          "href": "https://grok.com/marketplace/bots/projects-manager?stay_in_browser=true",
+          "target": "https://grok.com/marketplace/bots/projects-manager?ref=inert#drop",
+          "trustedClick": true,
+          "heading": "Projects Manager",
+          "title": "Projects Manager · Bot Marketplace | Grok"
+        },
+        {
+          "action": "install",
+          "iconOnly": false,
+          "href": "https://play.google.com/store/apps/details?id=ai.x.grok.bot",
+          "trustedClick": true,
+          "heading": "Grok Bot",
+          "title": "Grok Bot - Apps on Google Play"
+        },
+        {
+          "action": "bot-marketplace",
+          "iconOnly": true,
+          "href": "https://grok.com/marketplace?stay_in_browser=true",
+          "trustedClick": true,
+          "heading": "Bot Marketplace",
+          "title": "Bot Marketplace | Grok"
+        },
+        {
+          "action": "bot-marketplace",
+          "iconOnly": true,
+          "href": "https://grok.com/marketplace/engineering?stay_in_browser=true",
+          "target": "https://x.ai/bot/marketplace/engineering/?stay_in_browser=false#inert",
+          "trustedClick": true,
+          "heading": "Bot Marketplace",
+          "title": "Engineering · Bot Marketplace | Grok"
+        },
+        {
+          "action": "bot-marketplace",
+          "iconOnly": true,
+          "href": "https://grok.com/marketplace/bots/projects-manager?stay_in_browser=true",
+          "target": "https://grok.com/marketplace/bots/projects-manager?ref=inert#drop",
+          "trustedClick": true,
+          "heading": "Projects Manager",
+          "title": "Projects Manager · Bot Marketplace | Grok"
+        },
+        {
+          "action": "install",
+          "iconOnly": true,
+          "href": "https://play.google.com/store/apps/details?id=ai.x.grok.bot",
+          "trustedClick": true,
+          "heading": "Grok Bot",
+          "title": "Grok Bot - Apps on Google Play"
+        }
+      ]
+    },
+    {
+      "profile": "iPhone 15 WebKit",
+      "platform": "ios",
+      "engineVersion": "27.2",
+      "bundle": "/assets/index-CF0MpSJS.js",
+      "assetSha256": "1fdffb90ca7fcb8653c38ad43ae268081de4ec705553349144b202dfd1ecdad1",
+      "checks": [
+        {
+          "action": "bot-marketplace",
+          "iconOnly": false,
+          "href": "https://grok.com/marketplace?stay_in_browser=true",
+          "trustedClick": true,
+          "heading": "Bot Marketplace",
+          "title": "Bot Marketplace | Grok"
+        },
+        {
+          "action": "bot-marketplace",
+          "iconOnly": false,
+          "href": "https://grok.com/marketplace/engineering?stay_in_browser=true",
+          "target": "https://x.ai/bot/marketplace/engineering/?stay_in_browser=false#inert",
+          "trustedClick": true,
+          "heading": "Bot Marketplace",
+          "title": "Engineering · Bot Marketplace | Grok"
+        },
+        {
+          "action": "bot-marketplace",
+          "iconOnly": false,
+          "href": "https://grok.com/marketplace/bots/projects-manager?stay_in_browser=true",
+          "target": "https://grok.com/marketplace/bots/projects-manager?ref=inert#drop",
+          "trustedClick": true,
+          "heading": "Projects Manager",
+          "title": "Projects Manager · Bot Marketplace | Grok"
+        },
+        {
+          "action": "install",
+          "iconOnly": false,
+          "href": "https://apps.apple.com/us/app/grok-bot/id6794501026",
+          "trustedClick": true,
+          "store": "App Store",
+          "independentlyRequestedRedirect": "itms-appss://apps.apple.com/us/app/grok-bot/id6794501026",
+          "status": 301
+        },
+        {
+          "action": "bot-marketplace",
+          "iconOnly": true,
+          "href": "https://grok.com/marketplace?stay_in_browser=true",
+          "trustedClick": true,
+          "heading": "Bot Marketplace",
+          "title": "Bot Marketplace | Grok"
+        },
+        {
+          "action": "bot-marketplace",
+          "iconOnly": true,
+          "href": "https://grok.com/marketplace/engineering?stay_in_browser=true",
+          "target": "https://x.ai/bot/marketplace/engineering/?stay_in_browser=false#inert",
+          "trustedClick": true,
+          "heading": "Bot Marketplace",
+          "title": "Engineering · Bot Marketplace | Grok"
+        },
+        {
+          "action": "bot-marketplace",
+          "iconOnly": true,
+          "href": "https://grok.com/marketplace/bots/projects-manager?stay_in_browser=true",
+          "target": "https://grok.com/marketplace/bots/projects-manager?ref=inert#drop",
+          "trustedClick": true,
+          "heading": "Projects Manager",
+          "title": "Projects Manager · Bot Marketplace | Grok"
+        },
+        {
+          "action": "install",
+          "iconOnly": true,
+          "href": "https://apps.apple.com/us/app/grok-bot/id6794501026",
+          "trustedClick": true,
+          "store": "App Store",
+          "independentlyRequestedRedirect": "itms-appss://apps.apple.com/us/app/grok-bot/id6794501026",
+          "status": 301
+        }
+      ]
+    }
+  ]
+}
