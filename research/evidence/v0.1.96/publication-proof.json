@@ -1,0 +1,276 @@
+{
+  "version": "0.1.96",
+  "tagCommit": "59fe6e298f40014de36f8b7bf840d52b5fc7cc88",
+  "githubWorkflows": {
+    "ci": "https://github.com/lalalune/agent-deeplinks/actions/runs/47669737832",
+    "npm": "https://github.com/lalalune/agent-deeplinks/actions/runs/47669738854",
+    "release": "https://github.com/lalalune/agent-deeplinks/actions/runs/47669738877"
+  },
+  "npm": "https://www.npmjs.com/package/agent-deeplinks/v/0.1.96",
+  "github": "https://github.com/lalalune/agent-deeplinks/releases/tag/v0.1.96",
+  "githubZipSha256": "31336edebdc9af42dbb75aeb8bf28c2838de40fbfeb768d8b1659df59e723336",
+  "registryGitHubAndZipTarballSha256": "95cad6d85cbb1e8918d15e02d11199a3b8b983ad8ae7fd8e6367555148bb8e5e",
+  "packageTestsPassed": 100,
+  "browserCatalogProfilesPerBuild": 5,
+  "targetedTrustedClicksPerBuild": 66,
+  "cloudflareMethod": "Authenticated Wrangler Pages direct deployment",
+  "sitesMatchingZip": [
+    "https://deeplinks.fun/",
+    "https://agent-deeplinks.pages.dev/",
+    "https://edbad8c5.agent-deeplinks.pages.dev/",
+    "https://playground.agent-deeplinks.pages.dev/",
+    "https://cb0c214d.agent-deeplinks.pages.dev/",
+    "https://a73c121d.agent-deeplinks.pages.dev/",
+    "https://release-v096-validation.agent-deeplinks.pages.dev/"
+  ],
+  "assetSha256": {
+    "index.html": "a43d3b114e2fc73f1e10094946f92a0c49695fc6bdb9b07ea1d20bc4b3233583",
+    "assets/index-DrMPVCeJ.js": "0521e7cc471bc996efc08101885c92a2e955e2cc59831d059f43ab6629408ae1",
+    "assets/index-BZLJ_uRx.css": "a7f9c3d3799edfcd276a86530e6d5cfe8dc7dc8f0ea4e94419a5b356f210bbcf"
+  },
+  "controls": [
+    "preview-controls.json",
+    "production-controls.json"
+  ],
+  "matrix": [
+    "preview-matrix.json",
+    "production-matrix.json"
+  ],
+  "registryReactInstall": {
+    "version": "0.1.96",
+    "react": "19.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinationsChecked": 135,
+    "invalidSignatures": 0,
+    "missingSignatures": 0
+  },
+  "zipReactInstall": {
+    "version": "0.1.96",
+    "react": "18.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinationsChecked": 135
+  },
+  "registryCoreInstall": {
+    "version": "0.1.96",
+    "reactInstalled": false,
+    "projectAndExplore": true
+  },
+  "newSampleHrefs": [
+    {
+      "agent": "chatgpt",
+      "platform": "web",
+      "action": "project",
+      "href": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project?no_universal_links=1"
+    },
+    {
+      "agent": "chatgpt",
+      "platform": "web",
+      "action": "project",
+      "href": "https://chatgpt.com/g/g-p-00000000-0000-0000-0000-000000000000-synthetic/project?no_universal_links=1"
+    },
+    {
+      "agent": "grok",
+      "platform": "web",
+      "action": "explore",
+      "href": "https://grok.com/explore?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "web",
+      "action": "explore",
+      "href": "https://grok.com/explore/imagine?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "web",
+      "action": "explore",
+      "href": "https://grok.com/explore/apps?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "web",
+      "action": "explore",
+      "href": "https://grok.com/explore/docs?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "web",
+      "action": "explore",
+      "href": "https://grok.com/explore/slides?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "web",
+      "action": "explore",
+      "href": "https://grok.com/explore/sheets?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "web",
+      "action": "explore",
+      "href": "https://grok.com/explore/pdf?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "web",
+      "action": "explore",
+      "href": "https://grok.com/explore/bots?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "web",
+      "action": "explore",
+      "href": "https://grok.com/explore/plugins?stay_in_browser=true"
+    },
+    {
+      "agent": "chatgpt",
+      "platform": "ios",
+      "action": "project",
+      "href": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project"
+    },
+    {
+      "agent": "chatgpt",
+      "platform": "ios",
+      "action": "project",
+      "href": "https://chatgpt.com/g/g-p-00000000-0000-0000-0000-000000000000-synthetic/project"
+    },
+    {
+      "agent": "grok",
+      "platform": "ios",
+      "action": "explore",
+      "href": "https://grok.com/explore?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "ios",
+      "action": "explore",
+      "href": "https://grok.com/explore/imagine?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "ios",
+      "action": "explore",
+      "href": "https://grok.com/explore/apps?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "ios",
+      "action": "explore",
+      "href": "https://grok.com/explore/docs?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "ios",
+      "action": "explore",
+      "href": "https://grok.com/explore/slides?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "ios",
+      "action": "explore",
+      "href": "https://grok.com/explore/sheets?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "ios",
+      "action": "explore",
+      "href": "https://grok.com/explore/pdf?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "ios",
+      "action": "explore",
+      "href": "https://grok.com/explore/bots?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "ios",
+      "action": "explore",
+      "href": "https://grok.com/explore/plugins?stay_in_browser=true"
+    },
+    {
+      "agent": "chatgpt",
+      "platform": "android",
+      "action": "project",
+      "href": "https://chatgpt.com/g/g-p-00000000000000000000000000000000/project"
+    },
+    {
+      "agent": "chatgpt",
+      "platform": "android",
+      "action": "project",
+      "href": "https://chatgpt.com/g/g-p-00000000-0000-0000-0000-000000000000-synthetic/project"
+    },
+    {
+      "agent": "grok",
+      "platform": "android",
+      "action": "explore",
+      "href": "https://grok.com/explore?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "android",
+      "action": "explore",
+      "href": "https://grok.com/explore/imagine?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "android",
+      "action": "explore",
+      "href": "https://grok.com/explore/apps?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "android",
+      "action": "explore",
+      "href": "https://grok.com/explore/docs?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "android",
+      "action": "explore",
+      "href": "https://grok.com/explore/slides?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "android",
+      "action": "explore",
+      "href": "https://grok.com/explore/sheets?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "android",
+      "action": "explore",
+      "href": "https://grok.com/explore/pdf?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "android",
+      "action": "explore",
+      "href": "https://grok.com/explore/bots?stay_in_browser=true"
+    },
+    {
+      "agent": "grok",
+      "platform": "android",
+      "action": "explore",
+      "href": "https://grok.com/explore/plugins?stay_in_browser=true"
+    },
+    {
+      "agent": "t3-code",
+      "platform": "web",
+      "href": "https://app.t3.codes/threads/cca12dcf-7c63-4fbe-8549-e4d369e005c9/thread%3Aproject%3Af5e4b8da-9b46-45c2-b1b0-4417a7451b2e%3A86c8aabe-9bab-4da9-a512-b998ec79191e"
+    },
+    {
+      "agent": "t3-code",
+      "platform": "web",
+      "href": "https://app.t3.codes/threads/cca12dcf-7c63-4fbe-8549-e4d369e005c9/thread%3Aproject%3Af5e4b8da-9b46-45c2-b1b0-4417a7451b2e%3A86c8aabe-9bab-4da9-a512-b998ec79191e?prompt=T3%20Android%20HTTPS%20draft%20literal%20%252F%20%2B%20%26%20caf%C3%A9%20%F0%9F%A7%AA%0ASecond%20line%20stays%20unsent."
+    }
+  ],
+  "evidence": {
+    "chatgptProjectLinks": "../chatgpt-project-links/proof.json",
+    "grokExplore": "../grok-explore/proof.json",
+    "t3AndroidVerifiedHttps": "../t3-android-846-verified-https/proof.json",
+    "openClawWindowsHubDashboard": "../openclaw-windows-hub-2026-12-1-dashboard/proof.json"
+  }
+}
