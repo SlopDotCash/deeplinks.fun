@@ -241,6 +241,13 @@ getAgentLink("opencode", "desktop", {
 })
 ```
 
+OpenCode Desktop 2.4.4 and later can also reopen a saved session. In the Desktop Playground choose **OpenCode → Saved session** and enter its session ID or a desktop link. OpenCode looks for the session on its built-in server first, then on its other connected servers. [OpenCode’s desktop link handler](https://github.com/anomalyco/opencode/blob/v2.4.4/packages/app/src/shell/deep-links/deep-links.tsx)
+
+```ts
+getAgentLink("opencode", "desktop", { action: "existing-chat", target: "ses_example" })
+// opencode://session/ses_example
+```
+
 ### OpenCode on iPhone
 
 Choose **Mobile → iOS → OpenCode → App Store** in the Playground, or use `getAgentLink("opencode", "ios", { action: "install" })`. The companion app requires iOS 26 or later and a reachable OpenCode 2.x server. Use `opencode pair` to get a one-time connection link. [OpenCode Mobile](https://opencode.ai/mobile) · [App Store](https://apps.apple.com/us/app/opencode/id6788226734)

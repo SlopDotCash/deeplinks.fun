@@ -546,6 +546,25 @@ test("builds a project-only desktop review without changing existing OpenCode dr
   }
 });
 
+test("opens OpenCode Desktop saved sessions from an ID or an unscoped native link", () => {
+  const action = "existing-chat";
+  const id = "ses_fixture-34.test";
+  const href = `opencode://session/${id}`;
+  assert.equal(getAgentLink("opencode", "desktop", { action, target: id }), href);
+  assert.equal(getAgentLink("opencode", "desktop", { action, target: ` ${href} ` }), href);
+  const longest = `ses${"x".repeat(253)}`;
+  assert.equal(getAgentLink("opencode", "desktop", { action, target: longest }), `opencode://session/${longest}`);
+  for (const target of ["ses", `${longest}x`, "ses_..", "ses_`bad`", "ses_ç", `${href}?server=676517cbf8eb`,
+    `${href}#details`, `${href}/`, `${href}%2Ftwo`, "opencode://session/folder/../ses_fixture", "https://code.example/session/ses_fixture"]) {
+    assert.equal(getAgentLink("opencode", "desktop", { action, target }), null, target);
+  }
+  assert.equal(getAgentLink("opencode", "desktop", { action, target: id, prompt: "Draft" }), null);
+  for (const platform of ["web", "ios", "android"]) {
+    assert.equal(getAgentLink("opencode", platform, { action, target: id }), null);
+  }
+  assert.equal(getAgentRoute("opencode", "desktop", action).behavior, "launch");
+});
+
 test("opens an exact, new, or last OpenCode session on the current paired Android server", () => {
   const session = "ses_def5b4057ffeE4y13yx0KVfUlG";
   assert.equal(getAgentLink("opencode", "android"), "opencode://");

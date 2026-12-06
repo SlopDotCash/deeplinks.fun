@@ -542,6 +542,22 @@ const openCodeOpenProject: ActionDefinition = {
   prepare: ({ target }, url) => target && isOpenCodeDesktopDirectory(target) ? url : null,
 };
 
+const openCodeDesktopSession: ActionDefinition = {
+  id: "existing-chat", label: "Open an OpenCode Desktop saved session", url: "opencode://session/",
+  behavior: "launch", evidence: "source",
+  sources: ["https://github.com/anomalyco/opencode/blob/v2.4.4/packages/app/src/shell/deep-links/machine.ts",
+    "https://github.com/anomalyco/opencode/blob/v2.4.4/packages/app/src/shell/deep-links/deep-links.tsx"],
+  fields: { target: "" }, required: ["target"],
+  inputs: [input("target", "OpenCode session ID or desktop link", "opencode://session/ses_…")],
+  note: "Requires OpenCode Desktop 2.4.4 or later. The app looks for the session on its own server first, then on its other connected servers.",
+  prepare: ({ target }, url) => {
+    if (!target || unsafeCharacters.test(target)) return null;
+    const value = target.trim();
+    const session = value.startsWith(url) ? value.slice(url.length) : value;
+    return /^ses(?!.*\.\.)[A-Za-z0-9._-]{1,253}$/u.test(session) ? url + session : null;
+  },
+};
+
 const antigravityIdeOpen: ActionDefinition = {
   id: "ide-open", label: "Open a file or folder in Antigravity IDE", url: "antigravity-ide://file",
   behavior: "confirm", evidence: "verified",
@@ -1393,7 +1409,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     }],
   },
   opencode: {
-    desktop: [openCodeOpenProject],
+    desktop: [openCodeOpenProject, openCodeDesktopSession],
     web: [openCodePairing({
       url: "https://code.example.com/auth/connect/", label: "Sign in to a server", behavior: "launch", evidence: "verified",
       sources: [openCodePairDocs, "https://opencode.ai/docs/cli/web/"],
