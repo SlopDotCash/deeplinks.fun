@@ -1,0 +1,47 @@
+{
+  "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47615924403/job/145975901760",
+  "jobConclusion": "failure",
+  "failedAssertion": "A zero-turn Kimi Code session uses a blank main composer instead of its named chat header. The native capture displays the target session selected in the sidebar.",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47615924403/artifacts/15972988433",
+  "artifactSha256": "52a200f61589f0859ed1963e28cd545edae4e6ced67be074a947909be4ea4154",
+  "qaCommit": "08788f5",
+  "packageCandidateCommit": "f9a834b",
+  "installedDesktop": {
+    "version": "1.6.0",
+    "platform": "Ubuntu 24.04 x64",
+    "packageSha256": "784c262e026657ccfa818016c3bbb5d025a0964af44f3b248d68657fd8d078b7",
+    "stockHandler": "kimi-code.desktop"
+  },
+  "seed": {
+    "cliVersion": "2.9.0",
+    "usingLoopbackApi": true,
+    "target": {
+      "id": "session_3f25fc66-bd4f-49ab-91e6-5b4a156d8696",
+      "title": "North Loom Session",
+      "beforeTurns": 0
+    }
+  },
+  "exactColdXdg": {
+    "processAbsent": true,
+    "uri": "kimi-code://sessions/session_3f25fc66-bd4f-49ab-91e6-5b4a156d8696",
+    "shell": {
+      "code": 0,
+      "signal": null
+    },
+    "pid": 3621,
+    "exactArguments": true
+  },
+  "appWindow": {
+    "windowId": "4194306",
+    "visualActiveSidebarRow": "North Loom Session",
+    "blankMainComposer": true,
+    "signedOut": true,
+    "onlyEmptyScratchWorkspaceApproved": true,
+    "optionalWelcomeSkipped": true
+  },
+  "screenshots": {
+    "cold-saved-session.png": "6b06dd1384bac65a81f81e3d840d15fca5268e7af772b6f514c06f7c27ca7c8e",
+    "trust-empty-fixture.png": "55f121044168ba6c03c42d620cc3562acbebcab971a79ee79f1282dadf171a1e"
+  },
+  "warmDispatchAttempted": false
+}
