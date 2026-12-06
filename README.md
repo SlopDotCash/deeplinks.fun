@@ -254,7 +254,7 @@ getAgentLink("opencode", "desktop", { action: "existing-chat", target: "ses_exam
 
 ### OpenCode on iPhone
 
-Choose **Mobile → iOS → OpenCode → App Store** in the Playground, or use `getAgentLink("opencode", "ios", { action: "install" })`. The companion app requires iOS 26 or later and a reachable OpenCode 2.x server. Use `opencode pair` to get a one-time connection link. [OpenCode Mobile](https://opencode.ai/mobile) · [App Store](https://apps.apple.com/us/app/opencode/id6788226734)
+Choose **Mobile → OpenCode → Install** in the Playground, or use `getAgentLink("opencode", platform, { action: "install" })` with iOS or Android. The iPhone app requires iOS 26 or later. The companion app connects to a reachable OpenCode 2.x server. Use `opencode pair` to get a one-time connection link. [OpenCode Mobile](https://opencode.ai/mobile) · [App Store](https://apps.apple.com/us/app/opencode/id6788226734) · [Google Play](https://play.google.com/store/apps/details?id=ai.opencode.mobilecode)
 
 ### OpenClaw public transcripts
 

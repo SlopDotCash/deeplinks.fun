@@ -520,7 +520,7 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
   },
   opencode: {
     install: {
-      label: "App Store",
+      label: "Install",
       options: () => ({}),
     },
     "server-pair": {

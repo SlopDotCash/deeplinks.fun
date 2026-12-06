@@ -77,6 +77,7 @@ const claudeDesktopChecks = [
 ] as const;
 const physicalIosOpenAiClaudeChecks = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/openai-claude-physical-ios/proof.json";
 const physicalIosPlaygroundChecks = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/physical-ios-v092/proof.json";
+const physicalIosGrokMuseChecks = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/grok-muse-physical-ios/proof.json";
 const claudeMobileDocs = "https://support.claude.com/en/articles/14898120-open-the-claude-mobile-app-with-a-link";
 const claudeAndroidAssociation = "https://claude.ai/.well-known/assetlinks.json";
 const claudeAndroidChecks = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/claude-android-26112419/proof.json";
@@ -397,8 +398,8 @@ const catalog = {
       },
       ios: {
         ...grokBotRoute,
-        sources: [grokBotDocs, grokBotMobileDocs, "https://apps.apple.com/us/app/grok-bot/id6794501026"],
-        note: "Requires the installed Grok Bot app and an eligible Cursor account. Uses your primary Bot unless you supply a Bot ID. Native delivery remains unverified.",
+        sources: [grokBotDocs, grokBotMobileDocs, "https://apps.apple.com/us/app/grok-bot/id6794501026", physicalIosGrokMuseChecks],
+        note: "Safari opened Grok Bot 1.30.0 on a physical iPhone and reached first-run setup. Drafts require an eligible account and use your primary Bot unless you supply a Bot ID.",
       },
       android: {
         ...grokBotRoute,

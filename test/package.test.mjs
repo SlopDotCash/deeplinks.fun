@@ -201,18 +201,24 @@ test("opens an OpenCode pairing review from an issued connect link", () => {
   }
 });
 
-test("opens the official iPhone OpenCode App Store listing", () => {
+test("opens the official OpenCode mobile store listings as explicit install actions", () => {
   const options = { action: "install" };
-  const href = "https://apps.apple.com/us/app/opencode/id6788226734";
-  assert.equal(getAgentLink("opencode", "ios", options), href);
-  assert.equal(getAgentRoute("opencode", "ios", options.action).behavior, "handoff");
-  assert.equal(getAgentLink("opencode", "ios", { ...options, target: "https://example.com/" }), null);
-  for (const platform of ["web", "desktop", "android"]) {
-    assert.equal(getAgentLink("opencode", platform, options), null);
+  const cases = [
+    ["ios", "https://apps.apple.com/us/app/opencode/id6788226734"],
+    ["android", "https://play.google.com/store/apps/details?id=ai.opencode.mobilecode"],
+  ];
+  for (const [platform, href] of cases) {
+    assert.equal(getAgentLink("opencode", platform, options), href);
+    assert.equal(getAgentRoute("opencode", platform, options.action).behavior, "handoff");
+    assert.equal(getAgentLink("opencode", platform, { ...options, target: "https://example.com/" }), null);
+    assert.equal(getAgentLink("opencode", platform, { ...options, prompt: special }), null);
+    for (const iconOnly of [true, false]) {
+      const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "opencode", platform, options, iconOnly }));
+      assert.ok(markup.includes(`href="${href}"`));
+    }
   }
-  for (const iconOnly of [true, false]) {
-    const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "opencode", platform: "ios", options, iconOnly }));
-    assert.ok(markup.includes(`href="${href}"`));
+  for (const platform of ["web", "desktop"]) {
+    assert.equal(getAgentLink("opencode", platform, options), null);
   }
 });
 

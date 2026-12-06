@@ -1,0 +1,36 @@
+{
+  "checkedOn": "2026-12-06",
+  "device": {
+    "model": "iPhone 15 Pro",
+    "os": "iOS 27.2.1",
+    "build": "24B156"
+  },
+  "release": {
+    "version": "0.1.93",
+    "tagCommit": "83746bc88c4b3034d88a3699759e2a3a96aa49ec",
+    "site": "https://deeplinks.fun/",
+    "deployment": "https://cae0f1f2.agent-deeplinks.pages.dev/",
+    "asset": "/assets/index-BkQNAtXk.js",
+    "assetSha256": "4b073c7e50d2ce9c0c475c6da6298fccd904b8817c06a34549151ce43ca91c31",
+    "registryTarballSha256": "331e5e0690fee3a8b3eb213b2285a74ba91fcc388c33625ecab94cb04966bf57"
+  },
+  "method": "Clicked the live Mobile Playground in stock iPhone Safari. Native screens were observed through Apple iPhone Mirroring, and the exact href was independently generated from the public npm release.",
+  "cases": [
+    {
+      "agent": "grok-bot",
+      "bundleId": "co.anysphere.sand",
+      "appVersion": "1.30.0",
+      "href": "grokbot://app/v1/prompt?text=tell%20me%20about%20deeplinks.fun",
+      "linkStyle": "Icons + names",
+      "firstRun": true,
+      "browserConfirmation": "Open in Grok Bot?",
+      "browserChoice": "Open",
+      "nativeView": "iOS displayed Grok Bot’s tracking permission prompt above the native account entry screen.",
+      "observedDispatch": true,
+      "draftVisible": false,
+      "submitted": false,
+      "activeAccountUsed": false
+    }
+  ],
+  "media": "Runtime observations only. No screen capture was committed from the personal device."
+}

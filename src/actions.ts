@@ -1136,6 +1136,10 @@ const kimiIosInstall = appStoreInstall("Kimi", "https://apps.apple.com/us/app/ki
 const kimiAndroidInstall = googlePlayInstall("Kimi", "com.moonshot.kimichat", [
   kimiDownload, "https://play.google.com/store/apps/details?id=com.moonshot.kimichat", mobileStoreProof,
 ]);
+const openCodeAndroidInstall = googlePlayInstall("OpenCode", "ai.opencode.mobilecode", [
+  openCodeMobilePage, "https://play.google.com/store/apps/details?id=ai.opencode.mobilecode",
+  "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/opencode-android-0825/distribution-proof.json",
+]);
 const openClawAndroidInstall = googlePlayInstall("OpenClaw", "ai.openclaw.app", [
   "https://docs.openclaw.ai/platforms/android",
   "https://play.google.com/store/apps/details?id=ai.openclaw.app",
@@ -1862,7 +1866,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
         "https://github.com/lalalune/agent-deeplinks/actions/runs/45679936147/artifacts/15054890187",
         "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/opencode-android-070-play/proof.json"],
       note: "Opens native pairing review from a CLI link or a link copied or shared from OpenCode. Pairing codes are single-use.",
-    })],
+    }), openCodeAndroidInstall],
   },
   claude: {
     web: [claudeArtifact("claude", "web"), ...claudeScheduledActions("web"), claudePluginDetails, claudeConnector, claudePlugin,
