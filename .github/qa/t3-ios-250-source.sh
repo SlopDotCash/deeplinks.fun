@@ -72,14 +72,18 @@ capture() {
     if [[ "$status" != 0 && "$status" != 124 ]] || [[ ! -s "$screenshot" ]]; then
       continue
     fi
-    if ! "$qa/read-screen" "$screenshot" > "$evidence/$name-$attempt.txt" 2> "$evidence/$name-$attempt-ocr.log"; then
+    if ! "$qa/check-png" "$screenshot" 2> "$evidence/$name-$attempt-decode.log"; then
       checkpoint "No complete iPhone 17 frame could be decoded for $name (attempt $attempt)"
+      continue
+    fi
+    if ! tesseract "$screenshot" stdout --psm 11 > "$evidence/$name-$attempt.txt" 2> "$evidence/$name-$attempt-ocr.log"; then
+      checkpoint "Tesseract could not read $name (attempt $attempt)"
       continue
     fi
     labels=$(tr '\n' ' ' < "$evidence/$name-$attempt.txt" | tr '[:upper:]' '[:lower:]')
     case "$expected" in
       home)
-        [[ "$labels" == *calendar* && "$labels" == *photos* && "$labels" == *maps* && "$labels" == *settings* ]] || continue
+        [[ "$labels" == *calendar* && "$labels" == *photos* && "$labels" == *maps* && "$labels" == *search* ]] || continue
         ;;
       form)
         [[ "$labels" == *"add environment"* && "$labels" == *"address"* && "$labels" == *"pairing code"* ]] || continue
@@ -176,6 +180,7 @@ trap cleanup EXIT
   xcodebuild -version
   xcrun --sdk iphonesimulator --show-sdk-version
   pod --version
+  tesseract --version
   df -h "$qa"
 } | tee "$evidence/host.txt"
 [[ $(uname -m) == arm64 ]]
@@ -198,24 +203,6 @@ simctl_logged create 40 create "T3 Code 2.5 link test" "$device_type" "$runtime"
 created=$(cat "$evidence/create.log")
 [[ "$created" =~ ^[[:xdigit:]-]{36}$ ]]
 simulator=$created
-
-phase='simulator-readiness'
-swiftc -O "$script_dir/t3-ios-250-screen.swift" -o "$qa/read-screen"
-boot_exit=0
-simctl_logged boot 240 bootstatus "$simulator" -b || boot_exit=$?
-awk '
-  /isTerminal=YES/ { status = $0; getline; message = $0 }
-  END { if (status) { print status; print message } }
-' "$evidence/boot.log" | tee "$evidence/boot-terminal.txt"
-if [[ "$boot_exit" == 0 ]] && grep -Eq '^[[:space:]]*Finished[[:space:]]*$' "$evidence/boot-terminal.txt"; then
-  boot_finished=true
-fi
-if [[ "$boot_finished" != true ]]; then
-  checkpoint 'Simulator did not report a successful terminal boot status'
-  exit 1
-fi
-capture pre-install home
-ready_screen=true
 
 phase=build
 curl -fsSL --proto '=https' --proto-redir '=https' --retry 1 --connect-timeout 12 --max-time 60 --max-filesize 600000 \
@@ -272,6 +259,24 @@ info="$app/Info.plist"
 plutil -extract CFBundleURLTypes json -o - "$info" | jq -e 'any(.[]; .CFBundleURLSchemes | index("t3code") != null)'
 executable=$(plutil -extract CFBundleExecutable raw "$info")
 executable_sha=$(shasum -a 256 "$app/$executable" | awk '{print $1}')
+
+phase='simulator-readiness'
+swiftc -O "$script_dir/t3-ios-250-screen.swift" -o "$qa/check-png"
+boot_exit=0
+simctl_logged boot 240 bootstatus "$simulator" -b || boot_exit=$?
+awk '
+  /isTerminal=YES/ { status = $0; getline; message = $0 }
+  END { if (status) { print status; print message } }
+' "$evidence/boot.log" | tee "$evidence/boot-terminal.txt"
+if [[ "$boot_exit" == 0 ]] && grep -Eq '^[[:space:]]*Finished[[:space:]]*$' "$evidence/boot-terminal.txt"; then
+  boot_finished=true
+fi
+if [[ "$boot_finished" != true ]]; then
+  checkpoint 'Simulator did not report a successful terminal boot status'
+  exit 1
+fi
+capture pre-install home
+ready_screen=true
 
 phase=install
 install_exit=0

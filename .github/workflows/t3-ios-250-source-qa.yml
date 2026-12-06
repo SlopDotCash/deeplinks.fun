@@ -31,6 +31,8 @@ jobs:
           node-version: 26.13.1
       - name: Install pnpm from the production source lock
         run: npm install --global pnpm@12.14.0
+      - name: Install CPU-based screenshot OCR
+        run: command -v tesseract >/dev/null || brew install tesseract
       - name: Build and check the native Add environment link
         timeout-minutes: 74
         run: bash .github/qa/t3-ios-250-source.sh

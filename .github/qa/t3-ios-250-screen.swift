@@ -1,7 +1,6 @@
 import CoreGraphics
 import Foundation
 import ImageIO
-import Vision
 
 func fail(_ message: String) -> Never {
     FileHandle.standardError.write(Data((message + "\n").utf8))
@@ -75,11 +74,6 @@ guard let decoded = pixels.makeImage() else {
     fail("Could not decode the complete image")
 }
 
-let request = VNRecognizeTextRequest()
-request.recognitionLevel = .accurate
-try VNImageRequestHandler(cgImage: decoded).perform([request])
-for result in request.results ?? [] {
-    if let text = result.topCandidates(1).first?.string {
-        print(text)
-    }
+guard decoded.width == image.width, decoded.height == image.height else {
+    fail("Decoded frame dimensions changed")
 }
