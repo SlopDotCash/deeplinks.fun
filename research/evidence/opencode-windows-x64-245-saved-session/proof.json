@@ -68,5 +68,35 @@
       "screenshotSha256": "fa88620222c47a548f4ff2ef58ba51ca1a537667515cc4629ba168de350b98e6",
       "actualProcessCommandLine": "\"D:\\a\\_temp\\opencode-245-session-qa\\app\\OpenCode.exe\" \"opencode://session/ses_db5cd39c2ffeMiqNO13hb0IC6j\""
     }
-  ]
+  ],
+  "registryLinkParity": {
+    "checkedAtUtc": "2026-12-06T10:53:58+00:00",
+    "packages": [
+      {
+        "version": "0.1.84",
+        "tarball": "https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.84.tgz",
+        "sha256": "2a996d093518120e728bb4945be9d352b41c227e1f640cdf436ff80178b468c6",
+        "integrity": "sha512-/GrhcN4/CujFEAFiQOCqPUMrB476LlA4LrZHUdphEzyHA16+pfsQw5ZNQ/hCn7yUNyPqioVyIwjvgPcZU9Q4Ng=="
+      },
+      {
+        "version": "0.1.92",
+        "tarball": "https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.92.tgz",
+        "sha256": "89621152ba5f09d96e820c42c8e0144c8ab7dea4892b1a4276545811c93eae1e",
+        "integrity": "sha512-F2NNPOFImxTM1r+IwqtImM05BZ4EbIjjNrE3yX1STn7KRoniQeF+nNKceNDCXcJZTzLQtqnw7wO/rRaD/Xy96Q=="
+      }
+    ],
+    "inputsAndExactResults": [
+      {
+        "phase": "warm",
+        "input": "ses_db5cd3a91ffeekNgs49sOPadAV",
+        "href": "opencode://session/ses_db5cd3a91ffeekNgs49sOPadAV"
+      },
+      {
+        "phase": "cold",
+        "input": "opencode://session/ses_db5cd39c2ffeMiqNO13hb0IC6j",
+        "href": "opencode://session/ses_db5cd39c2ffeMiqNO13hb0IC6j"
+      }
+    ],
+    "scope": "Both registry archives matched their reported integrity and generated the same two exact links as the existing Windows x64 native run."
+  }
 }
