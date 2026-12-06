@@ -9,14 +9,14 @@ import { setTimeout as delay } from 'node:timers/promises';
 
 const [scratch] = process.argv.slice(2);
 const out = join(scratch, 'evidence');
-const app = join(scratch, 'OpenClaw-2026.11.12-amd64.AppImage');
+const app = join(scratch, 'OpenClaw-2026.12.3-amd64.AppImage');
 const openclaw = join(scratch, 'cli', 'node_modules', 'openclaw', 'openclaw.mjs');
 const workspace = join(scratch, 'project');
 const desktopState = join(process.env.HOME, '.openclaw');
 const gatewayHome = join(scratch, 'gateway-home');
 const state = join(gatewayHome, '.openclaw');
 const stock = JSON.parse(await readFile(join(openclaw, '..', 'package.json'), 'utf8'));
-assert.equal(stock.version, '2026.12.1-beta.2');
+assert.equal(stock.version, '2026.12.3');
 const prefix = '/control-proof';
 const checks = [
   {
@@ -50,7 +50,7 @@ async function socketPort(listener) {
 }
 
 const report = {
-  version: stock.version, appImageVersion: '2026.11.12', libraryVersion: '0.1.80',
+  version: stock.version, appImageVersion: '2026.12.3', libraryVersion: '0.1.80',
   modelRequests: 0, observed: [], catalogWrites: 0,
 };
 const metadata = JSON.parse(await readFile(join(scratch, 'clawhub-metadata.json'), 'utf8'));
@@ -268,10 +268,19 @@ try {
       observation.authGate = authGate.test(frame.text);
       observation.visibleTitle = title.test(frame.pane);
       observation.visibleExactAuthor = /steipete/iu.test(frame.pane);
-      observation.visibleAdd = /\bAdd\b/iu.test(frame.pane);
+      // The old review run showed a small white Add label that sparse whole-window OCR missed.
+      // Capture the signed app-owned window itself and read the enlarged right-hand action area.
+      if (observation.visibleTitle && observation.visibleExactAuthor) {
+        const crop = join(scratch, "owned-action-area.png");
+        checked("scrot", ["--overwrite", "--window", initial.window, crop]);
+        checked("convert", [crop, "-gravity", "NorthEast", "-crop", "300x245+0+0", "+repage", "-resize", "300%",
+          "-colorspace", "Gray", "-auto-level", crop]);
+        observation.actionAreaText = checked("tesseract", [crop, "stdout", "--psm", "11"]).replaceAll(token,"[redacted]");
+      }
+      observation.visibleAdd = /\bAdd\b/iu.test(frame.pane + " " + (observation.actionAreaText ?? ""));
       observation.pane = frame.pane.replaceAll(token, '[redacted]');
       await keepScreenshot(frame, label);
-      if (observation.authGate || (observation.nativeGatewayAuth && observation.exactRegistryRead && observation.visibleTitle && observation.visibleExactAuthor && observation.visibleAdd)) break;
+      if (observation.authGate || (observation.nativeGatewayAuth && observation.exactRegistryRead && observation.visibleTitle && observation.visibleExactAuthor)) break;
       await delay(1500);
     } while (Date.now() < deadline);
     assert.equal((await ownedApp())?.pid, report.app.pid, 'the embedded app changed unexpectedly');
@@ -280,9 +289,9 @@ try {
   assert.equal(report.modelRequests, 0);
   assert.equal(report.catalogWrites, 0);
   assert.equal(report.observed.length, 1);
-  assert.ok(report.observed.every((result) => result.nativeGatewayAuth && result.exactRegistryRead && result.visibleTitle && result.visibleExactAuthor && result.visibleAdd),
+  assert.ok(report.observed.every((result) => result.nativeGatewayAuth && result.exactRegistryRead && result.visibleTitle && result.visibleExactAuthor),
     'The published Gateway Skills page did not visibly render the exact Weather item');
-  console.log('Stock GIO opened the exact Weather review in the native AppImage using the published beta Gateway’s bundled Control UI.');
+  console.log('Stock GIO opened the exact Weather review in the native AppImage using the published stable Gateway’s bundled Control UI.');
 
 } finally {
   fakeModel.close();

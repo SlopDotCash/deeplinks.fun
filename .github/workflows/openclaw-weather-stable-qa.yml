@@ -1,8 +1,8 @@
-name: OpenClaw published Linux shell and Beta Gateway Weather review
+name: OpenClaw stable Linux Weather skill review
 
 on:
   push:
-    branches: [codex/openclaw-weather-published-beta-qa]
+    branches: [codex/openclaw-weather-stable-qa]
 
 permissions:
   contents: read
@@ -25,16 +25,16 @@ jobs:
           scratch="$RUNNER_TEMP/openclaw-stock-appimage"
           mkdir -p "$scratch/evidence" "$scratch/package"
           cd "$scratch"
-          app=OpenClaw-2026.11.12-amd64.AppImage
-          base=https://github.com/openclaw/openclaw/releases/download/v2026.11.12
+          app=OpenClaw-2026.12.3-amd64.AppImage
+          base=https://github.com/openclaw/openclaw/releases/download/v2026.12.3
           curl -fsSL --proto '=https' --connect-timeout 20 --max-time 150 --max-filesize 510000000 "$base/$app" -o "$app"
           curl -fsSL --proto '=https' --max-time 18 --max-filesize 1000 "$base/SHA256SUMS.linux-app.txt" -o checksums.txt
-          test "$(stat -c %s "$app")" = 498907640
-          grep -Fx "bee1c8ae889519ea55ff2dd5285f32bdfdd07aeb81b841dbe4e053533836b10e  ./$app" checksums.txt | sha256sum -c | tee evidence/vendor-hash.txt
+          test "$(stat -c %s "$app")" = 500754936
+          grep -Fx "c2543809c6e47d31e8989b7a1102c5ee07ae7d1945f4528340a5b62b3d252c3a  ./$app" checksums.txt | sha256sum -c | tee evidence/vendor-hash.txt
           chmod 755 "$app"
           lsb_release -ds | tee evidence/os.txt
           sudo apt-get update -o Acquire::Retries=2 -qq
-          sudo apt-get install -y --no-install-recommends at-spi2-core dbus-x11 desktop-file-utils iproute2 jq libfuse2t64 libglib2.0-bin libgtk-3-0t64 libwebkit2gtk-4.1-0 libayatana-appindicator3-1 openbox scrot x11-utils xauth xdg-utils xdotool xvfb gnome-keyring tesseract-ocr tcpdump
+          sudo apt-get install -y --no-install-recommends at-spi2-core dbus-x11 desktop-file-utils iproute2 jq libfuse2t64 libglib2.0-bin libgtk-3-0t64 libwebkit2gtk-4.1-0 libayatana-appindicator3-1 openbox scrot x11-utils xauth xdg-utils xdotool xvfb gnome-keyring imagemagick tesseract-ocr tcpdump
       - name: Verify and install the stock CLI
         shell: bash
         run: |
@@ -42,13 +42,13 @@ jobs:
           scratch="$RUNNER_TEMP/openclaw-stock-appimage"
           mkdir "$scratch/cli"
           cd "$scratch/cli"
-          tarball='https://registry.npmjs.org/openclaw/-/openclaw-2026.12.1-beta.2.tgz'
-          curl -fsSL --proto '=https' --retry 1 --max-time 90 --max-filesize 200000000 "$tarball" -o openclaw-2026.12.1-beta.2.tgz
-          expected='sha512-auUjNnkmJG7+OpOKh5ps5PtYBBxufCiPUhHBz65K+Nyf+2rjcabrbT24DrXN92b8++EgpOs1srLk3FYo74Ag5g=='
-          actual=$(node -e 'const fs=require("node:fs"),crypto=require("node:crypto");console.log("sha512-"+crypto.createHash("sha512").update(fs.readFileSync("openclaw-2026.12.1-beta.2.tgz")).digest("base64"))')
+          tarball='https://registry.npmjs.org/openclaw/-/openclaw-2026.12.3.tgz'
+          curl -fsSL --proto '=https' --retry 1 --max-time 90 --max-filesize 200000000 "$tarball" -o openclaw-2026.12.3.tgz
+          expected='sha512-ZEgIm5BgB2z74hJq8xYgOIGgSZLf3mn6nN1rcnNC4nu9nfxQKkO6njgT/zFBiLJ0Ancww/bB/rumvY7nN3DTgA=='
+          actual=$(node -e 'const fs=require("node:fs"),crypto=require("node:crypto");console.log("sha512-"+crypto.createHash("sha512").update(fs.readFileSync("openclaw-2026.12.3.tgz")).digest("base64"))')
           test "$actual" = "$expected"
           jq -n --arg url "$tarball" --arg digest "$actual" '{url:$url,integrity:$digest}' > "$scratch/evidence/cli-integrity.json"
-          timeout 250 npm install --no-audit --no-fund --ignore-scripts --fetch-retries=1 --fetch-timeout=25000 ./openclaw-2026.12.1-beta.2.tgz
+          timeout 250 npm install --no-audit --no-fund --ignore-scripts --fetch-retries=1 --fetch-timeout=25000 ./openclaw-2026.12.3.tgz
       - name: Generate exact links from the published library
         shell: bash
         run: |
@@ -153,6 +153,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: openclaw-weather-published-beta-linux
+          name: openclaw-weather-stable-linux
           path: ${{ runner.temp }}/openclaw-stock-appimage/evidence/
           retention-days: 14
