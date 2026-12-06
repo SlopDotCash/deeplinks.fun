@@ -192,6 +192,13 @@ try {
       warmProcesses.push({sender,href,label:'warm-'+index});
     }
     const ready=await poll(async()=>{
+      const tour=page.getByRole('heading',{name:'Hermes got a new look',exact:true});
+      if (await tour.isVisible()) {
+        await page.screenshot({path:join(output,'optional-tour.png'),animations:'disabled',timeout:10000});
+        await page.keyboard.press('Escape');
+        await tour.waitFor({state:'hidden',timeout:8000});
+        proof.tourDismissedWithEscape = true;
+      }
       const skip=page.getByRole('button',{name:"I'll choose a provider later",exact:true}).first();
       if (await skip.isVisible()) await skip.click({timeout:4000});
       return page.evaluate(({fixture, other, editor})=>{
