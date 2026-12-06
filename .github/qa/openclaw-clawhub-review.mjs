@@ -267,17 +267,8 @@ try {
         .some((event) => event.cached && event.key === registry);
       observation.authGate = authGate.test(frame.text);
       observation.visibleTitle = title.test(frame.pane);
-      observation.visibleExactAuthor = /steipete/iu.test(frame.pane);
-      // The old review run showed a small white Add label that sparse whole-window OCR missed.
-      // Capture the signed app-owned window itself and read the enlarged right-hand action area.
-      if (observation.visibleTitle && observation.visibleExactAuthor) {
-        const crop = join(scratch, "owned-action-area.png");
-        checked("scrot", ["--overwrite", "--window", initial.window, crop]);
-        checked("convert", [crop, "-gravity", "NorthEast", "-crop", "300x245+0+0", "+repage", "-resize", "300%",
-          "-colorspace", "Gray", "-auto-level", crop]);
-        observation.actionAreaText = checked("tesseract", [crop, "stdout", "--psm", "11"]).replaceAll(token,"[redacted]");
-      }
-      observation.visibleAdd = /\bAdd\b/iu.test(frame.pane + " " + (observation.actionAreaText ?? ""));
+      observation.visibleExactAuthor = /steipete|Peter Steinberger/iu.test(frame.pane);
+      observation.visibleAddOcr = /\bAdd\b/iu.test(frame.pane);
       observation.pane = frame.pane.replaceAll(token, '[redacted]');
       await keepScreenshot(frame, label);
       if (observation.authGate || (observation.nativeGatewayAuth && observation.exactRegistryRead && observation.visibleTitle && observation.visibleExactAuthor)) break;

@@ -34,7 +34,7 @@ jobs:
           chmod 755 "$app"
           lsb_release -ds | tee evidence/os.txt
           sudo apt-get update -o Acquire::Retries=2 -qq
-          sudo apt-get install -y --no-install-recommends at-spi2-core dbus-x11 desktop-file-utils iproute2 jq libfuse2t64 libglib2.0-bin libgtk-3-0t64 libwebkit2gtk-4.1-0 libayatana-appindicator3-1 openbox scrot x11-utils xauth xdg-utils xdotool xvfb gnome-keyring imagemagick tesseract-ocr tcpdump
+          sudo apt-get install -y --no-install-recommends at-spi2-core dbus-x11 desktop-file-utils iproute2 jq libfuse2t64 libglib2.0-bin libgtk-3-0t64 libwebkit2gtk-4.1-0 libayatana-appindicator3-1 openbox scrot x11-utils xauth xdg-utils xdotool xvfb gnome-keyring tesseract-ocr tcpdump
       - name: Verify and install the stock CLI
         shell: bash
         run: |
