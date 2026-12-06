@@ -1,0 +1,59 @@
+{
+  "platform": "Microsoft Windows 11 Enterprise ARM64",
+  "appVersion": "0.1.14.0",
+  "installerAuthenticode": {
+    "status": "Valid",
+    "subject": "CN=T3 Tools Inc, O=T3 Tools Inc, L=San Fransisco, S=California, C=US"
+  },
+  "executableAuthenticode": {
+    "status": "Valid",
+    "subject": "CN=T3 Tools Inc, O=T3 Tools Inc, L=San Fransisco, S=California, C=US"
+  },
+  "executableArchitecture": "ARM64",
+  "cliArchitecture": "ARM64",
+  "publisherRelease": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.14",
+  "installerSha256": "0dfeab3ad713ef62c3d4f2147637ee2890a49c1c6362b4fdfa1e09624b02607d",
+  "installerSha512Base64": "DmktX509neTCVIkZn1PvmeqQH7oW6UhWXbKM0093oOpK4lBwHHxai2p42HctDmAq/0RuFd7n1nwX8AqNCkMd6A==",
+  "cliArchiveSha256": "e2fe866a98ed8bf2465978ab0cc0f59b8c8d384cda3641faf8db3deeea735380",
+  "packageVersion": "0.1.89",
+  "packageSha256": "46f01b40169b801c097cc6df710bd2949005b9c683df431b2c1aab13962a04f0",
+  "loopbackOnly": true,
+  "scopedOutboundBlockCount": 2,
+  "warm": {
+    "uri": "t3code://threads/64177849-3adc-424a-b557-a8e818bb5718/thread%3Aproject%3Afd96b62e-f504-4137-bc09-0cb298818cf6%3A5036b378-e346-47a4-8dff-9753c6767b96",
+    "childArgumentExact": true,
+    "runningWindowPid": 2576,
+    "rendererPath": "/64177849-3adc-424a-b557-a8e818bb5718/thread%3Aproject%3Afd96b62e-f504-4137-bc09-0cb298818cf6%3A5036b378-e346-47a4-8dff-9753c6767b96",
+    "editableComposer": true,
+    "composerValue": "",
+    "screenshot": "warm-empty-composer.png",
+    "screenshotSha256": "9365b23e5e082709fad4ff5c7d7b955c1a4bf7de0f8e77a3a075c81d1dd254f4"
+  },
+  "cold": {
+    "uri": "t3code://threads/64177849-3adc-424a-b557-a8e818bb5718/thread%3Aproject%3Afd96b62e-f504-4137-bc09-0cb298818cf6%3A5036b378-e346-47a4-8dff-9753c6767b96?prompt=T3%20Windows%20ARM64%20saved%20thread%20%2B%20%26%20literal%20%252F%20caf%C3%A9%20%F0%9F%A7%AA%0ASecond%20line%20stays%20unsent",
+    "childArgumentExact": true,
+    "appStoppedBeforeDispatch": true,
+    "newAppPid": 5996,
+    "editableDraft": {
+      "value": "T3 Windows ARM64 saved thread + & literal %2F café 🧪\nSecond line stays unsent",
+      "editable": true,
+      "normalizedCrlf": false,
+      "method": "UI Automation ValuePattern"
+    },
+    "screenshot": "cold-unsent-draft.png",
+    "screenshotSha256": "2c0e605606028672bb47d0e2595779ccbdee9ed2edbd38c2791a5acfd7c20327"
+  },
+  "finalCounts": {
+    "threads": 1,
+    "runs": 0,
+    "provider_sessions": 0,
+    "provider_turns": 0
+  },
+  "accountUsed": false,
+  "providerConnected": false,
+  "promptSubmitted": false,
+  "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47634377227/job/146033980259",
+  "qaCommit": "fcda742a41139c4eb021b7330be716077edcaa16",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47634377227/artifacts/15980404288",
+  "artifactSha256": "b4d134b3544de3f62a9069d14f9744c854ed8d741fa875c0cdab7c9da124e64f"
+}
