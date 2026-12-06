@@ -236,6 +236,8 @@ const DESTINATION_EXAMPLES: readonly DestinationExample[] = [
     action: "skill", platform: "desktop", linkLabel: "Open an Antigravity Marketplace skill" },
   { agent: "kimi", label: "Shared chat", inputLabel: "Kimi share link or ID",
     placeholder: "https://www.kimi.ai/share/…", action: "shared-chat" },
+  { agent: "kimi", label: "Kimi+ assistant", inputLabel: "Kimi+ assistant ID or URL",
+    placeholder: "https://www.kimi.com/kimiplus/…", action: "assistant", linkLabel: "Open a Kimi+ assistant" },
   { agent: "kimi", label: "Published site", inputLabel: "Published Kimi site URL",
     placeholder: "https://afmckjglo24bk.ok.kimi.link/", action: "published-app" },
   { agent: "kimi-code", label: "Remote Control device or session", inputLabel: "Copied Kimi Code Remote Control link",
@@ -525,6 +527,7 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     },
   },
   "t3-code": {
+    install: { label: "Install", options: () => ({}) },
     "add-environment": {
       label: "Add environment",
       options: () => ({}),
@@ -549,6 +552,8 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     design: { label: "Design", options: () => ({}) },
     "deep-research": { label: "Deep Research", options: () => ({}) },
     "3d-make": { label: "3D Make", options: () => ({}) },
+    "assistant-gallery": { label: "Explore Kimi+", options: () => ({}) },
+    assistant: { label: "Kimi+ assistant example", options: () => ({ target: "conphm0t7laghegf9jv0" }) },
     "published-app": {
       label: "Crewbench example",
       options: () => ({ target: "https://afmckjglo24bk.ok.kimi.link/" }),

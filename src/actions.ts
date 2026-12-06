@@ -8,7 +8,8 @@ export type AgentActionId =
   | "cowork" | "add-environment" | "local-web" | "shared-canvas" | "imagine-post" | "published-app" | "remote-computer" | "manage-shares"
   | "existing-chat" | "cowork-session" | "local-plugin" | "pet-install" | "agent-mode" | "agent-swarm" | "website-builder"
   | "slides" | "docs" | "sheets" | "design" | "deep-research" | "3d-make" | "launch-macos"
-  | "scheduled-tasks" | "scheduled-task" | "shared-task" | "artifact" | "session-preview";
+  | "scheduled-tasks" | "scheduled-task" | "shared-task" | "artifact" | "session-preview"
+  | "assistant-gallery" | "assistant";
 
 export type AgentActionField =
   | "target" | "tool" | "appPath" | "marketplace" | "marketplacePath" | "mode" | "config" | "prompt" | "content" | "folders" | "files"
@@ -69,6 +70,8 @@ const cursorMirroredPullRequestChecks = "https://github.com/lalalune/agent-deepl
 const cursorOriginPullRequestChecks = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/cursor-origin-pull-request/proof.json";
 const t3PullRequestSource = "https://github.com/pingdotgg/t3code/blob/v0.1.13/packages/shared/src/promptLinks.ts";
 const t3AddEnvironmentSource = "https://github.com/pingdotgg/t3code/blob/7deb51b5503c172eb3abddc6f0efec701e685cd4/apps/mobile/src/Stack.tsx#L313-L317";
+const t3Download = "https://t3.codes/download";
+const t3IosStore = "https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824";
 const t3PairingDocs = "https://github.com/pingdotgg/t3code/blob/v0.1.14/docs/user/remote-access.md#pair-over-a-lan-or-private-network";
 const t3PairingReview = "https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/desktop/DesktopWebLinkCoordinator.tsx#L126-L149";
 const t3PairingBrowser = "https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/auth/PairingRouteSurface.tsx#L42-L81";
@@ -1306,6 +1309,32 @@ const kimiCodeRemoteComputer: ActionDefinition = {
 const kimiAgentOverview = "https://www.kimi.ai/help/getting-started/overview";
 const kimiAgentSwarmDocs = "https://www.kimi.ai/help/agent/agent-swarm";
 const kimiAgentModeProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/kimi-web-agent-modes/proof.json";
+const kimiPlusGalleryUrl = "https://www.kimi.com/kimiplus-square/";
+const kimiPlusProof = "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/kimi-plus-browser/proof.json";
+const kimiPlusId = /^[a-z0-9]{20}$/u;
+
+const kimiPlusGallery: ActionDefinition = {
+  id: "assistant-gallery", label: "Explore Kimi+", url: kimiPlusGalleryUrl,
+  behavior: "launch", evidence: "verified", sources: [`${kimiPlusGalleryUrl}en`, `${kimiPlusGalleryUrl}zh`, kimiPlusProof],
+  fields: { target: "" }, required: [],
+  inputs: [{ field: "target", label: "Gallery language", choices: [
+    { label: "English", value: "en" }, { label: "Simplified Chinese", value: "zh" },
+  ] }],
+  prepare: ({ target = "en" }, url) => target === "en" || target === "zh" ? `${url}${target}` : null,
+};
+
+const kimiPlusAssistant: ActionDefinition = {
+  id: "assistant", label: "Open Kimi+ assistant", url: "https://www.kimi.com/kimiplus/",
+  behavior: "launch", evidence: "verified", sources: [`${kimiPlusGalleryUrl}zh`, kimiPlusProof],
+  fields: { target: "" }, required: ["target"],
+  inputs: [input("target", "Kimi+ assistant ID or URL", "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0")],
+  note: "Opens a public Kimi+ assistant with an empty browser composer.",
+  prepare: ({ target }, url) => {
+    const id = readId(target, kimiPlusId, url) ?? readId(target, kimiPlusId, "https://www.kimi.ai/kimiplus/") ??
+      readId(target, kimiPlusId, "https://kimi.moonshot.cn/kimiplus/");
+    return id ? `${url}${id}` : null;
+  },
+};
 
 const kimiAgentMode: ActionDefinition = {
   id: "agent-mode", label: "Open Kimi General Agent", url: "https://www.kimi.ai/?agent=1",
@@ -1752,13 +1781,18 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
   },
   "t3-code": {
     web: [t3PullRequest("web"), t3Pairing("web"), t3HostedPairing], desktop: [t3PullRequest("desktop"), t3Pairing("desktop")],
-    ios: [t3PullRequest("ios"), t3AddEnvironment],
+    ios: [t3PullRequest("ios"), t3AddEnvironment, {
+      id: "install", label: "Get T3 Code on the App Store", url: t3IosStore,
+      behavior: "handoff", evidence: "verified", sources: [t3Download, t3IosStore],
+      fields: {}, required: [], inputs: [],
+      prepare: (_fields, url) => url,
+    }],
     android: [t3PullRequest("android"), {
       ...t3AddEnvironment,
       evidence: "verified",
       sources: [...t3AddEnvironment.sources,
         "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/t3-mobile-add-environment/proof.json"],
-    }],
+    }, googlePlayInstall("T3 Code", "com.t3tools.t3code", [t3Download, "https://play.google.com/store/apps/details?id=com.t3tools.t3code"])],
   },
   opencode: {
     desktop: [openCodeOpenProject, openCodeDesktopSession],
@@ -1819,9 +1853,9 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     android: [zcodeSharedChat, zcodeManageShares, zcodeRemoteComputer],
   },
   kimi: {
-    web: [kimiAgentMode, kimiAgentSwarm, kimiWebsiteBuilder, ...kimiWebToolActions, kimiSharedChat, kimiPublishedSite],
-    ios: [kimiSharedChat, kimiPublishedSite],
-    android: [kimiSharedChat, kimiPublishedSite],
+    web: [kimiAgentMode, kimiAgentSwarm, kimiWebsiteBuilder, ...kimiWebToolActions, kimiPlusGallery, kimiPlusAssistant, kimiSharedChat, kimiPublishedSite],
+    ios: [kimiPlusGallery, kimiPlusAssistant, kimiSharedChat, kimiPublishedSite],
+    android: [kimiPlusGallery, kimiPlusAssistant, kimiSharedChat, kimiPublishedSite],
   },
   "kimi-code": {
     desktop: [kimiCodeSavedSession],

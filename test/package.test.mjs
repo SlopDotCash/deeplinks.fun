@@ -216,6 +216,23 @@ test("opens the official iPhone OpenCode App Store listing", () => {
   }
 });
 
+test("opens the official T3 Code mobile store listings as explicit install actions", () => {
+  const appStore = "https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824";
+  const googlePlay = "https://play.google.com/store/apps/details?id=com.t3tools.t3code";
+  for (const [platform, url] of [["ios", appStore], ["android", googlePlay]]) {
+    const options = { action: "install" };
+    assert.equal(getAgentLink("t3-code", platform, options), url);
+    assert.equal(getAgentRoute("t3-code", platform, "install").behavior, "handoff");
+    assert.equal(getAgentLink("t3-code", platform, { ...options, target: "other" }), null);
+    for (const iconOnly of [true, false]) {
+      const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "t3-code", platform, options, iconOnly }));
+      assert.ok(markup.includes(`href="${url}"`));
+    }
+  }
+  assert.equal(getAgentLink("t3-code", "desktop", { action: "install" }), null);
+  assert.equal(getAgentLink("t3-code", "web", { action: "install" }), null);
+});
+
 test("opens the official OpenClaw mobile store listings as explicit install actions", () => {
   const options = { action: "install" };
   const stores = {
@@ -1529,6 +1546,31 @@ test("opens Grok Bot Marketplace pages without invoking template import", () => 
     }
   }
   assert.equal(getAgentRoute("grok-bot", "desktop", action), null);
+});
+
+test("opens the Kimi+ gallery and copied assistant links in desktop and mobile browsers", () => {
+  const gallery = "https://www.kimi.com/kimiplus-square/";
+  const id = "conphm0t7laghegf9jv0";
+  const canonical = `https://www.kimi.com/kimiplus/${id}`;
+  for (const platform of ["web", "ios", "android"]) {
+    assert.equal(getAgentLink("kimi", platform, { action: "assistant-gallery" }), `${gallery}en`);
+    assert.equal(getAgentLink("kimi", platform, { action: "assistant-gallery", target: "zh" }), `${gallery}zh`);
+    assert.equal(getAgentLink("kimi", platform, { action: "assistant-gallery", target: "fr" }), null);
+    for (const target of [id, canonical, `https://www.kimi.ai/kimiplus/${id}?ref=example`, `https://kimi.moonshot.cn/kimiplus/${id}`]) {
+      const options = { action: "assistant", target };
+      assert.equal(getAgentLink("kimi", platform, options), canonical);
+      for (const iconOnly of [true, false]) {
+        const markup = renderToStaticMarkup(createElement(AgentLink, { agent: "kimi", platform, options, iconOnly }));
+        assert.ok(markup.includes(`href="${canonical}"`));
+      }
+      assert.equal(getAgentLink("kimi", platform, { ...options, prompt: special }), null);
+    }
+    for (const target of [gallery, `https://www.kimi.com/share/${id}`, `https://www.kimi.com.example/kimiplus/${id}`,
+      `https://person@www.kimi.com/kimiplus/${id}`, `${canonical}/nested`, "bad-id"]) {
+      assert.equal(getAgentLink("kimi", platform, { action: "assistant", target }), null);
+    }
+  }
+  assert.equal(getAgentLink("kimi", "desktop", { action: "assistant", target: id }), null);
 });
 
 test("opens copied Antigravity Marketplace links on the selected surface", () => {

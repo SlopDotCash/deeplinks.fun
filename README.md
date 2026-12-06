@@ -62,6 +62,8 @@ On Android, Claude's default link opens the installed app through its HTTPS App 
 
 ### Connect a T3 Code mobile environment
 
+Choose **T3 Code → Install** or pass `{ action: "install" }` to `getAgentLink("t3-code", platform, options)` for the official App Store or Google Play listing. [T3 Code downloads](https://t3.codes/download)
+
 Choose **T3 Code → Add environment** on iOS or Android to open the setup form. Enter your environment address and pairing code in T3 Code.
 
 ```ts
@@ -329,6 +331,8 @@ Choose **Kimi → Build** or use `getAgentLink("kimi", "web", { action: "website
 Use **Kimi → Published site** with the `https://<name>.ok.kimi.link/` address from **Share → Copy Link** in Kimi Build. In your app, pass it to `getAgentLink("kimi", "web", { action: "published-app", target: copiedSiteUrl })` to open the hosted project in a browser. The same action is available on iOS and Android. [Kimi Build publishing](https://www.kimi.ai/help/websites/websites-overview) · [Browser checks](research/evidence/kimi-published-sites/proof.json)
 
 The Web tab also links to Kimi’s dedicated Slides, Docs, Sheets, Design, Deep Research, and 3D Make tools. Use the corresponding action `slides`, `docs`, `sheets`, `design`, `deep-research`, or `3d-make` to open a tool directly. [Kimi workspace checks](research/evidence/kimi-web-tools/proof.json)
+
+Use **Kimi → Explore Kimi+** to browse public assistants, or paste an assistant link under **Kimi+ assistant**. In your app, use `action: "assistant-gallery"` for the English gallery, add `target: "zh"` for Simplified Chinese, or use `action: "assistant"` with the assistant URL or ID. The links are available on Web, iOS, and Android. [Kimi+ gallery](https://www.kimi.com/kimiplus-square/en)
 
 Use **Kimi Code → Remote Control device or session** for a link copied from Kimi Code Desktop, `kimi rc`, or the CLI’s `/remote-control` command. Pass it to `getAgentLink("kimi-code", platform, { action: "remote-computer", target: copiedUrl })` on web, iOS, or Android. Sign in with the same Kimi account and region as the host. [Kimi Code Remote Control](https://www.kimi.com/code/docs/en/kimi-code-cli/guides/remote-control.html)
 
