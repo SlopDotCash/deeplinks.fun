@@ -1,0 +1,73 @@
+{
+  "checkedAtUtc": "2026-12-06T08:13:53.293Z",
+  "sources": {
+    "teamSkillCopyLink": "https://docs.grok.com/grok-bot/skills-routines-and-automations#share-a-skill-with-your-team",
+    "eligibleWebAccessAnnouncement": "https://grok.com/release-notes/sep-19-2026",
+    "documentedOnboarding": "https://docs.grok.com/grok-bot/get-started"
+  },
+  "skillSharing": "The desktop Published menu offers Copy link for a skill published to a team. Team membership and permission to publish are required. The copied URL and recipient destination remain unverified.",
+  "disposableSignedOutBrowserProbes": {
+    "ordinaryGrokComposer": [
+      {
+        "browser": "desktop Chromium",
+        "version": "158.0.8127.18",
+        "requestedUrl": "https://grok.com/bot",
+        "observedUrl": "https://grok.com/",
+        "status": 200,
+        "emptyComposer": true
+      },
+      {
+        "browser": "desktop Chromium",
+        "version": "158.0.8127.18",
+        "requestedUrl": "https://grok.com/bots",
+        "observedUrl": "https://grok.com/",
+        "status": 200,
+        "emptyComposer": true
+      },
+      {
+        "browser": "iPhone 15 WebKit",
+        "version": "27.2",
+        "requestedUrl": "https://grok.com/bot",
+        "observedUrl": "https://grok.com/",
+        "status": 200,
+        "emptyComposer": true
+      },
+      {
+        "browser": "iPhone 15 WebKit",
+        "version": "27.2",
+        "requestedUrl": "https://grok.com/bots",
+        "observedUrl": "https://grok.com/",
+        "status": 200,
+        "emptyComposer": true
+      }
+    ],
+    "documentedOnboarding": [
+      {
+        "browser": "desktop Chromium",
+        "version": "158.0.8127.18",
+        "requestedUrl": "https://cursor.com/bot/onboarding",
+        "observedUrl": "https://authenticator.cursor.sh/grok-bot",
+        "status": 200,
+        "visible": [
+          "Start using Grok Bot",
+          "Sign in with Grok",
+          "Sign in with Cursor"
+        ],
+        "redirectUri": "https://cursor.com/api/auth/bot/callback"
+      },
+      {
+        "browser": "iPhone 15 WebKit",
+        "version": "27.2",
+        "requestedUrl": "https://cursor.com/bot/onboarding",
+        "observedUrl": "https://cursor.com/api/auth/bot/login",
+        "status": 200,
+        "visible": [
+          "Completing sign-in"
+        ],
+        "redirectUri": "https://cursor.com/bot/onboarding"
+      }
+    ]
+  },
+  "accountUsed": false,
+  "termsAccepted": false
+}

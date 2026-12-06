@@ -1,0 +1,29 @@
+{
+  "observedOn": "2026-12-06",
+  "publication": "https://blog.google/innovation-and-ai/products/gemini-app/immersive-explorations-student-hub/",
+  "publishedUrl": "https://gemini.google.com/immersive-explorations",
+  "association": {
+    "origin": "https://gemini.google.com/.well-known/apple-app-site-association",
+    "appleCdn": "https://app-site-association.cdn-apple.com/a/v1/gemini.google.com",
+    "originAndAppleCdnSha256": "9384f08e98d9c27d0b304d0f9077a6d8aa33bad617c60c3060002a5c1571c2e5",
+    "productionAppId": "EQHXZ8M8AV.com.google.gemini",
+    "component": {
+      "/": "/immersive-explorations"
+    }
+  },
+  "browser": {
+    "disposableSignedOutProfiles": [
+      "desktop Chromium",
+      "iPhone 15 WebKit"
+    ],
+    "status": 200,
+    "visibleSignInOrigin": "https://accounts.google.com",
+    "visibleSignInPath": "/v3/signin/identifier",
+    "markers": [
+      "Sign in",
+      "Use your Google Account"
+    ],
+    "returnDestination": "https://gemini.google.com/immersive-explorations"
+  },
+  "scope": "Official association and visible browser sign-in boundary. Signed-in library behavior and installed-app delivery remain unverified."
+}
