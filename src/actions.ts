@@ -770,15 +770,11 @@ const antigravityRemoteSession: ActionDefinition = {
   },
 };
 
-const hermesDesktopDownload: ActionDefinition = {
-  id: "install", label: "Get Hermes Desktop", url: "https://hermes-agent.nousresearch.com/desktop",
-  behavior: "launch", evidence: "verified",
-  sources: ["https://hermes-agent.nousresearch.com/desktop",
-    "https://github.com/SlopDotCash/deeplinks.fun/blob/main/research/evidence/hermes-desktop-download/proof.json"],
-  fields: {}, required: [], inputs: [],
-  note: "Opens Nous Research's download page with macOS, Windows, and Linux installation options.",
-  prepare: (_fields, url) => url,
-};
+const hermesDesktopDownload = desktopDownload(
+  "Get Hermes Desktop", "https://hermes-agent.nousresearch.com/desktop",
+  "Opens Nous Research's download page with macOS, Windows, and Linux installation options.",
+  "https://github.com/SlopDotCash/deeplinks.fun/blob/main/research/evidence/hermes-desktop-download/proof.json",
+);
 
 const hermesCatalogPlugin: ActionDefinition = {
   id: "plugin-install", label: "Review Marketplace plugin", url: "hermes://plugin/install",
@@ -1235,11 +1231,11 @@ function appStoreInstall(name: string, url: string, minimumOs: string, sources: 
   };
 }
 
-function desktopDownload(name: string, url: string, note: string): ActionDefinition {
+function desktopDownload(label: string, url: string, note: string, proof: string): ActionDefinition {
   return {
-    id: "install", label: `Download ${name} for desktop`, url,
+    id: "install", label, url,
     behavior: "launch", evidence: "verified",
-    sources: [url, "https://github.com/SlopDotCash/deeplinks.fun/blob/main/research/evidence/desktop-download-destinations/proof.json"],
+    sources: [url, proof],
     fields: {}, required: [], inputs: [], note,
     prepare: (_fields, url) => url,
   };
@@ -1277,8 +1273,9 @@ const grokIosInstall = appStoreInstall("Grok", "https://apps.apple.com/us/app/gr
   "https://docs.grok.com/grok/overview", mobileStoreProof,
 ]);
 const museDownload = "https://ai.meta.com/muse/download/";
-const museDesktopDownload = desktopDownload("Muse", museDownload,
-  "Opens Meta’s download page, which provides the Muse app for macOS.");
+const desktopDownloadProof = "https://github.com/SlopDotCash/deeplinks.fun/blob/main/research/evidence/desktop-download-destinations/proof.json";
+const museDesktopDownload = desktopDownload("Download Muse for desktop", museDownload,
+  "Opens Meta’s download page, which provides the Muse app for macOS.", desktopDownloadProof);
 const museIosInstall = appStoreInstall("Muse from Meta", "https://apps.apple.com/us/app/muse-from-meta/id6760173601", "18", [
   museDownload, mobileStoreProof,
 ]);
@@ -1286,16 +1283,16 @@ const museAndroidInstall = googlePlayInstall("Muse from Meta", "com.facebook.aur
   museDownload, "https://play.google.com/store/apps/details?id=com.facebook.aura", mobileStoreProof,
 ]);
 const kimiDownload = "https://www.kimi.com/en/products/download";
-const kimiDesktopDownload = desktopDownload("Kimi", "https://www.kimi.com/en/products/kimi-work#download",
-  "Opens Kimi’s desktop downloads for Apple Silicon, Intel Mac, and Windows.");
+const kimiDesktopDownload = desktopDownload("Download Kimi for desktop", "https://www.kimi.com/en/products/kimi-work#download",
+  "Opens Kimi’s desktop downloads for Apple Silicon, Intel Mac, and Windows.", desktopDownloadProof);
 const kimiIosInstall = appStoreInstall("Kimi", "https://apps.apple.com/us/app/kimi-your-personal-ai-agent/id6474233312", "15", [
   kimiDownload, mobileStoreProof,
 ]);
 const kimiAndroidInstall = googlePlayInstall("Kimi", "com.moonshot.kimichat", [
   kimiDownload, "https://play.google.com/store/apps/details?id=com.moonshot.kimichat", mobileStoreProof,
 ]);
-const zcodeDesktopDownload = desktopDownload("ZCode", "https://zcode.z.ai/en/docs/install#download",
-  "Opens Z.ai’s installer choices for macOS, Windows, and Linux.");
+const zcodeDesktopDownload = desktopDownload("Download ZCode for desktop", "https://zcode.z.ai/en/docs/install#download",
+  "Opens Z.ai’s installer choices for macOS, Windows, and Linux.", desktopDownloadProof);
 const openCodeAndroidInstall = googlePlayInstall("OpenCode", "ai.opencode.mobilecode", [
   openCodeMobilePage, "https://play.google.com/store/apps/details?id=ai.opencode.mobilecode",
   "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/opencode-android-0825/distribution-proof.json",
