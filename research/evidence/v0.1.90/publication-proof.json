@@ -1,0 +1,697 @@
+{
+  "version": "0.1.90",
+  "tagCommit": "c899b6731d95da9dc4190dcba9036d108caf1f63",
+  "ci": "https://github.com/lalalune/agent-deeplinks/actions/runs/47635307327",
+  "registryPublication": "https://github.com/lalalune/agent-deeplinks/actions/runs/47635306923",
+  "releaseWorkflow": "https://github.com/lalalune/agent-deeplinks/actions/runs/47635306916",
+  "npm": "https://www.npmjs.com/package/agent-deeplinks/v/0.1.90",
+  "release": "https://github.com/lalalune/agent-deeplinks/releases/tag/v0.1.90",
+  "zip": "https://github.com/lalalune/agent-deeplinks/releases/download/v0.1.90/agent-deeplinks.zip",
+  "packageTestsPassed": 96,
+  "previewAndProductionBrowserProfiles": 5,
+  "targetedChecksPerBuild": 52,
+  "providerNavigationsPerBuild": 38,
+  "independentAppStoreRedirectChecksPerBuild": 2,
+  "previewControls": "preview-controls.json",
+  "productionControls": "production-controls.json",
+  "cloudflareMethod": "Authenticated Wrangler Pages deployment",
+  "previewDeployment": "https://bc85b583.agent-deeplinks.pages.dev/",
+  "production": "https://deeplinks.fun/",
+  "productionDeployment": "https://7150e7b6.agent-deeplinks.pages.dev/",
+  "playgroundAliasDeployment": "https://f789900c.agent-deeplinks.pages.dev/",
+  "sitesMatchingZip": [
+    "https://deeplinks.fun/",
+    "https://agent-deeplinks.pages.dev/",
+    "https://7150e7b6.agent-deeplinks.pages.dev/",
+    "https://playground.agent-deeplinks.pages.dev/",
+    "https://f789900c.agent-deeplinks.pages.dev/",
+    "https://bc85b583.agent-deeplinks.pages.dev/",
+    "https://release-v090-validation.agent-deeplinks.pages.dev/"
+  ],
+  "productionAndZipAssetSha256": {
+    "index.html": "e81923831d073962263b6cd90fb24a2ee61849b1564cf18cbcc69942561d15a0",
+    "assets/index-B3gMV6dg.js": "825f04c7f8e16baa5c0c8af50c8b937838ec0a7489f897f03f0f237aab1816e5",
+    "assets/index-BZLJ_uRx.css": "a7f9c3d3799edfcd276a86530e6d5cfe8dc7dc8f0ea4e94419a5b356f210bbcf"
+  },
+  "registryGitHubAndZipTarballSha256": "c4b42a53107d74add304fec505be636bb484366e991642ac07d44ca9ab196b32",
+  "githubZipSha256": "f2368fe5a7c0c75abba3eb98b41bd6aee08b84e07071a1bb8718d8375538de72",
+  "freshRegistryReactInstall": {
+    "version": "0.1.90",
+    "react": "19.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "agent": "antigravity",
+        "platform": "web",
+        "action": "plugin",
+        "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "web",
+        "action": "marketplace",
+        "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/en"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/zh"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "assistant",
+        "href": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "ios",
+        "action": "plugin",
+        "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "ios",
+        "action": "marketplace",
+        "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins"
+      },
+      {
+        "agent": "kimi",
+        "platform": "ios",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/en"
+      },
+      {
+        "agent": "kimi",
+        "platform": "ios",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/zh"
+      },
+      {
+        "agent": "kimi",
+        "platform": "ios",
+        "action": "assistant",
+        "href": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "android",
+        "action": "plugin",
+        "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "android",
+        "action": "marketplace",
+        "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins"
+      },
+      {
+        "agent": "kimi",
+        "platform": "android",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/en"
+      },
+      {
+        "agent": "kimi",
+        "platform": "android",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/zh"
+      },
+      {
+        "agent": "kimi",
+        "platform": "android",
+        "action": "assistant",
+        "href": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "desktop",
+        "action": "plugin",
+        "href": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "desktop",
+        "action": "skill",
+        "href": "antigravity://customizations/marketplaces/antigravity-plugins-official/skills/firebase-basics"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "ios",
+        "action": "install",
+        "href": "https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "android",
+        "action": "install",
+        "href": "https://play.google.com/store/apps/details?id=com.t3tools.t3code"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "desktop",
+        "action": "skill-install",
+        "href": "openclaw://skills/install?name=%40steipete%2Fweather"
+      },
+      {
+        "agent": "kimi-code",
+        "platform": "desktop",
+        "action": "existing-chat",
+        "href": "kimi-code://sessions/session_03aaa961-a105-4301-90a6-822c667267b4"
+      },
+      {
+        "agent": "claude",
+        "platform": "web",
+        "action": "scheduled-tasks",
+        "href": "https://claude.ai/scheduled-task#no_universal_links"
+      },
+      {
+        "agent": "claude",
+        "platform": "web",
+        "action": "scheduled-task",
+        "href": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083#no_universal_links"
+      },
+      {
+        "agent": "claude",
+        "platform": "ios",
+        "action": "scheduled-task",
+        "href": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083"
+      },
+      {
+        "agent": "claude",
+        "platform": "ios",
+        "action": "project",
+        "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080"
+      },
+      {
+        "agent": "opencode",
+        "platform": "desktop",
+        "action": "existing-chat",
+        "href": "opencode://session/ses_db55cae6dffeKMQkXGSTDJBE1W"
+      },
+      {
+        "agent": "opencode",
+        "platform": "desktop",
+        "action": "existing-chat",
+        "href": "opencode://session/ses_db55cad3effeGB2A684MfpQTBs"
+      },
+      {
+        "agent": "claude",
+        "platform": "web",
+        "action": "artifact",
+        "href": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611#no_universal_links"
+      },
+      {
+        "agent": "claude",
+        "platform": "ios",
+        "action": "artifact",
+        "href": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw"
+      },
+      {
+        "agent": "claude-code",
+        "platform": "web",
+        "action": "artifact",
+        "href": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview"
+      },
+      {
+        "agent": "claude-code",
+        "platform": "android",
+        "action": "artifact",
+        "href": "https://claude.ai/artifact/LmH8e52HVrHcSSsVgHMmx4#overview"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "web",
+        "action": "session-preview",
+        "href": "https://gateway.example.invalid/share/chat/main/session-01234567"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "ios",
+        "action": "session-preview",
+        "href": "https://gateway.example.invalid/share/dashboard/main/session-01234567"
+      },
+      {
+        "agent": "chatgpt",
+        "platform": "web",
+        "action": "scheduled-tasks",
+        "href": "https://chatgpt.com/scheduled?no_universal_links=1"
+      },
+      {
+        "agent": "chatgpt",
+        "platform": "ios",
+        "action": "scheduled-tasks",
+        "href": "https://chatgpt.com/scheduled"
+      },
+      {
+        "agent": "chatgpt",
+        "platform": "android",
+        "action": "shared-task",
+        "href": "https://chatgpt.com/s/task_00112233445566778899aabbccddeeff?no_universal_links=1"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "published-app",
+        "href": "https://afmckjglo24bk.ok.kimi.link/"
+      },
+      {
+        "agent": "kimi",
+        "platform": "ios",
+        "action": "published-app",
+        "href": "https://sd5xj6umgmf2w.ok.kimi.link/"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "ios",
+        "action": "install",
+        "href": "https://apps.apple.com/us/app/openclaw/id6780396132"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "android",
+        "action": "install",
+        "href": "https://play.google.com/store/apps/details?id=ai.openclaw.app"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "slides",
+        "href": "https://www.kimi.ai/slides"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "docs",
+        "href": "https://www.kimi.ai/docs"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "sheets",
+        "href": "https://www.kimi.ai/sheets"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "design",
+        "href": "https://www.kimi.ai/design"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "deep-research",
+        "href": "https://www.kimi.ai/deep-research"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "3d-make",
+        "href": "https://www.kimi.ai/en/make3d"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "web",
+        "action": "server-pair",
+        "href": "https://t3.example.invalid/pair#token=fixture-only"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "desktop",
+        "action": "server-pair",
+        "href": "t3code://pair?pairingUrl=https%3A%2F%2Ft3.example.invalid%2Fpair%23token%3Dfixture-only"
+      },
+      {
+        "agent": "gemini",
+        "platform": "desktop",
+        "action": "launch-macos",
+        "href": "googlegemini://"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "web",
+        "action": "hosted-server-pair",
+        "href": "https://app.t3.codes/pair?host=https%3A%2F%2Ft3.example.invalid#token=fixture-only"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "web",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "android",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "ios",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      }
+    ],
+    "invalidSignatures": 0,
+    "missingSignatures": 0
+  },
+  "freshZipReactInstall": {
+    "version": "0.1.90",
+    "react": "18.3.1",
+    "svgExports": 21,
+    "bothReactVariants": true,
+    "destinations": [
+      {
+        "agent": "antigravity",
+        "platform": "web",
+        "action": "plugin",
+        "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "web",
+        "action": "marketplace",
+        "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/en"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/zh"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "assistant",
+        "href": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "ios",
+        "action": "plugin",
+        "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "ios",
+        "action": "marketplace",
+        "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins"
+      },
+      {
+        "agent": "kimi",
+        "platform": "ios",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/en"
+      },
+      {
+        "agent": "kimi",
+        "platform": "ios",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/zh"
+      },
+      {
+        "agent": "kimi",
+        "platform": "ios",
+        "action": "assistant",
+        "href": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "android",
+        "action": "plugin",
+        "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "android",
+        "action": "marketplace",
+        "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins"
+      },
+      {
+        "agent": "kimi",
+        "platform": "android",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/en"
+      },
+      {
+        "agent": "kimi",
+        "platform": "android",
+        "action": "assistant-gallery",
+        "href": "https://www.kimi.com/kimiplus-square/zh"
+      },
+      {
+        "agent": "kimi",
+        "platform": "android",
+        "action": "assistant",
+        "href": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "desktop",
+        "action": "plugin",
+        "href": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe"
+      },
+      {
+        "agent": "antigravity",
+        "platform": "desktop",
+        "action": "skill",
+        "href": "antigravity://customizations/marketplaces/antigravity-plugins-official/skills/firebase-basics"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "ios",
+        "action": "install",
+        "href": "https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "android",
+        "action": "install",
+        "href": "https://play.google.com/store/apps/details?id=com.t3tools.t3code"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "desktop",
+        "action": "skill-install",
+        "href": "openclaw://skills/install?name=%40steipete%2Fweather"
+      },
+      {
+        "agent": "kimi-code",
+        "platform": "desktop",
+        "action": "existing-chat",
+        "href": "kimi-code://sessions/session_03aaa961-a105-4301-90a6-822c667267b4"
+      },
+      {
+        "agent": "claude",
+        "platform": "web",
+        "action": "scheduled-tasks",
+        "href": "https://claude.ai/scheduled-task#no_universal_links"
+      },
+      {
+        "agent": "claude",
+        "platform": "web",
+        "action": "scheduled-task",
+        "href": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083#no_universal_links"
+      },
+      {
+        "agent": "claude",
+        "platform": "ios",
+        "action": "scheduled-task",
+        "href": "https://claude.ai/scheduled-task/trig_agent_deeplinks_fixture_00000083"
+      },
+      {
+        "agent": "claude",
+        "platform": "ios",
+        "action": "project",
+        "href": "https://claude.ai/project/00000000-0000-4000-8000-000000000080"
+      },
+      {
+        "agent": "opencode",
+        "platform": "desktop",
+        "action": "existing-chat",
+        "href": "opencode://session/ses_db55cae6dffeKMQkXGSTDJBE1W"
+      },
+      {
+        "agent": "opencode",
+        "platform": "desktop",
+        "action": "existing-chat",
+        "href": "opencode://session/ses_db55cad3effeGB2A684MfpQTBs"
+      },
+      {
+        "agent": "claude",
+        "platform": "web",
+        "action": "artifact",
+        "href": "https://claude.ai/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611#no_universal_links"
+      },
+      {
+        "agent": "claude",
+        "platform": "ios",
+        "action": "artifact",
+        "href": "https://claude.ai/artifact/19vsnsYsZPCAJ1uvP9i6Aw"
+      },
+      {
+        "agent": "claude-code",
+        "platform": "web",
+        "action": "artifact",
+        "href": "https://claude.ai/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129#overview"
+      },
+      {
+        "agent": "claude-code",
+        "platform": "android",
+        "action": "artifact",
+        "href": "https://claude.ai/artifact/LmH8e52HVrHcSSsVgHMmx4#overview"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "web",
+        "action": "session-preview",
+        "href": "https://gateway.example.invalid/share/chat/main/session-01234567"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "ios",
+        "action": "session-preview",
+        "href": "https://gateway.example.invalid/share/dashboard/main/session-01234567"
+      },
+      {
+        "agent": "chatgpt",
+        "platform": "web",
+        "action": "scheduled-tasks",
+        "href": "https://chatgpt.com/scheduled?no_universal_links=1"
+      },
+      {
+        "agent": "chatgpt",
+        "platform": "ios",
+        "action": "scheduled-tasks",
+        "href": "https://chatgpt.com/scheduled"
+      },
+      {
+        "agent": "chatgpt",
+        "platform": "android",
+        "action": "shared-task",
+        "href": "https://chatgpt.com/s/task_00112233445566778899aabbccddeeff?no_universal_links=1"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "published-app",
+        "href": "https://afmckjglo24bk.ok.kimi.link/"
+      },
+      {
+        "agent": "kimi",
+        "platform": "ios",
+        "action": "published-app",
+        "href": "https://sd5xj6umgmf2w.ok.kimi.link/"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "ios",
+        "action": "install",
+        "href": "https://apps.apple.com/us/app/openclaw/id6780396132"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "android",
+        "action": "install",
+        "href": "https://play.google.com/store/apps/details?id=ai.openclaw.app"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "slides",
+        "href": "https://www.kimi.ai/slides"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "docs",
+        "href": "https://www.kimi.ai/docs"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "sheets",
+        "href": "https://www.kimi.ai/sheets"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "design",
+        "href": "https://www.kimi.ai/design"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "deep-research",
+        "href": "https://www.kimi.ai/deep-research"
+      },
+      {
+        "agent": "kimi",
+        "platform": "web",
+        "action": "3d-make",
+        "href": "https://www.kimi.ai/en/make3d"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "web",
+        "action": "server-pair",
+        "href": "https://t3.example.invalid/pair#token=fixture-only"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "desktop",
+        "action": "server-pair",
+        "href": "t3code://pair?pairingUrl=https%3A%2F%2Ft3.example.invalid%2Fpair%23token%3Dfixture-only"
+      },
+      {
+        "agent": "gemini",
+        "platform": "desktop",
+        "action": "launch-macos",
+        "href": "googlegemini://"
+      },
+      {
+        "agent": "t3-code",
+        "platform": "web",
+        "action": "hosted-server-pair",
+        "href": "https://app.t3.codes/pair?host=https%3A%2F%2Ft3.example.invalid#token=fixture-only"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "web",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "android",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      },
+      {
+        "agent": "openclaw",
+        "platform": "ios",
+        "action": "shared-chat",
+        "href": "https://gateway.example.invalid/control/chat/main/0123456789abcdeffedcba9876543210"
+      }
+    ]
+  },
+  "nativeEvidence": {
+    "kimiCodeIntel": "../kimi-code-160-saved-session/macos-intel/proof.json",
+    "t3CodeWindowsArm64": "../t3-windows-arm64-014-saved-thread/proof.json",
+    "openClawMacWeather": "../openclaw-macos-weather-2026-12-3/proof.json"
+  }
+}

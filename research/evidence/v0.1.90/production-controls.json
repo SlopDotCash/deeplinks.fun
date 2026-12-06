@@ -1,0 +1,592 @@
+{
+  "site": "https://deeplinks.fun/",
+  "trustedClicks": 52,
+  "providerNavigations": 38,
+  "storeRedirectChecks": 2,
+  "profiles": [
+    {
+      "profile": "Desktop Chromium",
+      "browser": "158.0.8127.18",
+      "platform": "web",
+      "bundle": "/assets/index-B3gMV6dg.js",
+      "bundleSha256": "825f04c7f8e16baa5c0c8af50c8b937838ec0a7489f897f03f0f237aab1816e5",
+      "checks": [
+        {
+          "agent": "antigravity",
+          "action": "marketplace",
+          "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "highlighted": false,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "iconOnly": false,
+          "configured": true,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "article": "#plugin-partner-stripe"
+        },
+        {
+          "agent": "kimi",
+          "action": "assistant-gallery",
+          "href": "https://www.kimi.com/kimiplus-square/en",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://www.kimi.com/kimiplus-square/en",
+          "heading": "Explore Kimi+"
+        },
+        {
+          "agent": "kimi",
+          "action": "assistant",
+          "href": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0",
+          "assistant": "Kimi 001号小客服",
+          "composerEmpty": true
+        },
+        {
+          "agent": "kimi",
+          "action": "assistant",
+          "href": "https://www.kimi.com/kimiplus/conpg00t7lagbbsfqkq0",
+          "iconOnly": false,
+          "configured": true,
+          "trustedClick": true,
+          "url": "https://www.kimi.com/kimiplus/conpg00t7lagbbsfqkq0",
+          "assistant": "提示词专家",
+          "composerEmpty": true
+        },
+        {
+          "agent": "antigravity",
+          "action": "marketplace",
+          "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "highlighted": false,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "iconOnly": true,
+          "configured": true,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "article": "#plugin-partner-stripe"
+        },
+        {
+          "agent": "kimi",
+          "action": "assistant-gallery",
+          "href": "https://www.kimi.com/kimiplus-square/en",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://www.kimi.com/kimiplus-square/en",
+          "heading": "Explore Kimi+"
+        },
+        {
+          "agent": "kimi",
+          "action": "assistant",
+          "href": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0",
+          "assistant": "Kimi 001号小客服",
+          "composerEmpty": true
+        },
+        {
+          "agent": "kimi",
+          "action": "assistant",
+          "href": "https://www.kimi.com/kimiplus/conpg00t7lagbbsfqkq0",
+          "iconOnly": true,
+          "configured": true,
+          "trustedClick": true,
+          "url": "https://www.kimi.com/kimiplus/conpg00t7lagbbsfqkq0",
+          "assistant": "提示词专家",
+          "composerEmpty": true
+        }
+      ]
+    },
+    {
+      "profile": "Pixel Chromium",
+      "browser": "158.0.8127.18",
+      "platform": "android",
+      "bundle": "/assets/index-B3gMV6dg.js",
+      "bundleSha256": "825f04c7f8e16baa5c0c8af50c8b937838ec0a7489f897f03f0f237aab1816e5",
+      "checks": [
+        {
+          "agent": "antigravity",
+          "action": "marketplace",
+          "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "highlighted": false,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "iconOnly": false,
+          "configured": true,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "article": "#plugin-partner-stripe"
+        },
+        {
+          "agent": "kimi",
+          "action": "assistant-gallery",
+          "href": "https://www.kimi.com/kimiplus-square/en",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://www.kimi.com/kimiplus-square/en",
+          "heading": "Explore Kimi+"
+        },
+        {
+          "agent": "kimi",
+          "action": "assistant",
+          "href": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0",
+          "assistant": "Kimi 001号小客服",
+          "composerEmpty": true
+        },
+        {
+          "agent": "kimi",
+          "action": "assistant",
+          "href": "https://www.kimi.com/kimiplus/conpg00t7lagbbsfqkq0",
+          "iconOnly": false,
+          "configured": true,
+          "trustedClick": true,
+          "url": "https://www.kimi.com/kimiplus/conpg00t7lagbbsfqkq0",
+          "assistant": "提示词专家",
+          "composerEmpty": true
+        },
+        {
+          "agent": "t3-code",
+          "action": "install",
+          "href": "https://play.google.com/store/apps/details?id=com.t3tools.t3code",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://play.google.com/store/apps/details?id=com.t3tools.t3code",
+          "heading": "T3 Code",
+          "store": "Google Play"
+        },
+        {
+          "agent": "antigravity",
+          "action": "marketplace",
+          "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "highlighted": false,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "iconOnly": true,
+          "configured": true,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "article": "#plugin-partner-stripe"
+        },
+        {
+          "agent": "kimi",
+          "action": "assistant-gallery",
+          "href": "https://www.kimi.com/kimiplus-square/en",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://www.kimi.com/kimiplus-square/en",
+          "heading": "Explore Kimi+"
+        },
+        {
+          "agent": "kimi",
+          "action": "assistant",
+          "href": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0",
+          "assistant": "Kimi 001号小客服",
+          "composerEmpty": true
+        },
+        {
+          "agent": "kimi",
+          "action": "assistant",
+          "href": "https://www.kimi.com/kimiplus/conpg00t7lagbbsfqkq0",
+          "iconOnly": true,
+          "configured": true,
+          "trustedClick": true,
+          "url": "https://www.kimi.com/kimiplus/conpg00t7lagbbsfqkq0",
+          "assistant": "提示词专家",
+          "composerEmpty": true
+        },
+        {
+          "agent": "t3-code",
+          "action": "install",
+          "href": "https://play.google.com/store/apps/details?id=com.t3tools.t3code",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://play.google.com/store/apps/details?id=com.t3tools.t3code",
+          "heading": "T3 Code",
+          "store": "Google Play"
+        }
+      ]
+    },
+    {
+      "profile": "iPhone WebKit",
+      "browser": "27.2",
+      "platform": "ios",
+      "bundle": "/assets/index-B3gMV6dg.js",
+      "bundleSha256": "825f04c7f8e16baa5c0c8af50c8b937838ec0a7489f897f03f0f237aab1816e5",
+      "checks": [
+        {
+          "agent": "antigravity",
+          "action": "marketplace",
+          "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "highlighted": false,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "iconOnly": false,
+          "configured": true,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "article": "#plugin-partner-stripe"
+        },
+        {
+          "agent": "kimi",
+          "action": "assistant-gallery",
+          "href": "https://www.kimi.com/kimiplus-square/en",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://www.kimi.com/kimiplus-square/en",
+          "heading": "Explore Kimi+"
+        },
+        {
+          "agent": "kimi",
+          "action": "assistant",
+          "href": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0",
+          "assistant": "Kimi 001号小客服",
+          "composerEmpty": true
+        },
+        {
+          "agent": "kimi",
+          "action": "assistant",
+          "href": "https://www.kimi.com/kimiplus/conpg00t7lagbbsfqkq0",
+          "iconOnly": false,
+          "configured": true,
+          "trustedClick": true,
+          "url": "https://www.kimi.com/kimiplus/conpg00t7lagbbsfqkq0",
+          "assistant": "提示词专家",
+          "composerEmpty": true
+        },
+        {
+          "agent": "t3-code",
+          "action": "install",
+          "href": "https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true,
+          "store": "App Store",
+          "independentlyRequestedRedirect": "itms-appss://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824",
+          "status": 301
+        },
+        {
+          "agent": "antigravity",
+          "action": "marketplace",
+          "href": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/#browse-marketplace-plugins",
+          "highlighted": false,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=firebase#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase",
+          "article": "#plugin-official-firebase"
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "iconOnly": true,
+          "configured": true,
+          "trustedClick": true,
+          "url": "https://antigravity.google/docs/marketplace/?plugin=stripe#browse-marketplace-plugins",
+          "highlighted": true,
+          "nativeHref": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "article": "#plugin-partner-stripe"
+        },
+        {
+          "agent": "kimi",
+          "action": "assistant-gallery",
+          "href": "https://www.kimi.com/kimiplus-square/en",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://www.kimi.com/kimiplus-square/en",
+          "heading": "Explore Kimi+"
+        },
+        {
+          "agent": "kimi",
+          "action": "assistant",
+          "href": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true,
+          "url": "https://www.kimi.com/kimiplus/conphm0t7laghegf9jv0",
+          "assistant": "Kimi 001号小客服",
+          "composerEmpty": true
+        },
+        {
+          "agent": "kimi",
+          "action": "assistant",
+          "href": "https://www.kimi.com/kimiplus/conpg00t7lagbbsfqkq0",
+          "iconOnly": true,
+          "configured": true,
+          "trustedClick": true,
+          "url": "https://www.kimi.com/kimiplus/conpg00t7lagbbsfqkq0",
+          "assistant": "提示词专家",
+          "composerEmpty": true
+        },
+        {
+          "agent": "t3-code",
+          "action": "install",
+          "href": "https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true,
+          "store": "App Store",
+          "independentlyRequestedRedirect": "itms-appss://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824",
+          "status": 301
+        }
+      ]
+    },
+    {
+      "profile": "Desktop Chromium native controls",
+      "browser": "158.0.8127.18",
+      "platform": "desktop",
+      "bundle": "/assets/index-B3gMV6dg.js",
+      "bundleSha256": "825f04c7f8e16baa5c0c8af50c8b937838ec0a7489f897f03f0f237aab1816e5",
+      "checks": [
+        {
+          "agent": "antigravity",
+          "action": "marketplace",
+          "href": "antigravity://customizations/marketplaces",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "iconOnly": false,
+          "configured": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "antigravity",
+          "action": "skill",
+          "href": "antigravity://customizations/marketplaces/antigravity-plugins-official/skills/firebase-basics",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "antigravity",
+          "action": "skill",
+          "href": "antigravity://customizations/marketplaces/antigravity-plugins-official/skills/firebase-basics",
+          "iconOnly": false,
+          "configured": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "openclaw",
+          "action": "skill-install",
+          "href": "openclaw://skills/install?name=%40steipete%2Fweather",
+          "iconOnly": false,
+          "configured": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "antigravity",
+          "action": "marketplace",
+          "href": "antigravity://customizations/marketplaces",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "antigravity",
+          "action": "plugin",
+          "href": "antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/stripe",
+          "iconOnly": true,
+          "configured": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "antigravity",
+          "action": "skill",
+          "href": "antigravity://customizations/marketplaces/antigravity-plugins-official/skills/firebase-basics",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true
+        },
+        {
+          "agent": "antigravity",
+          "action": "skill",
+          "href": "antigravity://customizations/marketplaces/antigravity-plugins-official/skills/firebase-basics",
+          "iconOnly": true,
+          "configured": true,
+          "trustedClick": true
+        },
+        {
+          "agent": "openclaw",
+          "action": "skill-install",
+          "href": "openclaw://skills/install?name=%40steipete%2Fweather",
+          "iconOnly": true,
+          "configured": false,
+          "trustedClick": true
+        }
+      ]
+    }
+  ]
+}
