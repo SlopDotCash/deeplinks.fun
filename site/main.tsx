@@ -244,6 +244,9 @@ const DESTINATION_EXAMPLES: readonly DestinationExample[] = [
   { agent: "t3-code", label: "Server pairing", inputLabel: "T3 Code CLI pairing URL or app link",
     placeholder: "https://t3.example.com/pair#token=…", action: "server-pair", platform: "web",
     linkLabel: "Pair T3 Code in the browser", note: "Opening the link in a signed-out browser uses the one-time token." },
+  { agent: "t3-code", label: "Hosted pairing review", inputLabel: "T3 Code pairing URL or app link",
+    placeholder: "https://t3.example.com/pair#token=…", action: "hosted-server-pair", platform: "web",
+    linkLabel: "Review T3 Code pairing in the hosted app", note: "T3 Code shows the HTTPS address before using the one-time token." },
   { agent: "antigravity", label: "IDE file or folder", inputLabel: "Absolute local path",
     placeholder: "/absolute/path/to/project", action: "ide-open" },
   { agent: "openclaw", label: "Shared chat", inputLabel: "Copied OpenClaw public link",
@@ -789,7 +792,7 @@ function DestinationLinkSetup({ example, platform, iconOnly }: {
   const [prompt, setPrompt] = useState("");
   const isIdePath = example.action === "ide-open";
   const isLocalDirectory = example.field === "directory" || (example.agent === "opencode" && example.action === "project");
-  const isPairing = example.action === "server-pair";
+  const isPairing = example.action === "server-pair" || example.action === "hosted-server-pair";
   const target = isIdePath || isLocalDirectory ? value : value.trim();
   const actionRoute = example.action ? getAgentRoute(example.agent, platform, example.action) : null;
   const choices = actionRoute?.inputs.find(({ field }) => field === "target")?.choices;
