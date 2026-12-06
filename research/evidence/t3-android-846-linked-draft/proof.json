@@ -1,0 +1,71 @@
+{
+  "platform": "Android 15 (API 35) on native ARM64 ReDroid",
+  "translatedAbi": false,
+  "packageName": "com.t3tools.t3code",
+  "appVersion": "2.5.0",
+  "androidBuild": 846,
+  "distribution": "Publisher APK mirror from Google Play closed testing",
+  "publisherRelease": "https://github.com/pingdotgg/t3code/releases/tag/android-beta-846",
+  "apkSha256": "e191151ab626a945b7017ea9f94bbc1c27c5d1f325fa274efe5da0e86d8abe20",
+  "playSigningCertificateSha256": "b9f51ed5a76cd186c95108f21991b7d53a58fda98312a9e353e21a59b24203b6",
+  "certificateAssociation": "https://app.t3.codes/.well-known/assetlinks.json",
+  "packageVersion": "0.1.90",
+  "packageSha256": "c4b42a53107d74add304fec505be636bb484366e991642ac07d44ca9ab196b32",
+  "backendVersion": "0.1.14",
+  "backendArchiveSha256": "33044030a98677fd09fc47eb2ad01eea166c53416be25fe46269c97fe27c82af",
+  "transport": "Stock Add environment with a disposable local pairing code and loopback-only ADB reverse",
+  "accountUsed": false,
+  "promptSubmitted": false,
+  "originalDraftUri": "t3code://threads/8dc156a5-6027-458a-a021-1c2b14c45b17/thread%3Aproject%3A56767e70-3451-4cd5-8485-e9ac2c3dd07c%3A5af08c09-6e2d-40e8-9f38-0fdb546e9402?prompt=Original%20T3%20draft%20%2B%20%26%20caf%C3%A9%20%E2%98%83%0AOriginal%20second%20line%20stays%20unsent.",
+  "replacementUri": "t3code://threads/8dc156a5-6027-458a-a021-1c2b14c45b17/thread%3Aproject%3A56767e70-3451-4cd5-8485-e9ac2c3dd07c%3A5af08c09-6e2d-40e8-9f38-0fdb546e9402?prompt=Replacement%20T3%20draft%20literal%20%252F%20%2B%20%26%20%F0%9F%A7%AA%0AReplacement%20second%20line%20stays%20unsent.",
+  "plainSavedThreadUri": "t3code://threads/8dc156a5-6027-458a-a021-1c2b14c45b17/thread%3Aproject%3A56767e70-3451-4cd5-8485-e9ac2c3dd07c%3A5af08c09-6e2d-40e8-9f38-0fdb546e9402",
+  "androidColdDispatches": {
+    "cold-replacement-review": {
+      "appStoppedBeforeDispatch": true,
+      "androidLaunchState": "COLD",
+      "newAppProcess": true
+    },
+    "cold-plain-thread": {
+      "appStoppedBeforeDispatch": true,
+      "androidLaunchState": "COLD",
+      "newAppProcess": true
+    }
+  },
+  "review": {
+    "title": "Linked prompt ready. Replace draft?",
+    "screenshot": "review.png",
+    "screenshotSha256": "26eda9b1c428c3fe4f3259bb5b93c05e56002df6ae68e6e4598d222e493be49f"
+  },
+  "keepMine": {
+    "exactEditableDraft": "Original T3 draft + & café ☃\nOriginal second line stays unsent.",
+    "screenshot": "keep-mine.png",
+    "screenshotSha256": "32f8aa64ce400687b8c67a2363c537238c4bcafb4083119efe66fbcb64f1a2dc"
+  },
+  "replace": {
+    "exactEditableDraftAfterReconnect": "Replacement T3 draft literal %2F + & 🧪\nReplacement second line stays unsent.",
+    "screenshot": "replace.png",
+    "screenshotSha256": "8fe087b563c85b24b07441746a1b2eff32d64da45a3ecc7ee81c403ddf44a2ee"
+  },
+  "plainColdReopen": {
+    "appBackgroundedAfterReconnect": true,
+    "exactReplacementDraftPersisted": true,
+    "screenshot": "cold-reopen.png",
+    "screenshotSha256": "caa24781e855858c274441779b276ebde9046efdab8615a711ce764d9393c8b3"
+  },
+  "earlierImmediateRestart": {
+    "observation": "Force-stop while the replacement editor was reconnecting reopened the original draft",
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47636688234/job/146041403631",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47636688234/artifacts/15982700861",
+    "artifactSha256": "c8e473b4668962f0fd8a9b9b25608cf4ba51fd4f92dfc1e5a45b2a0e80794fef"
+  },
+  "finalProjection": {
+    "orchestration_v2_projection_threads": 1,
+    "orchestration_v2_projection_runs": 0,
+    "orchestration_v2_projection_provider_sessions": 0,
+    "orchestration_v2_projection_provider_turns": 0
+  },
+  "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47637211588/job/146043059853",
+  "qaCommit": "503a72bf1748ef63699ab35ccfd5d643059b4470",
+  "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47637211588/artifacts/15982238339",
+  "artifactSha256": "8bff896c0909ea7aa1e0d1d80a65858fd36e778abc8925d33035f1637890ef85"
+}
