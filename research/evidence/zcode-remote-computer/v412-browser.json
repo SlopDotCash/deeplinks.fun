@@ -1,0 +1,121 @@
+{
+  "checkedAtUtc": "2026-12-06T17:23:26Z",
+  "scope": "Live first-party web renderer in fresh signed-out browser profiles. The picker URLs were inspected at sign-in only.",
+  "documentation": "https://zcode.z.ai/en/docs/remote-control",
+  "source": {
+    "desktopUpdater": "https://cdn-zcode.z.ai/zcode/electron/releases/4.1.2/macos-arm64/latest.yml",
+    "desktopUpdaterSha256": "90032ebbc1bb45d63c27458f9af8e448127d37f55f15a7aed53414323efcf6ef",
+    "desktopVersion": "4.1.2",
+    "publishedLinkBuilder": "https://github.com/zai-org/ZCode/blob/a4b4445141eb7d3b3e99eada9292775383bfc44e/packages/shared/src/web-remote-control.ts#L169-L207",
+    "currentWebEntry": "https://zcode.z.ai/remote/v4/4.1.2/assets/index-B2Wg6DlH.js",
+    "currentWebEntrySha256": "a79999e9073c3a3d71c36e546567a30f7ecbd74dd883a127981d1d6afead122e",
+    "zeroBasedWebEntryByteOffsets": {
+      "returnUrlAllowedFields": 7322303,
+      "regionalAuthorizationInitialization": 7366947,
+      "productionViewerConfig": 7369250
+    },
+    "returnUrlAllowedFields": [
+      "app_version",
+      "sid",
+      "mid",
+      "name"
+    ]
+  },
+  "package": {
+    "version": "0.1.97",
+    "tarball": "https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.97.tgz",
+    "tarballSha256": "2ed7644c130453bb279ac896da352af517da090eb37e92af868b74fbb0a74058"
+  },
+  "urls": {
+    "copied": "https://zcode.z.ai/remote/v4?sid=agent-deeplinks-zcode412-fixture-sid&mid=00000000-0000-4000-8000-000000000412&name=ZCode+4.1.2+QA+%2B+%26+caf%C3%A9&app_version=4.1.2",
+    "pickerCurrent": "https://zcode.z.ai/remote/v4?app_version=4.1.2",
+    "pickerSdk": "https://zcode.z.ai/remote/v4?app_version=4.0.0"
+  },
+  "visibleTitle": "ZCode - Web Remote Control Sign In",
+  "visibleHeading": "Sign In To Continue",
+  "visibleButtons": [
+    "China",
+    "Global",
+    "Authorize in browser"
+  ],
+  "profiles": [
+    {
+      "browser": "Desktop Chromium",
+      "browserVersion": "158.0.8127.18",
+      "sdkPlatform": "web",
+      "results": {
+        "copied": {
+          "httpStatus": 200,
+          "loadedEntryHttpStatus": 200,
+          "loadedEntry": "https://zcode.z.ai/remote/v4/4.1.2/assets/index-B2Wg6DlH.js",
+          "keptExactUrl": true
+        },
+        "pickerCurrent": {
+          "httpStatus": 200,
+          "loadedEntryHttpStatus": 200,
+          "loadedEntry": "https://zcode.z.ai/remote/v4/4.1.2/assets/index-B2Wg6DlH.js",
+          "keptExactUrl": true
+        },
+        "pickerSdk": {
+          "httpStatus": 200,
+          "loadedEntryHttpStatus": 200,
+          "loadedEntry": "https://zcode.z.ai/remote/v4/4.0.0/assets/index-FxFL5k5N.js",
+          "keptExactUrl": true
+        }
+      }
+    },
+    {
+      "browser": "Pixel 9 Chromium",
+      "browserVersion": "158.0.8127.18",
+      "sdkPlatform": "android",
+      "results": {
+        "copied": {
+          "httpStatus": 200,
+          "loadedEntryHttpStatus": 200,
+          "loadedEntry": "https://zcode.z.ai/remote/v4/4.1.2/assets/index-B2Wg6DlH.js",
+          "keptExactUrl": true
+        },
+        "pickerCurrent": {
+          "httpStatus": 200,
+          "loadedEntryHttpStatus": 200,
+          "loadedEntry": "https://zcode.z.ai/remote/v4/4.1.2/assets/index-B2Wg6DlH.js",
+          "keptExactUrl": true
+        },
+        "pickerSdk": {
+          "httpStatus": 200,
+          "loadedEntryHttpStatus": 200,
+          "loadedEntry": "https://zcode.z.ai/remote/v4/4.0.0/assets/index-FxFL5k5N.js",
+          "keptExactUrl": true
+        }
+      }
+    },
+    {
+      "browser": "iPhone 15 WebKit",
+      "browserVersion": "27.2",
+      "sdkPlatform": "ios",
+      "results": {
+        "copied": {
+          "httpStatus": 200,
+          "loadedEntryHttpStatus": 200,
+          "loadedEntry": "https://zcode.z.ai/remote/v4/4.1.2/assets/index-B2Wg6DlH.js",
+          "keptExactUrl": true
+        },
+        "pickerCurrent": {
+          "httpStatus": 200,
+          "loadedEntryHttpStatus": 200,
+          "loadedEntry": "https://zcode.z.ai/remote/v4/4.1.2/assets/index-B2Wg6DlH.js",
+          "keptExactUrl": true
+        },
+        "pickerSdk": {
+          "httpStatus": 200,
+          "loadedEntryHttpStatus": 200,
+          "loadedEntry": "https://zcode.z.ai/remote/v4/4.0.0/assets/index-FxFL5k5N.js",
+          "keptExactUrl": true
+        }
+      }
+    }
+  ],
+  "clickedAuthorize": false,
+  "usedAccountOrCredentials": false,
+  "connectedToDesktop": false
+}
