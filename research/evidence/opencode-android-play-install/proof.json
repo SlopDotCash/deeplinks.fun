@@ -1,0 +1,53 @@
+{
+  "candidate": {
+    "commit": "86e8ad329fc1439e2d70c53d93fdf61fe2786449",
+    "sdkVersion": "0.1.94",
+    "candidateZipTarballSha256": "5d114d935c9f7641c56cea2053b85b3cc01492da6f4c2471cbc62d6b5742da0b",
+    "compiledActionsSha256": "745ee3004036c52f1b10b3c14e495474f698163e2851fcc7babcec4b69fa4213",
+    "agent": "opencode",
+    "platform": "android",
+    "action": "install",
+    "exactHref": "https://play.google.com/store/apps/details?id=ai.opencode.mobilecode"
+  },
+  "browser": {
+    "source": "candidate getAgentLink for Android install",
+    "exactUrl": "https://play.google.com/store/apps/details?id=ai.opencode.mobilecode",
+    "navigationResponseStatus": 200,
+    "browser": "Chromium 158.0.8127.18",
+    "profile": "Pixel 9 mobile emulation",
+    "viewport": {
+      "width": 411,
+      "height": 914
+    },
+    "freshSignedOutContext": true,
+    "visibleHeading": "OpenCode",
+    "visiblePublisher": "Anomaly Innovations, Inc.",
+    "visibleEnabledControl": "Install",
+    "installActivated": false,
+    "screenshot": "pixel-9-google-play.png",
+    "screenshotSha256": "0b50832116af4940179eb32738db1b8d3e7775a2f670672f3b8eda10efea28cc"
+  },
+  "native": {
+    "checkedAtUtc": "2026-12-06T14:06:34Z",
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47658719169/job/146111077232",
+    "qaCommit": "11e3ea3f023de93da2a6ec072d4413bcca9650d4",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47658719169/artifacts/15991731629",
+    "artifactSha256": "ea61269c7145d10288ca62576b3d47effdb56468b8c3c286e9d3d7cc8cc02edf",
+    "systemImage": "system-images;android-35;google_apis_playstore;x86_64",
+    "systemImageRevision": 9,
+    "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+    "playStoreBuiltinPath": "/product/priv-app/Phonesky/Phonesky.apk",
+    "playStoreVersion": "41.3.25-31 [0] [PR] 640531013",
+    "intentAction": "android.intent.action.VIEW",
+    "intentCategory": "android.intent.category.BROWSABLE",
+    "explicitIntentPackage": false,
+    "resolverQueryActivity": "android/com.android.internal.app.ResolverActivity",
+    "launchState": "COLD",
+    "launchedAndForegroundActivity": "com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity",
+    "visibleControl": "Sign in",
+    "usedCredentials": false,
+    "opencodePackagePresentBeforeOrAfter": false,
+    "screenshot": "native-play-sign-in.png",
+    "screenshotSha256": "368beee7ad09a1d3ff9fe07b09b7aa268bce293b7966d7d1f58873620c1e62fe"
+  }
+}
