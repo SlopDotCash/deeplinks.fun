@@ -1,0 +1,359 @@
+{
+  "checkedDateUtc": "2026-12-06",
+  "environment": {
+    "os": "macOS 26.2 (25C56)",
+    "architecture": "arm64",
+    "browser": "Chrome/158.0.8127.108",
+    "signedOutFreshBrowserContexts": true
+  },
+  "candidatePlayground": {
+    "npmBaseVersion": "0.1.101",
+    "checks": [
+      {
+        "platform": "Web",
+        "style": "Icons + names",
+        "rows": [
+          {
+            "agent": "meta-muse",
+            "label": "Meta Muse: Download desktop app",
+            "icon": true,
+            "text": "Meta Muse Download desktop app",
+            "href": "https://ai.meta.com/muse/download/",
+            "target": "_blank",
+            "click": {
+              "trusted": true,
+              "userActivation": true
+            },
+            "opened": "https://ai.meta.com/muse/download/"
+          },
+          {
+            "agent": "kimi",
+            "label": "Kimi: Download desktop app",
+            "icon": true,
+            "text": "Kimi Download desktop app",
+            "href": "https://www.kimi.com/en/products/kimi-work#download",
+            "target": "_blank",
+            "click": {
+              "trusted": true,
+              "userActivation": true
+            },
+            "opened": "https://www.kimi.com/en/products/kimi-work#download"
+          },
+          {
+            "agent": "zcode",
+            "label": "ZCode: Download desktop app",
+            "icon": true,
+            "text": "ZCode Download desktop app",
+            "href": "https://zcode.z.ai/en/docs/install#download",
+            "target": "_blank",
+            "click": {
+              "trusted": true,
+              "userActivation": true
+            },
+            "opened": "https://zcode.z.ai/en/docs/install#download"
+          }
+        ]
+      },
+      {
+        "platform": "Web",
+        "style": "Icons only",
+        "rows": [
+          {
+            "agent": "meta-muse",
+            "label": "Meta Muse: Download desktop app",
+            "icon": true,
+            "text": "",
+            "href": "https://ai.meta.com/muse/download/",
+            "target": "_blank",
+            "click": {
+              "trusted": true,
+              "userActivation": true
+            },
+            "opened": "https://ai.meta.com/muse/download/"
+          },
+          {
+            "agent": "kimi",
+            "label": "Kimi: Download desktop app",
+            "icon": true,
+            "text": "",
+            "href": "https://www.kimi.com/en/products/kimi-work#download",
+            "target": "_blank",
+            "click": {
+              "trusted": true,
+              "userActivation": true
+            },
+            "opened": "https://www.kimi.com/en/products/kimi-work#download"
+          },
+          {
+            "agent": "zcode",
+            "label": "ZCode: Download desktop app",
+            "icon": true,
+            "text": "",
+            "href": "https://zcode.z.ai/en/docs/install#download",
+            "target": "_blank",
+            "click": {
+              "trusted": true,
+              "userActivation": true
+            },
+            "opened": "https://zcode.z.ai/en/docs/install#download"
+          }
+        ]
+      },
+      {
+        "platform": "Desktop",
+        "style": "Icons + names",
+        "rows": [
+          {
+            "agent": "meta-muse",
+            "label": "Meta Muse: Download desktop app",
+            "icon": true,
+            "text": "Meta Muse Download desktop app",
+            "href": "https://ai.meta.com/muse/download/",
+            "target": "_blank",
+            "click": {
+              "trusted": true,
+              "userActivation": true
+            },
+            "opened": "https://ai.meta.com/muse/download/"
+          },
+          {
+            "agent": "kimi",
+            "label": "Kimi: Download desktop app",
+            "icon": true,
+            "text": "Kimi Download desktop app",
+            "href": "https://www.kimi.com/en/products/kimi-work#download",
+            "target": "_blank",
+            "click": {
+              "trusted": true,
+              "userActivation": true
+            },
+            "opened": "https://www.kimi.com/en/products/kimi-work#download"
+          },
+          {
+            "agent": "zcode",
+            "label": "ZCode: Download desktop app",
+            "icon": true,
+            "text": "ZCode Download desktop app",
+            "href": "https://zcode.z.ai/en/docs/install#download",
+            "target": "_blank",
+            "click": {
+              "trusted": true,
+              "userActivation": true
+            },
+            "opened": "https://zcode.z.ai/en/docs/install#download"
+          }
+        ]
+      },
+      {
+        "platform": "Desktop",
+        "style": "Icons only",
+        "rows": [
+          {
+            "agent": "meta-muse",
+            "label": "Meta Muse: Download desktop app",
+            "icon": true,
+            "text": "",
+            "href": "https://ai.meta.com/muse/download/",
+            "target": "_blank",
+            "click": {
+              "trusted": true,
+              "userActivation": true
+            },
+            "opened": "https://ai.meta.com/muse/download/"
+          },
+          {
+            "agent": "kimi",
+            "label": "Kimi: Download desktop app",
+            "icon": true,
+            "text": "",
+            "href": "https://www.kimi.com/en/products/kimi-work#download",
+            "target": "_blank",
+            "click": {
+              "trusted": true,
+              "userActivation": true
+            },
+            "opened": "https://www.kimi.com/en/products/kimi-work#download"
+          },
+          {
+            "agent": "zcode",
+            "label": "ZCode: Download desktop app",
+            "icon": true,
+            "text": "",
+            "href": "https://zcode.z.ai/en/docs/install#download",
+            "target": "_blank",
+            "click": {
+              "trusted": true,
+              "userActivation": true
+            },
+            "opened": "https://zcode.z.ai/en/docs/install#download"
+          }
+        ]
+      }
+    ],
+    "jsSha256": "b748edef96735d8193d590e50b693cd05a41b441fe96c23d574c3ae88b497985",
+    "jsAsset": "index-BP_YjOqd.js"
+  },
+  "publisherDestinations": [
+    {
+      "agent": "meta-muse",
+      "requested": "https://ai.meta.com/muse/download/",
+      "http": [
+        {
+          "url": "https://ai.meta.com/muse/download/",
+          "status": 200
+        }
+      ],
+      "state": {
+        "url": "https://ai.meta.com/muse/download/",
+        "title": "Download Muse: Free AI Agent for Mac & Mobile | AI at Meta",
+        "headings": [
+          "Download Muse for Mac"
+        ],
+        "links": [
+          {
+            "label": "Download for macOS",
+            "href": "https://scontent-lga3-2.xx.fbcdn.net/v/t39.110568-6/10000000_1428092235787616_4335142300044632389_n.dmg/Muse-15.1.dmg",
+            "expiringCdnQueryOmitted": true
+          }
+        ],
+        "anchorTop": null,
+        "navigatorPlatform": "MacIntel"
+      }
+    },
+    {
+      "agent": "kimi",
+      "requested": "https://www.kimi.com/en/products/kimi-work#download",
+      "http": [
+        {
+          "url": "https://www.kimi.com/en/products/kimi-work",
+          "status": 200
+        }
+      ],
+      "state": {
+        "url": "https://www.kimi.com/en/products/kimi-work#download",
+        "title": "Kimi Work: Next-Gen Desktop AI Agent for Knowledge Workers",
+        "headings": [
+          "Kimi Work for Mac",
+          "Kimi Work for Windows"
+        ],
+        "links": [
+          {
+            "label": "Download",
+            "href": "https://appsupport.moonshot.cn/api/app/pkg/latest/macos/download"
+          },
+          {
+            "label": "Download",
+            "href": "https://appsupport.moonshot.cn/api/app/pkg/latest/macos_x64/download"
+          }
+        ],
+        "anchorTop": 0,
+        "navigatorPlatform": "MacIntel"
+      }
+    },
+    {
+      "agent": "zcode",
+      "requested": "https://zcode.z.ai/en/docs/install#download",
+      "http": [
+        {
+          "url": "https://zcode.z.ai/en/docs/install",
+          "status": 200
+        }
+      ],
+      "state": {
+        "url": "https://zcode.z.ai/en/docs/install#download",
+        "title": "Install | ZCode Docs",
+        "headings": [
+          "Download"
+        ],
+        "links": [
+          {
+            "label": "Download",
+            "href": "https://cdn-zcode.z.ai/zcode/electron/releases/4.1.2/macos-arm64/ZCode-4.1.2-mac-arm64.dmg"
+          },
+          {
+            "label": "macOSIntel",
+            "href": "https://cdn-zcode.z.ai/zcode/electron/releases/4.1.2/macos-x64/ZCode-4.1.2-mac-x64.dmg"
+          }
+        ],
+        "anchorTop": 81.375,
+        "navigatorPlatform": "MacIntel"
+      }
+    }
+  ],
+  "macOsInstallers": {
+    "meta-muse": [
+      {
+        "dmgBytes": 105080615,
+        "dmgSha256": "2fb1e512bbdf8577054fcd18da33a3a1d9af676606e5658b0833fa84d61c30f8",
+        "architecture": "universal arm64 and x86_64",
+        "mountedReadOnly": true,
+        "CFBundleIdentifier": "com.meta.endo",
+        "CFBundleShortVersionString": "15.1",
+        "CFBundleVersion": "1131854369",
+        "TeamIdentifier": "V9WTTPBFK9",
+        "Authority": "Developer ID Application: Meta Platforms, Inc. (V9WTTPBFK9)",
+        "imageChecksumValid": true,
+        "strictSignatureVerified": true,
+        "gatekeeperSource": "Notarized Developer ID",
+        "downloadHttpStatus": 200,
+        "publishedFileName": "Muse-15.1.dmg"
+      }
+    ],
+    "kimi": [
+      {
+        "dmgBytes": 396179012,
+        "dmgSha256": "9184c573e1caa66c8ffd227ff1bbce5e21b3c0ae3050ecf81eceb71cac821aee",
+        "architecture": "arm64",
+        "mountedReadOnly": true,
+        "CFBundleIdentifier": "com.moonshot.kimichat.installer",
+        "CFBundleShortVersionString": "3.2.31",
+        "CFBundleVersion": "3.2.31",
+        "TeamIdentifier": "2J9472RW75",
+        "Authority": "Developer ID Application: Beijing Moonshot Technology Co., Ltd (2J9472RW75)",
+        "imageChecksumValid": true,
+        "strictSignatureVerified": true,
+        "gatekeeperSource": "Notarized Developer ID",
+        "publishedDmg": "https://kimi-img.moonshot.cn/app/download/mac/kimi_3.2.31.dmg",
+        "downloadEndpointStatus": 302,
+        "dmgGetRangeStatus": 206
+      },
+      {
+        "publishedDmg": "https://kimi-img.moonshot.cn/app/download/macos_x64/kimi_3.2.31.dmg",
+        "downloadEndpointStatus": 302,
+        "dmgGetRangeStatus": 206,
+        "dmgBytes": 411367471,
+        "dmgSha256": "8d01dc8bb6f371b1f2ce2241620b8aa70e88287f73318253ff3f9f5f29ff9153",
+        "priorExactBuildSignatureEvidence": "../kimi-work-intel-331/proof.json"
+      }
+    ],
+    "zcode": [
+      {
+        "publishedDmg": "https://cdn-zcode.z.ai/zcode/electron/releases/4.1.2/macos-arm64/ZCode-4.1.2-mac-arm64.dmg",
+        "dmgHeadStatus": 200,
+        "dmgBytes": 318192211,
+        "dmgSha256": "a58339c74373c9ee45880eea7be69e3b7b8c7b5147a76473b65447f7f58e1063",
+        "priorExactBuildSignatureEvidence": "../zcode-macos-412-workspaces/proof.json"
+      },
+      {
+        "publishedDmg": "https://cdn-zcode.z.ai/zcode/electron/releases/4.1.2/macos-x64/ZCode-4.1.2-mac-x64.dmg",
+        "dmgHeadStatus": 200,
+        "dmgBytes": 332256754,
+        "publisherManifest": "https://cdn-zcode.z.ai/zcode/electron/releases/4.1.2/macos-x64/latest.yml",
+        "dmgSha256": "2b6d8ace937dec203cb718eb6b98156c6cf65977a41ecf51b3f4486ff85a2b5b",
+        "architecture": "x86_64",
+        "mountedReadOnly": true,
+        "CFBundleIdentifier": "dev.zcode.app",
+        "CFBundleShortVersionString": "4.1.2",
+        "CFBundleVersion": "4.1.2.11125",
+        "TeamIdentifier": "8A5X4JJ39T",
+        "Authority": "Developer ID Application: Beijing Knowledge Atlas Technology Joint Stock Company Limited (8A5X4JJ39T)",
+        "imageChecksumValid": true,
+        "strictSignatureVerified": true,
+        "gatekeeperSource": "Notarized Developer ID",
+        "publisherManifestSha512Matches": true
+      }
+    ]
+  },
+  "applicationsInstalledOrLaunched": false,
+  "ownerProfileUsed": false
+}

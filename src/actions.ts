@@ -1225,6 +1225,16 @@ function appStoreInstall(name: string, url: string, minimumOs: string, sources: 
   };
 }
 
+function desktopDownload(name: string, url: string, note: string): ActionDefinition {
+  return {
+    id: "install", label: `Download ${name} for desktop`, url,
+    behavior: "launch", evidence: "verified",
+    sources: [url, "https://github.com/SlopDotCash/deeplinks.fun/blob/main/research/evidence/desktop-download-destinations/proof.json"],
+    fields: {}, required: [], inputs: [], note,
+    prepare: (_fields, url) => url,
+  };
+}
+
 const claudeAndroidInstall = googlePlayInstall("Claude", "com.anthropic.claude", [
   "https://support.claude.com/en/articles/9612887-install-claude-for-android",
   "https://github.com/lalalune/agent-deeplinks/actions/runs/45494428908/artifacts/14967049982",
@@ -1257,6 +1267,8 @@ const grokIosInstall = appStoreInstall("Grok", "https://apps.apple.com/us/app/gr
   "https://docs.grok.com/grok/overview", mobileStoreProof,
 ]);
 const museDownload = "https://ai.meta.com/muse/download/";
+const museDesktopDownload = desktopDownload("Muse", museDownload,
+  "Opens Meta’s download page, which provides the Muse app for macOS.");
 const museIosInstall = appStoreInstall("Muse from Meta", "https://apps.apple.com/us/app/muse-from-meta/id6760173601", "18", [
   museDownload, mobileStoreProof,
 ]);
@@ -1264,12 +1276,16 @@ const museAndroidInstall = googlePlayInstall("Muse from Meta", "com.facebook.aur
   museDownload, "https://play.google.com/store/apps/details?id=com.facebook.aura", mobileStoreProof,
 ]);
 const kimiDownload = "https://www.kimi.com/en/products/download";
+const kimiDesktopDownload = desktopDownload("Kimi", "https://www.kimi.com/en/products/kimi-work#download",
+  "Opens Kimi’s desktop downloads for Apple Silicon, Intel Mac, and Windows.");
 const kimiIosInstall = appStoreInstall("Kimi", "https://apps.apple.com/us/app/kimi-your-personal-ai-agent/id6474233312", "15", [
   kimiDownload, mobileStoreProof,
 ]);
 const kimiAndroidInstall = googlePlayInstall("Kimi", "com.moonshot.kimichat", [
   kimiDownload, "https://play.google.com/store/apps/details?id=com.moonshot.kimichat", mobileStoreProof,
 ]);
+const zcodeDesktopDownload = desktopDownload("ZCode", "https://zcode.z.ai/en/docs/install#download",
+  "Opens Z.ai’s installer choices for macOS, Windows, and Linux.");
 const openCodeAndroidInstall = googlePlayInstall("OpenCode", "ai.opencode.mobilecode", [
   openCodeMobilePage, "https://play.google.com/store/apps/details?id=ai.opencode.mobilecode",
   "https://github.com/lalalune/agent-deeplinks/blob/main/research/evidence/opencode-android-0825/distribution-proof.json",
@@ -1992,7 +2008,7 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
   },
   cursor: cursorActions,
   "grok-build": cursorActions,
-  "meta-muse": { ios: [museIosInstall], android: [museAndroidInstall] },
+  "meta-muse": { web: [museDesktopDownload], desktop: [museDesktopDownload], ios: [museIosInstall], android: [museAndroidInstall] },
   antigravity: {
     web: [antigravityWebMarketplace, antigravityWebPlugin, antigravityRemoteSession, antigravityDesktopInstall],
     desktop: [antigravityMarketplace, antigravityPlugin, antigravitySkill, antigravityIdeOpen, antigravityDesktopInstall],
@@ -2084,13 +2100,15 @@ const actionCatalog: Partial<Record<AgentId, Partial<Record<Platform, readonly A
     android: [...claudeCodeLists("android"), claudeArtifact("claude-code", "android"), claudeAndroidInstall],
   },
   zcode: {
-    web: [zcodeSharedChat, zcodeManageShares, zcodeLocalWeb, zcodeRemoteComputer],
+    web: [zcodeSharedChat, zcodeManageShares, zcodeLocalWeb, zcodeRemoteComputer, zcodeDesktopDownload],
+    desktop: [zcodeDesktopDownload],
     ios: [zcodeSharedChat, zcodeManageShares, zcodeRemoteComputer],
     android: [zcodeSharedChat, zcodeManageShares, zcodeRemoteComputer],
   },
   kimi: {
     web: [kimiAgentMode, kimiAgentSwarm, kimiWebsiteBuilder, ...kimiWebToolActions, ...kimiCatalogActions,
-      kimiPlusGallery, kimiPlusAssistant, kimiSharedChat, kimiPublishedSite],
+      kimiPlusGallery, kimiPlusAssistant, kimiSharedChat, kimiPublishedSite, kimiDesktopDownload],
+    desktop: [kimiDesktopDownload],
     ios: [...kimiCatalogActions, kimiPlusGallery, kimiPlusAssistant, kimiSharedChat, kimiPublishedSite, kimiIosInstall],
     android: [...kimiCatalogActions, kimiPlusGallery, kimiPlusAssistant, kimiSharedChat, kimiPublishedSite, kimiAndroidInstall],
   },

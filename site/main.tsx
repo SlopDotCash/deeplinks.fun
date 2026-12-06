@@ -161,7 +161,7 @@ interface ActionExample {
 }
 
 interface ActionExampleSpec {
-  label: string;
+  label: string | ((platform: ActivePlatform) => string);
   options: (platform: ActivePlatform) => Omit<LinkOptions, "action">;
 }
 
@@ -480,7 +480,10 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     },
   },
   "meta-muse": {
-    install: { label: "Install", options: () => ({}) },
+    install: { label: installExampleLabel, options: () => ({}) },
+  },
+  zcode: {
+    install: { label: "Download desktop app", options: () => ({}) },
   },
   antigravity: {
     install: { label: "Download desktop app", options: () => ({}) },
@@ -550,7 +553,7 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     },
   },
   kimi: {
-    install: { label: "Install", options: () => ({}) },
+    install: { label: installExampleLabel, options: () => ({}) },
     "agent-mode": {
       label: "General Agent",
       options: () => ({}),
@@ -583,6 +586,10 @@ const ACTION_EXAMPLES: Partial<Record<AgentId, Partial<Record<AgentActionId, Act
     },
   },
 };
+
+function installExampleLabel(platform: ActivePlatform): string {
+  return platform === "desktop" || platform === "web" ? "Download desktop app" : "Install";
+}
 
 function isHttpUrl(url: string): boolean {
   return url.startsWith("https://") || url.startsWith("http://");
@@ -687,7 +694,7 @@ function resolveActionExamples(platform: ActivePlatform): ActionExample[] {
         key: `${agent.id}-${platform}-${action.id}`,
         agent: agent.id,
         agentName: agent.name,
-        label: spec.label,
+        label: typeof spec.label === "function" ? spec.label(platform) : spec.label,
         href,
       });
     }

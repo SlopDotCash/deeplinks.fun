@@ -1630,7 +1630,9 @@ test("opens official mobile store listings through explicit install actions", ()
     assert.notEqual(getAgentLink(agent, platform), href);
     assert.equal(getAgentLink(agent, platform, { ...options, target: "other" }), null);
     assert.equal(getAgentLink(agent, platform, { ...options, prompt: special }), null);
-    for (const unsupported of ["web", "desktop"]) assert.equal(getAgentLink(agent, unsupported, options), null);
+    if (agent !== "meta-muse" && agent !== "kimi") {
+      for (const unsupported of ["web", "desktop"]) assert.equal(getAgentLink(agent, unsupported, options), null);
+    }
     for (const iconOnly of [true, false]) {
       const markup = renderToStaticMarkup(createElement(AgentLink, { agent, platform, options, iconOnly }));
       assert.ok(markup.includes(`href="${href}"`));
@@ -1638,6 +1640,33 @@ test("opens official mobile store listings through explicit install actions", ()
   }
   assert.equal(getAgentLink("grok-build", "android", options), null);
   assert.equal(getAgentLink("grok-build", "android"), "https://cursor.com/agents");
+});
+
+test("opens first-party Muse, Kimi and ZCode desktop downloads without replacing their app links", () => {
+  const options = { action: "install" };
+  const destinations = {
+    "meta-muse": "https://ai.meta.com/muse/download/",
+    kimi: "https://www.kimi.com/en/products/kimi-work#download",
+    zcode: "https://zcode.z.ai/en/docs/install#download",
+  };
+  for (const [agent, href] of Object.entries(destinations)) {
+    for (const platform of ["web", "desktop"]) {
+      const route = getAgentRoute(agent, platform, options.action);
+      assert.equal(getAgentLink(agent, platform, options), href);
+      assert.equal(route.behavior, "launch");
+      assert.equal(route.evidence, "verified");
+      assert.equal(getAgentLink(agent, platform, { ...options, target: "somewhere" }), null);
+      for (const iconOnly of [false, true]) {
+        const markup = renderToStaticMarkup(createElement(AgentLink, { agent, platform, options, iconOnly }));
+        assert.ok(markup.includes(`href="${href}"`));
+        assert.match(markup, /<img /u);
+      }
+    }
+  }
+  assert.equal(getAgentLink("meta-muse", "desktop"), "https://agent.meta.ai/chat");
+  assert.equal(getAgentLink("kimi", "desktop"), "kimi-work://home");
+  assert.equal(getAgentLink("zcode", "desktop", { directory: "/tmp/zcode" }), "zcode://workspace/open?path=%2Ftmp%2Fzcode");
+  for (const platform of ["ios", "android"]) assert.equal(getAgentLink("zcode", platform, options), null);
 });
 
 test("opens the Kimi+ gallery and copied assistant links in desktop and mobile browsers", () => {
