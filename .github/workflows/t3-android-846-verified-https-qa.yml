@@ -1,0 +1,82 @@
+name: Play-signed T3 Android 846 cold verified HTTPS App Links
+on:
+  push:
+    branches: [codex/t3-android-846-verified-https-qa]
+permissions:
+  contents: read
+jobs:
+  native-arm:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Fetch publisher artifacts and prepare the pinned ARM container
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(uname -m)" = aarch64
+          qa="$RUNNER_TEMP/t3-native-arm-qa"
+          mkdir -p "$qa"/{cli,evidence,package}
+          printf '%s\n' "$(uname -m)" "$(uname -r)" | tee "$qa/evidence/host.txt"
+          release="https://github.com/pingdotgg/t3code/releases/download"
+          curl -fsSL --proto '=https' --connect-timeout 15 --retry 1 --max-time 110 --max-filesize 156000000 \
+            "$release/android-beta-846/t3code-android-beta-2.5.0-846.apk" -o "$qa/t3code.apk" &
+          apk_download=$!
+          curl -fsSL --proto '=https' --connect-timeout 15 --retry 1 --max-time 110 --max-filesize 220000000 \
+            "$release/v0.1.14/t3-0.1.14-linux-arm64.tar.gz" -o "$qa/t3-cli.tar.gz" &
+          cli_download=$!
+          curl -fsSL --proto '=https' --connect-timeout 15 --retry 1 --max-time 45 --max-filesize 600000 \
+            https://registry.npmjs.org/agent-deeplinks/-/agent-deeplinks-0.1.95.tgz -o "$qa/agent-deeplinks.tgz" &
+          library_download=$!
+          image='docker.io/redroid/redroid@sha256:dc2024a999dd0acb1112a23cddc9537ec8cb60a0dbe5a87ce9fbd75a2f5e94d2'
+          timeout 240 docker pull --platform linux/arm64 "$image" > "$qa/evidence/image-pull.txt" 2>&1 &
+          image_download=$!
+          sudo apt-get update -qq > "$qa/apt-update.log" 2>&1
+          sudo apt-get install -y --no-install-recommends adb apksigner dnsmasq-base > "$qa/apt-tools.log" 2>&1
+          sudo modprobe binder_linux devices=binder,hwbinder,vndbinder
+          modinfo -F filename binder_linux | tee -a "$qa/evidence/host.txt"
+          for module in iptable_filter ip6table_filter iptable_raw ip6table_raw iptable_mangle ip6table_mangle iptable_nat ip6table_nat; do
+            printf 'Android netd kernel module %s: ' "$module" | tee -a "$qa/evidence/host.txt"
+            if ! sudo modprobe "$module"; then
+              printf 'unavailable in the hosted kernel\n' | tee -a "$qa/evidence/host.txt"
+              exit 34
+            fi
+            modinfo -F filename "$module" | tee -a "$qa/evidence/host.txt"
+          done
+          wait "$apk_download"
+          wait "$cli_download"
+          wait "$library_download"
+          wait "$image_download"
+          printf '%s  %s\n' \
+            e191151ab626a945b7017ea9f94bbc1c27c5d1f325fa274efe5da0e86d8abe20 "$qa/t3code.apk" \
+            33044030a98677fd09fc47eb2ad01eea166c53416be25fe46269c97fe27c82af "$qa/t3-cli.tar.gz" \
+            744b8c93f4dc174523be28b237449200f7657b1719aaa94b7b025bd1627db13d "$qa/agent-deeplinks.tgz" \
+            | sha256sum --check | tee "$qa/evidence/artifact-digests.txt"
+          test "$(stat -c %s "$qa/t3code.apk")" = 155040965
+          apksigner verify --print-certs "$qa/t3code.apk" | tee "$qa/evidence/apk-signing.txt"
+          grep -Fqx 'Signer #1 certificate SHA-256 digest: b9f51ed5a76cd186c95108f21991b7d53a58fda98312a9e353e21a59b24203b6' "$qa/evidence/apk-signing.txt"
+          curl -fsSL --proto '=https' --max-time 20 --max-filesize 20000 https://app.t3.codes/.well-known/assetlinks.json -o "$qa/evidence/assetlinks.json"
+          signer='B9:F5:1E:D5:A7:6C:D1:86:C9:51:08:F2:19:91:B7:D5:3A:58:FD:A9:83:12:A9:E3:53:E2:1A:59:B2:42:03:B6'
+          jq -e --arg signer "$signer" 'any(.[]; .target.package_name == "com.t3tools.t3code" and (.target.sha256_cert_fingerprints | index($signer) != null))' "$qa/evidence/assetlinks.json" > /dev/null
+          tar -xzf "$qa/t3-cli.tar.gz" -C "$qa/cli"
+          tar -xzf "$qa/agent-deeplinks.tgz" -C "$qa/package" --strip-components=1
+          test "$(docker image inspect --format '{{.Architecture}}' "$image")" = arm64
+          printf '%s\n' "$image" > "$qa/evidence/pinned-runtime-image.txt"
+      - name: Verify the official domain and observe both cold stock HTTPS VIEW launches
+        shell: bash
+        run: bash .github/qa/t3-android-native-arm-qa.sh "$RUNNER_TEMP/t3-native-arm-qa"
+      - name: Save bounded native ARM evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: t3-play-signed-846-verified-https
+          path: ${{ runner.temp }}/t3-native-arm-qa/evidence/
+          if-no-files-found: warn
+          retention-days: 30
