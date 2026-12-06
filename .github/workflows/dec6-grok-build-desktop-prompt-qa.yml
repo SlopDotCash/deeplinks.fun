@@ -79,7 +79,7 @@ jobs:
           scratch="$GROK_BUILD_QA_SCRATCH"
           node_bin="$(command -v node)"
           status=0
-          for item in warm; do
+          for item in cold; do
             profile="$scratch/$item"
             mkdir -p -m 700 "$profile"/{home,config,data,cache,state,runtime,project}
             env -i PATH="/usr/bin:/bin" HOME="$profile/home" XDG_CONFIG_HOME="$profile/config" \
