@@ -1,0 +1,73 @@
+{
+  "source": {
+    "job": "https://github.com/lalalune/agent-deeplinks/actions/runs/47619315249/job/145986553034",
+    "artifact": "https://github.com/lalalune/agent-deeplinks/actions/runs/47619315249/artifacts/15975135892",
+    "artifactSha256": "24543cf4306abd52d193f8003a623ffe4017b72b38077955454f6465ea2878df",
+    "qaCommit": "31b4f0c8b1c75da1d9c3b04014a8db1fc43406e0"
+  },
+  "desktop": {
+    "version": "0.1.14",
+    "host": "Ubuntu 24.04.5 LTS ARM64",
+    "release": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.14",
+    "installer": "T3-Code-0.1.14-arm64.deb",
+    "sha256": "491e9c95c2fc222f7e4f66a8100609326aa3fafa40c300744d3beebfc6546105",
+    "updaterSha512Base64": "AE3kp8JlyNy1x8VgWGr27QdVgiLiM9S25eHN3fbTENIBanPlj9HEgF6jeTTwmjLVC9DwkyymqutHnTvFCddfGA==",
+    "cliSha256": "33044030a98677fd09fc47eb2ad01eea166c53416be25fe46269c97fe27c82af",
+    "xdgAndGioHandler": {
+      "selected": "com.t3tools.T3Code.desktop",
+      "selectedExec": "Exec=\"/opt/T3 Code (Beta)/t3code\" %U"
+    }
+  },
+  "sdk": {
+    "version": "0.1.82",
+    "sha256": "286533b47829db482337ca557a8ddd5ebde82d23232e7c72f7d3fb21612fd934"
+  },
+  "fixture": {
+    "environmentId": "1840b1e7-3b12-4a9a-b086-c3e40dc9b27f",
+    "threadId": "thread:project:158beac0-8ecc-4922-b0eb-86049c0534c7:84dbe4fe-dd74-47be-bf00-b1ecc4ba3a0d",
+    "accountUsed": false,
+    "providerConnected": false,
+    "promptSubmitted": false,
+    "loopbackOnly": true
+  },
+  "cold": {
+    "precondition": "Every T3 app process had stopped before stock XDG dispatch.",
+    "gioLaunch": {
+      "desktopEntry": "com.t3tools.T3Code.desktop",
+      "exactUri": "t3code://threads/1840b1e7-3b12-4a9a-b086-c3e40dc9b27f/thread%3Aproject%3A158beac0-8ecc-4922-b0eb-86049c0534c7%3A84dbe4fe-dd74-47be-bf00-b1ecc4ba3a0d?prompt=LinuxProof8296%20T3%20saved%20thread%20%2B%20%26%20%252F%20caf%C3%A9%20%E2%98%83%0ASecond%20line%20stays%20unsent",
+      "pid": 4278
+    },
+    "window": {
+      "id": "0x400003",
+      "pid": 4278,
+      "active": true,
+      "mapState": "IsViewable",
+      "title": "fixture / New thread",
+      "windowClass": "\"com.t3tools.t3code\", \"com.t3tools.T3Code\""
+    },
+    "clipboardTextFromEditableComposer": "LinuxProof8296 T3 saved thread + & %2F café ☃\nSecond line stays unsent",
+    "visiblePromptAddedFromLink": true,
+    "nativeScreenshot": "cold-unsent-draft.png"
+  },
+  "databaseAudit": {
+    "threads": 1,
+    "runs": 0,
+    "provider_sessions": 0,
+    "provider_turns": 0
+  },
+  "warm": {
+    "precondition": "The native app visibly held a distinct draft that remained unsent.",
+    "operation": "Stock XDG and GIO delivered the plain saved-thread URL to the running app.",
+    "launch": {
+      "desktopEntry": "com.t3tools.T3Code.desktop",
+      "exactUri": "t3code://threads/1840b1e7-3b12-4a9a-b086-c3e40dc9b27f/thread%3Aproject%3A158beac0-8ecc-4922-b0eb-86049c0534c7%3A84dbe4fe-dd74-47be-bf00-b1ecc4ba3a0d",
+      "pid": 4182
+    },
+    "exactSavedThread": true,
+    "composerText": "",
+    "baselineRoute": "t3code://new?prompt=ARM64%20baseline%20draft%20stays%20unsent",
+    "observedAppPid": 3705,
+    "preLaunchScreenshot": "warm-before-saved-thread.png",
+    "workflowFailure": "A later full projection equality assertion failed before the warm destination screenshot. The final audit confirmed exact counts of one idle thread and zero runs, provider sessions, or turns."
+  }
+}
