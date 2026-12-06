@@ -1,0 +1,77 @@
+name: Claude artifacts in Apple's production matcher
+
+on:
+  push:
+    branches: [codex/claude-artifacts-apple-qa]
+
+permissions:
+  contents: read
+
+jobs:
+  apple-association:
+    runs-on: macos-26
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Build the exact link library
+        run: |
+          npm ci
+          npm run build:package
+      - name: Match copied artifact links and browser exclusions
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/claude-artifact-matcher"
+          mkdir -p "$evidence"
+          sw_vers > "$evidence/macos.txt"
+          curl -fsSL --proto '=https' --max-time 20 --max-filesize 200000 https://claude.ai/.well-known/apple-app-site-association -o "$evidence/origin.json"
+          curl -fsSL --proto '=https' --max-time 20 --max-filesize 200000 https://app-site-association.cdn-apple.com/a/v1/claude.ai -o "$evidence/apple.json"
+          cmp "$evidence/origin.json" "$evidence/apple.json"
+          node --input-type=module > "$evidence/links.tsv" <<'JS'
+          import assert from "node:assert/strict";
+          import { getAgentLink } from "./dist/index.js";
+          const origin = "https://claude.ai";
+          const cases = [
+            ["legacy", "claude", "/public/artifacts/2514cc6a-2e92-4fbf-9818-8077e2b45611"],
+            ["modern", "claude", "/artifact/19vsnsYsZPCAJ1uvP9i6Aw"],
+            ["code", "claude-code", "/code/artifact/a00c4d4b-db67-4545-9dc4-49bcd80af129"],
+          ];
+          function check(key, agent, platform, target, expected, matched) {
+            const href = getAgentLink(agent, platform, { action:"artifact", target });
+            assert.equal(href, expected);
+            console.log([key, href, matched].join("\t"));
+          }
+          for (const [name, agent, path] of cases) {
+            const target = origin + path;
+            check("ios-" + name, agent, "ios", target, target, "match");
+            check("web-" + name, agent, "web", target, target + "#no_universal_links", "blocked");
+            if (name !== "legacy") {
+              const draft = target + "?draft=synthetic-fixture";
+              check("draft-" + name, agent, "ios", draft, draft, "blocked");
+            }
+          }
+          const codeView = origin + cases[2][2] + "#overview";
+          check("code-view", "claude-code", "web", codeView, codeView, "blocked");
+          JS
+          while IFS=$'\t' read -r key url expected; do
+            printf '%s\n' "$url" > "$evidence/$key.txt"
+            sudo -n /usr/bin/swcutil verify -d claude.ai -j "$evidence/apple.json" -u "$url" >> "$evidence/$key.txt" 2>&1
+            cat "$evidence/$key.txt"
+            app_rule='s = applinks, a = Q6L2SF6YDW\.com\.anthropic\.claude, d = claude\.ai'
+            if [[ "$expected" = match ]]; then
+              grep -E "$app_rule.* matched\.$" "$evidence/$key.txt"
+            else
+              grep -E "$app_rule.* blocked match\.$" "$evidence/$key.txt"
+            fi
+          done < "$evidence/links.tsv"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: claude-artifact-ios-associations
+          path: ${{ runner.temp }}/claude-artifact-matcher
+          if-no-files-found: error
