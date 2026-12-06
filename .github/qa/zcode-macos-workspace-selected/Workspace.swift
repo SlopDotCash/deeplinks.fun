@@ -1,26 +1,69 @@
 import AppKit
 import Foundation
+import Vision
 import XCTest
 
 final class Workspace: XCTestCase {
     let bundleIdentifier = "dev.zcode.app"
 
-    func screenshot(_ name: String, _ app: XCUIApplication) {
-        let attachment = XCTAttachment(screenshot: app.screenshot())
-        attachment.name = name
-        attachment.lifetime = .keepAlways
-        add(attachment)
+    struct Frame {
+        let screenshot: XCUIScreenshot
+        let rows: [(String, CGRect)]
+
+        var text: String { rows.map { $0.0 }.joined(separator: "\n").precomposedStringWithCanonicalMapping }
     }
 
-    func wait(_ element: XCUIElement, in app: XCUIApplication, label: String) {
-        let exists = element.waitForExistence(timeout: 38)
-        if !exists { print(app.debugDescription) }
-        XCTAssertTrue(exists, "Missing: \(label)")
+    func capture() throws -> Frame {
+        let screenshot = XCUIScreen.main.screenshot()
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = .accurate
+        request.usesLanguageCorrection = false
+        let observer = VNImageRequestHandler(data: screenshot.pngRepresentation)
+        try observer.perform([request])
+        let rows = (request.results ?? []).compactMap { observation -> (String, CGRect)? in
+            guard let text = observation.topCandidates(1).first?.string else { return nil }
+            return (text.trimmingCharacters(in: .whitespacesAndNewlines), observation.boundingBox)
+        }
+        return Frame(screenshot: screenshot, rows: rows)
+    }
+
+    func save(_ name: String, _ frame: Frame, in scope: URL) throws {
+        let output = scope.appendingPathComponent("evidence")
+        try frame.screenshot.pngRepresentation.write(to: output.appendingPathComponent(name + ".png"))
+        try (frame.text + "\n").write(to: output.appendingPathComponent(name + "-ocr.txt"), atomically: true, encoding: .utf8)
+    }
+
+    func waitForFrame(
+        _ name: String, in scope: URL, matching: (Frame) -> Bool
+    ) throws -> Frame {
+        let deadline = Date().addingTimeInterval(42)
+        var frame = try capture()
+        while !matching(frame) && Date() < deadline {
+            Thread.sleep(forTimeInterval: 0.55)
+            frame = try capture()
+        }
+        try save(name, frame, in: scope)
+        XCTAssertTrue(matching(frame), "Missing \(name): \(frame.text)")
+        return frame
+    }
+
+    func click(_ label: String, in frame: Frame, appPid: pid_t) throws {
+        XCTAssertEqual(NSWorkspace.shared.frontmostApplication?.processIdentifier, appPid)
+        let boxes = frame.rows.filter { $0.0.caseInsensitiveCompare(label) == .orderedSame }
+        XCTAssertEqual(boxes.count, 1, "Scoped click requires exactly one visible control")
+        let box = try XCTUnwrap(boxes.first?.1)
+        let screen = CGDisplayBounds(CGMainDisplayID())
+        let point = CGPoint(x: screen.minX + box.midX * screen.width, y: screen.minY + (1 - box.midY) * screen.height)
+        XCTAssertTrue(CGPreflightPostEventAccess(), "Hosted runner does not permit Quartz input")
+        let source = try XCTUnwrap(CGEventSource(stateID: .hidSystemState))
+        let down = try XCTUnwrap(CGEvent(mouseEventSource: source, mouseType: .leftMouseDown, mouseCursorPosition: point, mouseButton: .left))
+        let up = try XCTUnwrap(CGEvent(mouseEventSource: source, mouseType: .leftMouseUp, mouseCursorPosition: point, mouseButton: .left))
+        down.post(tap: .cghidEventTap)
+        up.post(tap: .cghidEventTap)
     }
 
     func testColdLaunchApprovesTheExactWorkspaceInTheSignedOutEditor() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: bundleIdentifier)
         let scope = URL(fileURLWithPath: NativeScope.directory)
         let fixture = scope.appendingPathComponent("workspace/QA workspace + & café", isDirectory: true)
         let originalContents = try FileManager.default.contentsOfDirectory(atPath: fixture.path)
@@ -56,40 +99,36 @@ final class Workspace: XCTestCase {
         process.waitUntilExit()
         XCTAssertEqual(process.terminationStatus, 0)
 
-        let approve = app.buttons.matching(NSPredicate(format: "label ==[c] %@", "Open folder")).firstMatch
-        wait(approve, in: app, label: "Open folder confirmation")
-        let path = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", fixture.path)).firstMatch
-        wait(path, in: app, label: "exact decoded scratch path")
-        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label ==[c] %@", "Cancel")).firstMatch.exists)
+        func compact(_ value: String) -> String {
+            value.precomposedStringWithCanonicalMapping.replacingOccurrences(of: "\\s+", with: "", options: .regularExpression)
+        }
+        let review = try waitForFrame("review", in: scope) { frame in
+            frame.rows.contains { $0.0 == "Open folder" }
+                && frame.rows.contains { $0.0 == "Cancel" }
+                && frame.text.contains("Open this folder in ZCode?")
+                && compact(frame.text).contains(compact(fixture.path))
+        }
         let running = try XCTUnwrap(NSRunningApplication.runningApplications(withBundleIdentifier: bundleIdentifier).first)
         XCTAssertEqual(running.bundleURL?.resolvingSymlinksInPath().path, resolved.resolvingSymlinksInPath().path)
         print("ZCODE_COLD_REVIEW pid=\(running.processIdentifier) path=\(fixture.path)")
-        screenshot("zcode-review", app)
-        approve.click()
+        try click("Open folder", in: review, appPid: running.processIdentifier)
 
-        let apiKey = app.buttons.matching(NSPredicate(format: "label ==[c] %@", "Use API key")).firstMatch
-        wait(apiKey, in: app, label: "Use API key")
-        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", "Login with Browser")).firstMatch.exists)
-        print("ZCODE_LOGIN_BOUNDARY pid=\(running.processIdentifier) folderApproved=true")
-        screenshot("zcode-sign-in", app)
-
-        apiKey.click()
-        let skipButton = app.buttons.matching(NSPredicate(format: "label ==[c] %@", "Skip")).firstMatch
-        let skipLink = app.links.matching(NSPredicate(format: "label ==[c] %@", "Skip")).firstMatch
-        if skipButton.waitForExistence(timeout: 7) {
-            skipButton.click()
-        } else {
-            wait(skipLink, in: app, label: "Skip account setup")
-            skipLink.click()
+        let login = try waitForFrame("sign-in", in: scope) { frame in
+            frame.text.localizedCaseInsensitiveContains("Login with Browser")
+                && frame.rows.contains { $0.0.caseInsensitiveCompare("Use API key") == .orderedSame }
         }
-        let selection = app.descendants(matching: .any).matching(NSPredicate(
-            format: "label CONTAINS %@ OR title CONTAINS %@",
-            fixture.lastPathComponent, fixture.lastPathComponent
-        )).firstMatch
-        wait(selection, in: app, label: "the selected workspace")
-        XCTAssertFalse(apiKey.exists)
+        print("ZCODE_LOGIN_BOUNDARY pid=\(running.processIdentifier) folderApproved=true")
+        try click("Use API key", in: login, appPid: running.processIdentifier)
+        let apiKey = try waitForFrame("api-key-skip", in: scope) { frame in
+            frame.text.localizedCaseInsensitiveContains("API key")
+                && frame.rows.contains { $0.0.caseInsensitiveCompare("Skip") == .orderedSame }
+        }
+        try click("Skip", in: apiKey, appPid: running.processIdentifier)
+        _ = try waitForFrame("selected-workspace", in: scope) { frame in
+            frame.text.contains(fixture.lastPathComponent)
+                && !frame.text.localizedCaseInsensitiveContains("Login with Browser")
+        }
         XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: fixture.path), originalContents)
-        screenshot("zcode-selected-workspace", app)
-        print("ZCODE_SELECTED_LOCAL_WORKSPACE pid=\(running.processIdentifier) label=\(selection.label) title=\(selection.title) path=\(fixture.path) credentialsUsed=false promptSubmitted=false")
+        print("ZCODE_SELECTED_LOCAL_WORKSPACE pid=\(running.processIdentifier) path=\(fixture.path) credentialsUsed=false promptSubmitted=false")
     }
 }

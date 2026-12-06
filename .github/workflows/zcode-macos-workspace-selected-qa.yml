@@ -113,17 +113,9 @@ jobs:
           PY
           if ! command -v xcodegen >/dev/null; then HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen; fi
           xcodegen generate --spec "$project/project.yml"
-          result="$root/NativeWorkspace.xcresult"
-          status=0
-          xcodebuild test -project "$project/ZCodeNativeWorkspace.xcodeproj" -scheme NativeWorkspace             -destination "platform=macOS,arch=$MACHINE" -derivedDataPath "$root/derived"             -resultBundlePath "$result" -parallel-testing-enabled NO | tee "$output/xctest.log" || status=$?
-          if test -d "$result"; then
-            xcrun xcresulttool export attachments --path "$result" --output-path "$root/attachments"
-            for stage in review sign-in selected-workspace; do
-              filename=$(jq -r --arg prefix "zcode-$stage" 'first(.[].attachments[] | select(.suggestedHumanReadableName | startswith($prefix)) | .exportedFileName) // empty' "$root/attachments/manifest.json")
-              if [[ "$filename" =~ ^[[:xdigit:]-]{36}\.png$ ]]; then cp "$root/attachments/$filename" "$output/$stage.png"; fi
-            done
-          fi
-          exit "$status"
+          xcodebuild test -project "$project/ZCodeNativeWorkspace.xcodeproj" -scheme NativeWorkspace \
+            -destination "platform=macOS,arch=$MACHINE" -derivedDataPath "$root/derived" \
+            -resultBundlePath "$root/NativeWorkspace.xcresult" -parallel-testing-enabled NO | tee "$output/xctest.log"
       - name: Upload the scoped native evidence
         if: always()
         uses: actions/upload-artifact@v6
