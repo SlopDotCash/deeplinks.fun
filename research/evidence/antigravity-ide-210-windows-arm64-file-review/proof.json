@@ -1,0 +1,60 @@
+{
+  "checkedAtUtc": "2026-12-07T00:07:41Z",
+  "platform": "GitHub-hosted Windows 11 ARM64, build 26200",
+  "publisherDownloadPage": "https://antigravity.google/download/?app=antigravity-ide",
+  "installer": {
+    "download": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/2.10.0-5643617398816768/windows-arm64/Antigravity%20IDE.exe",
+    "sha256": "bb1da602b1cf91d4f3cf896e4dcec8e25c50a814167d157060845c22e0dad950",
+    "bytes": 193781536,
+    "authenticodeStatus": "Valid",
+    "signer": "Google LLC",
+    "peMachine": "0x014C",
+    "exitCode": 0,
+    "elapsedSeconds": 272.3
+  },
+  "installedExecutable": {
+    "version": "2.10.0",
+    "commit": "e712547946e22d9e25f4b8d2c262da5f6862ac8b",
+    "sha256": "4ba1f85c4f90d06c5ccd3323262dd442aa57730679196a448daf34e77728d134",
+    "peMachine": "0xAA64",
+    "authenticodeStatus": "NotSigned",
+    "source": "Verified Google installer"
+  },
+  "publishedSdk": {
+    "version": "0.1.106",
+    "tarball": "https://github.com/SlopDotCash/deeplinks.fun/releases/download/v0.1.106/agent-deeplinks.tgz",
+    "sha256": "c7b32be7ff9400b22ae1da16ca536318282159adc055d5bfd2b02d9505b41384"
+  },
+  "windowsShell": {
+    "registeredByInstaller": true,
+    "registrationScope": "HKEY_CURRENT_USER",
+    "ownedProcessesBeforeDispatch": 0,
+    "coldUri": "antigravity-ide://file/D:/a/_temp/antigravity-ide/QA%20Antigravity%20IDE%20exact%20file%20opener%207812.txt%3A12%3A8",
+    "receiverPid": 2224,
+    "receiverCommandLineContainsExactUri": true,
+    "visibleOneTimeReview": true,
+    "reviewedPath": "D:\\a\\_temp\\antigravity-ide\\QA Antigravity IDE exact file opener 7812.txt:12:8",
+    "oneTimeApprovalObserved": false,
+    "confirmationCheckboxChanged": false,
+    "workspaceTrustGranted": false,
+    "editorCursorObserved": false,
+    "warmDispatchAttempted": false
+  },
+  "firstRun": {
+    "job": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47718928048/job/146301715605",
+    "artifact": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47718928048/artifacts/16016518022",
+    "workflowCommit": "a2574d13445093858ebb45e5178e082486b53d8d",
+    "conclusion": "The three-minute installer wait ended during Windows AppX package inspection. Link dispatch was outside that run."
+  },
+  "secondRun": {
+    "job": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47719473857/job/146303517153",
+    "artifact": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47719473857/artifacts/16017121499",
+    "workflowCommit": "e34c88335151e6a53701fdf794d69537fcc4e4d7",
+    "conclusion": "Stock Windows Shell delivered the exact URL and the app displayed the matching review. The harness did not confirm the one-time approval, and the editor and warm dispatch remain unverified.",
+    "artifactFileSha256": {
+      "proof.json": "2e97cbc4f8224e94c2d1ef298680cdd07ddfba83df129b3224a0712cdfed540d",
+      "cold-review.png": "a583ea340eacc9d330b518d9874f190da92db10c331f37f25d3a762c0f874f92",
+      "installer.log": "f02e8701a29bf7358f3de172ad4732f8e60994ce0746d71cfc54dcc29633254b"
+    }
+  }
+}
