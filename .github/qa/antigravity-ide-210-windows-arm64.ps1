@@ -110,12 +110,19 @@ function Initialize-Observation {
     Add-Type @'
 using System;
 using System.Runtime.InteropServices;
+using System.Text;
 public class AntigravityWindow {
   [StructLayout(LayoutKind.Sequential)] public struct Rect { public int Left, Top, Right, Bottom; }
   [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr window, out Rect rect);
   [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
   [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr window, out uint pid);
   [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr window, IntPtr dc, uint flags);
+  [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetClassName(IntPtr window, StringBuilder name, int capacity);
+  [DllImport("user32.dll")] public static extern IntPtr GetAncestor(IntPtr window, uint flags);
+  [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr window);
+  [DllImport("user32.dll")] public static extern bool IsWindowEnabled(IntPtr window);
+  [DllImport("user32.dll", SetLastError=true)] public static extern IntPtr SendMessageTimeoutW(IntPtr window,
+      uint message, UIntPtr wParam, IntPtr lParam, uint flags, uint timeout, out UIntPtr result);
   [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
   [DllImport("user32.dll")] public static extern void mouse_event(uint flags, uint x, uint y, uint data, UIntPtr extra);
 }
@@ -172,6 +179,77 @@ function Invoke-OwnedButton($window, [string]$caption) {
         return $true
     }
     return $false
+}
+
+function Invoke-ExactFileReview($window, $case, [string]$expectedHash) {
+    $handle = Get-OwnedHandle $window
+    if ($handle -eq [IntPtr]::Zero) { return @{ reason = 'Dialog handle is no longer owned by the verified IDE process' } }
+    if ($case.start -eq 'cold' -and (!$case.receiver -or $case.receiver.pid -ne $window.pid)) {
+        return @{ reason = 'Exact cold URI receiver has not been identified as the dialog owner' }
+    }
+    if ($case.start -eq 'warm' -and $window.pid -ne $primary) {
+        return @{ reason = 'Warm dialog does not belong to the verified cold editor process' }
+    }
+    $prefix = 'antigravity-ide://file/'
+    $target = $fixture + ':' + $case.line + ':' + $case.column
+    if (!$case.uri.StartsWith($prefix, [StringComparison]::Ordinal)) { return @{ reason = 'Unexpected file URI prefix' } }
+    $fromUri = [Uri]::UnescapeDataString($case.uri.Substring($prefix.Length)).Replace('/', '\')
+    $file = Get-Item -LiteralPath $fixture
+    if ($fromUri -cne $target -or $file.DirectoryName -ne $scratch -or
+        ($file.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+        (Get-FileHash -Algorithm SHA256 -LiteralPath $fixture).Hash -cne $expectedHash) {
+        return @{ reason = 'Exact published URI does not resolve to the unchanged synthetic file' }
+    }
+
+    $root = [System.Windows.Automation.AutomationElement]::FromHandle($handle)
+    if ($root.Current.ProcessId -ne $window.pid -or $root.Current.IsOffscreen -or $root.Current.Name -cne 'Antigravity IDE') {
+        return @{ reason = 'Live UI Automation root no longer identifies the owned Antigravity IDE dialog' }
+    }
+    $nodes = @($root.FindAll([System.Windows.Automation.TreeScope]::Descendants,
+        [System.Windows.Automation.Condition]::TrueCondition) | Where-Object {
+            $_.Current.ProcessId -eq $window.pid -and !$_.Current.IsOffscreen
+        })
+    $expected = "An external application wants to open '$target' in Antigravity IDE. Do you want to open this file or folder?"
+    $messages = @($nodes | Where-Object { ([string]$_.Current.Name -replace '\s+', ' ').Trim() -ceq $expected })
+    $buttons = @($nodes | Where-Object { $_.Current.ControlType -eq [System.Windows.Automation.ControlType]::Button -and
+        $_.Current.IsEnabled })
+    $yes = @($buttons | Where-Object { $_.Current.Name -ceq 'Yes' })
+    $no = @($buttons | Where-Object { $_.Current.Name -ceq 'No' })
+    $persistent = @($nodes | Where-Object { $_.Current.Name -ceq 'Allow opening local paths without asking' })
+    if ($messages.Count -ne 1 -or $yes.Count -ne 1 -or $no.Count -ne 1 -or $persistent.Count -ne 1) {
+        return @{ reason = "Expected file-review controls were not unique. Message=$($messages.Count), Yes=$($yes.Count), No=$($no.Count), preference=$($persistent.Count)" }
+    }
+    $toggle = $null
+    if (!$persistent[0].TryGetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern, [ref]$toggle) -or
+        $toggle.Current.ToggleState -ne [System.Windows.Automation.ToggleState]::Off) {
+        return @{ reason = 'Permanent confirmation preference could not be verified as unchecked' }
+    }
+
+    $foreground = [AntigravityWindow]::GetForegroundWindow() -eq $handle
+    $invoke = $null
+    if ($yes[0].TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$invoke)) {
+        $invoke.Invoke()
+        return @{ method = 'UI Automation InvokePattern'; attempted = $true; delivered = $true; foreground = $foreground; permanentPreference = 'Off' }
+    }
+
+    [IntPtr] $button = [int64] $yes[0].Current.NativeWindowHandle
+    [uint32] $buttonPid = 0
+    $dialogClass = [Text.StringBuilder]::new(64)
+    $buttonClass = [Text.StringBuilder]::new(64)
+    if ($button -eq [IntPtr]::Zero -or $button -eq $handle -or
+        ![AntigravityWindow]::GetWindowThreadProcessId($button, [ref]$buttonPid) -or $buttonPid -ne $window.pid -or
+        [AntigravityWindow]::GetAncestor($button, 2) -ne $handle -or
+        ![AntigravityWindow]::GetClassName($handle, $dialogClass, $dialogClass.Capacity) -or $dialogClass.ToString() -cne '#32770' -or
+        ![AntigravityWindow]::GetClassName($button, $buttonClass, $buttonClass.Capacity) -or $buttonClass.ToString() -ne 'Button' -or
+        ![AntigravityWindow]::IsWindowEnabled($button) -or ![AntigravityWindow]::IsWindowVisible($button) -or
+        (Get-OwnedHandle $window) -ne $handle) {
+        return @{ reason = "Yes lacks InvokePattern and could not be verified as a native Button child of the owned dialog. Button HWND=$button; button PID=$buttonPid; classes=$dialogClass/$buttonClass" }
+    }
+    [UIntPtr] $reply = [UIntPtr]::Zero
+    $sent = [AntigravityWindow]::SendMessageTimeoutW($button, 0x00F5, [UIntPtr]::Zero, [IntPtr]::Zero, 2, 2000, [ref]$reply)
+    $errorCode = if ($sent -eq [IntPtr]::Zero) { [Runtime.InteropServices.Marshal]::GetLastWin32Error() } else { 0 }
+    return @{ method = 'Win32 BM_CLICK on UIA-identified Yes'; attempted = $true; delivered = $sent -ne [IntPtr]::Zero
+        foreground = $foreground; buttonHwnd = $button.ToInt64(); permanentPreference = 'Off'; win32Error = $errorCode }
 }
 
 function Invoke-OwnedVisibleWelcome($window, $capture) {
@@ -334,7 +412,17 @@ try {
             if (!$case.confirmed -and $review) {
                 $case.review = $review
                 $case.reviewCapture = Save-OwnedWindow $review ($case.start + '-review.png')
-                if (Invoke-OwnedButton $review 'Yes') { $case.confirmed = $true }
+                $decision = Invoke-ExactFileReview $review $case $fixtureHash
+                if ($decision.reason -and $decision.reason -notin $case.confirmationRejections) {
+                    $case.confirmationRejections = @($case.confirmationRejections | Where-Object { $_ }) + $decision.reason
+                    Write-Host "Review guard: $($decision.reason)"
+                }
+                if ($decision.attempted) {
+                    $case.confirmation = $decision
+                    Write-Host "One-time Yes: $($decision.method), delivered=$($decision.delivered)"
+                    if (!$decision.delivered) { throw 'A single attempt to confirm the owned exact fixture failed' }
+                    $case.confirmed = $true
+                }
                 Start-Sleep -Milliseconds 750
                 continue
             }
