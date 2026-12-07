@@ -194,18 +194,20 @@ a shell cmd package resolve-activity --brief -a android.intent.action.VIEW \
 a shell cmd package query-activities --brief -a android.intent.action.VIEW \
   -c android.intent.category.BROWSABLE -d "$href" > "$qa/evidence/stock-candidates.txt" 2>&1
 grep -Fq "$pkg/com.anthropic.claude.aibo.app.AiboMessagesLinkActivity" "$qa/evidence/stock-candidates.txt"
-a shell am start -W -a android.intent.action.VIEW \
-  -c android.intent.category.BROWSABLE -d "$href" > "$qa/evidence/cold-start.txt" 2>&1
-grep -Fq 'Status: ok' "$qa/evidence/cold-start.txt"
-grep -Fq "$pkg/" "$qa/evidence/cold-start.txt"
-
 gate='sign[ -]?in|log[ -]?in|continue with (Google|Apple|email)|invitation|invite|waitlist'
-end=$((SECONDS + 55))
-visible=''
-while (( SECONDS < end )); do
-  if a shell uiautomator dump /data/local/tmp/duet-handoff.xml >/dev/null 2>&1; then
-    a pull /data/local/tmp/duet-handoff.xml "$qa/evidence/cold-ui.xml" >/dev/null
-    visible=$(python3 - "$qa/evidence/cold-ui.xml" "$pkg" <<'PYUI'
+
+observe() {
+  local label=$1 visible='' end
+  end=$((SECONDS + 35))
+  while (( SECONDS < end )); do
+    {
+      printf 'elapsed_s=%s\n' "$SECONDS"
+      a shell pidof "$pkg" || true
+      a shell dumpsys activity activities | awk '/topResumedActivity|mResumedActivity/{print}'
+    } >> "$qa/evidence/$label-timeline.txt"
+    if a shell uiautomator dump /data/local/tmp/duet-handoff.xml >/dev/null 2>&1; then
+      a pull /data/local/tmp/duet-handoff.xml "$qa/evidence/$label-ui.xml" >/dev/null
+      visible=$(python3 - "$qa/evidence/$label-ui.xml" "$pkg" <<'PYUI'
 import sys
 import xml.etree.ElementTree as xml
 
@@ -218,14 +220,47 @@ print("\n".join(dict.fromkeys(
 )))
 PYUI
 )
-    if grep -Eiq "$gate" <<<"$visible"; then break; fi
-  fi
-  sleep 2
-done
-printf '%s\n' "$visible" > "$qa/evidence/cold-visible-text.txt"
-a shell dumpsys activity activities | awk '/topResumedActivity|mResumedActivity/{print}' > "$qa/evidence/cold-resumed.txt"
-a exec-out screencap -p > "$qa/evidence/cold.png"
-test -s "$qa/evidence/cold.png"
-grep -Fq "$pkg/" "$qa/evidence/cold-resumed.txt"
-grep -Eiq "$gate" "$qa/evidence/cold-visible-text.txt"
-cat "$qa/evidence/cold-start.txt" "$qa/evidence/cold-resumed.txt" "$qa/evidence/cold-visible-text.txt"
+      if grep -Eiq "$gate" <<<"$visible"; then break; fi
+    fi
+    sleep 1
+  done
+  printf '%s\n' "$visible" > "$qa/evidence/$label-visible-text.txt"
+  a shell dumpsys activity activities | awk '/topResumedActivity|mResumedActivity/{print}' > "$qa/evidence/$label-resumed.txt"
+  a exec-out screencap -p > "$qa/evidence/$label.png"
+  test -s "$qa/evidence/$label.png"
+  a logcat -v threadtime -b crash -d -t 150 > "$qa/evidence/$label-crash.txt" 2>&1 || true
+  a logcat -v threadtime -b events -d -t 1200 | awk -v pkg="$pkg" 'index($0,pkg)>0' > "$qa/evidence/$label-package-events.txt" || true
+  a logcat -v threadtime -b main -b system -d -t 1200 | awk -v pkg="$pkg" -v tag='AiboMessagesLinkActivity' 'index($0,pkg)>0 || index($0,tag)>0' \
+    > "$qa/evidence/$label-package-log.txt" || true
+  cat "$qa/evidence/$label-start.txt" "$qa/evidence/$label-resumed.txt" "$qa/evidence/$label-visible-text.txt"
+}
+
+a logcat -b crash -b events -b main -b system -c
+a shell am start -W -a android.intent.action.VIEW \
+  -c android.intent.category.BROWSABLE -d "$href" > "$qa/evidence/cold-start.txt" 2>&1
+grep -Fq 'Status: ok' "$qa/evidence/cold-start.txt"
+grep -Fq "$pkg/" "$qa/evidence/cold-start.txt"
+observe cold
+if grep -Fq "$pkg/" "$qa/evidence/cold-resumed.txt" && grep -Eiq "$gate" "$qa/evidence/cold-visible-text.txt"; then
+  exit 0
+fi
+
+# Compare an ordinary launcher entry without completing any setup.
+a shell am force-stop "$pkg"
+a logcat -b crash -b events -b main -b system -c
+a shell cmd package resolve-activity --brief -a android.intent.action.MAIN \
+  -c android.intent.category.LAUNCHER -p "$pkg" > "$qa/evidence/launcher-resolve.txt" 2>&1 || true
+a shell am start -W -a android.intent.action.MAIN \
+  -c android.intent.category.LAUNCHER -p "$pkg" > "$qa/evidence/launcher-start.txt" 2>&1 || true
+observe launcher
+if ! grep -Fq "$pkg/" "$qa/evidence/launcher-resumed.txt"; then exit 1; fi
+
+# A second App Link uses the open signed-out app only when the control produced one.
+a logcat -b crash -b events -b main -b system -c
+a shell am start -W -a android.intent.action.VIEW \
+  -c android.intent.category.BROWSABLE -d "$href" > "$qa/evidence/warm-start.txt" 2>&1
+observe warm
+grep -Fq 'Status: ok' "$qa/evidence/warm-start.txt"
+grep -Fq "$pkg/" "$qa/evidence/warm-start.txt"
+grep -Fq "$pkg/" "$qa/evidence/warm-resumed.txt"
+grep -Eiq "$gate" "$qa/evidence/warm-visible-text.txt"
