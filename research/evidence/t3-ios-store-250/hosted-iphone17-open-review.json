@@ -1,0 +1,66 @@
+{
+  "checkedAtUtc": "2026-12-07T01:42:25Z",
+  "job": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47725319569/job/146322147132",
+  "jobConclusion": "failure",
+  "workflowCommit": "dbc5e992008c22554fc3e5b5a5f7a2b0984efa2c",
+  "artifact": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47725319569/artifacts/16021433732",
+  "artifactBytes": 7754793,
+  "artifactSha256": "4f473558037e050e2b7a442fcadf5b51387ef2220b00d75284be38b275ca706f",
+  "sourceCommit": "276d1ee5fa90b8f0d46ef42049aca2ce6325aa91",
+  "sourceTag": "mobile-ios-build/production/2.5.0/405429817d1117ad1248c5de64afe1b917f9ebb9",
+  "sdkTarball": "https://github.com/SlopDotCash/deeplinks.fun/releases/download/v0.1.105/agent-deeplinks.tgz",
+  "sdkTarballSha256": "08948d7da825cb647152952e2d8f783802eae0ccc109de6ef2dcde84818395a1",
+  "sdkHref": "t3code://settings/environment-new",
+  "device": "iPhone 17",
+  "runtime": "iOS 27.0",
+  "sdk": "Xcode 27.1 (27A9275)",
+  "bootStatusExit": 0,
+  "bootTerminalMessage": "Finished",
+  "installExit": 0,
+  "installedContainerQueryExit": 124,
+  "installedExecutableSource": "Bundle located on the owned simulator after the container query timed out.",
+  "releaseSimulatorExecutableSha256": "676e772ff826eb6e361d1c63babfdc67e57eacf4a4c4ed5977dc3b2df623a0a9",
+  "installedSimulatorExecutableSha256": "676e772ff826eb6e361d1c63babfdc67e57eacf4a4c4ed5977dc3b2df623a0a9",
+  "cold": {
+    "appPidBefore": "absent",
+    "openurlExit": 0,
+    "appPidAfter": "absent",
+    "processQueryExits": [
+      0,
+      0
+    ],
+    "screenshotExits": [
+      0,
+      0
+    ],
+    "screenshotDimensions": [
+      1206,
+      2622
+    ],
+    "foreground": "iOS Home Screen with system open-link review",
+    "reviewTitle": "Open in “T3 Code”?",
+    "visibleButtons": [
+      "Cancel",
+      "Open"
+    ],
+    "reviewActionTaken": null,
+    "addEnvironmentFormObserved": false
+  },
+  "warmDispatchAttempted": false,
+  "appStoreBinaryInstalled": false,
+  "pairingAttempted": false,
+  "simulatorShutdownExit": 0,
+  "simulatorDeleteExit": 0,
+  "artifactFileSha256": {
+    "proof.json": "a55d774dbc86093536d56acab8dc1db08b4f949ca22d2664d073b71d1cde84ff",
+    "checkpoints.log": "1eb3eb6d71528827b77a2731f6293ec99529884e25a19644ea535edb164c968f",
+    "cold-form-1.png": "594d6b78f952ba05938e3dc1e074b88758c0c7deb106d393c2a35855e674f7f8",
+    "cold-form-2.png": "49e754d45ef9eaf07714165f2f7ef9c20fbfbf5d53e2ff98354461734fa44a95"
+  },
+  "localCrop": {
+    "path": "open-confirmation.png",
+    "source": "cold-form-2.png",
+    "geometry": "1000x440+103+1120",
+    "sha256": "a2e6286e6c3593e7172482e51a495ea2567df9c89d2da0cd1c26d3ad3bc228f2"
+  }
+}
