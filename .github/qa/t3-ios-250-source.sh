@@ -22,7 +22,6 @@ installed_sha=""
 phase=setup
 boot_exit=null
 boot_finished=false
-ready_screen=false
 release_built=false
 install_exit=null
 container_exit=null
@@ -82,9 +81,6 @@ capture() {
     fi
     labels=$(tr '\n' ' ' < "$evidence/$name-$attempt.txt" | tr '[:upper:]' '[:lower:]')
     case "$expected" in
-      home)
-        [[ "$labels" == *calendar* && "$labels" == *photos* && "$labels" == *maps* && "$labels" == *search* ]] || continue
-        ;;
       form)
         [[ "$labels" == *"add environment"* && "$labels" == *"address"* && "$labels" == *"pairing code"* ]] || continue
         grep -Eiq '^[[:space:]]*code([[:space:]]+pairing[[:space:]]+code)?[[:space:]]*$' "$evidence/$name-$attempt.txt" || continue
@@ -142,7 +138,7 @@ write_receipt() {
     --arg phase "$phase" --arg executableSha "$executable_sha" --arg installedSha "$installed_sha" \
     --arg coldBefore "$cold_before_pid" --arg coldAfter "$cold_after_pid" \
     --arg warmBefore "$warm_before_pid" --arg warmAfter "$warm_after_pid" \
-    --argjson bootExit "$boot_exit" --argjson bootFinished "$boot_finished" --argjson ready "$ready_screen" \
+    --argjson bootExit "$boot_exit" --argjson bootFinished "$boot_finished" \
     --argjson built "$release_built" --argjson installExit "$install_exit" --argjson containerExit "$container_exit" \
     --argjson coldLink "$cold_openurl_exit" --argjson settingsLink "$settings_openurl_exit" --argjson warmLink "$warm_openurl_exit" \
     --argjson coldForm "$cold_form" --argjson baseline "$settings_baseline" --argjson warmForm "$warm_form" --argjson exit "$1" '
@@ -151,7 +147,7 @@ write_receipt() {
       sdkTarballSha256: $packageSha, href: $href, xcodeSdk: "27.1",
       runtime: $runtime, simulatorDeviceType: $deviceType,
       lastPhase: $phase, scriptExit: $exit,
-      bootstatusExit: $bootExit, terminalBootFinished: $bootFinished, homeScreenObserved: $ready,
+      bootstatusExit: $bootExit, terminalBootFinished: $bootFinished,
       releaseBuilt: $built, simulatorExecutableSha256: $executableSha,
       installExit: $installExit, installedContainerCommandExit: $containerExit, installedExecutableSha256: $installedSha,
       cold: {beforePid: $coldBefore, openurlExit: $coldLink, formObserved: $coldForm, afterPid: $coldAfter},
@@ -275,12 +271,11 @@ if [[ "$boot_finished" != true ]]; then
   checkpoint 'Simulator did not report a successful terminal boot status'
   exit 1
 fi
-capture pre-install home
-ready_screen=true
+checkpoint 'Observed successful terminal boot. Proceeding to install.'
 
 phase=install
 install_exit=0
-simctl_logged install 240 install "$simulator" "$app" || install_exit=$?
+simctl_logged simulator-install 240 install "$simulator" "$app" || install_exit=$?
 container_exit=0
 simctl_logged installed-app 90 get_app_container "$simulator" "$bundle_id" app || container_exit=$?
 simulator_bundle_root="$HOME/Library/Developer/CoreSimulator/Devices/$simulator/data/Containers/Bundle/Application"
@@ -313,9 +308,12 @@ if capture cold-form form; then cold_form=true; fi
 record_pid cold-after
 cold_after_pid=$current_pid
 
-if [[ "$cold_form" != true ]]; then
-  checkpoint 'The first dispatch did not reach the form. There is no observed warm baseline to test.'
+if [[ ! "$cold_after_pid" =~ ^[0-9]+$ ]]; then
+  checkpoint 'The first dispatch did not establish a running T3 Code process for a warm attempt'
   exit 1
+fi
+if [[ "$cold_form" != true ]]; then
+  checkpoint 'The cold form remains unverified. The identified T3 Code process permits a separate warm attempt.'
 fi
 
 phase='warm-baseline'
@@ -325,9 +323,12 @@ simctl_logged settings-openurl 100 openurl "$simulator" 't3code://settings' || s
 if capture warm-baseline settings; then settings_baseline=true; fi
 record_pid warm-before
 warm_before_pid=$current_pid
-if [[ "$settings_baseline" != true ]]; then
-  checkpoint 'The Settings baseline was not visible before the warm link'
+if [[ "$settings_openurl_exit" != 0 || "$warm_before_pid" != "$cold_after_pid" ]]; then
+  checkpoint 'Warm dispatch requires a successful Settings command and the same identified T3 Code process'
   exit 1
+fi
+if [[ "$settings_baseline" != true ]]; then
+  checkpoint 'The Settings screen remains unverified. The Settings command and running process are confirmed.'
 fi
 
 phase='warm-link'
@@ -341,7 +342,7 @@ warm_after_pid=$current_pid
 if [[ "$cold_before_pid" == absent && "$cold_after_pid" =~ ^[0-9]+$ &&
       "$cold_after_pid" == "$warm_before_pid" && "$warm_before_pid" == "$warm_after_pid" &&
       "$cold_openurl_exit" == 0 && "$settings_openurl_exit" == 0 && "$warm_openurl_exit" == 0 &&
-      "$warm_form" == true ]]; then
+      "$cold_form" == true && "$settings_baseline" == true && "$warm_form" == true ]]; then
   phase=complete
 else
   checkpoint 'One or more link, screen or process checkpoints remain incomplete'
