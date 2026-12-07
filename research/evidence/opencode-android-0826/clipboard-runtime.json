@@ -1,0 +1,57 @@
+{
+  "checkedAtUtc": "2026-12-07T00:13:31Z",
+  "android": {
+    "device": "Stock Android 16 ARM64 SDK image, disposable Pixel 9 profile",
+    "version": "0.8.26",
+    "versionCode": 1074,
+    "apkSha256": "96e92b1820377c8ea75edfe98b942050732f7bb2d14b40f262bd55337320a75c",
+    "package": "ai.opencode.mobilecode",
+    "signerSha256": "20f14410393ac82a006493a4d3f2deaf4b348d391ab174b240c1ab1efec29441",
+    "installation": "Unmodified publisher GitHub APK installed with ADB on the disposable profile",
+    "playBinaryUsed": false
+  },
+  "fixture": {
+    "officialLoopbackServerVersion": "2.4.5",
+    "serverCliBinarySha256": "946d56e33f6887931a8b4a77169084ac9efe8da5865d3f4f5b71cfb9f38d726d",
+    "sourceTitle": "OpenCode A Default idle session",
+    "targetTitle": "OpenCode A Target idle session",
+    "sourceSessionLink": "opencode://session/ses_db23aa724ffeiIjaIzT3zCuxRI",
+    "targetSessionLink": "opencode://session/ses_db23aa619ffeoMgMlJ3txGHvaz",
+    "transcriptData": "One pre-existing synthetic assistant Markdown row seeded in the disposable database",
+    "countsBeforeAndAfter": {
+      "session_v2": 2,
+      "session_message": 1,
+      "account": 0
+    }
+  },
+  "sdk": {
+    "version": "0.1.106",
+    "tarball": "https://github.com/SlopDotCash/deeplinks.fun/releases/download/v0.1.106/agent-deeplinks.tgz",
+    "tarballSha256": "c7b32be7ff9400b22ae1da16ca536318282159adc055d5bfd2b02d9505b41384",
+    "publicIosInstallUrl": "https://apps.apple.com/us/app/opencode/id6788226734"
+  },
+  "pairing": {
+    "stockColdIntentActivity": "ai.opencode.mobilecode/ai.opencode.app.MainActivity",
+    "firstLocalhostResult": "Couldn’t Pair. That server only listens on localhost, so this phone can’t reach it.",
+    "initialAddress": "http://127.0.0.1:59052",
+    "localhostTransport": "The owned AVD had an ADB reverse to the isolated server",
+    "approvedEmulatorHostLoopbackAlias": "http://10.0.2.2:59052",
+    "secondAttemptOpenedNativeReviewAndPaired": true
+  },
+  "clipboard": {
+    "copyAction": "Native transcript link long-press menu, Copy Link",
+    "pasteAction": "Android Paste menu in the empty composer of a separately opened scratch session",
+    "textReadFromAppAccessibility": "https://apps.apple.com/us/app/opencode/id6788226734",
+    "targetStillShowsNoMessages": true,
+    "intentForTarget": "Untargeted stock Android browsable VIEW",
+    "promptSubmitted": false,
+    "storeLinkOpened": false,
+    "credentialsEntered": false
+  },
+  "screenshotsSha256": {
+    "android-paste-menu.png": "97f543ac4c1b27c6b5bb06caa3f37d5e698629315ee66eea3e65ead42c63f5c1",
+    "copy-link-menu.png": "13fc4662013caedf8f55f151886c074ff0d1ef62e86d8c5554520195fe6d88e4",
+    "localhost-gate.png": "aa33a17349b0a14e3185d63a37c4defed791c49ac014300d435ad5fa28b9eed9",
+    "pasted-exact-url.png": "4a2d23bf437bee24859f9549e6d8dc724779236c09c999dc8d580f05ee1d2e45"
+  }
+}
