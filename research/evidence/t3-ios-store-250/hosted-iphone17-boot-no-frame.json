@@ -1,0 +1,32 @@
+{
+  "checkedAtUtc": "2026-12-07T00:50:04Z",
+  "job": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47719053062/job/146302117756",
+  "artifact": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47719053062/artifacts/16019690181",
+  "workflowCommit": "7c16acae05e87722d6c68ce376efa6437f6b8e60",
+  "sourceCommit": "276d1ee5fa90b8f0d46ef42049aca2ce6325aa91",
+  "sourceTag": "mobile-ios-build/production/2.5.0/405429817d1117ad1248c5de64afe1b917f9ebb9",
+  "sdkTarball": "https://github.com/SlopDotCash/deeplinks.fun/releases/download/v0.1.105/agent-deeplinks.tgz",
+  "sdkTarballSha256": "08948d7da825cb647152952e2d8f783802eae0ccc109de6ef2dcde84818395a1",
+  "sdkHref": "t3code://settings/environment-new",
+  "device": "iPhone 17",
+  "runtime": "iOS 27.0",
+  "sdk": "Xcode 27.1 (27A9275)",
+  "releaseBuildCompletedAtUtc": "2026-12-07T00:42:31Z",
+  "simulatorExecutableSha256": "70029b954d1eeb990c7e5e80b20ecaa579ac0a3636b4fec1f23eb61e5bcf65fb",
+  "bootStatusExit": 0,
+  "bootTerminalMessage": "Finished",
+  "screenshotCommandExits": [124, 124],
+  "screenshotFilesPresent": false,
+  "hostedPhase": "simulator-readiness",
+  "jobConclusion": "failure",
+  "appInstalled": false,
+  "nativeLinkDispatched": false,
+  "artifactFileSha256": {
+    "proof.json": "eb7856e284d18f0becd27ffc8f329bc35cc4fae63f20c8aecd5d5a71a68df63c",
+    "checkpoints.log": "9a4653a15bcb1cd56f3946d57dc76ae96b610107ea910c461682cf867f0e1261",
+    "build.log": "252bb73a6657c7d1088810971c8122358df42879969d547d0603e7534fa16f71",
+    "boot-terminal.txt": "8a63e399ce263213f511b8f0656163fe95beeb59816410a051734ad5fe6535bc",
+    "pre-install-screenshot-1.log": "8bc42ef117914a5de247a70a690dc1769c89efb63b3e8853be85eedb4ac785db",
+    "pre-install-screenshot-2.log": "8bc42ef117914a5de247a70a690dc1769c89efb63b3e8853be85eedb4ac785db"
+  }
+}
