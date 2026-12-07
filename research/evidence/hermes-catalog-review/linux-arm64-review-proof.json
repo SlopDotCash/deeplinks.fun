@@ -1,0 +1,192 @@
+{
+  "checkedAtUtc": "2026-12-07T00:06:43Z",
+  "host": {
+    "os": "Ubuntu 24.04.5 LTS",
+    "architecture": "aarch64",
+    "lab": "Disposable QEMU/HVF guest with private Xvfb and D-Bus, two separate desktop profiles, and a local metadata-only model fixture"
+  },
+  "app": {
+    "version": "0.23.6+canary.20261204T064749Z",
+    "distribution": "Publisher Linux ARM64 diagnostic AppImage",
+    "publisherCommit": "709cf161f6472271382f0a3e60c6e3e653af7314",
+    "publisherReceipt": "https://hermes-assets.nousresearch.com/releases/tag/canary.20261204T064749Z-v0.23.6/handoff-linux-arm64.json",
+    "download": "https://hermes-assets.nousresearch.com/releases/tag/canary.20261204T064749Z-v0.23.6/HermesBundled-0.23.6%2Bcanary.20261204T064749Z-linux-arm64.AppImage",
+    "bytes": 1930800256,
+    "sha256": "67b383c85373d307a49fd9f7512d44aeaa456c87d926a3a28ee4a4c718feb6a4",
+    "execution": "Unmodified FUSE-mounted AppImage. A disposable launcher enables a loopback renderer inspection port.",
+    "runningExecutable": "/tmp/.mount_HermesFdeIAG/Hermes Agent Canary"
+  },
+  "sdk": {
+    "version": "0.1.106",
+    "tarball": "https://github.com/SlopDotCash/deeplinks.fun/releases/download/v0.1.106/agent-deeplinks.tgz",
+    "sha256": "c7b32be7ff9400b22ae1da16ca536318282159adc055d5bfd2b02d9505b41384",
+    "action": "plugin-install",
+    "target": "hermes-workbench",
+    "href": "hermes://plugin/install?catalog=hermes-workbench"
+  },
+  "catalog": {
+    "listing": "https://hermes-agent.nousresearch.com/marketplace/hermes-workbench",
+    "listingHtmlSha256": "b5855a63bad9ac8e374cebdd12b9748b26eeb8e4b758360d2c39dacff04e2ecb",
+    "feed": "https://hermes-agent.nousresearch.com/docs/api/plugins.json",
+    "resolvedFeed": "https://nousresearch.github.io/hermes-agent/docs/api/plugins.json",
+    "feedSha256": "53d66c32beb452986b9c526d00b5f7164405e2f595b8b0250d70d00735b37836",
+    "entry": {
+      "name": "hermes-workbench",
+      "version": "0.2.1",
+      "tier": "community",
+      "repo": "https://github.com/sxuff/hermes-workbench",
+      "sha": "f07fb5c90e24c1a396604758feb0fd4ae077760b"
+    },
+    "taggedReviewHandler": "https://github.com/NousResearch/hermes-agent/blob/709cf161f6472271382f0a3e60c6e3e653af7314/apps/desktop/src/store/plugin-catalog-install.ts"
+  },
+  "association": {
+    "stockGioDefault": null,
+    "stockXdgDefault": null,
+    "desktopEntry": "deeplinks-hermes-catalog.desktop",
+    "mimeType": "x-scheme-handler/hermes;",
+    "entryCommand": "/home/ubuntu/hermes-catalog-configured/desktop/start-app %U",
+    "launcher": "Private XDG application entry registered with xdg-mime default. The launcher passed the URL to the publisher's file."
+  },
+  "coldBundledGateway": {
+    "dispatch": "gio open",
+    "exitCode": 0,
+    "receipt": "2026-12-06 23:57:42,926 [hermes] [deeplink] delivered plugin/install",
+    "visibleResult": "Hermes couldn't start. Hermes' background service didn't answer in time.",
+    "nativeReviewVisible": false,
+    "screenshot": {
+      "file": "linux-arm64-cold-gateway.png",
+      "sha256": "878f79651673a05a1b5f165dad220bdb0af33aae38a07b34c11b648474db1c10"
+    }
+  },
+  "configuredGateway": {
+    "process": "The same AppImage's stock bundled hermes serve binary on loopback, started before the scratch app via its configured Gateway support.",
+    "profilesStatus": {
+      "withScratchToken": 200,
+      "withoutToken": 401
+    },
+    "cold": {
+      "dispatch": "gio open",
+      "exitCode": 0,
+      "receipt": "2026-12-07 00:04:00,376 [hermes] [deeplink] delivered plugin/install",
+      "visibleResult": "Plugin install link rejected. Could not load the Hermes plugin catalog. Check your connection and open the link again.",
+      "nativeReviewVisible": false
+    },
+    "warm": {
+      "dispatch": "xdg-open",
+      "exitCode": 0,
+      "receipt": "2026-12-07 00:05:39,313 [hermes] [deeplink] delivered plugin/install",
+      "singleInstanceReceipt": "2026-12-07 00:05:39,313 [hermes] [second-instance] relaunch (deepLink=yes)",
+      "pidBefore": 4380,
+      "pidAfter": 4380,
+      "x11Properties": [
+        "_NET_WM_PID(CARDINAL) = 4380",
+        "_NET_WM_NAME(UTF8_STRING) = \"Hermes\"",
+        "WM_CLASS(STRING) = \"com.nousresearch.hermes-bundled-canary\", \"com.nousresearch.hermes-bundled-canary\""
+      ],
+      "nativeReviewVisible": true,
+      "review": {
+        "optionalSteps": [],
+        "visibleText": "hermes-workbench\nCommunity\n\nReviewed by Nous. Installs for Hermes and turns on right away.\n\nAdvanced\nCancel\nInstall\nClose",
+        "controls": [
+          {
+            "text": "Advanced",
+            "active": true
+          },
+          {
+            "text": "Cancel",
+            "active": true
+          },
+          {
+            "text": "Install",
+            "active": true
+          },
+          {
+            "text": "Close",
+            "active": true
+          }
+        ],
+        "accessibility": [
+          {
+            "role": "dialog",
+            "name": "hermes-workbench",
+            "ignored": false
+          },
+          {
+            "role": "heading",
+            "name": "hermes-workbench",
+            "ignored": false
+          },
+          {
+            "role": "StaticText",
+            "name": "Community",
+            "ignored": false
+          },
+          {
+            "role": "StaticText",
+            "name": "hermes-workbench",
+            "ignored": false
+          },
+          {
+            "role": "InlineTextBox",
+            "name": "Community",
+            "ignored": false
+          },
+          {
+            "role": "button",
+            "name": "Cancel",
+            "ignored": false
+          },
+          {
+            "role": "button",
+            "name": "Install",
+            "ignored": false
+          },
+          {
+            "role": "InlineTextBox",
+            "name": "hermes-workbench",
+            "ignored": false
+          },
+          {
+            "role": "StaticText",
+            "name": "Cancel",
+            "ignored": false
+          },
+          {
+            "role": "StaticText",
+            "name": "Install",
+            "ignored": false
+          },
+          {
+            "role": "InlineTextBox",
+            "name": "Cancel",
+            "ignored": false
+          },
+          {
+            "role": "InlineTextBox",
+            "name": "Install",
+            "ignored": false
+          }
+        ],
+        "controlsClicked": []
+      },
+      "screenshot": {
+        "file": "linux-arm64-catalog-review.png",
+        "sha256": "4d7cbd2b9a802e1cee80307049d77cab8c6aa4981c5d92ebef1bad8df2463dbe"
+      },
+      "screenshotContext": "The notification at bottom right shows the configured run's earlier cold result. The modal is the warm result in the same window."
+    }
+  },
+  "result": {
+    "ownerAccountUsed": false,
+    "reviewControlsClicked": [],
+    "installedMatchingPluginInScratch": [],
+    "matchingBundledFile": "resources/agent-payload/hermes-agent/plugin-catalog/hermes-workbench.yaml",
+    "modelRequests": [
+      "GET /api/tags",
+      "GET /api/v1/models",
+      "GET /v1/models",
+      "POST /api/show"
+    ],
+    "modelInferenceRequests": []
+  }
+}
