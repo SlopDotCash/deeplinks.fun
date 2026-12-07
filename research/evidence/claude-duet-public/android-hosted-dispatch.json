@@ -39,6 +39,35 @@
         "sha256": "3eef4960dc4fe4590f15d8e3f6207e27a1fcca9bf4b6e40ec8836eb56952f705"
       },
       "conclusion": "The job confirmed App Link dispatch. Its assertion for visible Duet sign-in failed."
+    },
+    {
+      "sha": "5cf775fc2fdf844d65e1830fc31e7a2952aaa86b",
+      "job": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47719817895/job/146304610975",
+      "artifact": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47719817895/artifacts/16016094431",
+      "artifactSha256": "35e462d6f82bd62f17bf468155323a39278e460566456979ab1ff7c9fd05e05b",
+      "intentStartStatus": "ok",
+      "startedActivity": "com.anthropic.aibo/com.anthropic.claude.aibo.app.AiboMessagesLinkActivity",
+      "reportedLaunchState": "UNKNOWN (0)",
+      "activityManagerWaitMs": 129,
+      "activityResumedAtUtc": "2026-12-07T00:04:13.459Z",
+      "activityFinishedAtUtc": "2026-12-07T00:04:13.485Z",
+      "activityFinishReason": "app-request",
+      "duetLog": {
+        "operation": "AiboMessagesLinkActivity.forTheBrowser",
+        "errorType": "ActivityNotFoundException",
+        "reportedReason": "The app held the URL back from the preinstalled app because the host is also handled by Duet.",
+        "guestWarning": "Google Play Services reported the Play Store was missing."
+      },
+      "browserCandidate": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "settledForeground": "com.android.launcher3/.uioverrides.QuickstepLauncher",
+      "crashBufferEmpty": true,
+      "launcherControl": {
+        "resolvedAlias": "com.anthropic.aibo/com.anthropic.claude.aibo.app.AiboLauncherActivity",
+        "startMethod": "Implicit MAIN and LAUNCHER intent filtered to the app package",
+        "status": "Unable to resolve Intent"
+      },
+      "warmLinkAttempted": false,
+      "conclusion": "Android started the Duet link handler. Duet reported a failed browser handoff and requested that the activity finish. No signed-out app UI was observed."
     }
   ]
 }
