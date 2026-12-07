@@ -115,6 +115,7 @@ public class AntigravityWindow {
   [StructLayout(LayoutKind.Sequential)] public struct Rect { public int Left, Top, Right, Bottom; }
   [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr window, out Rect rect);
   [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr window);
   [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr window, out uint pid);
   [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr window, IntPtr dc, uint flags);
   [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetClassName(IntPtr window, StringBuilder name, int capacity);
@@ -161,24 +162,6 @@ function Save-OwnedWindow($window, [string]$filename) {
         $bitmap.Save((Join-Path $evidence $filename), [Drawing.Imaging.ImageFormat]::Png)
         return @{ file = $filename; x = $rect.Left; y = $rect.Top }
     } finally { $graphics.Dispose(); $bitmap.Dispose() }
-}
-
-function Invoke-OwnedButton($window, [string]$caption) {
-    $handle = Get-OwnedHandle $window
-    if ($handle -eq [IntPtr]::Zero -or [AntigravityWindow]::GetForegroundWindow() -ne $handle) { return $false }
-    $root = [System.Windows.Automation.AutomationElement]::FromHandle($handle)
-    $condition = [System.Windows.Automation.PropertyCondition]::new(
-        [System.Windows.Automation.AutomationElement]::NameProperty, $caption)
-    $controls = @($root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $condition) |
-        Where-Object { $_.Current.ControlType -eq [System.Windows.Automation.ControlType]::Button -and
-            $_.Current.IsEnabled -and !$_.Current.IsOffscreen -and $_.Current.ProcessId -eq $window.pid })
-    if ($controls.Count -ne 1) { return $false }
-    $invoke = $null
-    if ($controls[0].TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$invoke)) {
-        $invoke.Invoke()
-        return $true
-    }
-    return $false
 }
 
 function Invoke-ExactFileReview($window, $case, [string]$expectedHash) {
@@ -252,22 +235,52 @@ function Invoke-ExactFileReview($window, $case, [string]$expectedHash) {
         foreground = $foreground; buttonHwnd = $button.ToInt64(); permanentPreference = 'Off'; win32Error = $errorCode }
 }
 
-function Invoke-OwnedVisibleWelcome($window, $capture) {
+function Invoke-OwnedEditorWelcome($window, $case) {
     $handle = Get-OwnedHandle $window
-    if ($handle -eq [IntPtr]::Zero -or [AntigravityWindow]::GetForegroundWindow() -ne $handle) { return $false }
-    $tsv = @(& $script:ocr (Join-Path $evidence $capture.file) stdout --psm 11 tsv 2>$null |
-        ConvertFrom-Csv -Delimiter ([char]9))
-    $get = @($tsv | Where-Object { $_.level -eq '5' -and $_.text -ceq 'Get' })
-    $started = @($tsv | Where-Object { $_.level -eq '5' -and $_.text -ceq 'Started' })
-    if ($get.Count -ne 1 -or $started.Count -ne 1 -or $get[0].line_num -ne $started[0].line_num -or
-        [Math]::Abs([int]$get[0].top - [int]$started[0].top) -gt 10 -or
-        [int]$started[0].left -lt [int]$get[0].left -or [int]$started[0].left - [int]$get[0].left -gt 70) { return $false }
-    $x = $capture.x + [int]$started[0].left + ([int]$started[0].width -shr 1)
-    $y = $capture.y + [int]$started[0].top + ([int]$started[0].height -shr 1)
-    if (![AntigravityWindow]::SetCursorPos($x, $y)) { return $false }
+    if ($handle -eq [IntPtr]::Zero -or $window.pid -ne $case.review.pid -or !$case.confirmed -or
+        !$case.editorAccessibility -or $case.start -ne 'cold') {
+        return @{ reason = 'Welcome is not owned by the confirmed cold restricted editor at the exact file and cursor' }
+    }
+    $root = [System.Windows.Automation.AutomationElement]::FromHandle($handle)
+    $condition = [System.Windows.Automation.PropertyCondition]::new(
+        [System.Windows.Automation.AutomationElement]::NameProperty, 'Get Started')
+    $controls = @($root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $condition) |
+        Where-Object {
+            $_.Current.Name -ceq 'Get Started' -and $_.Current.ProcessId -eq $window.pid -and
+            $_.Current.IsEnabled -and !$_.Current.IsOffscreen -and
+            $_.Current.ControlType -eq [System.Windows.Automation.ControlType]::Button
+        })
+    if ($controls.Count -ne 1) {
+        return @{ reason = "Expected one enabled Get Started button, found $($controls.Count)" }
+    }
+    $button = $controls[0]
+    $invoke = $null
+    if ($button.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$invoke)) {
+        $invoke.Invoke()
+        return @{ method = 'UI Automation InvokePattern on Get Started'; clicked = $true }
+    }
+
+    if ([AntigravityWindow]::GetForegroundWindow() -ne $handle) {
+        [void][AntigravityWindow]::SetForegroundWindow($handle)
+    }
+    if ([AntigravityWindow]::GetForegroundWindow() -ne $handle) {
+        return @{ reason = 'Get Started lacks InvokePattern and the owned editor could not take foreground' }
+    }
+    try { $point = $button.GetClickablePoint() }
+    catch { return @{ reason = 'UI Automation could not provide a clickable point for Get Started' } }
+    $x = [int][Math]::Round($point.X)
+    $y = [int][Math]::Round($point.Y)
+    $hit = [System.Windows.Automation.AutomationElement]::FromPoint([System.Windows.Point]::new($x, $y))
+    if (!$hit -or !$hit.Equals($button) -or (Get-OwnedHandle $window) -ne $handle -or
+        [AntigravityWindow]::GetForegroundWindow() -ne $handle) {
+        return @{ reason = 'Hit-testing Get Started did not return the same button in the owned foreground editor' }
+    }
+    if (![AntigravityWindow]::SetCursorPos($x, $y) -or [AntigravityWindow]::GetForegroundWindow() -ne $handle) {
+        return @{ reason = 'The pointer could not reach the checked Get Started button in the foreground editor' }
+    }
     [AntigravityWindow]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero)
     [AntigravityWindow]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero)
-    return $true
+    return @{ method = 'Pointer on foreground UI Automation hit-tested Get Started'; clicked = $true }
 }
 
 try {
@@ -431,22 +444,37 @@ try {
             $editor = $windows | Where-Object { $_.hwnd -and $_.pid -eq $case.review.pid -and
                 ($_.title -match 'Antigravity|7812.txt' -or $_.labels -contains 'Get Started') } | Select-Object -First 1
             if (!$editor) { Start-Sleep -Milliseconds 500; continue }
+            $cursorLabel = "Ln $($case.line), Col $($case.column)"
+            $labels = $editor.labels -join ' '
+            if ($editor.labels -ccontains $fixture -and $editor.labels -ccontains $cursorLabel -and
+                $labels -match 'Restricted Mode is intended for safe code browsing') {
+                $case.editorAccessibility = @{
+                    pid = $editor.pid; hwnd = $editor.hwnd; path = $fixture; position = $cursorLabel
+                    restrictedMode = $true; welcomeInTree = $editor.labels -ccontains 'Welcome to Antigravity IDE'
+                }
+            }
             $capture = Save-OwnedWindow $editor ($case.start + '-checkpoint.png')
             if (!$capture) { Start-Sleep -Milliseconds 500; continue }
             $spoken = ((& $script:ocr (Join-Path $evidence $capture.file) stdout --psm 11 2>$null) -join ' ').Trim()
             $case.lastOcr = $spoken
-            $labels = $editor.labels -join ' '
-            $welcome = $spoken -match 'Welcome to Antigravity IDE' -and $spoken -match 'Get Started'
-            if ($case.start -eq 'cold' -and !$case.getStartedClicked -and ($welcome -or
-                ($labels -match 'Welcome to Antigravity IDE' -and $editor.labels -contains 'Get Started'))) {
+            if (!$case.getStartedClicked -and $case.editorAccessibility.welcomeInTree -and
+                $editor.labels -ccontains 'Get Started' -and $case.start -eq 'cold') {
                 $case.welcomeCapture = Save-OwnedWindow $editor 'cold-welcome.png'
-                $case.getStartedClicked = Invoke-OwnedButton $editor 'Get Started'
-                if (!$case.getStartedClicked -and $welcome) { $case.getStartedClicked = Invoke-OwnedVisibleWelcome $editor $capture }
+                $result = Invoke-OwnedEditorWelcome $editor $case
+                if ($result.clicked) {
+                    $case.getStartedClicked = $true
+                    $case.welcomeInteraction = $result.method
+                    Write-Host $result.method
+                } elseif ($result.reason -and $result.reason -notin $case.welcomeRejections) {
+                    $case.welcomeRejections = @($case.welcomeRejections | Where-Object { $_ }) + $result.reason
+                    Write-Host "Welcome guard: $($result.reason)"
+                }
                 Start-Sleep -Milliseconds 750
                 continue
             }
             if ($spoken.Contains($case.marker) -and $spoken -match 'Restricted Mode' -and
-                ($spoken -match $cursor -or $labels -match ('Line ' + $case.line + ', Column ' + $case.column + '\b'))) {
+                ($spoken -match $cursor -or $case.editorAccessibility.position -ceq $cursorLabel -or
+                    $labels -match ('Line ' + $case.line + ', Column ' + $case.column + '\b'))) {
                 $case.positionVisible = $true
                 $case.editor = $editor
                 $case.editorScreenshot = $case.start + '-editor.png'
@@ -472,6 +500,9 @@ try {
     $proof.failure = $_.Exception.Message
     throw
 } finally {
+    if ($fixtureHash -and (Test-Path -LiteralPath $fixture)) {
+        $proof.fixtureUnchanged = (Get-FileHash -Algorithm SHA256 -LiteralPath $fixture).Hash -ceq $fixtureHash
+    }
     $ideLogs = @($profile, (Join-Path $env:APPDATA 'Antigravity IDE')) | Where-Object { Test-Path -LiteralPath $_ } |
         ForEach-Object { Get-ChildItem -LiteralPath $_ -Filter main.log -Recurse -File -ErrorAction SilentlyContinue } |
         Sort-Object LastWriteTime -Descending | Select-Object -First 4
