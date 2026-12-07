@@ -34,6 +34,9 @@ jobs:
           curl -fsSL --proto '=https' --connect-timeout 16 --retry 2 --max-time 100 --max-filesize 70000000 \
             'https://d.apkpure.net/b/XAPK/com.anthropic.aibo?nc=arm64-v8a&sv=32&versionCode=26120108' -o duet.xapk &
           apk_pid=$!
+          curl -fsSL --proto '=https' --connect-timeout 18 --retry 1 --max-time 180 --max-filesize 180000000 \
+            https://archive.mozilla.org/pub/fenix/releases/158.0.2/android/fenix-158.0.2-android-arm64-v8a/fenix-158.0.2.multi.android-arm64-v8a.apk -o firefox.apk &
+          browser_pid=$!
           curl -fsSL --proto '=https' --connect-timeout 16 --retry 2 --max-time 35 --max-filesize 1000000 \
             https://github.com/SlopDotCash/deeplinks.fun/releases/download/v0.1.106/agent-deeplinks.tgz -o agent-deeplinks.tgz
           sudo apt-get update -qq
@@ -43,11 +46,13 @@ jobs:
             sudo modprobe "$module"
           done
           wait "$apk_pid"
+          wait "$browser_pid"
           wait "$image_pid"
           test "$(docker image inspect --format '{{.Architecture}}' "$GUEST_IMAGE")" = arm64
           sha256sum --check <<'HASH' | tee evidence/source-digests.txt
           3a1e8fdf098ff6ba07042c53628d539c82e0c1b2d28f59d0bbf19a2410c768fc  duet.xapk
           c7b32be7ff9400b22ae1da16ca536318282159adc055d5bfd2b02d9505b41384  agent-deeplinks.tgz
+          46a588b9f33c261e8cda9549426fc0118fde517cb87087633c11000d3e8099d5  firefox.apk
           HASH
           unzip -q -j duet.xapk com.anthropic.aibo.apk config.arm64_v8a.apk config.hdpi.apk -d apk
           sha256sum --check <<'HASH' | tee evidence/split-digests.txt
@@ -64,6 +69,8 @@ jobs:
             jq -r '.[]|select(.target.package_name=="com.anthropic.aibo" and (.relation | index("delegate_permission/common.handle_all_urls")))|.target.sha256_cert_fingerprints[]|gsub(":";"")|ascii_downcase' \
               evidence/claude-dal.json | grep -Fx "$signer"
           done
+          apksigner verify --min-sdk-version 35 --max-sdk-version 35 --verbose --print-certs firefox.apk > evidence/firefox-signature.txt
+          grep -Fx "Signer #1 certificate SHA-256 digest: a78b62a5165b4494b2fead9e76a280d22d937fee6251aece599446b2ea319b04" evidence/firefox-signature.txt
           tar -xzf agent-deeplinks.tgz
           node --input-type=module > evidence/request.txt <<'NODE'
           import assert from 'node:assert/strict';

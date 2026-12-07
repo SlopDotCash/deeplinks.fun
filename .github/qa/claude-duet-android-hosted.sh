@@ -134,6 +134,13 @@ pkg=com.anthropic.aibo
 href=$(cat "$qa/evidence/request.txt")
 test "$href" = https://claude.ai/duet
 if a shell pm path "$pkg" | grep -q '^package:'; then exit 26; fi
+browser=org.mozilla.firefox
+timeout 100 "$adb" -s "$serial" install --no-incremental "$qa/firefox.apk"
+a shell dumpsys package "$browser" | awk '/versionName=|versionCode=/ && !seen[$0]++' > "$qa/evidence/firefox-version.txt"
+grep -Fq 'versionName=158.0.2' "$qa/evidence/firefox-version.txt"
+a shell cmd package query-activities --brief -a android.intent.action.MAIN \
+  -c android.intent.category.APP_BROWSER > "$qa/evidence/browser-candidates.txt" 2>&1 || true
+a shell dumpsys role | awk '/android.app.role.BROWSER|org.mozilla.firefox/{print}' > "$qa/evidence/browser-role.txt"
 a shell cmd package query-activities --brief -a android.intent.action.VIEW \
   -c android.intent.category.BROWSABLE -d "$href" > "$qa/evidence/before-install-candidates.txt" 2>&1 || true
 timeout 110 "$adb" -s "$serial" install-multiple --no-incremental "$qa"/apk/*.apk
@@ -197,7 +204,7 @@ grep -Fq "$pkg/com.anthropic.claude.aibo.app.AiboMessagesLinkActivity" "$qa/evid
 gate='sign[ -]?in|log[ -]?in|continue with (Google|Apple|email)|invitation|invite|waitlist'
 
 observe() {
-  local label=$1 visible='' end
+  local label=$1 visible='' browser_visible='' end
   end=$((SECONDS + 35))
   while (( SECONDS < end )); do
     {
@@ -207,32 +214,37 @@ observe() {
     } >> "$qa/evidence/$label-timeline.txt"
     if a shell uiautomator dump /data/local/tmp/duet-handoff.xml >/dev/null 2>&1; then
       a pull /data/local/tmp/duet-handoff.xml "$qa/evidence/$label-ui.xml" >/dev/null
-      visible=$(python3 - "$qa/evidence/$label-ui.xml" "$pkg" <<'PYUI'
+      python3 - "$qa/evidence/$label-ui.xml" "$qa/evidence/$label" "$pkg" "$browser" <<'PYUI'
+from pathlib import Path
 import sys
 import xml.etree.ElementTree as xml
 
-path, package = sys.argv[1:]
+path, prefix, duet, firefox = sys.argv[1:]
 root = xml.parse(path)
-print("\n".join(dict.fromkeys(
-    node.attrib.get("text") or node.attrib.get("content-desc")
-    for node in root.iter("node")
-    if node.attrib.get("package") == package and (node.attrib.get("text") or node.attrib.get("content-desc"))
-)))
+for package, suffix in [(duet, "visible-text"), (firefox, "browser-text")]:
+    texts = dict.fromkeys(node.attrib.get("text") or node.attrib.get("content-desc")
+                          for node in root.iter("node") if node.attrib.get("package") == package)
+    Path(f"{prefix}-{suffix}.txt").write_text("\n".join(text for text in texts if text) + "\n")
 PYUI
-)
-      if grep -Eiq "$gate" <<<"$visible"; then break; fi
+      visible=$(cat "$qa/evidence/$label-visible-text.txt")
+      browser_visible=$(cat "$qa/evidence/$label-browser-text.txt")
+      if grep -Eiq "$gate" <<<"$visible" ||
+        grep -Eiq 'Firefox|just a moment|claude|private browsing|start browsing' <<<"$browser_visible"; then
+        break
+      fi
     fi
     sleep 1
   done
   printf '%s\n' "$visible" > "$qa/evidence/$label-visible-text.txt"
+  printf '%s\n' "$browser_visible" > "$qa/evidence/$label-browser-text.txt"
   a shell dumpsys activity activities | awk '/topResumedActivity|mResumedActivity/{print}' > "$qa/evidence/$label-resumed.txt"
   a exec-out screencap -p > "$qa/evidence/$label.png"
   test -s "$qa/evidence/$label.png"
   a logcat -v threadtime -b crash -d -t 150 > "$qa/evidence/$label-crash.txt" 2>&1 || true
-  a logcat -v threadtime -b events -d -t 1200 | awk -v pkg="$pkg" 'index($0,pkg)>0' > "$qa/evidence/$label-package-events.txt" || true
-  a logcat -v threadtime -b main -b system -d -t 1200 | awk -v pkg="$pkg" -v tag='AiboMessagesLinkActivity' 'index($0,pkg)>0 || index($0,tag)>0' \
+  a logcat -v threadtime -b events -d -t 1200 | awk -v pkg="$pkg" -v browser="$browser" 'index($0,pkg)>0 || index($0,browser)>0' > "$qa/evidence/$label-package-events.txt" || true
+  a logcat -v threadtime -b main -b system -d -t 1200 | awk -v pkg="$pkg" -v browser="$browser" -v tag='AiboMessagesLinkActivity' 'index($0,pkg)>0 || index($0,tag)>0 || index($0,browser)>0' \
     > "$qa/evidence/$label-package-log.txt" || true
-  cat "$qa/evidence/$label-start.txt" "$qa/evidence/$label-resumed.txt" "$qa/evidence/$label-visible-text.txt"
+  cat "$qa/evidence/$label-start.txt" "$qa/evidence/$label-resumed.txt" "$qa/evidence/$label-visible-text.txt" "$qa/evidence/$label-browser-text.txt"
 }
 
 a logcat -b crash -b events -b main -b system -c
@@ -250,9 +262,15 @@ a shell am force-stop "$pkg"
 a logcat -b crash -b events -b main -b system -c
 a shell cmd package resolve-activity --brief -a android.intent.action.MAIN \
   -c android.intent.category.LAUNCHER -p "$pkg" > "$qa/evidence/launcher-resolve.txt" 2>&1 || true
+launcher=$(tail -n 1 "$qa/evidence/launcher-resolve.txt")
+test "$launcher" = "$pkg/com.anthropic.claude.aibo.app.AiboLauncherActivity"
 a shell am start -W -a android.intent.action.MAIN \
-  -c android.intent.category.LAUNCHER -p "$pkg" > "$qa/evidence/launcher-start.txt" 2>&1 || true
+  -c android.intent.category.LAUNCHER -n "$launcher" > "$qa/evidence/launcher-start.txt" 2>&1 || true
 observe launcher
+if grep -Fq "$browser/" "$qa/evidence/cold-resumed.txt" && test -n "$(cat "$qa/evidence/cold-browser-text.txt")"; then
+  printf '%s\n' 'The untargeted App Link entered Duet and ended in the installed Firefox browser.'
+  exit 0
+fi
 if ! grep -Fq "$pkg/" "$qa/evidence/launcher-resumed.txt"; then exit 1; fi
 
 # A second App Link uses the open signed-out app only when the control produced one.
