@@ -68,6 +68,33 @@
       },
       "warmLinkAttempted": false,
       "conclusion": "Android started the Duet link handler. Duet reported a failed browser handoff and requested that the activity finish. No signed-out app UI was observed."
+    },
+    {
+      "sha": "155ee81bd4451554712a36f16350f1b68156927f",
+      "job": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47720584477/job/146307079597",
+      "artifact": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47720584477/artifacts/16017108156",
+      "artifactSha256": "b30c04f7b1cedebb3f09ba8363d4abb3fd5cfc2dd08ccb5575b6a4276484b461",
+      "browserFixture": {
+        "source": "https://archive.mozilla.org/pub/fenix/releases/158.0.2/android/fenix-158.0.2-android-arm64-v8a/fenix-158.0.2.multi.android-arm64-v8a.apk",
+        "sha256": "46a588b9f33c261e8cda9549426fc0118fde517cb87087633c11000d3e8099d5",
+        "signerSha256": "a78b62a5165b4494b2fead9e76a280d22d937fee6251aece599446b2ea319b04",
+        "package": "org.mozilla.firefox",
+        "versionName": "158.0.2",
+        "versionCode": 2016191570,
+        "browserCategoryCandidate": "org.mozilla.firefox/org.mozilla.fenix.IntentReceiverActivity",
+        "browserRoleOverrideApplied": false
+      },
+      "claudeDomainVerified": true,
+      "resolverInquiry": "android/com.android.internal.app.ResolverActivity",
+      "appLinkCandidates": [
+        "com.anthropic.aibo/com.anthropic.claude.aibo.app.AiboMessagesLinkActivity",
+        "org.chromium.webview_shell/.WebViewBrowserActivity"
+      ],
+      "intentStartStatus": "ok",
+      "startedActivity": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "reportedLaunchState": "COLD",
+      "activityManagerWaitMs": 742,
+      "conclusion": "Installing Firefox made it a general browser candidate. The exact Duet HTTPS intent reported a cold start in the guest’s preinstalled WebView activity. The harness stopped at its native-activity assertion before collecting the settled browser screen or exercising the launcher control."
     }
   ]
 }
