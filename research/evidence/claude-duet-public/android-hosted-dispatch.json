@@ -1,0 +1,44 @@
+{
+  "checkedAtUtc": "2026-12-07",
+  "runtime": {
+    "host": "GitHub Actions ubuntu-24.04-arm",
+    "guest": "ReDroid Android 15 API 35",
+    "image": "docker.io/redroid/redroid@sha256:dc2024a999dd0acb1112a23cddc9537ec8cb60a0dbe5a87ce9fbd75a2f5e94d2",
+    "abi": "arm64-v8a",
+    "usesNativeBridge": false,
+    "package": "com.anthropic.aibo",
+    "versionName": "1.261201.8",
+    "versionCode": 26120108,
+    "apkBundleSha256": "3a1e8fdf098ff6ba07042c53628d539c82e0c1b2d28f59d0bbf19a2410c768fc",
+    "signingCertificateSha256": "de0f4cd467c36b12f3f77bec39695f14829893f7d0d55e992a80a4b166d51498",
+    "androidAssociation": "claude.ai: verified",
+    "stockVerifier": "com.android.statementservice"
+  },
+  "input": {
+    "sdkVersion": "0.1.106",
+    "sdkArtifactSha256": "c7b32be7ff9400b22ae1da16ca536318282159adc055d5bfd2b02d9505b41384",
+    "sdkCall": "getAgentLink('claude-duet', 'android')",
+    "requestUrl": "https://claude.ai/duet",
+    "intent": "Untargeted ACTION_VIEW and CATEGORY_BROWSABLE"
+  },
+  "runs": [
+    {
+      "sha": "d1c2e4eaf3b61f7417854c043d227dd8af258c66",
+      "job": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47719282036/job/146302874444",
+      "artifact": "https://github.com/SlopDotCash/deeplinks.fun/actions/runs/47719282036/artifacts/16016937404",
+      "artifactSha256": "9663f97ef07dcba287dad53c5166e1862322e107e196a51823ca314bc840b97d",
+      "activityBeforeInstall": "org.chromium.webview_shell/.WebViewBrowserActivity",
+      "resolverInquiryAfterInstall": "android/com.android.internal.app.ResolverActivity",
+      "intentStartStatus": "ok",
+      "startedActivity": "com.anthropic.aibo/com.anthropic.claude.aibo.app.AiboMessagesLinkActivity",
+      "reportedLaunchState": "UNKNOWN (0)",
+      "activityManagerWaitMs": 114,
+      "settledForeground": "com.android.launcher3/.uioverrides.QuickstepLauncher",
+      "settledScreenshot": {
+        "path": "android-hosted-launcher-after-link.png",
+        "sha256": "3eef4960dc4fe4590f15d8e3f6207e27a1fcca9bf4b6e40ec8836eb56952f705"
+      },
+      "conclusion": "The job confirmed App Link dispatch. Its assertion for visible Duet sign-in failed."
+    }
+  ]
+}
